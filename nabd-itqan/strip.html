@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شريط تنبيهات إتقان</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: transparent;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 960px;
+  height: 54px;
+}
+.ticker {
+  width: 960px;
+  height: 52px;
+  background: linear-gradient(135deg, #17705c, #0e4f41);
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(10, 50, 40, 0.25);
+  display: flex;
+  align-items: stretch;
+}
+.tlabel {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 16px;
+  background: rgba(0, 0, 0, 0.22);
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.tlabel img {
+  height: 24px;
+  width: 24px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px;
+}
+.live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  direction: ltr;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  animation: scroll 25s linear infinite;
+}
+@keyframes scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.item {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: #fff;
+  text-decoration: none;
+}
+.item .k {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+.item .k.warn { background: #fee2e2; color: #991b1b; }
+.item .k.rule { background: #fef3c7; color: #92400e; }
+.item .k.time { background: #e0e7ff; color: #3730a3; }
+.sep { opacity: 0.5; color: #5ee0b5; }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="tlabel">
+    <img src="https://community.itqan.dev/assets/logo-hppso2lt.png" alt="شعار إتقان">
+    <span class="live" aria-hidden="true"></span>
+    <span>تنبيهات إتقان</span>
+  </div>
+  <div class="viewport">
+    <div class="track" id="track"></div>
+  </div>
+</div>
+
+<script>
+const items = [
+  { k: "تنبيه هام", c: "warn", t: "عضو إتقان الكريم: سيتم حذف أي موضوع أو مشروع لا يرتبط مباشرة بالتقنيات القرآنية... نرجو تفهم ذلك." },
+  { k: "سياسة النشر", c: "rule", t: "تطبيقات العبادات العامة خارج نطاق إتقان: وجود المصحف كخاصية جانبية لا يمنع الحذف." },
+  { k: "حفظاً لجهودكم", c: "time", t: "بناء المشاريع يتطلب وقتاً وجهداً ومالاً؛ تفادياً لخيبة الأمل، تأكد من التخصص القرآني الصارم قبل النشر." },
+  { k: "ضوابط الحذف", c: "warn", t: "المواضيع التي لا تطابق التخصص القرآني الدقيق تُزال فوراً دون إشعار مسبق لضبط نقاشات المجتمع." }
+];
+
+const track = document.getElementById("track");
+const one = items.map(i =>
+  `<div class="item"><span class="k ${i.c}">${i.k}</span><span class="t">${i.t}</span></div><span class="sep">◆</span>`
+).join("");
+// Duplicate for seamless loop
+track.innerHTML = one + one;
+</script>
+
+</body>
+</html>
