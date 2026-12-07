@@ -233,9 +233,52 @@ header {
   background: #f8fbfa;
   border: 1px solid #dcebe5;
   border-radius: 10px;
-  padding: 12px 16px;
-  margin: 12px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
   font-size: 14px;
+}
+.post-body h3 {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--green2);
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #d5e6e0;
+}
+.post-body ul {
+  padding-right: 22px;
+  margin: 8px 0 14px;
+}
+.post-body li { margin-bottom: 6px; }
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 13.5px;
+}
+.bench-table th, .bench-table td {
+  border: 1px solid #d5e6e0;
+  padding: 9px 11px;
+  text-align: right;
+}
+.bench-table th {
+  background: #eaf5f1;
+  color: var(--green2);
+  font-weight: 800;
+}
+.bench-table tr:nth-child(even) td { background: #fafcfb; }
+.code-block {
+  background: #0f2420;
+  color: #e6f4f1;
+  direction: ltr;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-family: Consolas, monospace;
+  font-size: 12.8px;
+  overflow-x: auto;
+  margin: 12px 0 16px;
+  line-height: 1.6;
 }
 
 /* Slide-over AI Drawer (Like Grok on X) */
@@ -446,27 +489,107 @@ header {
 </section>
 
 <main class="container">
-  <!-- Main Post -->
+  <!-- Main Long Technical Post -->
   <article class="post-card">
     <div class="post-meta">
       <div class="author">
         <div class="avatar">أ</div>
         <div>
           <div class="author-name">أحمد السالم</div>
-          <div class="author-time">نُشر منذ 6 ساعات • 34 رداً في النقاش</div>
+          <div class="author-time">نُشر منذ 6 ساعات • 34 رداً في النقاش • وقت القراءة التقديري: 9 دقائق</div>
         </div>
       </div>
-      <button class="mini-explain-btn" onclick="openDrawer('summary')">✨ اشرح هذا المنشور</button>
+      <button class="mini-explain-btn" onclick="openDrawer('summary')">✨ اختصر لي هذا المقال الطويل</button>
     </div>
     <div class="post-body">
-      <p>السلام عليكم ورحمة الله وبركاته. خلال الشهر الماضي قمنا بإجراء مقارنة تقنية (Benchmark) بين عرض صفحات مصحف المدينة باستخدام ملفات <code>SVG Vector Glyphs</code> مقابل خطوط <code>OpenType WOFF2</code> على <strong>604 صفحات</strong> عبر 12 جهازاً مختلفاً (iOS و Android و Web).</p>
+      <p>السلام عليكم ورحمة الله وبركاته إخواني في مجتمع إتقان. يواجه كل مطور يشرع في بناء تطبيق مصحف رقمي معضلة هندسية متكررة: <strong>كيف نعرض صفحات مصحف المدينة الـ 604 بدقة مطابقة للورق 100% عبر iOS و Android و Web، مع دعم التظليل على مستوى الكلمة، وتلوين أحكام التجويد، والعمل دون إنترنت، وبأقل استهلاك للذاكرة؟</strong></p>
+
+      <h3>أولاً: خلفية المشكلة (لماذا تتباين التطبيقات الحالية؟)</h3>
+      <p>المشكلة الجذرية لا تكمن في النص القرآني نفسه، بل في اختلاف محركات تشكيل النصوص العربية (<code>Text Shaping Engines</code>) بين الأنظمة: فنظام Android يعتمد على <code>HarfBuzz</code>، بينما يعتمد iOS و Safari على <code>CoreText</code>، ويعتمد Windows على <code>DirectWrite</code>. هذا التباين يؤدي غالباً إلى تزحزح علامات الوقف (<code>U+06D6</code>–<code>U+06DC</code>)، وتداخل المد الصغير، أو انكسار السطر الـ 15 عند تغيير كثافة الشاشة (<code>DPI / Viewport Scaling</code>).</p>
+      <p>لهذا لجأت أغلب التطبيقات القديمة إلى حل «الصور النقطية» (<code>PNG / WebP Bitmaps</code>) مع قاعدة بيانات إحداثيات منفصلة، لكن هذا الحل يرفع حجم التطبيق فوق <strong>110MB</strong> ويفقد إمكانية تلوين الحركات أو التجاوب المرن مع قارئات الشاشة للمكفوفين.</p>
+
+      <h3>ثانياً: نتائج الاختبار المعياري (Benchmark) على 604 صفحات و12 جهازاً</h3>
+      <p>خلال الشهر الماضي أجرينا اختباراً موسّعاً لمقارنة ثلاث معماريات عرض عبر 12 جهازاً (من هواتف اقتصادية بذاكرة 2GB RAM حتى أجهزة iPad Pro ومتصفحات سطح المكتب):</p>
+
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>المعيار التقني</th>
+            <th>OpenType WOFF2 (مقسّم بالصفحة)</th>
+            <th>SVG Vector Glyphs</th>
+            <th>صور PNG / WebP التقليدية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>متوسط زمن رسم الصفحة (Render)</strong></td>
+            <td><strong>18ms</strong></td>
+            <td>52ms</td>
+            <td>31ms</td>
+          </tr>
+          <tr>
+            <td><strong>حجم المصحف الكامل (Offline)</strong></td>
+            <td><strong>9.4MB</strong></td>
+            <td>38.2MB</td>
+            <td>114.0MB</td>
+          </tr>
+          <tr>
+            <td><strong>استهلاك الذاكرة (Peak RAM)</strong></td>
+            <td><strong>42MB</strong></td>
+            <td>128MB</td>
+            <td>96MB</td>
+          </tr>
+          <tr>
+            <td><strong>دقة التكبير (400% Zoom)</strong></td>
+            <td>نقية 100% (Vector)</td>
+            <td>نقية 100% (Vector)</td>
+            <td>تتكسّر (Pixelated)</td>
+          </tr>
+          <tr>
+            <td><strong>تلوين التجويد وإخفاء الكلمات</strong></td>
+            <td>ممتاز عبر <code>COLRv1</code> / Spans</td>
+            <td>ممتاز عبر DOM Paths</td>
+            <td>غير ممكن (صورة جامدة)</td>
+          </tr>
+          <tr>
+            <td><strong>توافق Safari iOS القديم</strong></td>
+            <td>تباين طفيف في بعض علامات الوقف</td>
+            <td>متطابق 100%</td>
+            <td>متطابق 100%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>ثالثاً: البنية المقترحة ومخطط البيانات (Architecture & Schema)</h3>
+      <p>اعتمدنا تقسيم خطوط المصحف إلى <code>Per-Page Subsetted WOFF2</code> بحيث لا يحمّل المتصفح أو التطبيق إلا خط الصفحة المعروضة حالياً (~15KB فقط للصفحة الواحدة!)، مع فصل ملف إحداثيات الكلمات <code>word_boxes.json</code> ومزامنته مع أرقام الآيات والكلمات وفق المعيار الموحّد:</p>
+
+      <div class="code-block">{
+  "page": 1,
+  "script": "uthmani-hafs-v4",
+  "engine_target": ["HarfBuzz>=8.0", "CoreText", "DirectWrite"],
+  "font_file": "p001.woff2",
+  "font_size_kb": 14.8,
+  "words": [
+    { "id": "1:1:1", "line": 2, "bbox": [0.712, 0.241, 0.894, 0.308], "tajweed_masks": ["ghunnah"] }
+  ]
+}</div>
+
+      <h3>رابعاً: الحالات الحدية والإشكالات المفتوحة (Edge Cases)</h3>
+      <ul>
+        <li><strong>تموضع الحركات في Safari iOS 15–16:</strong> لوحظ ارتفاع طفيف بمقدار <code>1.4px</code> في علامة السجدة وعلامة الوقف اللازم (مـ) عند تفعيل <code>text-rendering: optimizeLegibility</code>.</li>
+        <li><strong>اختلاف رواية ورش وقالون:</strong> علامات الإمالة والتسهيل والنقل تتطلب جداول <code>GSUB Contextual Alternates</code> إضافية لم تُختبر بعد على نطاق واسع.</li>
+        <li><strong>الأداء في Flutter و React Native:</strong> تحميل 604 ملفات خط ديناميكياً في <code>FontLoader</code> يسبب تسريباً طفيفاً في الذاكرة إذا لم يُطبّق نظام <code>LRU Cache</code> يبقي 5 صفحات فقط في الذاكرة.</li>
+        <li><strong>إمكانية الوصول (Accessibility / Screen Readers):</strong> خطوط <code>Glyph-encoded</code> التي تستبدل الحروف برموز PUA تمنع قارئ الشاشة من قراءة الآية للكفيف، لذا نحتاج طبقة <code>aria-label</code> متوازية بالنص العثماني القياسي.</li>
+      </ul>
+
+      <h3>خامساً: خارطة الطريق وما نحتاجه من المجتمع (Roadmap)</h3>
       <div class="metrics-box">
-        <strong>أبرز الأرقام الأولية:</strong><br>
-        • متوسط زمن رسم الصفحة (Render Time): <strong>18ms</strong> في OpenType مقابل <strong>52ms</strong> في SVG.<br>
-        • حجم حزمة المصحف الكاملة (Offline Bundle): <strong>9.4MB</strong> فقط مع ضغط WOFF2.<br>
-        • الإشكال المتبقي: تباين تموضع بعض علامات الوقف والمد الصغير في متصفحات Safari القديمة على iOS.
+        <strong>المطلوب قبل اعتماد النسخة <code>v1.0</code> (ترخيص MIT):</strong><br>
+        1. مطورو خطوط (<code>FontTools / GPOS</code>) لضبط نقاط التثبيت في Safari.<br>
+        2. مختصون في رسم المصحف لمراجعة 30 صفحة اختبارية بصرياً ومقارنتها بمصحف المدينة.<br>
+        3. مهندسو Flutter/Android لاختبار وحدة <code>LRU Font Cache</code> على أجهزة بذاكرة 2GB RAM.
       </div>
-      <p>رفعنا كود المقارنة وجدول إحداثيات الكلمات <code>word_boxes.json</code> على GitHub بترخيص MIT، ونبحث عن متطوعين لمراجعة 30 صفحة اختبارية بصرياً ومقارنتها بالمصحف الورقي قبل اعتماد النسخة <code>v1.0</code>.</p>
+      <p>رفعنا المستودع كاملاً مع سكربتات الـ Benchmark وملفات التجربة على GitHub، وبانتظار ملاحظاتكم ونقاشاتكم لإغلاق هذه الثغرات قبل الإطلاق الرسمي.</p>
     </div>
   </article>
 
@@ -476,13 +599,13 @@ header {
       <div class="author">
         <div class="avatar c2">ي</div>
         <div>
-          <div class="author-name">يوسف الحربي</div>
-          <div class="author-time">منذ 4 ساعات</div>
+          <div class="author-name">يوسف الحربي (مهندس خطوط ويب)</div>
+          <div class="author-time">منذ 5 ساعات</div>
         </div>
       </div>
     </div>
     <div class="post-body">
-      <p>عمل متقن جداً! واجهنا نفس مشكلة تموضع الحركات في Safari؛ الحل الذي ضبط العرض بنسبة 100% لدينا هو تثبيت جداول <code>GPOS Anchors</code> داخل ملف الخط وتفعيل خاصية <code>font-feature-settings: "mark", "mkmk"</code>.</p>
+      <p>عمل متقن جداً وبيانات القياس ثرية للغاية! واجهنا بالضبط نفس مشكلة تزحزح الحركات في Safari؛ الحل الجذري الذي ضبط العرض بنسبة 100% لدينا هو إعادة بناء جداول <code>GPOS Anchors</code> باستخدام <code>fonttools</code> وتثبيت خاصية <code>font-feature-settings: "mark", "mkmk"</code> مع تعطيل <code>optimizeLegibility</code> لأنها تكسر الـ kerning في CoreText.</p>
     </div>
   </article>
 
@@ -492,17 +615,65 @@ header {
       <div class="author">
         <div class="avatar c3">ع</div>
         <div>
-          <div class="author-name">د. عبد الله (مختص في رسم المصحف)</div>
+          <div class="author-name">د. عبد الله (مختص في رسم المصحف وضبطه)</div>
+          <div class="author-time">منذ 4 ساعات</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>جزاكم الله خيراً على هذا الجهد المبارك. كمتخصص في علم الرسم والضبط وليس في البرمجة، أؤكد أهمية التحقق الدقيق من مواضع السكتات الأربع في حفص، وعلامة التسهيل في ﴿أَأَعْجَمِيٌّ﴾، والإشمام في ﴿تَأْمَنَّا﴾؛ لأن الخطأ البصري فيها يوقع القارئ في اللحن. ويسعدني التطوع لمراجعة الصفحات الاختبارية الثلاثين ومقارنتها بمصحف المدينة.</p>
+    </div>
+  </article>
+
+  <!-- Reply 3 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar">م</div>
+        <div>
+          <div class="author-name">م. عمر الزهراني (مطور Flutter)</div>
+          <div class="author-time">منذ 3 ساعات</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>اختبرتُ الحزمة للتو على جهاز Android اقتصادي (2GB RAM) مع Flutter 3.24: بالفعل عند التمرير السريع بين 40 صفحة ارتفع استهلاك الذاكرة إلى 185MB، لكن بمجرد تفعيل <code>LRU Cache</code> لـ 5 صفحات فقط وإلغاء تسجيل الخطوط الأقدم نزل الاستهلاك إلى <strong>46MB</strong> وثبت الأداء عند 60fps!</p>
+    </div>
+  </article>
+
+  <!-- Reply 4 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar c2">ن</div>
+        <div>
+          <div class="author-name">نورة القحطاني (مختصة إمكانية الوصول Accessibility)</div>
           <div class="author-time">منذ ساعتين</div>
         </div>
       </div>
     </div>
     <div class="post-body">
-      <p>جزاكم الله خيراً. كمتخصص في علم الرسم والضبط وليس في البرمجة، أؤكد أهمية التحقق من علامات السكت والإمالة والتسهيل في مواضعها الدقيقة. ويسعدني التطوع لمراجعة الصفحات الاختبارية الثلاثين ومقارنتها بمصحف المدينة.</p>
+      <p>نقطة <code>PUA Glyphs</code> مع قارئات الشاشة التي ذكرتها في الحالات الحدية بالغة الأهمية! أرجو ألا تُؤجل لما بعد <code>v1.0</code>؛ لأن إخواننا المكفوفين يُحرمون تماماً من القراءة إذا كان النص مشفّراً برموز غير قياسية. يمكنني تجهيز طبقة <code>Semantic Unicode Overlay</code> ورفعها كـ Pull Request هذا الأسبوع.</p>
     </div>
   </article>
 
-  <!-- Reply 3 -->
+  <!-- Reply 5 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar c3">ط</div>
+        <div>
+          <div class="author-name">طارق (مدير منتجات رقمية)</div>
+          <div class="author-time">منذ ساعة</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>سؤال مهم قبل أن تعتمد الفرق هذا المعيار: ما الوضع القانوني والتراخيصي لتقسيم خطوط مجمع الملك فهد (<code>KFGQPC</code>) وإعادة توزيعها بصيغة <code>WOFF2</code> داخل تطبيقات تجارية أو مجانية؟ هل يُسمح بالتعديل على جداول GPOS؟</p>
+    </div>
+  </article>
+
+  <!-- Reply 6 -->
   <article class="post-card">
     <div class="post-meta">
       <div class="author">
@@ -514,7 +685,7 @@ header {
       </div>
     </div>
     <div class="post-body">
-      <p>ما شاء الله جهد رائع، لكن بصراحة كشخص غير مبرمج لم أفهم نصف المصطلحات مثل SVG و WOFF2 و GPOS Anchors 😅 كيف يمكنني المساعدة؟</p>
+      <p>ما شاء الله تبارك الله، المقال ضخم ومليء بالأرقام والمعلومات، لكن بصراحة كشخص غير مبرمج ضعت تماماً بين مصطلحات مثل <code>HarfBuzz</code> و <code>GPOS Anchors</code> و <code>PUA Glyphs</code> و <code>LRU Cache</code> 😅! هل يمكن لأحد أن يشرح لي الفكرة ببساطة وكيف أستطيع المساعدة؟</p>
     </div>
   </article>
 </main>
@@ -576,20 +747,25 @@ const presets = {
   },
   replies: {
     q: "💬 ماذا قال الأعضاء في الردود؟",
-    a: `<strong>خلاصة آراء الأعضاء في النقاش:</strong>
+    a: `<strong>خلاصة آراء الأعضاء الـ 6 في النقاش:</strong>
     <ul>
-      <li><strong>حل تقني (يوسف الحربي):</strong> اقترح تثبيت جداول <code>GPOS Anchors</code> وتفعيل <code>mark/mkmk</code> لحل مشكلة تداخل الحركات في Safari بنسبة 100%.</li>
-      <li><strong>توجيه علمي (د. عبد الله):</strong> شدّد على مراجعة علامات السكت والإمالة والتسهيل بدقة، وتطوّع لمراجعة الصفحات الثلاثين مقابل مصحف المدينة.</li>
-      <li><strong>تساؤل مبتدئين (ريم):</strong> أشارت لصعوبة المصطلحات التقنية وسألت كيف يمكن لغير المبرمجين المساهمة في المشروع.</li>
+      <li><strong>حل مشكلة Safari (يوسف الحربي):</strong> ضبط جداول <code>GPOS Anchors</code> وتفعيل <code>mark/mkmk</code> مع تعطيل <code>optimizeLegibility</code>.</li>
+      <li><strong>توجيه علمي (د. عبد الله):</strong> شدّد على تدقيق السكتات والإمالة والتسهيل وتطوّع لمراجعة الصفحات الثلاثين.</li>
+      <li><strong>اختبار Flutter (م. عمر الزهراني):</strong> نجح في خفض الذاكرة من 185MB إلى <strong>46MB</strong> عبر <code>LRU Cache</code> لـ 5 صفحات.</li>
+      <li><strong>إمكانية الوصول (نورة القحطاني):</strong> شدّدت على إضافة طبقة <code>Semantic Unicode</code> للمكفوفين قبل <code>v1.0</code> وسترفع Pull Request لها.</li>
+      <li><strong>نقطة قانونية مفتوحة (طارق):</strong> استفسر عن ترخيص تعديل وتقسيم خطوط مجمع الملك فهد (<code>KFGQPC</code>).</li>
+      <li><strong>صوت الزوار الجدد (ريم):</strong> أشارت لصعوبة المصطلحات التقنية وسألت كيف يساهم غير المبرمجين.</li>
     </ul>`
   },
   simple: {
     q: "🎓 اشرح لي المصطلحات التقنية ببساطة لغير المتخصصين",
     a: `<strong>شرح مبسّط بلا تعقيد:</strong>
     <ul>
-      <li><strong>SVG مقابل OpenType:</strong> طريقتان لعرض صفحة المصحف؛ الأولى كـ «رسم متجهي» لكل كلمة، والثانية كـ «خط رقمي ذكي» أخف وأسرع في التحميل.</li>
-      <li><strong>WOFF2:</strong> صيغة ضغط حديثة للخطوط تجعل المصحف كاملاً بحجم 9 ميجابايت فقط فيفتح فوراً حتى مع إنترنت ضعيف.</li>
-      <li><strong>GPOS Anchors:</strong> ببساطة هي «نقاط التثبيت» التي تحدد مكان الفتحة والضمة وعلامة الوقف فوق الحرف بدقة حتى لا تتزحزح على أي جهاز.</li>
+      <li><strong>HarfBuzz / CoreText:</strong> هي «برامج الرسم الداخلية» في Android و iPhone التي ترسم الحروف العربية، واختلافها هو سبب تزحزح الحركات أحياناً.</li>
+      <li><strong>OpenType WOFF2 مقابل SVG:</strong> طريقتان لعرض صفحة المصحف؛ الأولى كـ «خط رقمي مضغوط» (9.4MB فقط وسريع جداً 18ms)، والثانية كـ «رسوم متجهية» أثقل حجماً.</li>
+      <li><strong>GPOS Anchors:</strong> «نقاط التثبيت» التي تضبط مكان الفتحة وعلامة الوقف فوق الحرف بالملليمتر.</li>
+      <li><strong>LRU Cache:</strong> حيلة ذكية تُبقي آخر 5 صفحات فقط في ذاكرة الهاتف حتى لا يثقل التطبيق على الأجهزة الضعيفة.</li>
+      <li><strong>PUA Glyphs:</strong> رموز خاصة بالخط لا يفهمها «قارئ الشاشة للمكفوفين»، لذلك اقترحت نورة إضافة طبقة نصية مقروءة فوقها.</li>
     </ul>`
   },
   verdict: {
