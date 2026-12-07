@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج تجريبي: ميزة «اشرح المنشور» — مجتمع إتقان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root {
+  --bg: #f4f5f5;
+  --card: #ffffff;
+  --ink: #1f2a27;
+  --soft: #64706c;
+  --line: #e3e7e5;
+  --green: #17594a;
+  --green2: #0e4f41;
+  --mint: #e6f5f0;
+  --accent: #10b981;
+  --gemini-grad: linear-gradient(135deg, #0e4f41 0%, #17705c 60%, #1e6091 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* Demo Notice Ribbon */
+.demo-bar {
+  background: linear-gradient(90deg, #0e4f41, #17705c);
+  color: #fff;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.demo-bar span.pill {
+  background: #ffe7a8;
+  color: #5b4300;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Header */
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.hbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--green2);
+}
+.brand img { height: 34px; }
+.nav-links { display: flex; gap: 16px; font-size: 13.5px; color: var(--soft); font-weight: 700; }
+.search-mock {
+  margin-inline-start: auto;
+  background: #f0f2f1;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #8a918e;
+  width: 240px;
+}
+
+/* Topic Hero Banner */
+.topic-hero {
+  background: #eaf3f0;
+  border-bottom: 1px solid #d7e6e1;
+  padding: 26px 18px;
+}
+.topic-hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tag {
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 6px;
+}
+.tag.sec { background: #fff; color: var(--green2); border: 1px solid #bcd8cf; }
+.topic-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.topic-hero h1 {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--green2);
+  flex: 1;
+  min-width: 260px;
+}
+
+/* THE FEATURED BUTTON: Explain This Post */
+.explain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gemini-grad);
+  color: #fff;
+  border: 2px solid rgba(255, 231, 168, 0.7);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(14, 79, 65, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  animation: gentlePulse 2.4s infinite;
+}
+.explain-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(14, 79, 65, 0.36);
+}
+@keyframes gentlePulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(14, 79, 65, 0.28), 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  60% { box-shadow: 0 6px 18px rgba(14, 79, 65, 0.28), 0 0 0 10px rgba(16, 185, 129, 0); }
+}
+.explain-btn .spark { font-size: 18px; }
+
+/* Main Forum Thread */
+.container {
+  max-width: 900px;
+  margin: 24px auto 60px;
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 26px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f2f1;
+}
+.author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+}
+.avatar.c2 { background: #2563eb; }
+.avatar.c3 { background: #b45309; }
+.avatar.c4 { background: #7c3aed; }
+.author-name { font-weight: 800; font-size: 15px; }
+.author-time { font-size: 12.5px; color: var(--soft); }
+
+.mini-explain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--mint);
+  color: var(--green2);
+  border: 1px solid #b5dfd1;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.mini-explain-btn:hover { background: #d3eee5; }
+
+.post-body { font-size: 15.5px; color: #263330; }
+.post-body p { margin-bottom: 12px; }
+.post-body code {
+  background: #f1f5f4;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 13.5px;
+  color: #0e4f41;
+}
+.metrics-box {
+  background: #f8fbfa;
+  border: 1px solid #dcebe5;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Slide-over AI Drawer (Like Grok on X) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 24, 20, 0.42);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 450px;
+  max-width: 96vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 100;
+  box-shadow: 8px 0 36px rgba(0,0,0,0.22);
+  transform: translateX(-105%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  background: var(--gemini-grad);
+  color: #fff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawer-title { display: flex; align-items: center; gap: 10px; }
+.drawer-title h2 { font-size: 18px; font-weight: 900; }
+.drawer-title .sub { font-size: 12px; color: #c9f2e3; }
+.close-btn {
+  background: rgba(255,255,255,0.16);
+  border: 0;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.close-btn:hover { background: rgba(255,255,255,0.28); }
+
+.context-strip {
+  background: #f0f9f6;
+  border-bottom: 1px solid #d5ebe3;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gemini-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.quick-actions {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #edf2f0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  background: #fafcfb;
+}
+.q-chip {
+  background: #fff;
+  border: 1px solid #cbe3da;
+  color: var(--green2);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.q-chip:hover {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+}
+.msg {
+  max-width: 92%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.msg.ai {
+  align-self: flex-start;
+  background: #f4f9f7;
+  border: 1px solid #dcece6;
+  color: #1c2c28;
+  border-top-right-radius: 4px;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--green);
+  color: #fff;
+  border-top-left-radius: 4px;
+  font-weight: 700;
+}
+.msg.ai ul { padding-right: 18px; margin-top: 6px; }
+.msg.ai li { margin-bottom: 5px; }
+.msg.ai strong { color: #0e4f41; }
+
+.chat-form {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+  background: #fafcfb;
+}
+.chat-form input {
+  flex: 1;
+  border: 1.5px solid #cfdcd7;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.chat-form input:focus { border-color: var(--green); }
+.chat-form button {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.chat-form button:hover { background: var(--green2); }
+
+@media (max-width: 720px) {
+  .nav-links, .search-mock { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span class="pill">نموذج تجريبي حيّ (Live Demo)</span>
+  <span>اضغط على زر <strong>«✨ اشرح المنشور»</strong> بالأسفل لتجربة الميزة المقترحة لمجتمع إتقان (مدعومة بطبقة Gemini المجانية)</span>
+</div>
+
+<header>
+  <div class="hbar">
+    <div class="brand">
+      <img src="https://community.itqan.dev/assets/logo-hppso2lt.png" alt="إتقان">
+      <span>مجتمع إتقان</span>
+    </div>
+    <div class="nav-links">
+      <span>جميع المواضيع</span>
+      <span>المشاريع والتعاون</span>
+      <span>الأدوات والموارد</span>
+    </div>
+    <div class="search-mock">🔍 بحث في المجتمع...</div>
+  </div>
+</header>
+
+<section class="topic-hero">
+  <div class="topic-hero-inner">
+    <div class="tags">
+      <span class="tag">المشاريع والتعاون</span>
+      <span class="tag sec">تقنيات التسميع ASR</span>
+      <span class="tag sec">الذكاء الاصطناعي</span>
+    </div>
+    <div class="topic-title-row">
+      <h1>تقييم دقة نماذج FastConformer و Wav2Vec2 في التزمين الصوتي (Forced Alignment) لرواية حفص وورش</h1>
+      <button class="explain-btn" id="openExplainMain">
+        <span class="spark">✨</span>
+        <span>اشرح المنشور</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <!-- Main Post -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar">م</div>
+        <div>
+          <div class="author-name">م. طارق المنصور</div>
+          <div class="author-time">نُشر منذ 6 ساعات • 34 رداً في النقاش</div>
+        </div>
+      </div>
+      <button class="mini-explain-btn" onclick="openDrawer('summary')">✨ اشرح هذا المنشور</button>
+    </div>
+    <div class="post-body">
+      <p>السلام عليكم ورحمة الله وبركاته. خلال الأسابيع الثلاثة الماضية قمنا بتشغيل اختبار معياري (Benchmark) لمقارنة محركات <code>CTC Forced Alignment</code> فوق نموذجي <code>FastConformer-Quran-ONNX</code> و <code>Wav2Vec2-XLSR-Arabic</code> على عينة من <strong>12,400 آية</strong> موزعة بين 14 قارئاً بروايتي حفص وورش.</p>
+      <div class="metrics-box">
+        <strong>أبرز الأرقام الأولية:</strong><br>
+        • متوسط انحراف بداية الكلمة (Boundary MAE): <strong>28ms</strong> في FastConformer مقابل <strong>64ms</strong> في Wav2Vec2.<br>
+        • استهلاك الذاكرة عند التشغيل المحلي (On-device Quantized INT8): <strong>145MB</strong> فقط.<br>
+        • الإشكال المتبقي: تداخل أزمنة الغُنن والمد المتصل عند القراء ذوي التحقيق البطيء (مثل الشيخ الحصري).
+      </div>
+      <p>رفعنا كود التقييم والـ <code>Manifest JSON</code> على GitHub بترخيص MIT، ونبحث عن متطوعين لمراجعة عينات رواية ورش يدوياً عبر أداة <code>Praat</code> قبل اعتماد النسخة <code>v0.4</code>.</p>
+    </div>
+  </article>
+
+  <!-- Reply 1 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar c2">س</div>
+        <div>
+          <div class="author-name">سارة العتيبي</div>
+          <div class="author-time">منذ 4 ساعات</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>عمل رائع جداً! لاحظنا نفس مشكلة المد المتصل في مشروعنا؛ الحل الذي حسّن الدقة لدينا بنسبة 19% هو إضافة طبقة <code>Phoneme-level Viterbi Decoding</code> بدلاً من التقطيع على مستوى الحرف الخام.</p>
+    </div>
+  </article>
+
+  <!-- Reply 2 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar c3">ع</div>
+        <div>
+          <div class="author-name">الشيخ عبد الرحمن (مقرئ ومُجاز)</div>
+          <div class="author-time">منذ ساعتين</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>جزاكم الله خيراً. كمتخصص في الإقراء وليس في البرمجة، أود التأكيد أن أزمنة المد في التحقيق تختلف عن الحدر، لذا لا بد من فصل عينات الحدر عن التحقيق عند القياس. ويسعدني المساعدة في مراجعة عينات رواية ورش سماعياً.</p>
+    </div>
+  </article>
+
+  <!-- Reply 3 -->
+  <article class="post-card">
+    <div class="post-meta">
+      <div class="author">
+        <div class="avatar c4">خ</div>
+        <div>
+          <div class="author-name">خالد (زائر جديد متحمس)</div>
+          <div class="author-time">منذ 40 دقيقة</div>
+        </div>
+      </div>
+    </div>
+    <div class="post-body">
+      <p>ما شاء الله جهد جبار، لكن بصراحة كشخص غير مبرمج لم أفهم نصف المصطلحات مثل ONNX و CTC و Forced Alignment 😅 كيف يمكنني المساعدة؟</p>
+    </div>
+  </article>
+</main>
+
+<!-- AI Drawer -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="اشرح المنشور">
+  <div class="drawer-header">
+    <div class="drawer-title">
+      <span style="font-size:24px;">✨</span>
+      <div>
+        <h2>اشرح المنشور</h2>
+        <div class="sub">مساعد فوري محصور بهذا الموضوع وردوده</div>
+      </div>
+    </div>
+    <button class="close-btn" id="closeDrawer" title="إغلاق">✕</button>
+  </div>
+
+  <div class="context-strip">
+    <span>📄 السياق: المنشور الرئيسي + الردود (34)</span>
+    <span class="gemini-badge">Gemini Free API</span>
+  </div>
+
+  <div class="quick-actions">
+    <button class="q-chip" onclick="askPreset('summary')">📌 الزبدة في 3 نقاط</button>
+    <button class="q-chip" onclick="askPreset('replies')">💬 خلاصة الردود</button>
+    <button class="q-chip" onclick="askPreset('simple')">🎓 شرح لغير المتخصصين</button>
+    <button class="q-chip" onclick="askPreset('verdict')">⚖️ التوصية والخطوة التالية</button>
+    <button class="q-chip" onclick="askPreset('help')">🙋 كيف أساهم؟</button>
+  </div>
+
+  <div class="chat-log" id="chatLog">
+    <div class="msg ai">
+      أهلاً بك! أنا هنا لأشرح لك <strong>هذا المنشور وردوده</strong> بسرعة ووضوح (سواء كنت مطوراً خبيراً أو زائراً غير متخصص). اختر سؤالاً جاهزاً من الأعلى أو اكتب سؤالك بالأسفل 👇
+    </div>
+  </div>
+
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" placeholder="اسأل عن أي تفصيل أو مصطلح في هذا المنشور..." autocomplete="off">
+    <button type="submit">إرسال</button>
+  </form>
+</aside>
+
+<script>
+const drawer = document.getElementById('drawer');
+const backdrop = document.getElementById('backdrop');
+const chatLog = document.getElementById('chatLog');
+const chatInput = document.getElementById('chatInput');
+
+const presets = {
+  summary: {
+    q: "📌 أعطني الزبدة من هذا المنشور في 3 نقاط",
+    a: `<strong>زبدة المنشور سريعاً:</strong>
+    <ul>
+      <li><strong>الهدف:</strong> مقارنة دقة نموذجين للذكاء الاصطناعي في تحديد التوقيت الدقيق لبداية كل كلمة قرآنية (التزمين الصوتي) عبر 12,400 آية.</li>
+      <li><strong>النتيجة:</strong> تفوّق نموذج <code>FastConformer</code> بدقة أعلى بأكثر من الضعف (انحراف 28ms فقط) وبحجم خفيف يعمل على الهاتف (145MB).</li>
+      <li><strong>الطلب الحالي:</strong> يحتاج الفريق متطوعين لمراجعة عينات رواية ورش قبل إطلاق النسخة <code>v0.4</code>.</li>
+    </ul>`
+  },
+  replies: {
+    q: "💬 ماذا قال الأعضاء في الردود؟",
+    a: `<strong>خلاصة آراء الأعضاء في النقاش:</strong>
+    <ul>
+      <li><strong>حل تقني (سارة العتيبي):</strong> اقترحت استخدام <code>Phoneme-level Viterbi Decoding</code> لحل مشكلة تداخل المدود، وذكرت أنه رفع الدقة لديهم 19%.</li>
+      <li><strong>توجيه شرعي/تجويدي (الشيخ عبد الرحمن):</strong> نبّه لضرورة فصل قراءة «الحدر» عن «التحقيق» أثناء القياس، وتطوّع لمراجعة عينات ورش سماعياً.</li>
+      <li><strong>تساؤل مبتدئين (خالد):</strong> أشار لصعوبة المصطلحات التقنية وسأل كيف يمكن لغير المبرمجين المساهمة.</li>
+    </ul>`
+  },
+  simple: {
+    q: "🎓 اشرح لي المصطلحات التقنية ببساطة لغير المتخصصين",
+    a: `<strong>شرح مبسّط بلا تعقيد:</strong>
+    <ul>
+      <li><strong>التزمين الصوتي (Forced Alignment):</strong> هو جعل التطبيق يعرف بالضبط في أي ثانية يقرأ القارئ كل كلمة، حتى يُظلّل الكلمة على المصحف أثناء التلاوة.</li>
+      <li><strong>ONNX / INT8:</strong> ببساطة هي طريقة «ضغط» لنموذج الذكاء الاصطناعي ليصبح خفيفاً ويعمل على هاتفك العادي دون الحاجة لإنترنت قوي.</li>
+      <li><strong>28ms (ميلي ثانية):</strong> تعني أن هامش الخطأ في توقيت الكلمة أقل من رمشة عين (أدق بكثير من النموذج المنافس 64ms).</li>
+    </ul>`
+  },
+  verdict: {
+    q: "⚖️ ما التوصية النهائية والخطوة التالية في النقاش؟",
+    a: `<strong>أين وصل النقاش؟</strong><br>
+    تبلورت خطتان عمليتان لإصدار النسخة <code>v0.4</code>:
+    <ul>
+      <li>فصل عينات «الحدر» عن «التحقيق» وتجربة خوارزمية <code>Viterbi</code> لمعالجة المد المتصل.</li>
+      <li>التنسيق مع الشيخ عبد الرحمن وبقية المتطوعين لمراجعة عينات رواية ورش قبل النشر النهائي.</li>
+    </ul>`
+  },
+  help: {
+    q: "🙋 أنا غير مبرمج، كيف أستطيع المساهمة في هذا المشروع؟",
+    a: `<strong>يمكنك المساهمة بسهولة حتى دون كتابة سطر كود واحد!</strong>
+    <ul>
+      <li>المساعدة في <strong>الاستماع والمراجعة السماعية</strong> لمطابقة الكلمات في عينات رواية ورش (الفريق يبحث عن متطوعين لهذا تحديداً).</li>
+      <li>توثيق الملاحظات في جدول بسيط ورفعها لصاحب المشروع <strong>م. طارق المنصور</strong>.</li>
+    </ul>`
+  }
+};
+
+function openDrawer(autoPreset) {
+  drawer.classList.add('open');
+  backdrop.classList.add('open');
+  if (autoPreset && presets[autoPreset]) {
+    askPreset(autoPreset);
+  }
+}
+function closeDrawer() {
+  drawer.classList.remove('open');
+  backdrop.classList.remove('open');
+}
+
+document.getElementById('openExplainMain').addEventListener('click', () => openDrawer());
+document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+backdrop.addEventListener('click', closeDrawer);
+
+function appendMsg(html, role) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = html;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return div;
+}
+
+function askPreset(key) {
+  const item = presets[key];
+  if (!item) return;
+  appendMsg(item.q, 'user');
+  const thinking = appendMsg('⏳ جاري تحليل المنشور وردوده عبر Gemini...', 'ai');
+  setTimeout(() => {
+    thinking.innerHTML = item.a;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }, 450);
+}
+
+document.getElementById('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const txt = chatInput.value.trim();
+  if (!txt) return;
+  chatInput.value = '';
+  appendMsg(txt, 'user');
+  const thinking = appendMsg('⏳ جاري القراءة من سياق المنشور...', 'ai');
+  setTimeout(() => {
+    let reply = '';
+    if (txt.includes('ورش') || txt.includes('مراجع')) {
+      reply = 'بخصوص <strong>رواية ورش</strong>: صاحب المشروع يطلب متطوعين لمراجعة العينات قبل النسخة v0.4، وقد أبدى <strong>الشيخ عبد الرحمن</strong> استعداده للمراجعة السماعية.';
+    } else if (txt.includes('دق') || txt.includes('رقم') || txt.includes('فرق') || txt.includes('أفضل')) {
+      reply = 'نموذج <strong>FastConformer</strong> تفوّق بوضوح: هامش خطأ <strong>28ms</strong> مقابل <strong>64ms</strong> لـ Wav2Vec2، مع حجم خفيف (145MB) يعمل محلياً على الهاتف.';
+    } else if (txt.includes('مصطلح') || txt.includes('معنى') || txt.includes('onnx') || txt.includes('ctc')) {
+      reply = presets.simple.a;
+    } else {
+      reply = `بناءً على سياق هذا المنشور (تقييم نماذج التزمين الصوتي) وردوده الـ 34: المشروع مفتوح المصدر بترخيص MIT، وحقق دقة <strong>28ms</strong> على 12,400 آية، ويركز النقاش حالياً على تحسين دقة المد المتصل ومراجعة عينات رواية ورش.<br><small style="color:#64706c;">(ملاحظة: هذا رد محاكاة في النموذج التجريبي؛ في النسخة الفعلية سيجيبك Gemini مباشرة على أي سؤال بدقة).</small>`;
+    }
+    thinking.innerHTML = reply;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }, 500);
+});
+</script>
+</body>
+</html>
