@@ -1,0 +1,33 @@
+name: Auto-Sync Itqan App Store
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-apps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Itqan App Store Scanner (Gemini Free API + Live Flarum)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python app-store/sync_apps.py
+
+      - name: Commit & Push updated apps.json
+        run: |
+          git config user.name "Itqan App Store Bot"
+          git config user.email "bot@itqan.dev"
+          git add app-store/apps.json
+          git diff --staged --quiet || (git commit -m "chore(app-store): auto-sync latest Quranic apps from Itqan community" && git push)
