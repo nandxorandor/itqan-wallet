@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-sync_apps.py (v2 - Deep Full-Catalog Scanner, Smart App Name & Icon Extractor, Strict Deduplicator)
-Scans ALL pages of app-related tags on Itqan Community (posts + replies), extracts real app names,
-app icons (Web favicon / GitHub / post image / author avatar), OS platforms (Android, Apple/iOS,
-Windows, macOS, Linux, Web, Extension), deduplicates multi-thread apps, and writes apps.json.
+sync_apps.py (v3 - Zero-Cap Full Scanner, Official Store Icon/Name Fetcher, Zero Blurry Globes)
+- Scans ALL pages of app-related tags on Itqan Community (no 240 cap!)
+- Fetches REAL official app name & high-res app icon from Google Play / Apple App Store when linked
+- Strict icon priority: Official Store Icon -> Post Image -> Developer Itqan Avatar -> GitHub Avatar -> Branded Squircle (NO blurry 16px globe!)
+- Strict real app name extraction (zero 1-letter 'I' bugs, prefers launch post name on merge)
+- Detects all OS platforms (Android, Apple/iOS, Windows, macOS, Linux, Web, Extension)
 """
 
 import concurrent.futures
+import html as html_lib
 import json
 import os
 import re
@@ -18,22 +21,20 @@ from datetime import datetime, timezone
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 APPS_JSON = os.path.join(APP_DIR, "apps.json")
 BASE_API = "https://community.itqan.dev/api/discussions"
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 SSL_CTX = ssl.create_default_context()
-HEADERS = {"User-Agent": "ItqanAppStoreBot/2.0 (+https://community.itqan.dev)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
 
-# Comprehensive tags where apps/software/platforms are shared on Itqan
 APP_TAGS = [
-    ("projects-collabs", 6),          # up to 150 discussions
-    ("inspiring-apps", 5),            # up to 125 discussions
-    ("memorization-review-apps", 3),
-    ("quran-learning-platforms", 3),
-    ("quranic-learning-games", 2),
-    ("daily-ward-reminders", 2),
-    ("quran-browser-extensions", 2),
-    ("recitation-audio-platforms", 2),
-    ("mushaf-viewer-tools", 3),
+    ("projects-collabs", 12),
+    ("inspiring-apps", 8),
+    ("memorization-review-apps", 4),
+    ("quran-learning-platforms", 4),
+    ("quranic-learning-games", 3),
+    ("daily-ward-reminders", 3),
+    ("quran-browser-extensions", 3),
+    ("recitation-audio-platforms", 3),
+    ("mushaf-viewer-tools", 4),
 ]
 
 SEARCH_QUERIES = [
@@ -51,16 +52,19 @@ EXCLUDE_TITLE_PATTERNS = [
     r"اشرح المنشور", r"نبض إتقان", r"هل يمكن بناء", r"مراجعة ودعوة",
     r"ملخص ورشة", r"^ورشة", r"^محاضرة", r"^جلسة", r"^لقاء", r"فرص لخدمة",
     r"تحديات عرض", r"بحث في المعيار", r"ما رأيكم", r"النبض الحي",
-    r"مواضيع بحثية", r"دليل ", r"قائمة ", r"كيف تختار", r"هل نحتاج",
+    r"مواضيع بحثية", r"^دليل ", r"^قائمة ", r"كيف تختار", r"هل نحتاج",
     r"سهولة الوصول في التطبيقات", r"موقع مجمع الملك فهد", r"اسألني",
+    r"حذف الموضوع", r"تطبيقات العبادات",
 ]
 
-GENERIC_NAME_PREFIXES = [
+CONVERSATIONAL_PREFIXES = [
+    "جوابي على", "رأيكم في", "تحفيظ الأبناء", "بفضل الله", "انطلاقا من", "انطلاقاً من",
+    "ولمَ ", "لم يجد ", "السلام عليكم", "أول ", "جديد:", "حصري:", "مشاركتي:",
     "تطبيق ", "منصة ", "مشروع ", "موقع ", "برنامج ", "أداة ", "إضافة ",
     "إطلاق ", "الإعلان عن ", "تجربة ", "مراجعة ", "تحديث ", "نسخة ",
-    "بفضل الله و برحمته", "بفضل الله وبرحمته", "انطلاقا من", "انطلاقاً من",
-    "ولمَ ", "السلام عليكم", "أول ", "جديد:", "حصري:", "مشاركتي:",
 ]
+
+STORE_META_CACHE = {}
 
 
 def fetch_json(url, timeout=15):
@@ -69,14 +73,46 @@ def fetch_json(url, timeout=15):
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
 
+def fetch_store_meta(url):
+    """Fetch official app title and icon from Google Play or Apple App Store meta tags."""
+    if not url:
+        return None, None
+    if url in STORE_META_CACHE:
+        return STORE_META_CACHE[url]
+    name, icon = None, None
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as resp:
+            page = resp.read(250000).decode("utf-8", errors="ignore")
+        m_img = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page, flags=re.I)
+        if not m_img:
+            m_img = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page, flags=re.I)
+        if m_img:
+            icon = html_lib.unescape(m_img.group(1).strip())
+
+        m_title = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)["\']', page, flags=re.I)
+        if not m_title:
+            m_title = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:title["\']', page, flags=re.I)
+        if m_title:
+            raw_t = html_lib.unescape(m_title.group(1).strip())
+            # Clean store suffixes like " - Apps on Google Play" or " on the App Store"
+            raw_t = re.sub(r'\s*[-–—|]\s*(Apps on Google Play|تطبيقات على Google Play|Google Play|on the App Store|App Store).*$', '', raw_t, flags=re.I).strip()
+            raw_t = re.sub(r'^‎', '', raw_t).strip()
+            if len(raw_t) >= 2:
+                name = raw_t[:42]
+    except Exception:
+        pass
+    STORE_META_CACHE[url] = (name, icon)
+    return name, icon
+
+
 def strip_html(html_text):
     if not html_text:
         return ""
     text = re.sub(r"<br\s*/?>", "\n", html_text, flags=re.I)
     text = re.sub(r"</p>|</div>|</li>|</h[1-6]>", "\n", text, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
-    for ent, ch in [("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&#39;", "'")]:
-        text = text.replace(ent, ch)
+    text = html_lib.unescape(text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -151,10 +187,8 @@ def classify_links(urls):
 
 
 def detect_platforms(title, body, links):
-    """Detect all OS/Platforms supported by the app."""
     blob = f"{title} {body[:1200]}".lower()
     platforms = []
-
     if links["google_play"] or links["apk"] or any(k in blob for k in ["android", "أندرويد", "اندرويد", ".apk", "google play", "جوجل بلاي", "قوقل بلاي"]):
         platforms.append("android")
     if links["app_store"] or any(k in blob for k in ["ios", "iphone", "ipad", "آيفون", "ايفون", "آيباد", "app store", "آب ستور", "testflight", "carplay", "apple watch"]):
@@ -165,103 +199,114 @@ def detect_platforms(title, body, links):
         platforms.append("macos")
     if any(k in blob for k in ["linux", "لينكس", "ubuntu", ".appimage", ".deb", "flatpak"]) or (links["desktop"] and any(x in links["desktop"].lower() for x in [".appimage", ".deb"])):
         platforms.append("linux")
-    if links["extension"] or any(k in blob for k in ["chrome extension", "إضافة متصفح", "إضافة كروم", "كروم", "فايرفوكس", "firefox"]):
+    if links["extension"] or any(k in blob for k in ["chrome extension", "إضافة متصفح", "إضافة كروم", "فايرفوكس", "firefox"]):
         platforms.append("extension")
-    if links["web"] or any(k in blob for k in ["pwa", "تطبيق ويب", "موقع ويب", "web app", "يعمل على المتصفح"]):
+    if links["web"] or any(k in blob for k in ["pwa", "تطبيق ويب", "موقع ويب", "web app"]):
         platforms.append("web")
-
     if not platforms:
-        if links["github"]:
-            platforms.append("web")
-        else:
-            platforms.append("web")
+        platforms.append("web")
     return platforms
 
 
-def extract_real_app_name(title, body, links):
-    """Extract the actual clean app name instead of dumping raw discussion titles."""
-    # 1. Explicit quoted name in title or first 300 chars: «اسم» or "اسم"
-    for src in [title, body[:350]]:
-        m = re.search(r'[«"“]([^»"”]{2,34})[»"”]', src)
-        if m:
-            cand = m.group(1).strip()
-            if len(cand.split()) <= 5 and not any(bad in cand for bad in ["مقترح", "تحدي", "سؤال", "الله"]):
-                return cand
+def valid_name(cand):
+    if not cand:
+        return False
+    c = re.sub(r'[\s\-_—–|:،.؟!«»"\'\(\)\[\]]+', '', cand)
+    if len(c) < 3:
+        return False
+    if c.lower() in {"http", "https", "www", "com", "app", "apps", "apk", "web", "the", "and", "for", "quran", "chromewebstore"}:
+        return False
+    return True
 
-    # 2. Explicit pattern: تطبيق X / منصة X / مشروع X / مصحف X
-    m2 = re.search(r'(?:تطبيق|منصة|برنامج|مصحف|لعبة|إضافة)\s+([\u0600-\u06FFa-zA-Z0-9\-\.\+]{2,26}(?:\s+[\u0600-\u06FFa-zA-Z0-9\-]{2,18})?)', title)
-    if m2:
-        cand = m2.group(1).strip(" :-–—|،.")
-        stop_words = ["قرآن", "قرآني", "إسلامي", "جديد", "مجاني", "مفتوح", "لسطح", "للهاتف", "أندرويد", "آيفون", "للحفظ", "لتعليم", "بجودة"]
-        if cand and not any(cand.startswith(sw) for sw in stop_words) and len(cand) >= 3:
-            if title.startswith("مصحف "):
-                return "مصحف " + cand
+
+def extract_real_app_name(title, body, links, store_name=None):
+    # 0. Official name from Google Play / Apple App Store is the gold standard!
+    if store_name and valid_name(store_name):
+        return store_name
+
+    # 1. Explicit quoted name in title ONLY (avoid grabbing stray quotes from body)
+    m = re.search(r'[«"“]([^»"”]{3,34})[»"”]', title)
+    if m:
+        cand = m.group(1).strip()
+        if valid_name(cand) and len(cand.split()) <= 5:
             return cand
 
-    # 3. Title before separator (| : — – -) if clean and concise
+    # 2. Title before separator (| : — – -) if clean and NOT conversational
     for sep in [" | ", " — ", " – ", ": ", " - ", "|", "—"]:
         if sep in title:
             left = title.split(sep)[0].strip()
-            for pref in GENERIC_NAME_PREFIXES:
+            if any(left.startswith(p) for p in ["جوابي على", "رأيكم في", "بفضل الله", "انطلاقا", "انطلاقاً", "لم يجد", "ولمَ"]):
+                continue
+            for pref in ["تطبيق ", "منصة ", "مشروع ", "موقع ", "برنامج ", "أداة ", "إضافة ", "إطلاق "]:
                 if left.startswith(pref):
                     left = left[len(pref):].strip()
-            if 2 <= len(left) <= 32 and len(left.split()) <= 4:
+            if valid_name(left) and len(left) <= 34 and len(left.split()) <= 4:
                 return left
 
-    # 4. Fallback to clean domain or GitHub repo name if title is conversational
+    # 3. Pattern in title: تطبيق X / منصة X / مصحف X
+    m2 = re.search(r'(?:تطبيق|منصة|برنامج|مصحف|لعبة|إضافة)\s+([\u0600-\u06FFa-zA-Z0-9\-\.\+]{3,24}(?:\s+[\u0600-\u06FFa-zA-Z0-9\-]{2,16})?)', title)
+    if m2:
+        cand = m2.group(1).strip(" :-–—|،.")
+        stop_words = ["قرآن", "قرآني", "إسلامي", "جديد", "مجاني", "مفتوح", "لسطح", "للهاتف", "أندرويد", "آيفون", "للحفظ", "لتعليم", "بجودة"]
+        if valid_name(cand) and not any(cand.startswith(sw) for sw in stop_words):
+            return ("مصحف " + cand) if title.startswith("مصحف ") else cand
+
+    # 4. GitHub repo name or clean domain name
     if links.get("github"):
         m_gh = re.search(r'github\.com/[^/]+/([^/?#]+)', links["github"])
         if m_gh:
             repo = m_gh.group(1).replace("-", " ").replace("_", " ").strip()
-            if len(repo) >= 3:
+            if valid_name(repo):
                 return repo.title()[:30]
     if links.get("web"):
         try:
             host = urllib.parse.urlparse(links["web"]).netloc.replace("www.", "")
-            if host and not any(h in host for h in ["github.io", "vercel.app", "netlify.app", "pages.dev", "firebaseapp"]):
-                return host.split(".")[0].capitalize()
+            if host and not any(h in host for h in ["github.io", "vercel.app", "netlify.app", "pages.dev", "firebaseapp", "google.com"]):
+                base = host.split(".")[0]
+                if valid_name(base):
+                    return base.capitalize()
             elif "github.io/" in links["web"]:
                 seg = links["web"].split("github.io/")[1].strip("/").split("/")[0]
-                if seg:
+                if valid_name(seg):
                     return seg.replace("-", " ").title()[:28]
         except Exception:
             pass
 
-    # 5. Clean truncated title
+    # 5. Clean short title fallback
     t = title.strip()
-    for pref in GENERIC_NAME_PREFIXES:
+    for pref in CONVERSATIONAL_PREFIXES:
         if t.startswith(pref):
-            t = t[len(pref):].strip()
+            t = t[len(pref):].strip(" :-–—|،.")
     words = t.split()
-    return " ".join(words[:4])[:32]
+    cand = " ".join(words[:4])[:34]
+    return cand if valid_name(cand) else title[:34]
 
 
-def pick_best_icon(links, images, author_avatar):
-    """Return best square icon URL in priority order: web favicon (128px) -> GitHub owner avatar -> post image -> author avatar."""
-    # 1. If there is a dedicated web domain (not github/vercel generic), Google's high-res favicon service gives real crisp app icons!
-    if links.get("web"):
-        try:
-            host = urllib.parse.urlparse(links["web"]).netloc
-            if host and not any(g in host for g in ["github.io", "vercel.app", "netlify.app", "pages.dev", "huggingface.co"]):
-                return f"https://www.google.com/s2/favicons?sz=128&domain={host}"
-        except Exception:
-            pass
-    # 2. If there is a post screenshot/logo image, use it
+def is_conversational_name(name):
+    return any(name.startswith(p) for p in ["جوابي", "رأيكم", "تحفيظ الأبناء", "بفضل الله", "انطلاقا", "لم يجد", "ولمَ", "كيف"])
+
+
+def pick_best_icon(store_icon, images, author_avatar, links):
+    """Strict high-quality icon order (NO blurry 16px Google globe!):
+    1. Official Google Play / Apple App Store Icon
+    2. App screenshot/logo posted in Itqan thread
+    3. Developer's personal Itqan avatar
+    4. GitHub owner avatar
+    """
+    if store_icon:
+        return store_icon
     if images:
         return images[0]
-    # 3. If GitHub repo exists, use GitHub org/owner avatar
+    if author_avatar:
+        return author_avatar
     if links.get("github"):
         m_gh = re.search(r'github\.com/([^/?#]+)', links["github"])
         if m_gh:
             return f"https://github.com/{m_gh.group(1)}.png?size=128"
-    # 4. Author's Itqan avatar
-    if author_avatar:
-        return author_avatar
     return ""
 
 
 def get_dedup_key(name, links):
-    """Build a canonical deduplication key so multiple threads about the same app merge into one."""
     if links.get("google_play"):
         m = re.search(r'id=([a-zA-Z0-9._]+)', links["google_play"])
         if m:
@@ -279,14 +324,13 @@ def get_dedup_key(name, links):
         host = p.netloc.replace("www.", "")
         path = p.path.strip("/").split("/")[0] if host.endswith(("github.io", "vercel.app", "netlify.app", "pages.dev")) else ""
         return f"web:{host}/{path}".rstrip("/")
-    # Fallback to normalized app name
     norm = re.sub(r'[\s\-_ـًٌٍَُِّْ.,:!؟«»"\']+', '', name.lower())
     return "name:" + norm
 
 
 def detect_category(title, body, tag_slugs):
     blob = f"{title} {body[:450]} {' '.join(tag_slugs)}".lower()
-    if any(k in blob for k in ["تسميع", "تجويد", "asr", "مصحح التلاوة", "تلاوة", "تزمين", "محاذاة", "صوتي"]):
+    if any(k in blob for k in ["تسميع", "تجويد", "asr", "مصحح التلاوة", "تلاوة", "تزمين", "محاذاة", "صوتي", "مقرئ"]):
         return "recitation"
     if any(k in blob for k in ["حفظ", "مراجعة", "متشابهات", "حلقات", "memorization", "ورد", "ختم"]):
         return "hifz"
@@ -318,7 +362,6 @@ def fetch_discussion_detail(did):
 def scan_all():
     candidates = {}
 
-    # 1. Paginate deeply across all app tags
     for tag, max_pages in APP_TAGS:
         for page in range(max_pages):
             offset = page * 25
@@ -332,23 +375,18 @@ def scan_all():
                     candidates[d["id"]] = d
                 if len(items) < 25:
                     break
-            except Exception as e:
-                print(f"[warn] tag {tag} p{page}: {e}")
+            except Exception:
                 break
 
-    # 2. Search queries for store/APK links anywhere on the forum
     for q in SEARCH_QUERIES:
         url = f"{BASE_API}?filter[q]={urllib.parse.quote(q)}&page[limit]=25"
         try:
             data = fetch_json(url)
             for d in data.get("data", []):
                 candidates[d["id"]] = d
-        except Exception as e:
-            print(f"[warn] query {q}: {e}")
+        except Exception:
+            pass
 
-    print(f"Found {len(candidates)} total candidate discussions across all tags & pages.")
-
-    # Filter out obvious non-app discussions before fetching full thread
     filtered_ids = []
     for did, d in candidates.items():
         title = (d.get("attributes", {}).get("title") or "").strip()
@@ -356,14 +394,15 @@ def scan_all():
             continue
         filtered_ids.append(did)
 
-    # Sort by replies desc then newest
     filtered_ids.sort(key=lambda i: (candidates[i].get("attributes", {}).get("commentCount", 0), int(i)), reverse=True)
-    print(f"Deep-scanning {len(filtered_ids)} filtered discussions in parallel...")
+    print(f"Scanning ALL {len(filtered_ids)} candidate discussions (ZERO cap)...")
 
-    # Parallel fetch full discussions (first post + replies)
-    dedup_map = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        results = list(pool.map(fetch_discussion_detail, filtered_ids[:240]))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as pool:
+        results = list(pool.map(fetch_discussion_detail, filtered_ids))
+
+    # First pass: collect raw app records & store URLs to enrich
+    raw_records = []
+    store_urls_to_fetch = set()
 
     for did, full in results:
         if not full or "data" not in full:
@@ -391,11 +430,26 @@ def scan_all():
         app_signals = [
             "تطبيق", "منصة", "مصحف", "apk", "android", "ios", "آيفون", "أندرويد",
             "play.google.com", "apps.apple.com", "extension", "إضافة", "موقع", "لعبة",
-            "تسميع", "تلاوة", "حفظ", "تجويد", "مقرأة", "pwa", "app", "quran", "برنامج", "أداة",
+            "تسميع", "تلاوة", "حفظ", "تجويد", "مقرأة", "pwa", "app", "quran", "برنامج", "أداة", "مقرئ",
         ]
         if not any(sig in blob for sig in app_signals) and not (links["google_play"] or links["app_store"] or links["apk"]):
             continue
 
+        if links["google_play"]:
+            store_urls_to_fetch.add(links["google_play"])
+        if links["app_store"]:
+            store_urls_to_fetch.add(links["app_store"])
+
+        raw_records.append((did, d, attrs, title, users, tags_map, first_html, all_html, first_text, links))
+
+    # Parallel fetch official Google Play & App Store icons/titles!
+    print(f"Fetching official app icons & names from {len(store_urls_to_fetch)} Google Play / App Store links...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        list(pool.map(fetch_store_meta, list(store_urls_to_fetch)))
+
+    # Second pass: build clean deduplicated apps
+    dedup_map = {}
+    for did, d, attrs, title, users, tags_map, first_html, all_html, first_text, links in raw_records:
         author_id = d.get("relationships", {}).get("user", {}).get("data", {}).get("id")
         author_info = users.get(author_id, {})
         author_name = author_info.get("displayName") or author_info.get("username") or "مطور في إتقان"
@@ -406,8 +460,19 @@ def scan_all():
         tag_names = [tags_map[tid].get("name", "") for tid in tag_ids if tid in tags_map]
 
         images = extract_images(first_html) or extract_images(all_html)
-        app_name = extract_real_app_name(title, first_text, links)
-        icon_url = pick_best_icon(links, images, author_avatar)
+
+        # Pull official store metadata if available
+        s_name, s_icon = None, None
+        for surl in [links.get("google_play"), links.get("app_store")]:
+            if surl and surl in STORE_META_CACHE:
+                sn, si = STORE_META_CACHE[surl]
+                if sn and not s_name:
+                    s_name = sn
+                if si and not s_icon:
+                    s_icon = si
+
+        app_name = extract_real_app_name(title, first_text, links, store_name=s_name)
+        icon_url = pick_best_icon(s_icon, images, author_avatar, links)
         platforms = detect_platforms(title, first_text, links)
 
         published_stores = []
@@ -469,13 +534,11 @@ def scan_all():
             "created_at": (attrs.get("createdAt") or "")[:10],
         }
 
-        # Strict Deduplication: merge if same app appears in multiple threads!
+        # Strict Deduplication + Smart Name Merging (always prefer real launch name!)
         dkey = get_dedup_key(app_name, links)
         norm_name = re.sub(r'[\s\-_ـًٌٍَُِّْ.,:!؟«»"\']+', '', app_name.lower())
-        existing_key = None
-        if dkey in dedup_map:
-            existing_key = dkey
-        else:
+        existing_key = dkey if dkey in dedup_map else None
+        if not existing_key:
             for k, ex in dedup_map.items():
                 ex_norm = re.sub(r'[\s\-_ـًٌٍَُِّْ.,:!؟«»"\']+', '', ex["name"].lower())
                 if len(norm_name) >= 4 and norm_name == ex_norm:
@@ -484,7 +547,10 @@ def scan_all():
 
         if existing_key:
             ex = dedup_map[existing_key]
-            # Merge links, platforms, images, and sum replies
+            # Prefer non-conversational name or official store name!
+            if s_name or (is_conversational_name(ex["name"]) and not is_conversational_name(app_name)):
+                ex["name"] = app_name
+                ex["full_title"] = title
             for lk, lv in links.items():
                 if lv and not ex["links"].get(lk):
                     ex["links"][lk] = lv
@@ -494,8 +560,12 @@ def scan_all():
             for im in images:
                 if im not in ex["images"] and len(ex["images"]) < 4:
                     ex["images"].append(im)
-            if not ex["icon"] and icon_url:
+            if s_icon:
+                ex["icon"] = s_icon
+            elif not ex["icon"] and icon_url:
                 ex["icon"] = icon_url
+            if not ex["author_avatar"] and author_avatar:
+                ex["author_avatar"] = author_avatar
             ex["replies"] = max(ex["replies"], app_obj["replies"])
             if app_obj["store_status"] == "published":
                 ex["store_status"] = "published"
@@ -507,14 +577,14 @@ def scan_all():
 
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "engine": "Gemini Free API + Itqan Deep Scanner v2" if GEMINI_API_KEY else "Itqan Deep Scanner v2 (Gemini-Ready)",
+        "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
         "total": len(apps),
         "apps": apps,
     }
     with open(APPS_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"DONE! Saved {len(apps)} unique, deduplicated real Itqan apps to {APPS_JSON}")
+    print(f"DONE! Saved {len(apps)} unique, clean, deduplicated apps to {APPS_JSON}")
 
 
 if __name__ == "__main__":

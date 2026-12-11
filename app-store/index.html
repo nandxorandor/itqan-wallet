@@ -880,12 +880,15 @@ function cornerBadgeHtml(st) {
 
 function iconMarkup(app, cm) {
   const src = app.icon || (app.images && app.images[0]) || app.author_avatar || '';
-  const isFav = src.includes('google.com/s2/favicons');
+  const avatarFallback = (app.author_avatar && app.author_avatar !== src) ? app.author_avatar : '';
+  const safeName = (app.name || '').replace(/'/g, '').replace(/"/g, '');
   if (src) {
-    return `<img src="${src}" alt="${app.name}" class="${isFav ? 'favicon-fit' : ''}" loading="lazy"
-      onerror="this.parentElement.innerHTML='<div class=\\'squircle-fallback\\' style=\\'background:${cm.grad}\\'><div class=\\'em\\'>${cm.icon}</div><div class=\\'mono\\'>${app.name.replace(/'/g, '')}</div></div>'">`;
+    return `<img src="${src}" alt="${safeName}" loading="lazy"
+      data-avatar="${avatarFallback}"
+      onload="if(this.naturalWidth<=24){this.onerror();}"
+      onerror="if(this.dataset.avatar){const a=this.dataset.avatar;this.dataset.avatar='';this.src=a;}else{this.parentElement.innerHTML='<div class=\\'squircle-fallback\\' style=\\'background:${cm.grad}\\'><div class=\\'em\\'>${cm.icon}</div><div class=\\'mono\\'>${safeName}</div></div>';}">`;
   }
-  return `<div class="squircle-fallback" style="background:${cm.grad}"><div class="em">${cm.icon}</div><div class="mono">${app.name}</div></div>`;
+  return `<div class="squircle-fallback" style="background:${cm.grad}"><div class="em">${cm.icon}</div><div class="mono">${safeName}</div></div>`;
 }
 
 function renderTile(app) {
