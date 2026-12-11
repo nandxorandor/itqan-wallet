@@ -7,11 +7,11 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
 :root {
-  --bg: #f5f7f6;
-  --surface: #ffffff;
+  --bg: #ffffff;
+  --surface: #f7faf9;
   --ink: #132420;
-  --muted: #5c6e69;
-  --line: #e0e8e5;
+  --muted: #5f6f6a;
+  --line: #e4ece9;
   --green: #146351;
   --green-dark: #0b4437;
   --green-soft: #e6f5f0;
@@ -21,457 +21,409 @@
   --blue-soft: #e0f2fe;
   --purple: #7c3aed;
   --purple-soft: #f3e8ff;
-  --radius: 18px;
-  --shadow: 0 6px 22px rgba(11, 68, 55, 0.06);
-  --shadow-hover: 0 14px 34px rgba(11, 68, 55, 0.13);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
-  line-height: 1.65;
+  line-height: 1.55;
   min-height: 100vh;
 }
 a { color: inherit; text-decoration: none; }
 
 /* Navbar */
 .navbar {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 40;
 }
 .nav-inner {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.brand img {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #fff;
-  padding: 2px;
-  border: 1px solid var(--line);
-}
-.brand-text h1 { font-size: 19px; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
-.brand-text span { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.sync-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: var(--green-soft);
-  color: var(--green-dark);
-  border: 1px solid #bde3d7;
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 800;
-}
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-.btn-submit {
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
-  color: #fff;
-  border: 0;
-  border-radius: 12px;
-  padding: 9px 18px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(11, 68, 55, 0.22);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.btn-submit:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(11, 68, 55, 0.3);
-}
-
-/* Hero Section */
-.hero {
-  background: linear-gradient(135deg, #0b4437 0%, #146351 60%, #197a64 100%);
-  color: #fff;
-  padding: 38px 20px 44px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 18% 25%, rgba(255, 231, 168, 0.12), transparent 45%),
-              radial-gradient(circle at 85% 80%, rgba(94, 224, 181, 0.16), transparent 50%);
-  pointer-events: none;
-}
-.hero-inner {
-  max-width: 1260px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 28px;
-  align-items: center;
-}
-.hero h2 { font-size: 32px; font-weight: 900; line-height: 1.3; margin-bottom: 10px; }
-.hero h2 span { color: #ffe7a8; }
-.hero p { font-size: 15.5px; color: #d5f2e8; max-width: 660px; margin-bottom: 20px; }
-
-.search-box {
-  display: flex;
-  background: #fff;
-  border-radius: 14px;
-  padding: 6px;
-  max-width: 560px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
-}
-.search-box input {
-  flex: 1;
-  border: 0;
-  outline: 0;
-  padding: 10px 14px;
-  font-family: inherit;
-  font-size: 15px;
-  color: var(--ink);
-}
-.search-box .s-icon {
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  font-size: 18px;
-  color: var(--green);
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.stat-card {
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 14px 16px;
-  backdrop-filter: blur(6px);
-}
-.stat-card .val { font-size: 26px; font-weight: 900; color: #ffe7a8; line-height: 1.1; }
-.stat-card .lbl { font-size: 13px; color: #dcf5ec; margin-top: 4px; font-weight: 600; }
-
-/* Main Content */
-.main {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 24px 20px 60px;
-}
-
-/* Filter Controls */
-.filters-panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow);
-}
-.filter-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.filter-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--muted);
-  margin-left: 6px;
-}
-.chip {
-  background: #f2f6f5;
-  border: 1px solid #dbe6e2;
-  color: #2c403b;
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.chip:hover { border-color: var(--green); color: var(--green-dark); }
-.chip.active {
-  background: var(--green);
-  color: #fff;
-  border-color: var(--green);
-}
-.chip.apk-chip.active {
-  background: #b45309;
-  border-color: #b45309;
-}
-
-.results-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-/* App Store Grid */
-.apps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 20px;
-}
-.app-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
-}
-.app-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-  border-color: #a8d8c8;
-}
-
-.card-cover {
-  height: 155px;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #0e4f41, #197a64);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.card-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-.app-card:hover .card-cover img { transform: scale(1.04); }
-
-.cover-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  padding: 16px;
-  text-align: center;
-}
-.cover-placeholder .big-ic { font-size: 40px; margin-bottom: 6px; }
-.cover-placeholder .ph-title { font-size: 16px; font-weight: 800; opacity: 0.92; }
-
-.cover-badges {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  left: 10px;
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  pointer-events: none;
-}
-.price-badge {
-  background: rgba(11, 68, 55, 0.9);
-  color: #ffe7a8;
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
-}
-.cat-badge {
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--green-dark);
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.card-body {
-  padding: 16px 18px 14px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.card-head {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 10px;
-}
-.app-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  font-weight: 900;
-  flex: none;
-  box-shadow: 0 3px 8px rgba(11, 68, 55, 0.18);
-}
-.app-title {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--ink);
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.app-dev {
-  font-size: 12.5px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.app-tagline {
-  font-size: 13.8px;
-  color: #3a4c47;
-  margin-bottom: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-}
-
-.status-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-.status-pill {
-  font-size: 11.8px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.st-published { background: var(--green-soft); color: var(--green-dark); border: 1px solid #bce3d6; }
-.st-apk { background: var(--gold-soft); color: #92400e; border: 1px solid #f7d894; }
-.st-web { background: var(--blue-soft); color: #075985; border: 1px solid #bae6fd; }
-.st-oss { background: var(--purple-soft); color: #5b21b6; border: 1px solid #ddd6fe; }
-
-.card-foot {
-  padding: 11px 18px;
-  border-top: 1px solid #edf2f0;
-  background: #fafcfb;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12.8px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.star-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #b45309;
-  font-weight: 800;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 12.2px;
-}
-.star-inline .st-gold { color: #f59e0b; font-size: 13.5px; }
-.open-cta { color: var(--green); font-weight: 800; }
-
-/* Interactive Star Voting Box inside Detail Modal */
-.vote-box {
-  background: #fffbeb;
-  border: 1.5px solid #fde68a;
-  border-radius: 14px;
-  padding: 14px 18px;
-  margin-bottom: 20px;
+  padding: 11px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
 }
-.vote-info { display: flex; align-items: center; gap: 12px; }
-.vote-score { font-size: 28px; font-weight: 900; color: #92400e; line-height: 1; }
-.vote-meta { font-size: 13px; color: #78350f; font-weight: 700; }
-.star-picker { display: inline-flex; align-items: center; gap: 4px; direction: ltr; }
-.star-btn {
-  background: none;
-  border: 0;
-  font-size: 28px;
-  color: #e5d5a8;
-  cursor: pointer;
-  transition: transform 0.12s, color 0.12s;
-  padding: 0 2px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
-.star-btn:hover, .star-btn.lit { color: #f59e0b; transform: scale(1.15); }
-.vote-thanks { font-size: 12.5px; color: #0e4f41; font-weight: 800; margin-top: 2px; }
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 2px;
+}
+.brand-text h1 { font-size: 18px; font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+.brand-text span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
-/* Dedicated App Details Modal */
+.nav-search {
+  flex: 1;
+  max-width: 420px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  background: #f1f5f4;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.nav-search:focus-within {
+  background: #fff;
+  border-color: var(--green);
+}
+.nav-search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  padding-right: 8px;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 9px; }
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border: 1px solid #bde3d7;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.btn-submit {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 68, 55, 0.2);
+}
+.btn-submit:hover { opacity: 0.94; }
+
+/* Slim Hero Strip */
+.hero-strip {
+  background: linear-gradient(135deg, #0b4437 0%, #146351 65%, #187963 100%);
+  color: #fff;
+  padding: 24px 22px;
+}
+.hero-strip-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-strip h2 { font-size: 23px; font-weight: 900; margin-bottom: 4px; }
+.hero-strip h2 span { color: #ffe7a8; }
+.hero-strip p { font-size: 14px; color: #d4f1e7; max-width: 680px; }
+.hero-kpis { display: flex; gap: 12px; flex-wrap: wrap; }
+.kpi {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 108px;
+}
+.kpi .v { font-size: 22px; font-weight: 900; color: #ffe7a8; line-height: 1.1; }
+.kpi .l { font-size: 11.5px; color: #dff6ee; font-weight: 600; margin-top: 2px; }
+
+/* Main Container */
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 22px 64px;
+}
+
+/* Filter Bar (OS Platforms + Store Status) */
+.filters-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filter-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-left: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #d5e2dd;
+  color: #243833;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.chip svg { width: 14px; height: 14px; flex: none; }
+.chip:hover { border-color: var(--green); color: var(--green-dark); }
+.chip.active {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.chip.active svg { fill: #fff !important; }
+
+/* Category Section (Google Play Style!) */
+.cat-section {
+  margin-bottom: 34px;
+}
+.cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf2f0;
+}
+.cat-header h3 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-count {
+  font-size: 12.5px;
+  font-weight: 800;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Compact Play-Store Squircle Grid */
+.play-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 20px 16px;
+}
+
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 10px 12px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+}
+.app-tile:hover {
+  background: #f6fbf9;
+  border-color: #cbe3da;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(11, 68, 55, 0.08);
+}
+
+/* Squircle Icon (108x108) */
+.squircle-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 10px;
+}
+.squircle {
+  width: 108px;
+  height: 108px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f1f5f4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.squircle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.squircle img.favicon-fit {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+.squircle-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 900;
+}
+.squircle-fallback .em { font-size: 36px; line-height: 1; }
+.squircle-fallback .mono { font-size: 13px; margin-top: 4px; opacity: 0.9; padding: 0 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.corner-badge {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  letter-spacing: 0.2px;
+}
+.cb-apk { background: #d97706; color: #fff; }
+.cb-pub { background: #0e4f41; color: #ffe7a8; }
+.cb-web { background: #0284c7; color: #fff; }
+.cb-oss { background: #6d28d9; color: #fff; }
+
+.tile-name {
+  font-size: 14.2px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.32;
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 37px;
+}
+
+.tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.tile-star {
+  color: #b45309;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.tile-star .s { color: #f59e0b; }
+
+/* Platform OS SVG Logos Row */
+.os-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.os-ic {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f4;
+  border: 1px solid #e1eae7;
+}
+.os-ic svg { width: 13px; height: 13px; }
+.os-android { background: #ecfdf5; border-color: #a7f3d0; }
+.os-android svg { fill: #16a34a; }
+.os-apple { background: #f3f4f6; border-color: #d1d5db; }
+.os-apple svg { fill: #111827; }
+.os-windows { background: #eff6ff; border-color: #bfdbfe; }
+.os-windows svg { fill: #0284c7; }
+.os-macos { background: #f8fafc; border-color: #cbd5e1; }
+.os-macos svg { fill: #334155; }
+.os-linux { background: #fefce8; border-color: #fde68a; }
+.os-linux svg { fill: #ca8a04; }
+.os-web { background: #f0f9ff; border-color: #bae6fd; }
+.os-web svg { fill: #0369a1; }
+.os-extension { background: #faf5ff; border-color: #e9d5ff; }
+.os-extension svg { fill: #7c3aed; }
+
+.more-btn {
+  font-family: inherit;
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border: 1px solid #c3e6da;
+  border-radius: 999px;
+  padding: 3px 12px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.app-tile:hover .more-btn {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+
+/* Modal Backdrop & Dedicated App Details View */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(11, 28, 24, 0.58);
+  background: rgba(11, 28, 24, 0.56);
   backdrop-filter: blur(4px);
   z-index: 90;
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
 
@@ -482,7 +434,7 @@ a { color: inherit; text-decoration: none; }
   max-height: 92vh;
   border-radius: 22px;
   overflow-y: auto;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.34);
   position: relative;
 }
 .modal-close {
@@ -495,99 +447,139 @@ a { color: inherit; text-decoration: none; }
   height: 36px;
   border-radius: 50%;
   border: 0;
-  background: rgba(19, 36, 32, 0.8);
+  background: rgba(19,36,32,0.82);
   color: #fff;
   font-size: 18px;
   cursor: pointer;
 }
-.modal-close:hover { background: #000; }
-
 .detail-hero {
   background: linear-gradient(135deg, #0b4437, #166a57);
   color: #fff;
-  padding: 28px 30px;
+  padding: 26px 28px;
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
 }
-.detail-icon {
-  width: 74px;
-  height: 74px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.16);
-  border: 2px solid rgba(255,231,168,0.5);
+.detail-squircle {
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid rgba(255,231,168,0.55);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
-  font-weight: 900;
   flex: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
 }
+.detail-squircle img { width: 100%; height: 100%; object-fit: cover; }
 .detail-head-info { flex: 1; min-width: 220px; }
-.detail-head-info h2 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
-.detail-head-info .dev-line { font-size: 14px; color: #c9f2e3; margin-bottom: 10px; }
-.detail-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.detail-head-info h2 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+.detail-head-info .dev-line { font-size: 13.5px; color: #c9f2e3; margin-bottom: 10px; }
+.detail-badges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.d-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.d-badge.gold { background: #ffe7a8; color: #5b4300; border-color: #ffe7a8; }
 
-.detail-body { padding: 24px 30px 30px; }
+.detail-body { padding: 22px 28px 28px; }
+
+.os-detail-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.os-pill-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 12.8px;
+  font-weight: 800;
+  border: 1px solid var(--line);
+  background: #f8fbfa;
+  color: var(--ink);
+}
+.os-pill-lg svg { width: 15px; height: 15px; }
 
 .download-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
-  padding-bottom: 18px;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .dl-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 14px;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  font-size: 13.5px;
   font-weight: 800;
-  transition: transform 0.15s;
+  transition: transform 0.14s;
 }
 .dl-btn:hover { transform: translateY(-2px); }
-.dl-primary { background: var(--green); color: #fff; }
 .dl-apk { background: #d97706; color: #fff; }
+.dl-play { background: #15803d; color: #fff; }
 .dl-apple { background: #111827; color: #fff; }
-.dl-play { background: #047857; color: #fff; }
 .dl-web { background: #0284c7; color: #fff; }
 .dl-gh { background: #334155; color: #fff; }
 .dl-itqan { background: var(--green-soft); color: var(--green-dark); border: 1px solid #b5dfd1; }
 
+.vote-box {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.vote-info { display: flex; align-items: center; gap: 12px; }
+.vote-score { font-size: 26px; font-weight: 900; color: #92400e; }
+.vote-meta { font-size: 13px; color: #78350f; font-weight: 700; }
+.vote-thanks { font-size: 12px; color: #0e4f41; font-weight: 800; }
+.star-picker { display: inline-flex; gap: 4px; direction: ltr; }
+.star-btn {
+  background: none; border: 0; font-size: 27px; color: #e5d5a8; cursor: pointer;
+  transition: transform 0.12s, color 0.12s;
+}
+.star-btn:hover, .star-btn.lit { color: #f59e0b; transform: scale(1.15); }
+
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
 }
 .gallery img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid var(--line);
+  width: 100%; height: 170px; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line);
 }
-
-.detail-sec-title {
-  font-size: 16.5px;
-  font-weight: 900;
-  color: var(--green-dark);
-  margin: 16px 0 8px;
-}
-.detail-desc {
-  font-size: 15px;
-  color: #293834;
-  white-space: pre-line;
-  margin-bottom: 16px;
-}
+.detail-sec-title { font-size: 16px; font-weight: 900; color: var(--green-dark); margin: 14px 0 8px; }
+.detail-desc { font-size: 14.8px; color: #283834; white-space: pre-line; margin-bottom: 12px; }
 .features-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }
@@ -595,13 +587,12 @@ a { color: inherit; text-decoration: none; }
   background: #f6fbf9;
   border: 1px solid #d9ece5;
   border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 13.8px;
+  padding: 8px 12px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #1f332e;
 }
 
-/* Submit App Modal */
+/* Manual Submit Modal */
 .submit-modal {
   background: #fff;
   width: 620px;
@@ -609,48 +600,37 @@ a { color: inherit; text-decoration: none; }
   max-height: 92vh;
   border-radius: 22px;
   overflow-y: auto;
-  padding: 26px 28px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 24px 26px;
 }
-.submit-modal h2 { font-size: 22px; font-weight: 900; color: var(--green-dark); margin-bottom: 6px; }
-.submit-modal .hint { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.fg { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.submit-modal h2 { font-size: 21px; font-weight: 900; color: var(--green-dark); margin-bottom: 6px; }
+.submit-modal .hint { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
 .fg.full { grid-column: 1 / -1; }
-.fg label { font-size: 13px; font-weight: 800; color: #243833; }
+.fg label { font-size: 12.8px; font-weight: 800; }
 .fg input, .fg select, .fg textarea {
-  border: 1.5px solid #d2e0db;
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
+  border: 1.5px solid #d2e0db; border-radius: 10px; padding: 8px 11px;
+  font-family: inherit; font-size: 13.8px; outline: none;
 }
 .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--green); }
-.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
-.btn-cancel {
-  background: #f1f5f4;
-  border: 0;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
+.checks-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0; }
+.checks-row label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.form-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 8px; }
+.btn-cancel { background: #f1f5f4; border: 0; padding: 9px 16px; border-radius: 10px; font-family: inherit; font-weight: 700; cursor: pointer; }
 
 footer {
   text-align: center;
-  padding: 24px 20px;
+  padding: 22px 18px;
   border-top: 1px solid var(--line);
-  background: #fff;
-  font-size: 13.5px;
+  background: var(--surface);
+  font-size: 13px;
   color: var(--muted);
   font-weight: 600;
 }
 
-@media (max-width: 820px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero h2 { font-size: 25px; }
+@media (max-width: 700px) {
+  .play-grid { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 14px 10px; }
+  .squircle-wrap, .squircle { width: 92px; height: 92px; border-radius: 20px; }
   .form-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -660,86 +640,71 @@ footer {
 <nav class="navbar">
   <div class="nav-inner">
     <div class="brand">
-      <img src="https://community.itqan.dev/assets/logo-hppso2lt.png" alt="شعار إتقان">
+      <img src="https://community.itqan.dev/assets/logo-hppso2lt.png" alt="إتقان">
       <div class="brand-text">
         <h1>متجر ومعرض تطبيقات إتقان</h1>
-        <span>Itqan App Store &amp; Exhibition</span>
+        <span>Itqan App Store</span>
       </div>
     </div>
+
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث باسم التطبيق، المطور، أو النظام...">
+    </div>
+
     <div class="nav-actions">
-      <div class="sync-pill" id="syncBadge">
+      <div class="sync-pill">
         <span class="pulse-dot"></span>
-        <span>مزامنة تلقائية + Gemini Free API</span>
+        <span id="syncStatusText">مزامنة تلقائية + Gemini</span>
       </div>
-      <button class="btn-submit" id="openSubmitBtn">+ أضف تطبيقك / APK</button>
+      <button class="btn-submit" id="openSubmitBtn">+ أضف تطبيقك</button>
     </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="hero-inner">
+<section class="hero-strip">
+  <div class="hero-strip-inner">
     <div>
-      <h2>بوابة موحّدة لكل <span>التطبيقات القرآنية</span> التي يبنيها مطورو مجتمع إتقان</h2>
-      <p>سواء كان تطبيقك منشوراً على Google Play و App Store، أو ملف <strong>APK جاهزاً لم يُنشر بالمتاجر بعد</strong> بسبب تعقيدات النشر والرسوم والمختبرين — هنا يجده المستخدمون المسلمون في مكان واحد أنيق ومنظّم، يُحدَّث تلقائياً من منشورات وردود إتقان!</p>
-      <div class="search-box">
-        <span class="s-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="ابحث عن تطبيق مصحف، تسميع، حفظ، تفسير، أو اسم مطور...">
-      </div>
+      <h2>متجر واحد أنيق لكل <span>التطبيقات القرآنية</span> في مجتمع إتقان</h2>
+      <p>سواء كان التطبيق منشوراً على Google Play و App Store، أو ملف <strong>APK / سطح مكتب مباشر</strong> لم يُنشر بالمتاجر بعد — كل التطبيقات مصنّفة بوضوح مع شعارات الأنظمة وتقييمات الأعضاء.</p>
     </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="val" id="statTotal">—</div>
-        <div class="lbl">تطبيق ومنصة قرآنية</div>
-      </div>
-      <div class="stat-card">
-        <div class="val" id="statPublished">—</div>
-        <div class="lbl">منشور على المتاجر الرسمية</div>
-      </div>
-      <div class="stat-card">
-        <div class="val" id="statDirect">—</div>
-        <div class="lbl">APK / ويب مباشر (بدون متجر)</div>
-      </div>
-      <div class="stat-card">
-        <div class="val" id="statUpdated" style="font-size:15px;padding-top:6px;">تلقائي</div>
-        <div class="lbl">آخر مزامنة مع إتقان</div>
-      </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="v" id="statTotal">—</div><div class="l">تطبيق فريد</div></div>
+      <div class="kpi"><div class="v" id="statPub">—</div><div class="l">بالمتاجر الرسمية</div></div>
+      <div class="kpi"><div class="v" id="statDirect">—</div><div class="l">APK / ويب مباشر</div></div>
     </div>
   </div>
 </section>
 
 <main class="main">
-  <div class="filters-panel">
+  <div class="filters-bar">
+    <div class="filter-row" id="platformFilters">
+      <span class="filter-lbl">النظام / المنصة:</span>
+      <button class="chip active" data-os="all">الكل</button>
+      <button class="chip" data-os="android"><span id="ic-f-android"></span> Android</button>
+      <button class="chip" data-os="apple"><span id="ic-f-apple"></span> Apple / iOS</button>
+      <button class="chip" data-os="windows"><span id="ic-f-windows"></span> Windows</button>
+      <button class="chip" data-os="macos"><span id="ic-f-macos"></span> macOS</button>
+      <button class="chip" data-os="linux"><span id="ic-f-linux"></span> Linux</button>
+      <button class="chip" data-os="web"><span id="ic-f-web"></span> Web / PWA</button>
+      <button class="chip" data-os="extension"><span id="ic-f-extension"></span> إضافات المتصفح</button>
+    </div>
     <div class="filter-row" id="statusFilters">
-      <span class="filter-label">حالة النشر:</span>
+      <span class="filter-lbl">حالة النشر:</span>
       <button class="chip active" data-status="all">الكل</button>
-      <button class="chip apk-chip" data-status="apk_only">📦 APK مباشر (غير منشور بالمتاجر)</button>
+      <button class="chip" data-status="apk_only">📦 تحميل مباشر / غير منشور بالمتاجر</button>
       <button class="chip" data-status="published">✅ منشور على Google Play / App Store</button>
       <button class="chip" data-status="web_pwa">🌐 تطبيق ويب / PWA</button>
       <button class="chip" data-status="open_source">💻 مفتوح المصدر (GitHub)</button>
     </div>
-    <div class="filter-row" id="catFilters">
-      <span class="filter-label">التصنيف:</span>
-      <button class="chip active" data-cat="all">جميع التصنيفات</button>
-      <button class="chip" data-cat="mushaf">📖 المصحف</button>
-      <button class="chip" data-cat="recitation">🎙️ التلاوة والتسميع</button>
-      <button class="chip" data-cat="hifz">🧠 الحفظ والحلقات</button>
-      <button class="chip" data-cat="tafsir">📚 التفسير والتدبر</button>
-      <button class="chip" data-cat="games">🎮 ألعاب قرآنية</button>
-      <button class="chip" data-cat="extensions">🧩 إضافات المتصفح</button>
-    </div>
   </div>
 
-  <div class="results-meta">
-    <span id="resultsCount">جاري تحميل تطبيقات مجتمع إتقان...</span>
-    <span style="font-size:12.5px;">انقر على أي تطبيق لفتح صفحته التفصيلية وروابط التحميل</span>
-  </div>
-
-  <div class="apps-grid" id="appsGrid"></div>
+  <div id="catalogContainer"></div>
 </main>
 
-<!-- Dedicated App Details Modal -->
+<!-- App Details Modal -->
 <div class="modal-backdrop" id="detailBackdrop">
-  <div class="detail-modal" id="detailModal">
+  <div class="detail-modal">
     <button class="modal-close" id="closeDetail" title="إغلاق">✕</button>
     <div id="detailContent"></div>
   </div>
@@ -748,13 +713,13 @@ footer {
 <!-- Manual App Submission Modal -->
 <div class="modal-backdrop" id="submitBackdrop">
   <div class="submit-modal">
-    <h2>📦 أضف تطبيقك إلى معرض إتقان</h2>
-    <p class="hint">هل لديك تطبيق قرآني جاهز (ملف APK أو رابط ويب أو متجر)؟ أدخل بياناته ليظهر فوراً في المعرض!</p>
+    <h2>📦 أضف تطبيقك إلى متجر إتقان</h2>
+    <p class="hint">أدخل اسم تطبيقك وروابطه (APK أو متجر أو موقع) والأنظمة التي يدعمها ليظهر فوراً في المعرض.</p>
     <form id="submitForm">
       <div class="form-grid">
         <div class="fg">
           <label>اسم التطبيق *</label>
-          <input type="text" id="fName" required placeholder="مثال: مصحف النور الذكي">
+          <input type="text" id="fName" required placeholder="مثال: مصحف البيان">
         </div>
         <div class="fg">
           <label>اسم المطور / الفريق *</label>
@@ -763,7 +728,7 @@ footer {
         <div class="fg">
           <label>التصنيف</label>
           <select id="fCat">
-            <option value="mushaf">📖 المصحف</option>
+            <option value="mushaf">📖 المصحف الشريف</option>
             <option value="recitation">🎙️ التلاوة والتسميع</option>
             <option value="hifz">🧠 الحفظ والحلقات</option>
             <option value="tafsir">📚 التفسير والتدبر</option>
@@ -790,69 +755,105 @@ footer {
         </div>
         <div class="fg">
           <label>رابط التحميل (APK / المتجر / الموقع) *</label>
-          <input type="url" id="fUrl" required placeholder="https://github.com/.../app.apk">
+          <input type="url" id="fUrl" required placeholder="https://...">
         </div>
         <div class="fg full">
-          <label>رابط صورة غلاف أو لقطة شاشة (اختياري)</label>
-          <input type="url" id="fImg" placeholder="https://.../screenshot.png">
+          <label>الأنظمة المدعومة:</label>
+          <div class="checks-row">
+            <label><input type="checkbox" value="android" checked> Android</label>
+            <label><input type="checkbox" value="apple"> Apple / iOS</label>
+            <label><input type="checkbox" value="windows"> Windows</label>
+            <label><input type="checkbox" value="macos"> macOS</label>
+            <label><input type="checkbox" value="linux"> Linux</label>
+            <label><input type="checkbox" value="web"> Web / PWA</label>
+          </div>
+        </div>
+        <div class="fg full">
+          <label>رابط أيقونة التطبيق (اختياري)</label>
+          <input type="url" id="fImg" placeholder="https://.../icon.png">
         </div>
         <div class="fg full">
           <label>وصف التطبيق وأبرز مميزاته *</label>
-          <textarea id="fDesc" rows="3" required placeholder="اشرح باختصار ماذا يقدم التطبيق للمستخدم..."></textarea>
+          <textarea id="fDesc" rows="3" required placeholder="اشرح باختصار ماذا يقدم التطبيق..."></textarea>
         </div>
       </div>
       <div class="form-actions">
         <button type="button" class="btn-cancel" id="closeSubmit">إلغاء</button>
-        <button type="submit" class="btn-submit">إضافة التطبيق للمعرض ✨</button>
+        <button type="submit" class="btn-submit">نشر في المعرض ✨</button>
       </div>
     </form>
   </div>
 </div>
 
 <footer>
-  نموذج تجريبي حيّ لمقترح <strong>«متجر ومعرض تطبيقات إتقان»</strong> — يُحدَّث تلقائياً من منشورات وردود <a href="https://community.itqan.dev" target="_blank" style="color:var(--green);text-decoration:underline;">مجتمع إتقان</a> عبر GitHub Actions + Gemini Free API.
+  نموذج حي لـ <strong>«متجر ومعرض تطبيقات إتقان»</strong> — يمسح منشورات وردود <a href="https://community.itqan.dev" target="_blank" style="color:var(--green);text-decoration:underline;">مجتمع إتقان</a> تلقائياً ويمنع التكرار ويدعم التحديث الدوري عبر GitHub Actions + Gemini Free API.
 </footer>
 
 <script>
+const OS_SVGS = {
+  android: {
+    label: 'Android',
+    svg: `<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>`
+  },
+  apple: {
+    label: 'Apple / iOS',
+    svg: `<svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>`
+  },
+  windows: {
+    label: 'Windows',
+    svg: `<svg viewBox="0 0 24 24"><path d="M3 5.55L10.35 4.5v7.1H3V5.55zm0 12.9l7.35 1.05v-7.05H3v6zm8.25 1.18L21 21v-8.55h-9.75v7.18zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>`
+  },
+  macos: {
+    label: 'macOS',
+    svg: `<svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm-2 15h20v1.5H2V20z"/></svg>`
+  },
+  linux: {
+    label: 'Linux',
+    svg: `<svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.4.4 2.5.4 3.4 0 1.4-2.2 3.1-2.6 5.5-.3 1.7.5 3.1 1.3 3.8-.5.3-1.1.8-1.1 1.4 0 .9 1.2 1.2 2.6 1.2 1.1 0 2.1-.3 2.9-.7.8.4 1.8.7 2.9.7 1.4 0 2.6-.3 2.6-1.2 0-.6-.6-1.1-1.1-1.4.8-.7 1.6-2.1 1.3-3.8-.4-2.4-2.6-4.1-2.6-5.5 0-.9.4-2 .4-3.4C15.5 3.8 14.2 2 12 2zm-1.2 4.5a.7.7 0 110 1.4.7.7 0 010-1.4zm2.4 0a.7.7 0 110 1.4.7.7 0 010-1.4zM12 9.2c.9 0 1.6.4 1.6.8s-.7.8-1.6.8-1.6-.4-1.6-.8.7-.8 1.6-.8z"/></svg>`
+  },
+  web: {
+    label: 'Web / PWA',
+    svg: `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.07 16zm2.95-8H5.07a7.99 7.99 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>`
+  },
+  extension: {
+    label: 'إضافة متصفح',
+    svg: `<svg viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 00-2-2h-4V3.5a2.5 2.5 0 00-5 0V5H4a2 2 0 00-2 2v3.8h1.5a2.7 2.7 0 010 5.4H2V20a2 2 0 002 2h3.8v-1.5a2.7 2.7 0 015.4 0V22H17a2 2 0 002-2v-4h1.5a2.5 2.5 0 000-5z"/></svg>`
+  }
+};
+
+// Inject filter icons
+Object.keys(OS_SVGS).forEach(k => {
+  const el = document.getElementById('ic-f-' + k);
+  if (el) el.innerHTML = OS_SVGS[k].svg;
+});
+
+const CAT_ORDER = ['mushaf', 'recitation', 'hifz', 'tafsir', 'games', 'extensions'];
 const CAT_META = {
-  mushaf: { label: 'المصحف', icon: '📖', grad: 'linear-gradient(135deg,#0e4f41,#1a7a64)' },
-  recitation: { label: 'التلاوة والتسميع', icon: '🎙️', grad: 'linear-gradient(135deg,#0f4c5c,#1e7898)' },
-  hifz: { label: 'الحفظ والحلقات', icon: '🧠', grad: 'linear-gradient(135deg,#1e3a5f,#2b5c94)' },
-  tafsir: { label: 'التفسير والتدبر', icon: '📚', grad: 'linear-gradient(135deg,#3b3a6d,#5b58a6)' },
-  games: { label: 'ألعاب قرآنية', icon: '🎮', grad: 'linear-gradient(135deg,#78350f,#b45309)' },
-  extensions: { label: 'إضافات المتصفح', icon: '🧩', grad: 'linear-gradient(135deg,#065f46,#059669)' }
+  mushaf:     { title: '📖 تطبيقات المصحف الشريف', icon: '📖', grad: 'linear-gradient(135deg,#0e4f41,#1a7a64)' },
+  recitation: { title: '🎙️ التلاوة والتسميع والتجويد', icon: '🎙️', grad: 'linear-gradient(135deg,#0f4c5c,#1e7898)' },
+  hifz:       { title: '🧠 الحفظ والمراجعة والحلقات', icon: '🧠', grad: 'linear-gradient(135deg,#1e3a5f,#2b5c94)' },
+  tafsir:     { title: '📚 التفسير والتدبر والبحث القرآني', icon: '📚', grad: 'linear-gradient(135deg,#3b3a6d,#5b58a6)' },
+  games:      { title: '🎮 الألعاب والمسابقات القرآنية', icon: '🎮', grad: 'linear-gradient(135deg,#78350f,#b45309)' },
+  extensions: { title: '🧩 إضافات المتصفح القرآنية', icon: '🧩', grad: 'linear-gradient(135deg,#065f46,#059669)' }
 };
 
 let allApps = [];
+let activeOS = 'all';
 let activeStatus = 'all';
-let activeCat = 'all';
 let searchTerm = '';
 
-function getStatusClass(st) {
-  if (st === 'published') return 'st-published';
-  if (st === 'apk_only') return 'st-apk';
-  if (st === 'web_pwa') return 'st-web';
-  return 'st-oss';
-}
-
-function getStatusIcon(st) {
-  if (st === 'published') return '✅';
-  if (st === 'apk_only') return '📦';
-  if (st === 'web_pwa') return '🌐';
-  return '💻';
-}
-
 function loadLocalVotes() {
-  try { return JSON.parse(localStorage.getItem('itqan_app_votes') || '{}'); }
-  catch { return {}; }
+  try { return JSON.parse(localStorage.getItem('itqan_app_votes') || '{}'); } catch { return {}; }
+}
+function loadLocalSubmissions() {
+  try { return JSON.parse(localStorage.getItem('itqan_custom_apps') || '[]'); } catch { return []; }
 }
 
 function getAppRating(app) {
   const votesMap = loadLocalVotes();
-  // Deterministic initial community rating seeded from Itqan engagement (replies)
   const baseCount = Math.max(3, Math.round((app.replies || 4) * 0.65));
   const seed = (parseInt(String(app.id).replace(/\D/g, ''), 10) || 7) % 6;
-  const baseAvg = 4.4 + (seed * 0.1); // 4.4 to 4.9
+  const baseAvg = 4.4 + (seed * 0.1);
   const userVote = votesMap[app.id];
   if (userVote) {
     const newCount = baseCount + 1;
@@ -866,97 +867,93 @@ function castVote(appId, stars) {
   const votesMap = loadLocalVotes();
   votesMap[appId] = stars;
   localStorage.setItem('itqan_app_votes', JSON.stringify(votesMap));
-  renderGrid();
+  renderCatalog();
   openAppDetail(appId);
 }
 
-function loadLocalSubmissions() {
-  try { return JSON.parse(localStorage.getItem('itqan_custom_apps') || '[]'); }
-  catch { return []; }
+function cornerBadgeHtml(st) {
+  if (st === 'apk_only') return '<span class="corner-badge cb-apk">APK</span>';
+  if (st === 'published') return '<span class="corner-badge cb-pub">متجر</span>';
+  if (st === 'open_source') return '<span class="corner-badge cb-oss">مفتوح</span>';
+  return '<span class="corner-badge cb-web">ويب</span>';
 }
 
-async function init() {
-  try {
-    const res = await fetch('apps.json?v=' + Date.now());
-    const data = await res.json();
-    const custom = loadLocalSubmissions();
-    allApps = [...custom, ...(data.apps || [])];
-    document.getElementById('statUpdated').textContent = (data.updated_at || 'تلقائي').replace(' UTC', '');
-  } catch (err) {
-    allApps = loadLocalSubmissions();
+function iconMarkup(app, cm) {
+  const src = app.icon || (app.images && app.images[0]) || app.author_avatar || '';
+  const isFav = src.includes('google.com/s2/favicons');
+  if (src) {
+    return `<img src="${src}" alt="${app.name}" class="${isFav ? 'favicon-fit' : ''}" loading="lazy"
+      onerror="this.parentElement.innerHTML='<div class=\\'squircle-fallback\\' style=\\'background:${cm.grad}\\'><div class=\\'em\\'>${cm.icon}</div><div class=\\'mono\\'>${app.name.replace(/'/g, '')}</div></div>'">`;
   }
-  updateStats();
-  renderGrid();
-  checkDeepLink();
+  return `<div class="squircle-fallback" style="background:${cm.grad}"><div class="em">${cm.icon}</div><div class="mono">${app.name}</div></div>`;
 }
 
-function updateStats() {
-  document.getElementById('statTotal').textContent = allApps.length;
-  document.getElementById('statPublished').textContent = allApps.filter(a => a.store_status === 'published').length;
-  document.getElementById('statDirect').textContent = allApps.filter(a => a.store_status !== 'published').length;
+function renderTile(app) {
+  const cm = CAT_META[app.category] || CAT_META.mushaf;
+  const rt = getAppRating(app);
+  const plats = (app.platforms && app.platforms.length) ? app.platforms : ['web'];
+  const osHtml = plats.slice(0, 4).map(p => {
+    const o = OS_SVGS[p] || OS_SVGS.web;
+    return `<span class="os-ic os-${p}" title="${o.label}">${o.svg}</span>`;
+  }).join('');
+
+  return `
+    <article class="app-tile" onclick="openAppDetail('${app.id}')">
+      <div class="squircle-wrap">
+        <div class="squircle">${iconMarkup(app, cm)}</div>
+        ${cornerBadgeHtml(app.store_status)}
+      </div>
+      <div class="tile-name" title="${app.full_title || app.name}">${app.name}</div>
+      <div class="tile-meta">
+        <span class="tile-star"><span class="s">★</span> ${rt.avg}</span>
+        <span>•</span>
+        <span>${app.pricing.includes('مجاني') ? 'مجاني' : 'باقة'}</span>
+      </div>
+      <div class="os-row">${osHtml}</div>
+      <button class="more-btn" type="button">التفاصيل</button>
+    </article>
+  `;
 }
 
-function renderGrid() {
+function renderCatalog() {
   const q = searchTerm.trim().toLowerCase();
   const filtered = allApps.filter(app => {
     if (activeStatus !== 'all' && app.store_status !== activeStatus) return false;
-    if (activeCat !== 'all' && app.category !== activeCat) return false;
+    if (activeOS !== 'all' && !(app.platforms || []).includes(activeOS)) return false;
     if (q) {
-      const hay = `${app.name} ${app.full_title} ${app.tagline} ${app.author} ${(app.tags||[]).join(' ')}`.toLowerCase();
+      const hay = `${app.name} ${app.full_title} ${app.tagline} ${app.author} ${(app.platforms||[]).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  document.getElementById('resultsCount').textContent = `عرض ${filtered.length} من أصل ${allApps.length} تطبيق`;
-
-  const grid = document.getElementById('appsGrid');
+  const container = document.getElementById('catalogContainer');
   if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;background:#fff;border-radius:16px;border:1px solid var(--line);color:var(--muted);">
-      <div style="font-size:36px;margin-bottom:8px;">🔎</div>
-      <strong>لا توجد تطبيقات مطابقة لهذا الفلتر حالياً</strong><br>جرّب تغيير التصنيف أو أضف تطبيقك عبر زر «+ أضف تطبيقك»
+    container.innerHTML = `<div style="text-align:center;padding:52px 20px;background:#f7faf9;border:1px solid var(--line);border-radius:18px;color:var(--muted);">
+      <div style="font-size:38px;margin-bottom:8px;">🔎</div>
+      <strong>لا توجد تطبيقات مطابقة لهذا الفلتر حالياً</strong>
     </div>`;
     return;
   }
 
-  grid.innerHTML = filtered.map(app => {
-    const cm = CAT_META[app.category] || CAT_META.mushaf;
-    const rt = getAppRating(app);
-    const hasImg = app.images && app.images.length > 0;
-    const coverHtml = hasImg
-      ? `<img src="${app.images[0]}" alt="${app.name}" loading="lazy" onerror="this.style.display='none'">`
-      : `<div class="cover-placeholder" style="background:${cm.grad}"><div class="big-ic">${cm.icon}</div><div class="ph-title">${app.name}</div></div>`;
-
-    return `
-      <article class="app-card" onclick="openAppDetail('${app.id}')">
-        <div class="card-cover">
-          ${coverHtml}
-          <div class="cover-badges">
-            <span class="price-badge">${app.pricing}</span>
-            <span class="cat-badge">${cm.icon} ${cm.label}</span>
-          </div>
+  // Group cleanly by Category Sections (Play Store style!)
+  let html = '';
+  CAT_ORDER.forEach(catKey => {
+    const items = filtered.filter(a => a.category === catKey);
+    if (!items.length) return;
+    const cm = CAT_META[catKey];
+    html += `
+      <section class="cat-section">
+        <div class="cat-header">
+          <h3>${cm.title} <span class="cat-count">${items.length}</span></h3>
         </div>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="app-icon" style="background:${cm.grad}">${cm.icon}</div>
-            <div style="min-width:0;">
-              <div class="app-title">${app.name}</div>
-              <div class="app-dev">بواسطة: ${app.author}</div>
-            </div>
-          </div>
-          <p class="app-tagline">${app.tagline}</p>
-          <div class="status-row">
-            <span class="status-pill ${getStatusClass(app.store_status)}">${getStatusIcon(app.store_status)} ${app.store_label}</span>
-          </div>
+        <div class="play-grid">
+          ${items.map(renderTile).join('')}
         </div>
-        <div class="card-foot">
-          <span class="star-inline"><span class="st-gold">★</span> ${rt.avg} <span style="opacity:.75;font-weight:600;">(${rt.count})</span></span>
-          <span>💬 ${app.replies || 0}</span>
-          <span class="open-cta">التفاصيل ←</span>
-        </div>
-      </article>
+      </section>
     `;
-  }).join('');
+  });
+  container.innerHTML = html;
 }
 
 function openAppDetail(id) {
@@ -965,15 +962,22 @@ function openAppDetail(id) {
   const cm = CAT_META[app.category] || CAT_META.mushaf;
   const rt = getAppRating(app);
   const L = app.links || {};
+  const plats = (app.platforms && app.platforms.length) ? app.platforms : ['web'];
 
   let btns = '';
-  if (L.apk) btns += `<a class="dl-btn dl-apk" href="${L.apk}" target="_blank" rel="noopener">📦 تحميل ملف APK مباشر</a>`;
+  if (L.apk) btns += `<a class="dl-btn dl-apk" href="${L.apk}" target="_blank" rel="noopener">📦 تحميل APK مباشر</a>`;
+  if (L.desktop) btns += `<a class="dl-btn dl-apk" href="${L.desktop}" target="_blank" rel="noopener">💻 تحميل لسطح المكتب</a>`;
   if (L.google_play) btns += `<a class="dl-btn dl-play" href="${L.google_play}" target="_blank" rel="noopener">▶️ Google Play</a>`;
   if (L.app_store) btns += `<a class="dl-btn dl-apple" href="${L.app_store}" target="_blank" rel="noopener">🍎 Apple App Store</a>`;
   if (L.extension) btns += `<a class="dl-btn dl-web" href="${L.extension}" target="_blank" rel="noopener">🧩 تثبيت الإضافة</a>`;
   if (L.web) btns += `<a class="dl-btn dl-web" href="${L.web}" target="_blank" rel="noopener">🌐 فتح تطبيق الويب</a>`;
-  if (L.github) btns += `<a class="dl-btn dl-gh" href="${L.github}" target="_blank" rel="noopener">💻 المستودع (GitHub)</a>`;
+  if (L.github) btns += `<a class="dl-btn dl-gh" href="${L.github}" target="_blank" rel="noopener">💻 GitHub</a>`;
   if (app.itqan_url) btns += `<a class="dl-btn dl-itqan" href="${app.itqan_url}" target="_blank" rel="noopener">💬 موضوع التطبيق في إتقان</a>`;
+
+  const osPills = plats.map(p => {
+    const o = OS_SVGS[p] || OS_SVGS.web;
+    return `<span class="os-pill-lg os-${p}">${o.svg} ${o.label}</span>`;
+  }).join('');
 
   const galleryHtml = (app.images && app.images.length)
     ? `<div class="detail-sec-title">📸 لقطات من التطبيق</div><div class="gallery">${app.images.map(u => `<a href="${u}" target="_blank"><img src="${u}" alt="${app.name}"></a>`).join('')}</div>`
@@ -989,24 +993,25 @@ function openAppDetail(id) {
 
   document.getElementById('detailContent').innerHTML = `
     <div class="detail-hero">
-      <div class="detail-icon">${cm.icon}</div>
+      <div class="detail-squircle">${iconMarkup(app, cm)}</div>
       <div class="detail-head-info">
-        <h2>${app.full_title || app.name}</h2>
-        <div class="dev-line">المطور: <strong>${app.author}</strong> • التصنيف: ${cm.label} ${app.created_at ? '• ' + app.created_at : ''}</div>
+        <h2>${app.name}</h2>
+        <div class="dev-line">${app.full_title !== app.name ? app.full_title + ' • ' : ''}المطور: <strong>${app.author}</strong></div>
         <div class="detail-badges">
-          <span class="price-badge">${app.pricing}</span>
-          <span class="status-pill ${getStatusClass(app.store_status)}">${getStatusIcon(app.store_status)} ${app.store_label}</span>
+          <span class="d-badge gold">${app.pricing}</span>
+          <span class="d-badge">${app.store_label}</span>
         </div>
       </div>
     </div>
     <div class="detail-body">
+      <div class="os-detail-strip">${osPills}</div>
       <div class="download-bar">${btns}</div>
       <div class="vote-box">
         <div class="vote-info">
           <div class="vote-score">★ ${rt.avg}</div>
           <div>
-            <div class="vote-meta">تقييم مجتمع إتقان (${rt.count} صوت)</div>
-            <div class="vote-thanks">${rt.userVote ? '✅ شكراً! تم تسجيل تقييمك (' + rt.userVote + ' من 5 نجوم)' : 'جرّبت التطبيق؟ اضغط على النجوم للتصويت'}</div>
+            <div class="vote-meta">تقييم أعضاء إتقان (${rt.count} صوت)</div>
+            <div class="vote-thanks">${rt.userVote ? '✅ تم تسجيل تقييمك (' + rt.userVote + ' من 5 نجوم)' : 'جرّبت التطبيق؟ اضغط على النجوم للتصويت'}</div>
           </div>
         </div>
         <div class="star-picker">${starsBtns}</div>
@@ -1026,41 +1031,32 @@ function closeDetail() {
   document.getElementById('detailBackdrop').classList.remove('open');
   history.replaceState(null, '', window.location.pathname);
 }
-
-function checkDeepLink() {
-  if (location.hash.startsWith('#app-')) {
-    openAppDetail(location.hash.replace('#app-', ''));
-  }
-}
-
 document.getElementById('closeDetail').addEventListener('click', closeDetail);
-document.getElementById('detailBackdrop').addEventListener('click', e => {
-  if (e.target.id === 'detailBackdrop') closeDetail();
-});
+document.getElementById('detailBackdrop').addEventListener('click', e => { if (e.target.id === 'detailBackdrop') closeDetail(); });
 
 // Filters
+document.querySelectorAll('#platformFilters .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#platformFilters .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeOS = btn.dataset.os;
+    renderCatalog();
+  });
+});
 document.querySelectorAll('#statusFilters .chip').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#statusFilters .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeStatus = btn.dataset.status;
-    renderGrid();
-  });
-});
-document.querySelectorAll('#catFilters .chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#catFilters .chip').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeCat = btn.dataset.cat;
-    renderGrid();
+    renderCatalog();
   });
 });
 document.getElementById('searchInput').addEventListener('input', e => {
   searchTerm = e.target.value;
-  renderGrid();
+  renderCatalog();
 });
 
-// Manual Submission Modal
+// Submit Modal
 const submitBackdrop = document.getElementById('submitBackdrop');
 document.getElementById('openSubmitBtn').addEventListener('click', () => submitBackdrop.classList.add('open'));
 document.getElementById('closeSubmit').addEventListener('click', () => submitBackdrop.classList.remove('open'));
@@ -1071,13 +1067,14 @@ document.getElementById('submitForm').addEventListener('submit', e => {
   const st = document.getElementById('fStatus').value;
   const url = document.getElementById('fUrl').value.trim();
   const img = document.getElementById('fImg').value.trim();
+  const checkedOS = Array.from(document.querySelectorAll('.checks-row input:checked')).map(c => c.value);
   const labels = {
-    apk_only: 'APK مباشر • غير منشور بالمتاجر بعد',
+    apk_only: 'تحميل مباشر (غير منشور بالمتاجر)',
     published: 'منشور على المتاجر الرسمية',
-    web_pwa: 'تطبيق ويب / PWA مباشر',
+    web_pwa: 'تطبيق ويب / PWA',
     open_source: 'مفتوح المصدر (GitHub)'
   };
-  const links = { google_play: null, app_store: null, apk: null, github: null, web: null, extension: null };
+  const links = { google_play: null, app_store: null, apk: null, desktop: null, github: null, web: null, extension: null };
   if (st === 'apk_only') links.apk = url;
   else if (url.includes('play.google')) links.google_play = url;
   else if (url.includes('apps.apple')) links.app_store = url;
@@ -1090,9 +1087,11 @@ document.getElementById('submitForm').addEventListener('submit', e => {
     full_title: document.getElementById('fName').value.trim(),
     tagline: document.getElementById('fDesc').value.trim().slice(0, 140),
     description: document.getElementById('fDesc').value.trim(),
-    features: ['تمت إضافته يدوياً عبر نموذج معرض تطبيقات إتقان', 'متاح للتحميل والتجربة المباشرة'],
+    features: ['تمت إضافته يدوياً عبر متجر تطبيقات إتقان', 'متاح للتحميل والتجربة المباشرة'],
     author: document.getElementById('fAuthor').value.trim(),
+    icon: img,
     category: document.getElementById('fCat').value,
+    platforms: checkedOS.length ? checkedOS : ['android'],
     pricing: document.getElementById('fPrice').value,
     store_status: st,
     store_label: labels[st],
@@ -1102,17 +1101,38 @@ document.getElementById('submitForm').addEventListener('submit', e => {
     replies: 1,
     created_at: new Date().toISOString().slice(0, 10)
   };
-
   const saved = loadLocalSubmissions();
   saved.unshift(newApp);
   localStorage.setItem('itqan_custom_apps', JSON.stringify(saved));
   allApps.unshift(newApp);
   updateStats();
-  renderGrid();
+  renderCatalog();
   submitBackdrop.classList.remove('open');
   e.target.reset();
   openAppDetail(newApp.id);
 });
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = allApps.length;
+  document.getElementById('statPub').textContent = allApps.filter(a => a.store_status === 'published').length;
+  document.getElementById('statDirect').textContent = allApps.filter(a => a.store_status !== 'published').length;
+}
+
+async function init() {
+  try {
+    const res = await fetch('apps.json?v=' + Date.now());
+    const data = await res.json();
+    allApps = [...loadLocalSubmissions(), ...(data.apps || [])];
+    if (data.updated_at) {
+      document.getElementById('syncStatusText').textContent = `مزامنة تلقائية • ${data.total} تطبيق`;
+    }
+  } catch {
+    allApps = loadLocalSubmissions();
+  }
+  updateStats();
+  renderCatalog();
+  if (location.hash.startsWith('#app-')) openAppDetail(location.hash.replace('#app-', ''));
+}
 
 init();
 </script>
