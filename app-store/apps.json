@@ -114,7 +114,8 @@
         "الذكاء الاصطناعي"
       ],
       "platforms": [
-        "android"
+        "android",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -125,7 +126,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": null,
+        "web": "https://web.alketab.app/",
         "extension": null
       },
       "images": [
@@ -380,7 +381,8 @@
       ],
       "platforms": [
         "apple",
-        "android"
+        "android",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -391,7 +393,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/DigitalKhatt/digitalkhatt-js/blob/78372d7a1e211bbab677cc0304384f278f508657/apps/site-angular/src/app/services/quran_text_madina.ts",
-        "web": null,
+        "web": "https://web.alketab.app/",
         "extension": null
       },
       "images": [
@@ -858,7 +860,8 @@
         "منصات تعليم القرآن"
       ],
       "platforms": [
-        "android"
+        "android",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -869,7 +872,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": null,
+        "web": "https://soundsofspeech.uiowa.edu/",
         "extension": null
       },
       "images": [
@@ -1693,13 +1696,14 @@
         "منصات تعليم القرآن"
       ],
       "platforms": [
-        "android"
+        "android",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
       "store_label": "منشور في Google Play",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=appinventor.ai_sami00880.Alfatiha",
+        "google_play": "https://play.google.com/store/apps/details?id=com.zikola.suratul_fatiha_quran.app16973948168",
         "app_store": null,
         "apk": null,
         "desktop": null,
@@ -2084,7 +2088,8 @@
       ],
       "platforms": [
         "android",
-        "apple"
+        "apple",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -2095,7 +2100,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": null,
+        "web": "https://apps.maknon.org.sa/rased-app",
         "extension": null
       },
       "images": [
@@ -3473,7 +3478,8 @@
       ],
       "platforms": [
         "android",
-        "apple"
+        "apple",
+        "web"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -3484,7 +3490,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": null,
+        "web": "https://apps.maknon.org.sa/quran",
         "extension": null
       },
       "images": [],
@@ -4472,7 +4478,8 @@
         "android",
         "apple",
         "windows",
-        "linux"
+        "linux",
+        "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
       "store_status": "open_source",
@@ -4483,7 +4490,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/Iam-Muslim/Natlu",
-        "web": null,
+        "web": "https://quranlab.ai",
         "extension": null
       },
       "images": [
@@ -7321,7 +7328,8 @@
         "تقنيات التسميع"
       ],
       "platforms": [
-        "apple"
+        "apple",
+        "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
       "store_status": "open_source",
@@ -7332,7 +7340,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/obadx/quran-muaalem",
-        "web": null,
+        "web": "https://recitequran.pages.dev/recite/",
         "extension": null
       },
       "images": [
@@ -10701,7 +10709,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/abdok30303-coder/apl-plus-musalla",
-        "web": null,
+        "web": "https://abdok30303-coder.github.io/salah-launcher-site/",
         "extension": null
       },
       "images": [],
@@ -11771,7 +11779,8 @@
         "بيانات التلاوة الصوتية"
       ],
       "platforms": [
-        "macos"
+        "macos",
+        "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
       "store_status": "open_source",
@@ -11782,7 +11791,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/alinice1998/waqf_frontend",
-        "web": null,
+        "web": "https://alinice1998.github.io/waqf_frontend/",
         "extension": null
       },
       "images": [
