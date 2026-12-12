@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعرف مكانك | شبكة الاعتمادية الهندسية لتقنيات القرآن — مجتمع إتقان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root {
+  --bg: #071311;
+  --bg2: #0b1c19;
+  --panel: #0e231f;
+  --card: #122c27;
+  --card-hover: #173832;
+  --border: rgba(94, 224, 181, 0.22);
+  --ink: #eefaf6;
+  --muted: #8eb3a7;
+  --emerald: #10b981;
+  --mint: #5ee0b5;
+  --gold: #f59e0b;
+  --gold-light: #fde68a;
+  --red: #ef4444;
+  --cyan: #38bdf8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(rgba(94, 224, 181, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background: rgba(11, 28, 25, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 22px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.head-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; background: #fff; padding: 2px; }
+.brand h1 { font-size: 18px; font-weight: 900; color: #fff; line-height: 1.2; }
+.brand span { font-size: 12px; color: var(--mint); font-weight: 600; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.d-ready { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.d-wip { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.d-gap { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+/* Quick Preset Journeys Bar */
+.presets-bar {
+  background: rgba(14, 35, 31, 0.85);
+  border-bottom: 1px solid rgba(94, 224, 181, 0.14);
+  padding: 10px 22px;
+}
+.presets-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.presets-lbl { font-size: 12.5px; font-weight: 800; color: var(--gold-light); margin-left: 4px; }
+.p-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(94, 224, 181, 0.25);
+  color: #dff7ef;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.p-btn:hover, .p-btn.active {
+  background: var(--emerald);
+  color: #041c15;
+  border-color: var(--mint);
+}
+.p-btn.reset { border-color: rgba(255,255,255,0.2); color: var(--muted); }
+.p-btn.reset:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+/* Main Workspace: Graph Canvas + Side Inspector */
+.workspace {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 0;
+  min-height: calc(100vh - 115px);
+}
+
+.graph-stage {
+  position: relative;
+  padding: 24px 22px 48px;
+  overflow-x: auto;
+}
+
+/* SVG Wire Layer */
+#wiresSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.wire {
+  fill: none;
+  stroke: rgba(94, 224, 181, 0.16);
+  stroke-width: 1.8;
+  transition: stroke 0.25s, stroke-width 0.25s, opacity 0.25s;
+}
+.wire.dim { opacity: 0.06; }
+.wire.upstream {
+  stroke: #34d399;
+  stroke-width: 3;
+  opacity: 1;
+  stroke-dasharray: 8 5;
+  animation: flowUp 1.1s linear infinite;
+}
+.wire.downstream {
+  stroke: #fbbf24;
+  stroke-width: 3;
+  opacity: 1;
+  stroke-dasharray: 8 5;
+  animation: flowDown 1.1s linear infinite;
+}
+@keyframes flowUp { to { stroke-dashoffset: 26; } }
+@keyframes flowDown { to { stroke-dashoffset: -26; } }
+
+/* 4 Architectural Columns (RTL: Layer 0 on right -> Layer 3 on left) */
+.layers-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(230px, 1fr));
+  gap: 34px;
+  align-items: start;
+}
+
+.layer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.layer-head {
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(94, 224, 181, 0.26);
+  border-radius: 14px;
+  padding: 11px 14px;
+  text-align: center;
+}
+.layer-head .l-tag { font-size: 11px; font-weight: 800; color: var(--mint); letter-spacing: 0.4px; }
+.layer-head h2 { font-size: 15.5px; font-weight: 900; color: #fff; margin-top: 2px; }
+.layer-head p { font-size: 11.5px; color: var(--muted); }
+
+/* System Parent Card */
+.sys-card {
+  background: var(--card);
+  border: 1.5px solid rgba(94, 224, 181, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.sys-card.dim { opacity: 0.18; filter: grayscale(0.4); }
+.sys-card.selected {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 10px 28px rgba(56, 189, 248, 0.22);
+  background: #133742;
+}
+.sys-card.upstream {
+  border-color: #34d399;
+  box-shadow: 0 0 0 1.5px rgba(52, 211, 153, 0.45), 0 8px 22px rgba(16, 185, 129, 0.2);
+}
+.sys-card.downstream {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.45), 0 8px 22px rgba(245, 158, 11, 0.18);
+}
+
+.sys-head {
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+.sys-head:hover { background: rgba(255,255,255,0.04); }
+.sys-title-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.sys-ic { font-size: 18px; flex: none; }
+.sys-name { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.3; }
+.fold-btn {
+  background: rgba(255,255,255,0.08);
+  border: 0;
+  color: var(--mint);
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fold-btn:hover { background: rgba(94, 224, 181, 0.22); }
+
+/* Collapsible Subsystems (Children) */
+.sub-list {
+  border-top: 1px solid rgba(94, 224, 181, 0.12);
+  background: rgba(7, 19, 17, 0.45);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sys-card.collapsed .sub-list { display: none; }
+
+.sub-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #d7efe7;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.sub-node:hover { background: rgba(94, 224, 181, 0.12); border-color: rgba(94, 224, 181, 0.3); }
+.sub-node.selected { background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); color: #fff; }
+.sub-node.upstream { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #fff; }
+.sub-node.downstream { background: rgba(245, 158, 11, 0.18); border-color: #fbbf24; color: #fef3c7; }
+
+/* Right/Left Side Inspector Panel */
+.inspector {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 108px;
+  height: calc(100vh - 108px);
+  overflow-y: auto;
+}
+.insp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.ib-ready { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+.ib-wip { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+.ib-gap { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+
+.inspector h3 { font-size: 19px; font-weight: 900; color: #fff; line-height: 1.35; }
+.inspector .desc { font-size: 13.5px; color: #bddbd1; line-height: 1.65; }
+
+.insp-sec {
+  background: rgba(7, 19, 17, 0.55);
+  border: 1px solid rgba(94, 224, 181, 0.14);
+  border-radius: 12px;
+  padding: 12px 13px;
+}
+.insp-sec h4 {
+  font-size: 12.8px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.h-up { color: #34d399; }
+.h-down { color: #fbbf24; }
+.h-res { color: #7dd3fc; }
+
+.link-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.l-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #e6f7f1;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.l-pill:hover { border-color: var(--mint); background: rgba(94, 224, 181, 0.14); }
+.res-tag {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 5px 5px;
+}
+
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: 1fr; }
+  .inspector { position: static; height: auto; border-right: 0; border-top: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <img src="https://community.itqan.dev/assets/logo-hppso2lt.png" alt="إتقان">
+      <div>
+        <h1>🧠 اعرف مكانك — شبكة الاعتمادية الهندسية لتقنيات القرآن</h1>
+        <span>نموذج تفاعلي (Collapsible Dependency Network) • اضغط على أي نظام أو فرع لتتبع مساره بالكامل</span>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="dot d-ready"></span> جاهز في إتقان</span>
+      <span class="leg-item"><span class="dot d-wip"></span> قيد التطوير</span>
+      <span class="leg-item"><span class="dot d-gap"></span> فجوة / فرصة ذهبية</span>
+    </div>
+  </div>
+</header>
+
+<div class="presets-bar">
+  <div class="presets-inner">
+    <span class="presets-lbl">🎯 جرّب مساراً جاهزاً:</span>
+    <button class="p-btn" onclick="selectNode('tajweed_ai')">🎙️ أريد بناء معلّم تجويد ذكي</button>
+    <button class="p-btn" onclick="selectNode('mosque_live')">🕌 أريد شاشة متابعة الإمام بالمسجد</button>
+    <button class="p-btn" onclick="selectNode('mushaf_apps')">📖 أريد بناء تطبيق مصحف ذكي</button>
+    <button class="p-btn" onclick="selectNode('non_arabic')">🌍 أريد تعليم غير الناطقين بالعربية</button>
+    <button class="p-btn reset" onclick="clearSelection()">🔄 إظهار الشبكة كاملة</button>
+    <button class="p-btn reset" onclick="toggleAllFold()">📂 طيّ / فتح جميع الفروع</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="graph-stage" id="graphStage">
+    <svg id="wiresSvg">
+      <defs>
+        <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+        </marker>
+        <marker id="arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+        </marker>
+      </defs>
+      <g id="wiresGroup"></g>
+    </svg>
+
+    <div class="layers-grid" id="layersGrid"></div>
+  </div>
+
+  <aside class="inspector" id="inspector">
+    <div class="insp-badge ib-ready">🧭 دليل «اعرف مكانك»</div>
+    <h3>اضغط على أي نظام في الشبكة</h3>
+    <p class="desc">
+      هذه الشبكة توضح <strong>ترابط الأنظمة والأنظمة الفرعية</strong> في تقنيات القرآن الكريم:
+      <br><br>
+      • <strong style="color:#34d399;">الأسهم الخضراء (المتطلبات السابقة):</strong> ما يجب أن يكون جاهزاً أو تعتمد عليه <em>قبل</em> أن تبدأ.
+      <br>• <strong style="color:#fbbf24;">الأسهم الذهبية (الأثر المستقبلي):</strong> ما المشاريع التي ستنفتح للآخرين بفضل عملك.
+      <br>• استخدم زر <strong>▾ / ▸</strong> لطيّ وفتح الأنظمة الفرعية (Subsystems).
+    </p>
+  </aside>
+</div>
+
+<script>
+const LAYERS = [
+  { id: 0, tag: 'المستوى 0 • الجذور', title: 'البيانات الخام والأصول', sub: 'نقطة البداية لكل نظام قرآني' },
+  { id: 1, tag: 'المستوى 1 • المحركات', title: 'البنية التحتية والمعالجة', sub: 'اللبِنات الوسيطة المشتركة' },
+  { id: 2, tag: 'المستوى 2 • الذكاء', title: 'النماذج والمعايير والـ APIs', sub: 'العقل الصوتي والمعرفي' },
+  { id: 3, tag: 'المستوى 3 • المنتجات', title: 'التطبيقات والأثر النهائي', sub: 'ما يصل ليد المستخدم والمسجد' },
+];
+
+const SYSTEMS = [
+  // LAYER 0
+  {
+    id: 'raw_text', layer: 0, icon: '📜', name: 'النص العثماني والقراءات', status: 'ready',
+    desc: 'الأساس النصي الموثّق للقرآن الكريم: الرسم العثماني، القراءات العشر، الوقف والابتداء، وعدّ الآي.',
+    itqan: ['مجمع الملك فهد KFGQPC', 'معايير البيانات القرآنية'],
+    deps: [],
+    subs: [
+      { id: 'uthmani_data', name: 'الرسم العثماني والضبط', status: 'ready' },
+      { id: 'qiraat_data', name: 'رقمنة القراءات العشر والأوجه', status: 'wip' },
+      { id: 'waqf_data', name: 'قواعد بيانات الوقف وعد الآي', status: 'gap' }
+    ]
+  },
+  {
+    id: 'raw_audio', layer: 0, icon: '🎙️', name: 'أرشيفات التلاوات والأصوات', status: 'ready',
+    desc: 'تسجيلات التلاوات متعددة الروايات + تسجيلات أخطاء المتعلمين (كبار، أطفال، نساء، أعاجم).',
+    itqan: ['EveryAyah', 'مشروع QUA', 'تسجيلات المتعلمين'],
+    deps: [],
+    subs: [
+      { id: 'reciters_arch', name: 'تلاوات القراء متعددة الروايات', status: 'ready' },
+      { id: 'error_datasets', name: 'بيانات أخطاء المتعلمين الموسومة', status: 'wip' },
+      { id: 'kids_audio', name: 'أصوات الأطفال/النساء بضوابط الخصوصية', status: 'gap' }
+    ]
+  },
+  {
+    id: 'raw_books', layer: 0, icon: '📚', name: 'التراث التفسيري واللغوي', status: 'wip',
+    desc: 'كتب التفسير وعلوم القرآن والترجمات والمخطوطات قبل تحويلها لقواعد بيانات مهيكلة.',
+    itqan: ['مشروع ocr-workflow', 'مكتبة تراث'],
+    deps: [],
+    subs: [
+      { id: 'ocr_books', name: 'OCR رقمنة كتب التفسير والمخطوطات', status: 'wip' },
+      { id: 'translations_raw', name: 'ترجمات معاني القرآن المعتمدة', status: 'ready' }
+    ]
+  },
+
+  // LAYER 1
+  {
+    id: 'rendering_eng', layer: 1, icon: '✒️', name: 'محركات الخطوط وعرض المصحف', status: 'ready',
+    desc: 'تحويل النص العثماني إلى صفحات مطابقة للورق على كل الشاشات (OpenType / SVG / إحداثيات الكلمات).',
+    itqan: ['خطوط KFGQPC', 'Amiri Quran', 'QVP / quran-engine'],
+    deps: ['raw_text'],
+    subs: [
+      { id: 'uthmani_fonts', name: 'خطوط الرسم العثماني WOFF2', status: 'ready' },
+      { id: 'word_coords', name: 'إحداثيات الكلمات والأسطر', status: 'ready' },
+      { id: 'braille_eng', name: 'محركات مصاحف برايل متعددة الروايات', status: 'gap' }
+    ]
+  },
+  {
+    id: 'audio_eng', layer: 1, icon: '🎛️', name: 'الهندسة الصوتية والتزمين', status: 'wip',
+    desc: 'تقطيع ومحاذاة الصوت بالكلمة والحرف (Forced Alignment) وترميم التلاوات وقياس أزمنة التجويد.',
+    itqan: ['منجّم Monajjim', 'ميقات Miqat', 'SAWT V4', 'معيار مرقوم'],
+    deps: ['raw_text', 'raw_audio'],
+    subs: [
+      { id: 'forced_align', name: 'التزمين التلقائي (بالكلمة والحرف)', status: 'ready' },
+      { id: 'audio_restore', name: 'ترميم وتنقية الصوت القرآني', status: 'ready' },
+      { id: 'acoustic_tajweed', name: 'التجويد الصوتي التجريبي (قياسات المد والغنة)', status: 'gap' }
+    ]
+  },
+  {
+    id: 'search_kg', layer: 1, icon: '🕸️', name: 'محركات البحث والشبكات المعرفية', status: 'wip',
+    desc: 'فهرسة النص والتفاسير والربط الدلالي بين الآيات وأسباب النزول والمتشابهات والإعراب.',
+    itqan: ['quran-search-engine (Rust)', 'Itqan MCP Server'],
+    deps: ['raw_text', 'raw_books'],
+    subs: [
+      { id: 'search_eng', name: 'محركات البحث النصي والدلالي', status: 'ready' },
+      { id: 'quran_kg', name: 'الشبكات المعرفية والأونطولوجيا (KG)', status: 'gap' },
+      { id: 'apis_mcp', name: 'واجهات APIs وخوادم MCP', status: 'ready' }
+    ]
+  },
+
+  // LAYER 2
+  {
+    id: 'tajweed_ai', layer: 2, icon: '🤖', name: 'نماذج التسميع وتصحيح التجويد', status: 'wip',
+    desc: 'نماذج الذكاء الاصطناعي لكشف أخطاء الحفظ (ASR) وأحكام التجويد الدقيقة (اللحن الخفي) والتشغيل على الجهاز.',
+    itqan: ['TajweedFormer V4', 'Zipformer V3', 'Tarteel Whisper', 'Muaalem'],
+    deps: ['audio_eng', 'raw_audio'],
+    subs: [
+      { id: 'asr_hifz', name: 'نماذج التسميع وكشف اللحن الجلي (ASR)', status: 'ready' },
+      { id: 'tajweed_fine', name: 'كشف اللحن الخفي والمخارج والصفات', status: 'wip' },
+      { id: 'on_device_ai', name: 'تشغيل النماذج محلياً On-Device للخصوصية', status: 'wip' },
+      { id: 'lip_vision', name: 'تصحيح النطق البصري 3D وقراءة الشفاه', status: 'gap' }
+    ]
+  },
+  {
+    id: 'verify_trust', layer: 2, icon: '🛡️', name: 'التحقق ومنع الهلوسة وأمن المحتوى', status: 'wip',
+    desc: 'ضمان سلامة النص القرآني في نماذج الذكاء الاصطناعي وكشف التزييف الصوتي العميق (Deepfake) والتوقيع الرقمي.',
+    itqan: ['BurhanAI', 'Cohere Quranic Eval'],
+    deps: ['raw_text', 'search_kg', 'audio_eng'],
+    subs: [
+      { id: 'anti_hallucination', name: 'منع هلوسة الـ AI في الآيات والتفسير', status: 'wip' },
+      { id: 'deepfake_det', name: 'كشف التزييف الصوتي العميق للتلاوات', status: 'gap' },
+      { id: 'trust_seals', name: 'أختام التوثيق الرقمي ومرصد جودة التطبيقات', status: 'gap' }
+    ]
+  },
+  {
+    id: 'adaptive_intel', layer: 2, icon: '🧩', name: 'الذكاء التعليمي التكيّفي والتدبر', status: 'gap',
+    desc: 'خوارزميات تتوقع نسيان الحافظ للمتشابهات، وتولّد خطط مراجعة ذكية وبطاقات تدبر موثّقة.',
+    itqan: ['نماذج التدبر المعتمد'],
+    deps: ['search_kg', 'verify_trust'],
+    subs: [
+      { id: 'spaced_hifz', name: 'الذاكرة التكيّفية وعلم المتشابهات', status: 'gap' },
+      { id: 'non_arabic_atlas', name: 'أطلس أخطاء المتعلمين حسب اللغة الأم', status: 'gap' }
+    ]
+  },
+
+  // LAYER 3
+  {
+    id: 'mushaf_apps', layer: 3, icon: '📖', name: 'تطبيقات المصحف والنشر والأجهزة', status: 'ready',
+    desc: 'تطبيقات المصحف الذكي، إضافات Word/Figma، وتكامل السيارات CarPlay ومصاحف الحبر الإلكتروني E-Ink.',
+    itqan: ['Quran.re', 'AlKetab', 'مسلم بيديا', 'مصحف السراج'],
+    deps: ['rendering_eng', 'audio_eng', 'search_kg'],
+    subs: [
+      { id: 'smart_mushaf', name: 'تطبيقات المصحف الذكي والويب', status: 'ready' },
+      { id: 'car_eink', name: 'تكامل السيارات (CarPlay) و E-Ink', status: 'wip' },
+      { id: 'editor_plugins', name: 'إضافات النشر المكتبي (Word / Figma)', status: 'gap' }
+    ]
+  },
+  {
+    id: 'learning_halaqat', layer: 3, icon: '🎓', name: 'منصات التعليم والحلقات والإقراء', status: 'wip',
+    desc: 'منصات الحلقات والحفظ، مساعد المقرئ البشري (Co-pilot)، توثيق الأسانيد، وتحكيم المسابقات.',
+    itqan: ['منصة نون', 'تطبيقات الحلقات'],
+    deps: ['tajweed_ai', 'adaptive_intel', 'rendering_eng'],
+    subs: [
+      { id: 'sheikh_copilot', name: 'مساعد المقرئ البشري وتوثيق الأسانيد', status: 'gap' },
+      { id: 'comp_judging', name: 'تحكيم المسابقات والاختبارات المعيارية', status: 'gap' },
+      { id: 'quran_games', name: 'الألعاب القرآنية و VR/AR للأطفال', status: 'wip' }
+    ]
+  },
+  {
+    id: 'non_arabic', layer: 3, icon: '🌍', name: 'تعليم غير الناطقين والبيئات المحدودة', status: 'gap',
+    desc: 'القاعدة النورانية التفاعلية، تعليم الأعاجم، وتطبيقات تعمل بلا إنترنت أو عبر الهاتف الصوتي IVR ولغة الإشارة.',
+    itqan: ['فجوة مفتوحة للمساهمين'],
+    deps: ['tajweed_ai', 'adaptive_intel', 'raw_books'],
+    subs: [
+      { id: 'noorani_ai', name: 'القاعدة النورانية الذكية للأعاجم', status: 'gap' },
+      { id: 'offline_ivr', name: 'البيئات محدودة الموارد و IVR ولغة الإشارة', status: 'gap' }
+    ]
+  },
+  {
+    id: 'mosque_live', layer: 3, icon: '🕌', name: 'تقنيات المسجد والإمام والبث الحي', status: 'gap',
+    desc: 'عرض الآية وترجمتها لحظياً على شاشات المسجد في التراويح، ومساعد «الفتح على الإمام» وتوثيق آيات المحاضرات.',
+    itqan: ['تطبيق فاتح (نواة أولى)'],
+    deps: ['tajweed_ai', 'rendering_eng', 'verify_trust'],
+    subs: [
+      { id: 'imam_screen', name: 'شاشات المسجد والترجمة الحية للتلاوة', status: 'gap' },
+      { id: 'imam_prompt', name: 'مساعد الفتح الخفي على الإمام', status: 'wip' },
+      { id: 'video_quotes', name: 'التعرف الآلي على الآيات في الفيديوهات', status: 'gap' }
+    ]
+  }
+];
+
+const SYS_MAP = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+let selectedId = null;
+let allCollapsed = false;
+
+function statusDotClass(st) {
+  return st === 'ready' ? 'd-ready' : st === 'wip' ? 'd-wip' : 'd-gap';
+}
+function statusBadgeHtml(st) {
+  if (st === 'ready') return '<span class="insp-badge ib-ready">🟢 جاهز وموجود في إتقان</span>';
+  if (st === 'wip') return '<span class="insp-badge ib-wip">🟡 قيد التطوير — يحتاج مساهمين</span>';
+  return '<span class="insp-badge ib-gap">🔴 فجوة مفتوحة — فرصة ذهبية!</span>';
+}
+
+function getAllUpstream(sysId, visited = new Set()) {
+  const s = SYS_MAP[sysId];
+  if (!s) return visited;
+  for (const dep of s.deps) {
+    if (!visited.has(dep)) {
+      visited.add(dep);
+      getAllUpstream(dep, visited);
+    }
+  }
+  return visited;
+}
+
+function getAllDownstream(sysId, visited = new Set()) {
+  for (const s of SYSTEMS) {
+    if (s.deps.includes(sysId) && !visited.has(s.id)) {
+      visited.add(s.id);
+      getAllDownstream(s.id, visited);
+    }
+  }
+  return visited;
+}
+
+function renderGraph() {
+  const grid = document.getElementById('layersGrid');
+  grid.innerHTML = LAYERS.map(layer => {
+    const colSys = SYSTEMS.filter(s => s.layer === layer.id);
+    const cardsHtml = colSys.map(s => {
+      const subsHtml = s.subs.map(sub => `
+        <div class="sub-node" data-sub="${sub.id}" data-parent="${s.id}" onclick="event.stopPropagation(); selectNode('${s.id}', '${sub.id}')">
+          <span>${sub.name}</span>
+          <span class="dot ${statusDotClass(sub.status)}"></span>
+        </div>
+      `).join('');
+      return `
+        <div class="sys-card" id="card-${s.id}" data-id="${s.id}">
+          <div class="sys-head" onclick="selectNode('${s.id}')">
+            <div class="sys-title-wrap">
+              <span class="sys-ic">${s.icon}</span>
+              <span class="sys-name">${s.name}</span>
+            </div>
+            <span class="dot ${statusDotClass(s.status)}"></span>
+            <button class="fold-btn" title="طي / فتح الفروع" onclick="event.stopPropagation(); toggleFold('${s.id}', this)">▾</button>
+          </div>
+          <div class="sub-list">${subsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="layer-col">
+        <div class="layer-head">
+          <div class="l-tag">${layer.tag}</div>
+          <h2>${layer.title}</h2>
+          <p>${layer.sub}</p>
+        </div>
+        ${cardsHtml}
+      </div>
+    `;
+  }).join('');
+
+  setTimeout(drawWires, 60);
+}
+
+function drawWires() {
+  const stage = document.getElementById('graphStage');
+  const svg = document.getElementById('wiresSvg');
+  const g = document.getElementById('wiresGroup');
+  const stRect = stage.getBoundingClientRect();
+  svg.setAttribute('width', stage.scrollWidth);
+  svg.setAttribute('height', stage.scrollHeight);
+
+  const upSet = selectedId ? getAllUpstream(selectedId) : new Set();
+  const downSet = selectedId ? getAllDownstream(selectedId) : new Set();
+
+  let paths = '';
+  for (const target of SYSTEMS) {
+    const tEl = document.getElementById('card-' + target.id);
+    if (!tEl) continue;
+    const tRect = tEl.getBoundingClientRect();
+    // RTL: target is to the LEFT of its dependency, so wire enters target's RIGHT edge
+    const x2 = (tRect.right - stRect.left) + stage.scrollLeft;
+    const y2 = (tRect.top - stRect.top) + tRect.height / 2;
+
+    for (const depId of target.deps) {
+      const sEl = document.getElementById('card-' + depId);
+      if (!sEl) continue;
+      const sRect = sEl.getBoundingClientRect();
+      // Wire leaves dependency's LEFT edge
+      const x1 = (sRect.left - stRect.left) + stage.scrollLeft;
+      const y1 = (sRect.top - stRect.top) + sRect.height / 2;
+      const dx = Math.abs(x2 - x1) * 0.5;
+      const d = `M ${x1} ${y1} C ${x1 - dx} ${y1}, ${x2 + dx} ${y2}, ${x2} ${y2}`;
+
+      let cls = 'wire';
+      let marker = '';
+      if (selectedId) {
+        const isUp = (target.id === selectedId || upSet.has(target.id)) && upSet.has(depId);
+        const isDown = (depId === selectedId || downSet.has(depId)) && downSet.has(target.id);
+        if (isUp) { cls += ' upstream'; marker = 'marker-end="url(#arr-up)"'; }
+        else if (isDown) { cls += ' downstream'; marker = 'marker-end="url(#arr-down)"'; }
+        else { cls += ' dim'; }
+      }
+      paths += `<path class="${cls}" d="${d}" ${marker}/>`;
+    }
+  }
+  g.innerHTML = paths;
+}
+
+function selectNode(sysId, subId = null) {
+  selectedId = sysId;
+  const sys = SYS_MAP[sysId];
+  if (!sys) return;
+
+  const upSet = getAllUpstream(sysId);
+  const downSet = getAllDownstream(sysId);
+
+  document.querySelectorAll('.sys-card').forEach(card => {
+    const id = card.dataset.id;
+    card.classList.remove('selected', 'upstream', 'downstream', 'dim');
+    if (id === sysId) card.classList.add('selected');
+    else if (upSet.has(id)) card.classList.add('upstream');
+    else if (downSet.has(id)) card.classList.add('downstream');
+    else card.classList.add('dim');
+  });
+
+  document.querySelectorAll('.sub-node').forEach(el => {
+    el.classList.remove('selected', 'upstream', 'downstream');
+    if (subId && el.dataset.sub === subId) el.classList.add('selected');
+  });
+
+  // Update Inspector Panel
+  const subObj = subId ? sys.subs.find(x => x.id === subId) : null;
+  const displayTitle = subObj ? `${sys.icon} ${subObj.name}` : `${sys.icon} ${sys.name}`;
+  const displayStatus = subObj ? subObj.status : sys.status;
+  const layerName = LAYERS[sys.layer].tag + ' — ' + LAYERS[sys.layer].title;
+
+  const upList = [...upSet].map(id => `<button class="l-pill" onclick="selectNode('${id}')">${SYS_MAP[id].icon} ${SYS_MAP[id].name}</button>`).join('') || '<span style="font-size:12.5px;color:#8eb3a7;">هذا نظام جذري (نقطة بداية — لا يعتمد على أنظمة سابقة)</span>';
+  const downList = [...downSet].map(id => `<button class="l-pill" onclick="selectNode('${id}')">${SYS_MAP[id].icon} ${SYS_MAP[id].name}</button>`).join('') || '<span style="font-size:12.5px;color:#8eb3a7;">منتج نهائي يصل مباشرة للمستخدم أو المسجد</span>';
+  const resList = (sys.itqan || []).map(r => `<span class="res-tag">${r}</span>`).join('');
+
+  document.getElementById('inspector').innerHTML = `
+    ${statusBadgeHtml(displayStatus)}
+    <div>
+      <div style="font-size:12px;color:var(--mint);font-weight:700;margin-bottom:3px;">${layerName}</div>
+      <h3>${displayTitle}</h3>
+    </div>
+    <p class="desc">${sys.desc}</p>
+
+    <div class="insp-sec">
+      <h4 class="h-up">⬆️ ماذا تحتاج قبل أن تبدأ؟ (${upSet.size})</h4>
+      <div class="link-pills">${upList}</div>
+    </div>
+
+    <div class="insp-sec">
+      <h4 class="h-down">⬇️ ما المشاريع التي سيفتحها عملك؟ (${downSet.size})</h4>
+      <div class="link-pills">${downList}</div>
+    </div>
+
+    <div class="insp-sec">
+      <h4 class="h-res">📦 موارد ومشاريع حالية في إتقان</h4>
+      <div>${resList}</div>
+    </div>
+  `;
+
+  drawWires();
+}
+
+function clearSelection() {
+  selectedId = null;
+  document.querySelectorAll('.sys-card').forEach(c => c.classList.remove('selected', 'upstream', 'downstream', 'dim'));
+  document.querySelectorAll('.sub-node').forEach(c => c.classList.remove('selected', 'upstream', 'downstream'));
+  drawWires();
+}
+
+function toggleFold(sysId, btn) {
+  const card = document.getElementById('card-' + sysId);
+  const collapsed = card.classList.toggle('collapsed');
+  btn.textContent = collapsed ? '▸' : '▾';
+  setTimeout(drawWires, 30);
+}
+
+function toggleAllFold() {
+  allCollapsed = !allCollapsed;
+  document.querySelectorAll('.sys-card').forEach(c => {
+    c.classList.toggle('collapsed', allCollapsed);
+    const b = c.querySelector('.fold-btn');
+    if (b) b.textContent = allCollapsed ? '▸' : '▾';
+  });
+  setTimeout(drawWires, 30);
+}
+
+window.addEventListener('resize', drawWires);
+renderGraph();
+// Auto-highlight Tajweed AI path on first load so user sees the magic immediately!
+setTimeout(() => selectNode('tajweed_ai'), 250);
+</script>
+</body>
+</html>
