@@ -190,7 +190,7 @@ def classify_links(urls):
             elif not links["github"]:
                 links["github"] = u
         elif not any(x in lu for x in [
-            "community.itqan.dev", "youtube.com", "youtu.be", "x.com", "twitter.com",
+            "community.itqan.dev", "youtube.com", "youtu.be", "youtube-nocookie.com", "x.com", "twitter.com",
             "t.me", "linkedin.com", "facebook.com", "instagram.com", "drive.google.com",
             "docs.google.com", "forms.gle", "medium.com", "arxiv.org", "huggingface.co",
             "discord.gg", "whatsapp.com", "vimeo.com", "loom.com", "reddit.com", "wikipedia.org"
