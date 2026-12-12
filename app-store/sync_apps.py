@@ -118,15 +118,31 @@ def strip_html(html_text):
     return text.strip()
 
 
+IMAGE_URL_RE = re.compile(
+    r'(\.(png|jpe?g|webp|gif|svg|ico|bmp|avif)(\?.*)?$|'
+    r'ytimg\.com|img\.youtube\.com|pbs\.twimg\.com|i\.imgur\.com|'
+    r'mzstatic\.com|lh\d\.googleusercontent\.com|/wp-content/uploads/.*\.(png|jpe?g|webp|gif))',
+    re.I
+)
+
+
 def extract_urls(html_text):
     if not html_text:
         return []
-    urls = re.findall(r'https?://[^\s"\'<>()]+', html_text)
+    # Strip <img> tags first so embedded screenshots/thumbnails are NEVER treated as clickable app links
+    no_imgs = re.sub(r'<img[^>]*>', ' ', html_text, flags=re.I)
+    urls = re.findall(r'https?://[^\s"\'<>()]+', no_imgs)
     cleaned, seen = [], set()
     for u in urls:
         u = u.rstrip(".,;:!?])\"'")
         lu = u.lower()
-        if u not in seen and "community.itqan.dev/assets/" not in lu and "w3.org" not in lu and "fonts.googleapis" not in lu:
+        if (
+            u not in seen
+            and "community.itqan.dev/assets/" not in lu
+            and "w3.org" not in lu
+            and "fonts.googleapis" not in lu
+            and not IMAGE_URL_RE.search(u)
+        ):
             seen.add(u)
             cleaned.append(u)
     return cleaned

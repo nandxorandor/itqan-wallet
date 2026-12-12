@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-11 17:51 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 328,
+  "total": 326,
   "apps": [
     {
       "id": "257",
@@ -114,8 +114,7 @@
         "الذكاء الاصطناعي"
       ],
       "platforms": [
-        "android",
-        "web"
+        "android"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -126,7 +125,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/FkY6Fn5w00o/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -381,7 +380,6 @@
       ],
       "platforms": [
         "apple",
-        "web",
         "android"
       ],
       "pricing": "مجاني 100%",
@@ -393,7 +391,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/DigitalKhatt/digitalkhatt-js/blob/78372d7a1e211bbab677cc0304384f278f508657/apps/site-angular/src/app/services/quran_text_madina.ts",
-        "web": "https://iphoneislam.com/wp-content/uploads/2025/12/alketab-icon.jpeg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -860,8 +858,7 @@
         "منصات تعليم القرآن"
       ],
       "platforms": [
-        "android",
-        "web"
+        "android"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -872,7 +869,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/GCnOoBGZK78/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -1696,8 +1693,7 @@
         "منصات تعليم القرآن"
       ],
       "platforms": [
-        "android",
-        "web"
+        "android"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -1708,7 +1704,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/1FLw7N0zoKk/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -1828,8 +1824,7 @@
         "تطبيقات الحفظ والمراجعة"
       ],
       "platforms": [
-        "android",
-        "web"
+        "android"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -1840,7 +1835,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/G0WBDVJni_I/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -2089,8 +2084,7 @@
       ],
       "platforms": [
         "android",
-        "apple",
-        "web"
+        "apple"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -2101,7 +2095,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/gWQ3hElGB_M/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -3440,8 +3434,7 @@
       ],
       "platforms": [
         "android",
-        "apple",
-        "web"
+        "apple"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -3452,7 +3445,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/MkN10J0LC6s/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [],
@@ -3654,8 +3647,7 @@
       ],
       "platforms": [
         "android",
-        "apple",
-        "web"
+        "apple"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -3666,7 +3658,7 @@
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": "https://i.ytimg.com/vi/AMpbaJzwVbo/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [],
@@ -4438,22 +4430,21 @@
         "تطبيقات الحفظ والمراجعة"
       ],
       "platforms": [
-        "web",
         "android",
         "apple",
         "windows",
         "linux"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
       "links": {
         "google_play": null,
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": "https://github.com/Iam-Muslim/Natlu",
-        "web": "https://i.ytimg.com/vi/Hj5reJiNKWI/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -5048,8 +5039,7 @@
       ],
       "platforms": [
         "android",
-        "windows",
-        "web"
+        "windows"
       ],
       "pricing": "مفتوح المصدر • مجاني",
       "store_status": "apk_only",
@@ -5060,7 +5050,7 @@
         "apk": "https://github.com/alinice1998/mahfoodh/releases/tag/v1.0.0",
         "desktop": null,
         "github": "https://github.com/alinice1998/mahfoodh",
-        "web": "https://i.ytimg.com/vi/BI9TSfz-GsA/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -6018,15 +6008,15 @@
         "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
       "links": {
         "google_play": null,
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": "https://github.com/yayaiu6/Real-Time-Quran-recitation-tracker-System",
-        "web": "https://i.ytimg.com/vi/QQmGZw-mYtY/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [],
@@ -7292,19 +7282,18 @@
         "تقنيات التسميع"
       ],
       "platforms": [
-        "web",
         "apple"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
       "links": {
         "google_play": null,
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": "https://github.com/obadx/quran-muaalem",
-        "web": "https://i.ytimg.com/vi/zUoLjkywsQU/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -10314,51 +10303,6 @@
       "created_at": "2026-03-06"
     },
     {
-      "id": "278",
-      "name": "مسلم بيديا",
-      "full_title": "من الفكرة لـ\"مسلم بيديا\": تسخير الذكاء الاصطناعي لخدمة المحتوى الإسلامي",
-      "tagline": "بصفتنا فريقاً شغوفاً بالتقنية في \"كلمات\" (Kalimat)، لطالما أثار اهتمامنا التطور المتسارع في عالم الذكاء الاصطناعي وتطبيقاته. كان السؤال الذي يشغل…",
-      "description": "بصفتنا فريقاً شغوفاً بالتقنية في \"كلمات\" (Kalimat)، لطالما أثار اهتمامنا التطور المتسارع في عالم الذكاء الاصطناعي وتطبيقاته. كان السؤال الذي يشغلنا دائماً: كيف يمكننا سد الفجوة بين أحدث التقنيات العالمية وبين احتياجات المسلم اليومية؟ اليوم، أشارككم رحلة بناء وتطوير تطبيق Muslim Pedia، وكيف انتقلنا من مجرد فكرة إلى منصة ذكية تخدم أكثر من 100 ألف مستخدم حول العالم.\n\n1. التحدي الأول: تجاوز حدود البحث التقليدي (Neural Search)\n\nكان التحدي الأكبر الذي لاحظناه في التطبيقات الإسلامية هو محركات البحث. أغلب محركات البحث كانت تعتمد على \"التطابق النصي\" (Exact Match)، مما يعني أن المستخدم يجب أن يتذكر الكلمة القرآنية بدقة ليعثر عليها.\n\nقمنا بتطوير محرك بحث عصبي (Neural Search) مدعوم بالذكاء الاصطناعي، وظيفته فهم \"السياق والمعنى\" (Semantic Understanding) بدلاً من الحروف فقط.\n\nهذا المحرك لا يدعم العربية فحسب، بل يفهم أكثر من 70 لغة مختلفة.\n\nواليوم، نفخر بأن هذه التقنية المعقدة هي المحرك الأساسي لموقع Quran.com، وتخدم ملايين الباحثين شهرياً.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 9 تعليق ومشاركة"
-      ],
-      "author": "AhmedAli",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/21IWPmRVQ2XURUfr.png",
-      "icon": "https://kalimat.uk/itqan-post/03.png",
-      "category": "games",
-      "tags": [
-        "المشاريع والتعاون",
-        "محركات البحث القرآنية"
-      ],
-      "platforms": [
-        "web",
-        "apple"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://kalimat.uk/itqan-post/03.png",
-        "extension": null
-      },
-      "images": [
-        "https://kalimat.uk/itqan-post/03.png",
-        "https://kalimat.uk/itqan-post/04.png",
-        "https://kalimat.uk/itqan-post/1771434031140.jpeg",
-        "https://kalimat.uk/itqan-post/1771434029916.jpeg"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/278",
-      "replies": 9,
-      "created_at": "2026-02-24"
-    },
-    {
       "id": "276",
       "name": "Onelink",
       "full_title": "استشارة تجارب خطط المراجعة",
@@ -10589,15 +10533,15 @@
         "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
       "links": {
         "google_play": null,
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": "https://github.com/abdok30303-coder/apl-plus-musalla",
-        "web": "https://i.ytimg.com/vi/EXF9ifcMNRM/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [],
@@ -11707,19 +11651,18 @@
         "بيانات التلاوة الصوتية"
       ],
       "platforms": [
-        "macos",
-        "web"
+        "macos"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
       "links": {
         "google_play": null,
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": "https://github.com/alinice1998/waqf_frontend",
-        "web": "https://i.ytimg.com/vi/EZZWij5Kd6A/hqdefault.jpg",
+        "web": null,
         "extension": null
       },
       "images": [
@@ -12029,48 +11972,6 @@
       "itqan_url": "https://community.itqan.dev/d/185",
       "replies": 7,
       "created_at": "2026-01-05"
-    },
-    {
-      "id": "164",
-      "name": "الكتاب الإصدار",
-      "full_title": "تحديث تطبيق الكتاب الإصدار 4.2",
-      "tagline": "بفضل الله التطوير مستمر لتطبيق الكتاب . هدفنا أن يكون تطبيق قرآن متطورًا يقدّم تجربة مستخدم مثالية.",
-      "description": "بفضل الله التطوير مستمر لتطبيق الكتاب . هدفنا أن يكون تطبيق قرآن متطورًا يقدّم تجربة مستخدم مثالية.\n\nوالمثالية لا تأتي من أول إصدار؛ لكنها تُبنى حين ترى ردة فعل المستخدمين، وتستمع لهم، ثم تفكّر كيف تحقّق حاجتهم بشكل مبتكر. لا تتبنى حلول المستخدم أو اقتراحاته حرفيًا؛ فقط افهم حاجته وهدفه، لأن المستخدم ليس خبيرًا في تجربة المستخدم (UX) ولا يملك بالضرورة تصورًا عن تطور واجهات الاستخدام (UI).\n\nالمطلوب أن تعرف كيف تنفّذ هذه الحاجة بشكل جديد يتوافق مع الطابع العصري للتطبيقات الحديثة. لا تقلّد أخطاء التطبيقات الأخرى، لكن تعلّم من نجاحاتهم وقلّد ما نجح لديهم.\n\nتحدّي هذا التحديث: وضوح آية بداية الحزب\n\nفي هذا التحديث كان التحدي هو وضوح الآية التي يبدأ بها الحزب . كثير ممن يقرأ القرآن يعتمد على الحزب كنقطة توقف واستكمال.\n\nوكما تعلمون، في مصحف المدينة (الطبعة الجديدة) تم تصغير حجم النجمة. لكن مصحف المدينة لديه حواشٍ يظهر فيها موضع بداية كل حزب، بينما في تطبيقات الهواتف المحمولة يصعب إضافة حاشية، لأنك تريد استغلال كل مساحة في الشاشة لعرض نص القرآن بأكبر حجم ممكن.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 7 تعليق ومشاركة"
-      ],
-      "author": " iPhoneIslam Tarek Mansour",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/tWOSn6BhTmuYa4of.png",
-      "icon": "https://community.itqan.dev/assets/files/2025-12-25/1766652505-196531-screenshot-from-2025-12-25-09-23-46.png",
-      "category": "games",
-      "tags": [
-        "تطبيقات ملهمة",
-        "تجربة المستخدم UX"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://i.ytimg.com/vi/8Qi23dqzsUE/hqdefault.jpg",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2025-12-25/1766652505-196531-screenshot-from-2025-12-25-09-23-46.png",
-        "https://community.itqan.dev/assets/files/2025-12-25/1766666748-869735-screenshot-2025-12-25-at-24532-pm.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/164",
-      "replies": 7,
-      "created_at": "2025-12-23"
     },
     {
       "id": "142",
