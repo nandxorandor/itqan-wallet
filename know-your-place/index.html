@@ -351,9 +351,11 @@ header {
 }
 .box-sec.done { background: var(--st-ready-bg); border-color: var(--st-ready-bd); }
 .box-sec.warn { background: var(--st-wip-bg); border-color: var(--st-wip-bd); }
+.box-sec.start { background: #f0f9ff; border-color: #bae6fd; }
 .box-sec.fb { background: #faf5ff; border-color: #e9d5ff; }
 .box-sec h4 { font-size: 12.2px; font-weight: 900; margin-bottom: 5px; color: var(--brand); }
 .box-sec.warn h4 { color: #92400e; }
+.box-sec.start h4 { color: #0369a1; }
 .box-sec.fb h4 { color: #7e22ce; }
 .box-sec p { font-size: 13px; color: var(--ink); line-height: 1.55; }
 
@@ -438,7 +440,8 @@ header {
 .rec-card h4 { font-size: 17px; font-weight: 900; color: var(--ink); }
 .rec-meta { font-size: 12.2px; color: var(--muted); font-weight: 700; }
 .rec-block { font-size: 13px; background: var(--surface-alt); border-radius: 9px; padding: 8px 11px; }
-.rec-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid #edf2f0; }
+.rec-block.start { background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; }
+.rec-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px solid #edf2f0; }
 
 /* ==================== VIEW 5: DSM DEPENDENCY MATRIX ==================== */
 .dsm-wrap {
@@ -724,6 +727,10 @@ body.edit-mode .edit-only { display: inline-flex !important; }
           <label>⚠️ فخ يجب تجنبه (watch_out)</label>
           <input type="text" id="pmWatch">
         </div>
+        <div class="fg full">
+          <label>🚀 خطوة البداية الآن (first_step)</label>
+          <input type="text" id="pmFirstStep" placeholder="مهمة صغيرة أو ما المطلوب مراجعته في المشروع المربوط">
+        </div>
         <div class="fg">
           <label>⬆️ المتطلبات الإلزامية (Ctrl للتعدد)</label>
           <select id="pmDeps" multiple style="min-height:95px;"></select>
@@ -750,7 +757,7 @@ const LAYER_META = [
   { id: 2, tag: 'المستوى 2 • الذكاء', title: 'النماذج والاختبار والتحقق' },
   { id: 3, tag: 'المستوى 3 • المنتجات', title: 'التطبيقات والأثر النهائي' },
 ];
-const STORAGE_KEY = 'itqan_thagr_general_v2';
+const STORAGE_KEY = 'itqan_thagr_general_v2_1';
 const SLUG_RE = /^[a-z][a-z0-9_]{1,40}$/;
 
 let NET = null;
@@ -1062,7 +1069,7 @@ function renderInspector(targetElId, pid) {
 
   const evHtml = (p.evidence && p.evidence.length)
     ? `<div class="box-sec"><h4>🔗 شواهد ومناقشات في مجتمع إتقان</h4><div>${p.evidence.map(e => `<a class="ev-link" href="${e.url}" target="_blank" rel="noopener">↗ ${e.label}</a>`).join('')}</div></div>`
-    : `<div class="box-sec"><h4>🔗 شواهد في مجتمع إتقان</h4><p style="font-size:12px;color:var(--muted);">لم يُربط شاهد بعد — يمكنك إضافة رابط مشروع أو نقاش عبر Pull Request.</p></div>`;
+    : `<div class="box-sec"><h4>🔗 شواهد في مجتمع إتقان</h4><p style="font-size:12px;color:var(--muted);margin-bottom:6px;">لا توجد مسودة أو مشروع مربوط بعد — ابدأ بالمهمة الصغيرة أعلاه وشاركها في إتقان، أو اربط مشروعاً قائماً عبر Pull Request.</p><a class="ev-link" href="https://community.itqan.dev/t/projects-collabs" target="_blank" rel="noopener">✍️ افتح قسم المشاريع والتعاون في إتقان ↗</a></div>`;
 
   const fbHtml = fbList.length
     ? `<div class="box-sec fb"><h4>🔁 حلقات التغذية الراجعة (منفصلة عن المسار)</h4>${fbList.map(f => {
@@ -1082,6 +1089,7 @@ function renderInspector(targetElId, pid) {
     </div>
     ${p.done_when ? `<div class="box-sec done"><h4>✅ متى يُعدّ منجزاً؟</h4><p>${p.done_when}</p></div>` : ''}
     ${p.watch_out ? `<div class="box-sec warn"><h4>⚠️ فخ يجب تجنبه</h4><p>${p.watch_out}</p></div>` : ''}
+    ${p.first_step ? `<div class="box-sec start"><h4>🚀 خطوة البداية الآن</h4><p>${p.first_step}</p></div>` : ''}
     <div class="box-sec">
       <h4>⬆️ ماذا تحتاج أولاً؟ — إلزامي (${directDeps.length} مباشر • ${reqUp.size} إجمالي)</h4>
       <div class="pill-list">${pills(directDeps, false)}</div>
@@ -1173,6 +1181,11 @@ function renderFinder() {
   resEl.innerHTML = matches.map(p => {
     const reqDeps = (p.deps || []).filter(d => PART_MAP[d]).map(d => PART_MAP[d].name);
     const unlocks = Object.values(PART_MAP).filter(x => (x.deps || []).includes(p.id)).map(x => x.name);
+    const evList = p.evidence || [];
+    const primaryEv = evList.find(e => (e.url || '').includes('/d/')) || evList[0] || null;
+    const footerAction = primaryEv
+      ? `<a href="${primaryEv.url}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;">🔗 ${primaryEv.label} ↗</a>`
+      : `<a href="https://community.itqan.dev/t/projects-collabs" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;color:#92400e;">✍️ لا مسودة مربوطة بعد — ابدأ نقاشها في إتقان ↗</a>`;
     return `
       <article class="rec-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1182,10 +1195,11 @@ function renderFinder() {
         <h4>${p.name}</h4>
         <div class="rec-meta">${SYS_MAP[p._sysId].icon} ${SYS_MAP[p._sysId].name}</div>
         ${p.done_when ? `<div class="rec-block"><strong>✅ الهدف:</strong> ${p.done_when}</div>` : ''}
+        ${p.first_step ? `<div class="rec-block start"><strong>🚀 خطوة البداية الآن:</strong> ${p.first_step}</div>` : ''}
         <div class="rec-block"><strong>⬆️ جهّز قبله:</strong> ${reqDeps.length ? reqDeps.join('، ') : 'لا شيء — يمكنك البدء فيه مباشرة!'}</div>
         <div class="rec-block"><strong>⬇️ عملك سيفتح:</strong> ${unlocks.length ? unlocks.join('، ') : 'منتج نهائي يصل للمستخدم مباشرة'}</div>
         <div class="rec-foot">
-          <a href="https://community.itqan.dev/t/projects-collabs" target="_blank" style="font-size:12.5px;font-weight:800;">💬 ابحث عن شركاء في إتقان</a>
+          ${footerAction}
           <button class="ibd-open-btn" onclick="openSystemInIBD('${p._sysId}', '${p.id}')">استكشف في IBD ←</button>
         </div>
       </article>
@@ -1295,6 +1309,7 @@ function openPartEditor(mode, idOrSys) {
     document.getElementById('pmStep').value = part.build_step || 3;
     document.getElementById('pmDone').value = part.done_when || '';
     document.getElementById('pmWatch').value = part.watch_out || '';
+    document.getElementById('pmFirstStep').value = part.first_step || '';
   } else {
     document.getElementById('pmTitle').textContent = '➕ إضافة جزء جديد (معرّف مقروء)';
     document.getElementById('pmOldId').value = '';
@@ -1334,6 +1349,7 @@ document.getElementById('partForm').addEventListener('submit', e => {
     build_step: parseInt(document.getElementById('pmStep').value, 10) || 3,
     done_when: document.getElementById('pmDone').value.trim(),
     watch_out: document.getElementById('pmWatch').value.trim(),
+    first_step: document.getElementById('pmFirstStep').value.trim(),
     deps: Array.from(document.getElementById('pmDeps').selectedOptions).map(o => o.value),
     helps: Array.from(document.getElementById('pmHelps').selectedOptions).map(o => o.value),
     skills: existing?.skills || ['ai'],
@@ -1395,12 +1411,13 @@ function exportSpecPDF() {
       <td>${(p.deps || []).map(d => PART_MAP[d]?.name || d).join('، ') || '—'}</td>
       <td>${p.done_when || '—'}</td>
       <td>${p.watch_out || '—'}</td>
+      <td>${p.first_step || '—'}</td>
     </tr>`).join('');
   const w = window.open('', '_blank');
   w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title>
   <style>body{font-family:Segoe UI,Tahoma,sans-serif;padding:24px;color:#142622;}h1{color:#0e4f41;border-bottom:2px solid #0e4f41;padding-bottom:6px;}table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:14px;}th,td{border:1px solid #cbd5d1;padding:7px 9px;text-align:right;vertical-align:top;}th{background:#e6f4ef;color:#0e4f41;}@media print{button{display:none;}}</style></head>
   <body><button onclick="window.print()" style="float:left;background:#0e4f41;color:#fff;border:0;padding:8px 16px;border-radius:8px;cursor:pointer;">🖨️ طباعة / PDF</button>
-  <h1>${title}</h1><table><thead><tr><th>الخطوة</th><th>الجزء والنظام</th><th>الحالة</th><th>المتطلبات الإلزامية</th><th>معيار الإنجاز</th><th>فخ يجب تجنبه</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  <h1>${title}</h1><table><thead><tr><th>الخطوة</th><th>الجزء والنظام</th><th>الحالة</th><th>المتطلبات الإلزامية</th><th>معيار الإنجاز</th><th>فخ يجب تجنبه</th><th>خطوة البداية الآن</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
   w.document.close();
 }
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "اعرف ثغرك — الخريطة الهندسية التفاعلية لتقنيات القرآن الكريم",
-    "version": "2.0-local-draft",
+    "version": "2.1-community-updated",
     "status_note": "مسودة عامة مفتوحة للمراجعة المجتمعية: حالات الجاهزية تقدير أولي قابل للتحديث من أعضاء مجتمع إتقان مع إرفاق الروابط والشواهد."
   },
   "skills": {
@@ -37,12 +37,19 @@
           "build_step": 1,
           "deps": [],
           "helps": [],
-          "skills": ["tajweed", "web"],
+          "skills": [
+            "tajweed",
+            "web"
+          ],
           "done_when": "كل كلمة لها معرّف ثابت (سورة:آية:كلمة) تشير إليه بقية الأنظمة",
           "watch_out": "لا يُعدَّل النص أبداً، وتُراجع رخصة مصدره بدقة قبل النشر",
           "evidence": [
-            {"label": "معايير البيانات القرآنية في إتقان", "url": "https://community.itqan.dev/t/standards"}
-          ]
+            {
+              "label": "معايير البيانات القرآنية في إتقان",
+              "url": "https://community.itqan.dev/t/standards"
+            }
+          ],
+          "first_step": "راجع معايير البيانات القرآنية في إتقان، وتأكد من اعتماد معرّف ثابت (سورة:آية:كلمة) قبل ربط أي مشروع جديد بالنص."
         },
         {
           "id": "waqf_marks",
@@ -51,12 +58,18 @@
           "domain": "mushaf",
           "status": "gap",
           "build_step": 2,
-          "deps": ["uthmani_text"],
+          "deps": [
+            "uthmani_text"
+          ],
           "helps": [],
-          "skills": ["tajweed", "volunteer"],
+          "skills": [
+            "tajweed",
+            "volunteer"
+          ],
           "done_when": "معرفة رتب الوقف الجائز والممنوع وطرق عدّ الآي لكل كلمة",
           "watch_out": "الوقف يغيّر نطق آخر الكلمة وطول المد قبلها، ويؤثر في أنظمة التسميع",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — ابدأ بسورة قصيرة (مثل جزء عمّ) ووثّق علامات الوقف ومراتبها عند أئمة الوقف في جدول JSON بسيط ليكون نواة للمراجعة."
         },
         {
           "id": "riwayat_data",
@@ -65,14 +78,23 @@
           "domain": "mushaf",
           "status": "wip",
           "build_step": 2,
-          "deps": ["uthmani_text"],
+          "deps": [
+            "uthmani_text"
+          ],
           "helps": [],
-          "skills": ["tajweed", "web"],
+          "skills": [
+            "tajweed",
+            "web"
+          ],
           "done_when": "مرجع مستقل وموثّق لكل رواية (الأصول وفرش الحروف)",
           "watch_out": "ما يُعدّ خطأً في رواية حفص قد يكون وجهاً صحيحاً في ورش أو قالون",
           "evidence": [
-            {"label": "منصة نون للقراءات العشر", "url": "https://community.itqan.dev/d/165"}
-          ]
+            {
+              "label": "منصة نون للقراءات العشر",
+              "url": "https://community.itqan.dev/d/165"
+            }
+          ],
+          "first_step": "تصفّح «منصة نون للقراءات العشر» في إتقان، وشارك في تدقيق أوجه الخلاف (الأصول والفرش) لإحدى الروايات كورش أو قالون."
         }
       ]
     },
@@ -94,12 +116,19 @@
           "build_step": 1,
           "deps": [],
           "helps": [],
-          "skills": ["volunteer", "web"],
+          "skills": [
+            "volunteer",
+            "web"
+          ],
           "done_when": "تغطية عدة قراء بسرعات مختلفة: حدر وتدوير وتحقيق",
           "watch_out": "قارئ واحد لا يكفي؛ وإلا أصبحت سرعته وأسلوبه هما القاعدة الوحيدة",
           "evidence": [
-            {"label": "بيانات التلاوة الصوتية في إتقان", "url": "https://community.itqan.dev/t/recitation-audio-data"}
-          ]
+            {
+              "label": "بيانات التلاوة الصوتية في إتقان",
+              "url": "https://community.itqan.dev/t/recitation-audio-data"
+            }
+          ],
+          "first_step": "راجع قسم بيانات التلاوة في إتقان، وساعد في فهرسة قارئ مجاز جديد بسرعة مختلفة (حدر أو تدوير أو تحقيق) مع توثيق الرخصة والرواية."
         },
         {
           "id": "phone_aug_audio",
@@ -108,12 +137,17 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 2,
-          "deps": ["master_audio"],
+          "deps": [
+            "master_audio"
+          ],
           "helps": [],
-          "skills": ["ai"],
+          "skills": [
+            "ai"
+          ],
           "done_when": "توافر التلاوات بجودتي الاستوديو وميكروفون الهاتف العادي",
           "watch_out": "أي نموذج يُدرّب على تسجيلات الاستوديو وحدها يضعف بشدة على الهواتف",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد حزمة مفتوحة مربوطة بعد — شارك سكربت Python صغير يضيف محاكاة ميكروفون هاتف وضجيج غرفة خفيف على عينة 10 آيات كنموذج أولي للمقارنة."
         },
         {
           "id": "privacy_consent",
@@ -124,12 +158,19 @@
           "build_step": 1,
           "deps": [],
           "helps": [],
-          "skills": ["ux", "volunteer"],
+          "skills": [
+            "ux",
+            "volunteer"
+          ],
           "done_when": "لا يُحفظ أي صوت افتراضياً، مع موافقة صريحة وضوابط خاصة للأطفال والنساء",
           "watch_out": "يجب أن تُصمَّم قبل جمع أول تسجيل، لا بعد إطلاق التطبيق",
           "evidence": [
-            {"label": "نقاشات خصوصية تسجيلات المتعلمين", "url": "https://community.itqan.dev/d/1039"}
-          ]
+            {
+              "label": "نقاشات خصوصية تسجيلات المتعلمين",
+              "url": "https://community.itqan.dev/d/1039"
+            }
+          ],
+          "first_step": "اطّلع على نقاشات خصوصية أصوات المتعلمين في إتقان، واقترح مسودة «نموذج موافقة صريحة» قصير (بند خاص للأطفال والنساء) ليُعتمد كمرجع موحد."
         },
         {
           "id": "learner_recordings",
@@ -138,12 +179,20 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 2,
-          "deps": ["privacy_consent"],
-          "helps": ["uthmani_text"],
-          "skills": ["mobile", "volunteer"],
+          "deps": [
+            "privacy_consent"
+          ],
+          "helps": [
+            "uthmani_text"
+          ],
+          "skills": [
+            "mobile",
+            "volunteer"
+          ],
           "done_when": "عينات حقيقية فيها أخطاء حقيقية من أعمار ولغات مختلفة",
           "watch_out": "معظم البيانات المفتوحة تلاوات صحيحة لا تكشف سلوك النموذج مع الأخطاء",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد قاعدة مفتوحة مربوطة بعد — ابدأ بوضع قالب استمارة جمع عينات صغيرة (10–20 تسجيلاً لمواضع أخطاء شائعة) وفق ميثاق الخصوصية دون رفع أصوات خاصة."
         }
       ]
     },
@@ -164,14 +213,26 @@
           "status": "wip",
           "build_step": 1,
           "deps": [],
-          "helps": ["uthmani_text"],
-          "skills": ["ai", "volunteer"],
+          "helps": [
+            "uthmani_text"
+          ],
+          "skills": [
+            "ai",
+            "volunteer"
+          ],
           "done_when": "نصوص محققة ومهيكلة (JSON/Markdown) مع الحفاظ على التشكيل والهوامش",
           "watch_out": "خطأ صغير في تشكيل كلمة أثناء الـ OCR قد يقلب المعنى الشرعي",
           "evidence": [
-            {"label": "مسيرة أتمتة كتب العلم و OCR", "url": "https://community.itqan.dev/d/569"},
-            {"label": "تقرير ocr-workflow لكتاب هداية القرآن", "url": "https://community.itqan.dev/d/607"}
-          ]
+            {
+              "label": "مسيرة أتمتة كتب العلم و OCR",
+              "url": "https://community.itqan.dev/d/569"
+            },
+            {
+              "label": "تقرير ocr-workflow لكتاب هداية القرآن",
+              "url": "https://community.itqan.dev/d/607"
+            }
+          ],
+          "first_step": "راجع تجربة «ocr-workflow» لكتاب هداية القرآن في إتقان، واختر صفحة أو فصلًا من كتاب تفسير أو تجويد لتجربة خط الرقمنة وتدقيق التشكيل فيها."
         },
         {
           "id": "quran_translations",
@@ -180,14 +241,23 @@
           "domain": "knowledge",
           "status": "ready",
           "build_step": 2,
-          "deps": ["uthmani_text"],
+          "deps": [
+            "uthmani_text"
+          ],
           "helps": [],
-          "skills": ["volunteer", "web"],
+          "skills": [
+            "volunteer",
+            "web"
+          ],
           "done_when": "ترجمات موثّقة متعددة اللغات مربوطة بمعرّفات الآيات القياسية",
           "watch_out": "مراجعة الاعتماد العلمي للترجمة وتوافقها مع المصحف قبل النشر",
           "evidence": [
-            {"label": "قسم ترجمات معاني القرآن في إتقان", "url": "https://community.itqan.dev/t/quran-translations"}
-          ]
+            {
+              "label": "قسم ترجمات معاني القرآن في إتقان",
+              "url": "https://community.itqan.dev/t/quran-translations"
+            }
+          ],
+          "first_step": "تصفّح قسم ترجمات معاني القرآن في إتقان، وساعد في مطابقة ترجمة معتمدة مع معرّفات الآيات القياسية ورصد أي نقص أو خطأ تنسيقي."
         }
       ]
     },
@@ -207,15 +277,29 @@
           "domain": "mushaf",
           "status": "ready",
           "build_step": 2,
-          "deps": ["uthmani_text"],
-          "helps": ["waqf_marks"],
-          "skills": ["web", "ux"],
+          "deps": [
+            "uthmani_text"
+          ],
+          "helps": [
+            "waqf_marks"
+          ],
+          "skills": [
+            "web",
+            "ux"
+          ],
           "done_when": "عرض نقي ومطابق للورق على iOS و Android و Web دون تزحزح للحركات",
           "watch_out": "اختلاف محركات HarfBuzz و CoreText يسبب تبايناً في مواضع علامات الوقف",
           "evidence": [
-            {"label": "تحديات عرض الرسم العثماني", "url": "https://community.itqan.dev/d/11"},
-            {"label": "QVP و quran-engine لطبقة العرض", "url": "https://community.itqan.dev/d/784"}
-          ]
+            {
+              "label": "تحديات عرض الرسم العثماني",
+              "url": "https://community.itqan.dev/d/11"
+            },
+            {
+              "label": "QVP و quran-engine لطبقة العرض",
+              "url": "https://community.itqan.dev/d/784"
+            }
+          ],
+          "first_step": "اطّلع على نقاش «تحديات عرض الرسم العثماني» و«QVP» في إتقان، واختبر عرض سورة الفاتحة والبقرة على متصفحك أو هاتفك لتوثيق أي تزحزح في علامات الوقف."
         },
         {
           "id": "word_coordinates",
@@ -224,15 +308,27 @@
           "domain": "mushaf",
           "status": "ready",
           "build_step": 3,
-          "deps": ["uthmani_fonts"],
+          "deps": [
+            "uthmani_fonts"
+          ],
           "helps": [],
-          "skills": ["web", "mobile"],
+          "skills": [
+            "web",
+            "mobile"
+          ],
           "done_when": "إحداثيات دقيقة لكل كلمة تدعم اللمس والتظليل وإخفاء الكلمات للحفظ",
           "watch_out": "تتغير الإحداثيات بين طبعات المصحف والروايات؛ لا تفترض تطابقها",
           "evidence": [
-            {"label": "رحلة مصحف الكتاب مع محرك quran.ws", "url": "https://community.itqan.dev/d/795"},
-            {"label": "مقسم صفحات المصحف", "url": "https://community.itqan.dev/d/801"}
-          ]
+            {
+              "label": "رحلة مصحف الكتاب مع محرك quran.ws",
+              "url": "https://community.itqan.dev/d/795"
+            },
+            {
+              "label": "مقسم صفحات المصحف",
+              "url": "https://community.itqan.dev/d/801"
+            }
+          ],
+          "first_step": "راجع مشروع «مقسم صفحات المصحف» وتجربة «quran.ws»، واختبر دقة التظليل باللمس على صفحة من مصحف المدينة برواية حفص أو ورش."
         },
         {
           "id": "braille_engine",
@@ -241,15 +337,29 @@
           "domain": "mushaf",
           "status": "gap",
           "build_step": 3,
-          "deps": ["uthmani_text"],
-          "helps": ["riwayat_data"],
-          "skills": ["tajweed", "web"],
+          "deps": [
+            "uthmani_text"
+          ],
+          "helps": [
+            "riwayat_data"
+          ],
+          "skills": [
+            "tajweed",
+            "web"
+          ],
           "done_when": "توليد مصحف برايل موثّق لحفص وورش مع دعم أجهزة برايل الذكية",
           "watch_out": "إمكانية الوصول ليست إضافة متأخرة؛ لا بد من اختبارها مع مستخدمين مكفوفين",
           "evidence": [
-            {"label": "مقترح رواية ورش بطريقة برايل", "url": "https://community.itqan.dev/d/931"},
-            {"label": "سهولة الوصول للمكفوفين", "url": "https://community.itqan.dev/d/28"}
-          ]
+            {
+              "label": "مقترح رواية ورش بطريقة برايل",
+              "url": "https://community.itqan.dev/d/931"
+            },
+            {
+              "label": "سهولة الوصول للمكفوفين",
+              "url": "https://community.itqan.dev/d/28"
+            }
+          ],
+          "first_step": "اطّلع على مقترح «رواية ورش بطريقة برايل» في إتقان، وساعد في مراجعة جدول رموز برايل للرسم العثماني مع مختص أو مستخدم كفيف."
         }
       ]
     },
@@ -271,10 +381,14 @@
           "build_step": 1,
           "deps": [],
           "helps": [],
-          "skills": ["tajweed", "ai"],
+          "skills": [
+            "tajweed",
+            "ai"
+          ],
           "done_when": "قائمة أصوات قياسية ثابتة يتفق عليها النص والنموذج الصوتي",
           "watch_out": "تغيير قائمة الأصوات لاحقاً يفرض إعادة تدريب جميع النماذج فوقها",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — ابدأ بجدول صغير يجمع أصوات الحروف العربية مع حالات التفخيم والترقيق والغنة والقلقلة، واطرحه للمراجعة بين المقرئين ومهندسي الصوت."
         },
         {
           "id": "quran_g2p",
@@ -283,12 +397,21 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 2,
-          "deps": ["uthmani_text", "sound_inventory"],
-          "helps": ["waqf_marks"],
-          "skills": ["tajweed", "ai"],
+          "deps": [
+            "uthmani_text",
+            "sound_inventory"
+          ],
+          "helps": [
+            "waqf_marks"
+          ],
+          "skills": [
+            "tajweed",
+            "ai"
+          ],
           "done_when": "تحويل كل آية إلى تسلسل أصواتها متضمناً الإدغام والإخفاء بين الكلمات",
           "watch_out": "أي خطأ صغير هنا ينتقل تلقائياً إلى التزمين والتدريب والحكّام",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — اختر 10 آيات تحتوي على إدغام وإخفاء وإقلاب، واكتب نطقها الصوتي المتوقع (وصلاً ووقفاً) لتكون مجموعة اختبار أولية لأي محرك G2P."
         },
         {
           "id": "tajweed_rule_map",
@@ -297,12 +420,20 @@
           "domain": "recitation",
           "status": "ready",
           "build_step": 3,
-          "deps": ["quran_g2p"],
-          "helps": ["waqf_marks"],
-          "skills": ["tajweed", "web"],
+          "deps": [
+            "quran_g2p"
+          ],
+          "helps": [
+            "waqf_marks"
+          ],
+          "skills": [
+            "tajweed",
+            "web"
+          ],
           "done_when": "معرفة موضع كل مد وغنة وقلقلة وتفخيم مسبقاً لكل آية",
           "watch_out": "حكم الوصل يختلف عن حكم الوقف على الكلمة نفسها",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مرجع موحد مربوط بعد — اختر سورة قصيرة وحدّد موضع كل مدّ وغنّة وقلقلة فيها مع التمييز بين حالتي الوصل والوقف، وشاركها كنموذج مقارنة."
         },
         {
           "id": "allowed_variants",
@@ -311,12 +442,20 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 3,
-          "deps": ["quran_g2p", "waqf_marks"],
-          "helps": ["riwayat_data"],
-          "skills": ["tajweed"],
+          "deps": [
+            "quran_g2p",
+            "waqf_marks"
+          ],
+          "helps": [
+            "riwayat_data"
+          ],
+          "skills": [
+            "tajweed"
+          ],
           "done_when": "ألا يُخطَّأ القارئ في أي وجه جائز في الرواية",
           "watch_out": "غياب جدول الأوجه الجائزة هو أكبر سبب لكثرة التنبيهات الخاطئة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — اجمع 10 أمثلة مشهورة لأوجه جائزة في رواية حفص (مثل أوجه المد العارض أو السكتات أو التسهيل) حتى لا يُخطّئ النموذج قارئاً مصيباً."
         },
         {
           "id": "audio_capture_clean",
@@ -326,27 +465,47 @@
           "status": "ready",
           "build_step": 2,
           "deps": [],
-          "helps": ["privacy_consent"],
-          "skills": ["mobile", "ai"],
+          "helps": [
+            "privacy_consent"
+          ],
+          "skills": [
+            "mobile",
+            "ai"
+          ],
           "done_when": "صوت متصل بمستوى موحّد مع كشف دقيق لمواضع السكوت",
           "watch_out": "التنقية الزائدة للضجيج تمحو الغنّة والحروف الهامسة، والسكتة داخل الحرف الشديد ليست توقفاً",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد حزمة مفتوحة مربوطة بعد — اختبر مقارنة قصيرة بين مرشحين لإزالة الضجيج (مثل RNNoise وWebRTC VAD) على 5 تسجيلات هاتفية، وتأكد أنها لا تطمس الغنّة أو الهمس."
         },
         {
           "id": "forced_alignment",
           "name": "التزمين والمحاذاة الصوتية (بالكلمة والحرف)",
           "name_en": "Forced Alignment (Word & Letter)",
           "domain": "recitation",
-          "status": "ready",
+          "status": "wip",
           "build_step": 3,
-          "deps": ["quran_g2p", "audio_capture_clean", "master_audio"],
+          "deps": [
+            "quran_g2p",
+            "audio_capture_clean",
+            "master_audio"
+          ],
           "helps": [],
-          "skills": ["ai"],
-          "done_when": "تحديد بداية ونهاية كل كلمة وحرف بدقة على الاستوديو والهاتف",
-          "watch_out": "يجب اختبار دقة المحاذاة وحدها قبل بناء أي حكم تجويدي فوقها",
+          "skills": [
+            "ai"
+          ],
+          "done_when": "شقّ تزمين الكلمات والآيات (مع الإعادات) متقدم بأدوات مثل «راصد»، ويبقى شقّ محاذاة الحروف والفونيمات بدقة مفتوحاً لخدمة حكّام التجويد",
+          "watch_out": "«راصد» يتوقف عمداً عند مستوى الكلمة ويضبط الإعادات بزمن مستقل لكل إعادة؛ أما محاذاة الحروف فتحتاج اختبار دقتها وحدها قبل بناء أي حكم تجويدي فوقها",
           "evidence": [
-            {"label": "التقنيات الصوتية والتزمين في إتقان", "url": "https://community.itqan.dev/t/asr"}
-          ]
+            {
+              "label": "راصد: تزمين التلاوة آية وجملة وكلمة مع الإعادات (أحمد شمس)",
+              "url": "https://community.itqan.dev/d/1093"
+            },
+            {
+              "label": "التقنيات الصوتية والتزمين في إتقان",
+              "url": "https://community.itqan.dev/t/asr"
+            }
+          ],
+          "first_step": "اطّلع على مشروع «راصد» لتزمين الكلمات والآيات والإعادات، أو ساهم في بناء شقّ محاذاة الحروف/الفونيمات للتلاوة المرتّلة دون تقطيع يفسد أحكام التلاقي."
         },
         {
           "id": "acoustic_timing_limits",
@@ -355,12 +514,20 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 4,
-          "deps": ["forced_alignment", "tajweed_rule_map", "master_audio"],
+          "deps": [
+            "forced_alignment",
+            "tajweed_rule_map",
+            "master_audio"
+          ],
           "helps": [],
-          "skills": ["tajweed", "ai"],
+          "skills": [
+            "tajweed",
+            "ai"
+          ],
           "done_when": "قياس طول الحركة عند كل قارئ بعينه وأقصر ما قرأ به المتقنون لكل مدّ وغنة",
           "watch_out": "المد يُقاس بالنسبة لسرعة صاحبه لا بالثواني الجامدة، ولا يُؤخذ من قارئ واحد",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — قِس زمن المدّ الطبيعي والمتصل والغنة بالأرقام لثلاثة قراء مجازين بسرعات مختلفة في آية واحدة (مثل الفاتحة) وشارك النتائج في نقاش."
         }
       ]
     },
@@ -380,12 +547,18 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 3,
-          "deps": ["learner_recordings", "quran_g2p"],
+          "deps": [
+            "learner_recordings",
+            "quran_g2p"
+          ],
           "helps": [],
-          "skills": ["ai"],
+          "skills": [
+            "ai"
+          ],
           "done_when": "استبعاد أي تسجيل مقطوع البداية أو النهاية قبل التدريب أو الاختبار",
           "watch_out": "الكلمة المقطوعة من الميكروفون ليست خطأً من القارئ؛ وبقاؤها يفسد النتائج",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — اجمع 10 أمثلة لتسجيلات مقطوعة البداية أو النهاية واقترح قاعدة بسيطة لكشفها تلقائياً قبل دخول الصوت لمرحلة التقييم."
         },
         {
           "id": "error_taxonomy",
@@ -394,12 +567,17 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 4,
-          "deps": ["tajweed_rule_map"],
+          "deps": [
+            "tajweed_rule_map"
+          ],
           "helps": [],
-          "skills": ["tajweed"],
+          "skills": [
+            "tajweed"
+          ],
           "done_when": "أسماء ثابتة ومتفق عليها: حذف، إبدال، زيادة، قصر مد، ضعف غنة، تفخيم/ترقيق",
           "watch_out": "يجب تثبيت التصنيف قبل بدء الوسم، وإلا اختلف المراجعون فيما بينهم",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — ابدأ بمهمة صغيرة: اقترح 5 أمثلة قرآنية توضح الفرق بين اللحن الجلي واللحن الخفي والإعادة الطبيعية، وانشرها في إتقان لتكوين المسودة الأولى للتصنيف."
         },
         {
           "id": "annotation_tool",
@@ -408,14 +586,26 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 5,
-          "deps": ["error_taxonomy", "learner_recordings"],
-          "helps": ["forced_alignment"],
-          "skills": ["web", "ux"],
+          "deps": [
+            "error_taxonomy",
+            "learner_recordings"
+          ],
+          "helps": [
+            "forced_alignment"
+          ],
+          "skills": [
+            "web",
+            "ux"
+          ],
           "done_when": "يسمع المقرئ الكلمة ويضع حكمه بضغطة واحدة دون تعقيد",
           "watch_out": "لا تُظهر رأي النموذج أولاً للمقرئ حتى لا ينحاز المراجع لحكم الآلة",
           "evidence": [
-            {"label": "منهجية حكم الشيخ قبل عرض رأي الآلة", "url": "https://community.itqan.dev/d/1039"}
-          ]
+            {
+              "label": "منهجية حكم الشيخ قبل عرض رأي الآلة",
+              "url": "https://community.itqan.dev/d/1039"
+            }
+          ],
+          "first_step": "راجع منهجية «حكم الشيخ قبل عرض رأي الآلة» في نقاش d/1039، وارسم تصوراً أولياً (Wireframe) لشاشة استماع بسيطة يضع فيها المقرئ حكمه بضغطة واحدة."
         },
         {
           "id": "human_verified_marks",
@@ -424,12 +614,19 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 6,
-          "deps": ["annotation_tool", "cutoff_detection"],
+          "deps": [
+            "annotation_tool",
+            "cutoff_detection"
+          ],
           "helps": [],
-          "skills": ["tajweed", "volunteer"],
+          "skills": [
+            "tajweed",
+            "volunteer"
+          ],
           "done_when": "مواضع أخطاء حقيقية سمعها مقرئ متقن وأكدها",
           "watch_out": "وسمٌ ولّده نموذج ثم تدرّب عليه نموذج آخر يدور بالجميع في حلقة مفرغة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مجموعة عامة مربوطة بعد — ساعد أولاً في تثبيت «تصنيف الأخطاء» ثم راجع 10 تسجيلات تدريبية بصفتك مقرئاً لتوثيق مواضع الأخطاء بأذن بشرية مجازة."
         },
         {
           "id": "train_test_splits",
@@ -438,12 +635,20 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 3,
-          "deps": ["learner_recordings", "master_audio"],
-          "helps": ["human_verified_marks"],
-          "skills": ["ai"],
+          "deps": [
+            "learner_recordings",
+            "master_audio"
+          ],
+          "helps": [
+            "human_verified_marks"
+          ],
+          "skills": [
+            "ai"
+          ],
           "done_when": "حجز قراء وآيات معزولة لا يراها النموذج أثناء التدريب أبداً",
           "watch_out": "يُحفظ التقسيم في ملف ثابت ولا يُعاد سحبه عشوائياً بين التجارب",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد تقسيم معياري مربوط بعد — اقترح قائمة بأسماء 3 قراء وسور محددة تُعزل تماماً للاختبار المفتوح ولا تدخل في تدريب أي نموذج لتمكين المقارنة العادلة."
         }
       ]
     },
@@ -463,14 +668,26 @@
           "domain": "knowledge",
           "status": "ready",
           "build_step": 2,
-          "deps": ["uthmani_text"],
-          "helps": ["ocr_digitization", "quran_translations"],
-          "skills": ["ai", "web"],
+          "deps": [
+            "uthmani_text"
+          ],
+          "helps": [
+            "ocr_digitization",
+            "quran_translations"
+          ],
+          "skills": [
+            "ai",
+            "web"
+          ],
           "done_when": "بحث فوري يتجاوز اختلاف الهمزات والتشكيل ويدعم البحث بالمعنى",
           "watch_out": "البحث الدلالي وحده قد يعرض آيات غير مطابقة إن لم يُقرن بتحقق نصي",
           "evidence": [
-            {"label": "quran-search-engine في إتقان", "url": "https://community.itqan.dev/d/944"}
-          ]
+            {
+              "label": "quran-search-engine في إتقان",
+              "url": "https://community.itqan.dev/d/944"
+            }
+          ],
+          "first_step": "جرّب «quran-search-engine» في إتقان، واختبره بـ 10 استعلامات صعبة (اختلاف همزات، رسم عثماني، بحث بالمعنى) وسجّل أي نتائج ناقصة."
         },
         {
           "id": "quran_ontology_kg",
@@ -479,12 +696,21 @@
           "domain": "knowledge",
           "status": "gap",
           "build_step": 4,
-          "deps": ["uthmani_text", "ocr_digitization"],
-          "helps": ["riwayat_data"],
-          "skills": ["ai", "tajweed"],
+          "deps": [
+            "uthmani_text",
+            "ocr_digitization"
+          ],
+          "helps": [
+            "riwayat_data"
+          ],
+          "skills": [
+            "ai",
+            "tajweed"
+          ],
           "done_when": "ربط آلي موثّق للآيات بأسباب النزول والإعراب والمتشابهات والقراءات",
           "watch_out": "إدخال أقوال غير محققة أو ضعيفة يلوّث كل نموذج يبني على الشبكة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد شبكة مفتوحة مربوطة بعد — اختر سورة قصيرة واربط آياتها ببيانات مهيكلة (أسباب النزول الموثقة، المتشابهات، الإعراب) في ملف JSON نموذجي."
         },
         {
           "id": "apis_mcp_layer",
@@ -493,14 +719,25 @@
           "domain": "knowledge",
           "status": "ready",
           "build_step": 3,
-          "deps": ["quran_search"],
-          "helps": ["quran_ontology_kg"],
-          "skills": ["web", "ai"],
+          "deps": [
+            "quran_search"
+          ],
+          "helps": [
+            "quran_ontology_kg"
+          ],
+          "skills": [
+            "web",
+            "ai"
+          ],
           "done_when": "نقاط وصول موحدة ومستقرة تخدم التطبيقات ووكلاء الذكاء الاصطناعي",
           "watch_out": "غياب التوثيق الواضح واستقرار الإصدارات يمنع المطورين من اعتمادها",
           "evidence": [
-            {"label": "بناء وكلاء ذكاء اصطناعي و MCP", "url": "https://community.itqan.dev/d/780"}
-          ]
+            {
+              "label": "بناء وكلاء ذكاء اصطناعي و MCP",
+              "url": "https://community.itqan.dev/d/780"
+            }
+          ],
+          "first_step": "راجع نقاش «بناء وكلاء ذكاء اصطناعي و MCP» في إتقان، واقترح أداة أو نقطة API جديدة يحتاجها المطورون فوق خادم إتقان."
         }
       ]
     },
@@ -520,14 +757,25 @@
           "domain": "recitation",
           "status": "ready",
           "build_step": 4,
-          "deps": ["quran_g2p", "master_audio", "phone_aug_audio", "train_test_splits"],
+          "deps": [
+            "quran_g2p",
+            "master_audio",
+            "phone_aug_audio",
+            "train_test_splits"
+          ],
           "helps": [],
-          "skills": ["ai"],
+          "skills": [
+            "ai"
+          ],
           "done_when": "يكتب أصوات قارئ لم يسمعه من قبل بدقة عالية",
           "watch_out": "دقة كتابة الكلام الصحيح لا تعني أبداً القدرة على كشف أخطاء المتعلم",
           "evidence": [
-            {"label": "ورشة تقييم نماذج التلاوة مع ترتيل", "url": "https://community.itqan.dev/d/945"}
-          ]
+            {
+              "label": "ورشة تقييم نماذج التلاوة مع ترتيل",
+              "url": "https://community.itqan.dev/d/945"
+            }
+          ],
+          "first_step": "اطّلع على «ورشة تقييم نماذج التلاوة مع ترتيل» في إتقان، وجرّب تشغيل نموذج مفتوح على عينة قراء لم يتدرب عليهم مع نشر نسبة خطأ الكلمات والحروف."
         },
         {
           "id": "asr_learners",
@@ -536,14 +784,26 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 5,
-          "deps": ["asr_masters", "learner_recordings", "cutoff_detection"],
-          "helps": ["human_verified_marks"],
-          "skills": ["ai"],
+          "deps": [
+            "asr_masters",
+            "learner_recordings",
+            "cutoff_detection"
+          ],
+          "helps": [
+            "human_verified_marks"
+          ],
+          "skills": [
+            "ai"
+          ],
           "done_when": "يكتب ما نطق به المتعلم فعلاً لا ما كان ينبغي أن ينطقه",
           "watch_out": "النماذج اللغوية تميل إلى تصحيح الخطأ تلقائياً من السياق فتُخفيه!",
           "evidence": [
-            {"label": "لماذا لا تزال نماذج التلاوة غير كافية؟", "url": "https://community.itqan.dev/d/930"}
-          ]
+            {
+              "label": "لماذا لا تزال نماذج التلاوة غير كافية؟",
+              "url": "https://community.itqan.dev/d/930"
+            }
+          ],
+          "first_step": "اقرأ نقاش «لماذا لا تزال نماذج التلاوة غير كافية؟» في إتقان، وشارك تجربة ضبط نموذج ASR بحيث يكتب ما نطقه المتعلم فعلاً دون تصحيح تلقائي من السياق."
         },
         {
           "id": "on_device_quant",
@@ -552,14 +812,23 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 5,
-          "deps": ["asr_masters"],
+          "deps": [
+            "asr_masters"
+          ],
           "helps": [],
-          "skills": ["ai", "mobile"],
+          "skills": [
+            "ai",
+            "mobile"
+          ],
           "done_when": "تعمل بلا إنترنت وبلا رفع صوت المتعلم إلى خادم خارجي",
           "watch_out": "يجب إعادة تشغيل كل الاختبارات بعد الضغط (Quantization) للتأكد من ثبات الدقة",
           "evidence": [
-            {"label": "تطبيق المُقرئ يعمل بالكامل على الجهاز", "url": "https://community.itqan.dev/d/723"}
-          ]
+            {
+              "label": "تطبيق المُقرئ يعمل بالكامل على الجهاز",
+              "url": "https://community.itqan.dev/d/723"
+            }
+          ],
+          "first_step": "اطّلع على تجربة تطبيق «المُقرئ» في إتقان، وجرّب ضغط نموذج صوتي (INT8 / ONNX) وقياس الفارق في الدقة والسرعة على هاتف متوسط بلا إنترنت."
         },
         {
           "id": "live_reader_tracking",
@@ -568,14 +837,29 @@
           "domain": "recitation",
           "status": "ready",
           "build_step": 6,
-          "deps": ["asr_masters", "quran_g2p", "audio_capture_clean", "waqf_marks"],
-          "helps": ["uthmani_text"],
-          "skills": ["ai", "web", "tajweed"],
+          "deps": [
+            "asr_masters",
+            "quran_g2p",
+            "audio_capture_clean",
+            "waqf_marks"
+          ],
+          "helps": [
+            "uthmani_text"
+          ],
+          "skills": [
+            "ai",
+            "web",
+            "tajweed"
+          ],
           "done_when": "يتحرك المؤشر مع القارئ من أي موضع ويحكم على القراءة الأخيرة إذا عاد وأصلح",
           "watch_out": "من توقف وعاد وأصلح لم يخطئ، والمتشابهات تحتاج سياقاً قبل الجزم",
           "evidence": [
-            {"label": "تطبيق الكتاب ومتابعة التلاوة", "url": "https://community.itqan.dev/d/1060"}
-          ]
+            {
+              "label": "تطبيق الكتاب ومتابعة التلاوة",
+              "url": "https://community.itqan.dev/d/1060"
+            }
+          ],
+          "first_step": "جرّب «تطبيق الكتاب» في إتقان، واختبر حالات التوقف والعودة لتصحيح كلمة أو الانتقال بين الآيات المتشابهة وسجّل ملاحظاتك."
         },
         {
           "id": "judge_words_letters",
@@ -584,12 +868,23 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 7,
-          "deps": ["live_reader_tracking", "asr_learners", "forced_alignment", "human_verified_marks"],
-          "helps": ["allowed_variants"],
-          "skills": ["ai", "tajweed"],
+          "deps": [
+            "live_reader_tracking",
+            "asr_learners",
+            "forced_alignment",
+            "human_verified_marks"
+          ],
+          "helps": [
+            "allowed_variants"
+          ],
+          "skills": [
+            "ai",
+            "tajweed"
+          ],
           "done_when": "يميز الحذف والزيادة وتبديل الحرف أو الحركة عن الإعادة الطبيعية",
           "watch_out": "هو أول ما يُبنى لأنه أثقل الأخطاء، والحروف المتقاربة تحتاج أمثلة حقيقية",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — ابدأ بتوثيق 5 حالات دقيقة يصعب التمييز فيها (مثل الإعادة الطبيعية مقابل زيادة كلمة، أو تقارب الضاد والظاء) كحالات اختبار لحكّام اللحن الجلي."
         },
         {
           "id": "judge_madd_ghunnah",
@@ -598,12 +893,24 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 7,
-          "deps": ["forced_alignment", "acoustic_timing_limits", "tajweed_rule_map", "human_verified_marks", "asr_masters"],
-          "helps": ["live_reader_tracking"],
-          "skills": ["ai", "tajweed"],
+          "deps": [
+            "forced_alignment",
+            "acoustic_timing_limits",
+            "tajweed_rule_map",
+            "human_verified_marks",
+            "asr_masters"
+          ],
+          "helps": [
+            "live_reader_tracking"
+          ],
+          "skills": [
+            "ai",
+            "tajweed"
+          ],
           "done_when": "يجمع بين قياس الزمن والصوت معاً قبل إطلاق التنبيه",
           "watch_out": "قياس الزمن وحده يظلم القارئ السريع، والغنة تُسمع ولا يكفي طولها",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — اختر 5 أمثلة لمدّ ناقص أو غنّة مختفية في الفاتحة وقصار السور، وحدّد المعيار الذي يفرق عند المقرئ بين القصر المقبول والخطأ المستوجب للتنبيه."
         },
         {
           "id": "judge_qalqalah_heavy_waqf",
@@ -612,12 +919,25 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 7,
-          "deps": ["forced_alignment", "tajweed_rule_map", "asr_masters", "live_reader_tracking", "waqf_marks"],
-          "helps": ["human_verified_marks", "allowed_variants"],
-          "skills": ["ai", "tajweed"],
+          "deps": [
+            "forced_alignment",
+            "tajweed_rule_map",
+            "asr_masters",
+            "live_reader_tracking",
+            "waqf_marks"
+          ],
+          "helps": [
+            "human_verified_marks",
+            "allowed_variants"
+          ],
+          "skills": [
+            "ai",
+            "tajweed"
+          ],
           "done_when": "رصد القلقلة وتفخيم الراء ولام الجلالة والتنبيه للوقف المفسد للمعنى",
           "watch_out": "انقطاع النفس ليس خطأ، والقلقلة قصيرة وتختفي مع ضجيج الهاتف، والتفخيم يحتاج أكثر من مراجع",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — اجمع 5 أمثلة واضحة للوقف القبيح المفسد للمعنى و5 حالات التباس في تفخيم الراء ولام الجلالة لتكون نواة اختبار لهذا الحكم."
         },
         {
           "id": "visual_lip_articulation",
@@ -626,14 +946,25 @@
           "domain": "education",
           "status": "gap",
           "build_step": 6,
-          "deps": ["sound_inventory"],
-          "helps": ["asr_masters"],
-          "skills": ["ai", "mobile"],
+          "deps": [
+            "sound_inventory"
+          ],
+          "helps": [
+            "asr_masters"
+          ],
+          "skills": [
+            "ai",
+            "mobile"
+          ],
           "done_when": "توجيه بصري لحركة اللسان والشفاه (الإشمام/الضم) لتعليم غير العرب",
           "watch_out": "يجب أن تعمل معالجة الكاميرا بالكامل على الجهاز حفاظاً على الخصوصية",
           "evidence": [
-            {"label": "ورقة بحثية حول المقاربات البصرية ومتعددة الوسائط", "url": "https://community.itqan.dev/d/476"}
-          ]
+            {
+              "label": "ورقة بحثية حول المقاربات البصرية ومتعددة الوسائط",
+              "url": "https://community.itqan.dev/d/476"
+            }
+          ],
+          "first_step": "اطّلع على الورقة البحثية في إتقان حول المقاربات البصرية، واقترح قائمة بأهم 5 حروف أو حركات (مثل الإشمام وضم الشفاه) تستفيد من التوجيه البصري."
         }
       ]
     },
@@ -653,12 +984,19 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 4,
-          "deps": ["master_audio", "phone_aug_audio", "train_test_splits"],
+          "deps": [
+            "master_audio",
+            "phone_aug_audio",
+            "train_test_splits"
+          ],
           "helps": [],
-          "skills": ["ai"],
+          "skills": [
+            "ai"
+          ],
           "done_when": "قراء متقنون لم يتدرب عليهم النظام يمرّون بلا تنبيهات خاطئة تقريباً",
           "watch_out": "إذا خطّأ النظام قارئاً متقناً فالخلل في النظام حتماً — لا تطلق أي حزمة قبل اجتيازه",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد اختبار مفتوح مربوط بعد — اقترح قائمة بـ 20 آية من تلاوات متقنين بسرعات مختلفة لتكون «اختبار الإنذارات الكاذبة» الذي يجب أن يمر منه أي نموذج بلا تنبيهات خاطئة."
         },
         {
           "id": "eval_learners",
@@ -667,12 +1005,20 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 7,
-          "deps": ["human_verified_marks", "train_test_splits", "cutoff_detection"],
+          "deps": [
+            "human_verified_marks",
+            "train_test_splits",
+            "cutoff_detection"
+          ],
           "helps": [],
-          "skills": ["ai", "tajweed"],
+          "skills": [
+            "ai",
+            "tajweed"
+          ],
           "done_when": "قياس رقمين معاً: كم خطأً حقيقياً أمسكنا؟ وكم قارئاً مصيباً ظلمنا؟",
           "watch_out": "إعلان رقم دقة واحد يخدع؛ يجب نشر الرقمين معاً دائماً",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد معيار مفتوح مربوط بعد — ساهم في تحديد طريقة قياس مزدوجة واضحة (الدقة Precision والاستدعاء Recall) مع عينة اختبار صغيرة يراجعها مقرئان."
         },
         {
           "id": "experiment_ledger",
@@ -681,12 +1027,19 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 8,
-          "deps": ["eval_learners", "eval_masters"],
+          "deps": [
+            "eval_learners",
+            "eval_masters"
+          ],
           "helps": [],
-          "skills": ["volunteer", "ai"],
+          "skills": [
+            "volunteer",
+            "ai"
+          ],
           "done_when": "كل تجربة لها رقم ونتيجة موثّقة (نجحت أم فشلت)",
           "watch_out": "يمنع المجتمع من إضاعة أشهر في تكرار تجربة فاشلة سبق اختبارها",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد سجل مفتوح بعد — اقترح قالب بطاقة تجربة موحّد (اسم النموذج، البيانات، نتيجة المتقنين، نتيجة المتعلمين، ماذا فشل؟) ليُعتمد في توثيق التجارب داخل إتقان."
         }
       ]
     },
@@ -706,12 +1059,21 @@
           "domain": "knowledge",
           "status": "wip",
           "build_step": 4,
-          "deps": ["uthmani_text", "quran_search"],
-          "helps": ["apis_mcp_layer"],
-          "skills": ["ai", "web"],
+          "deps": [
+            "uthmani_text",
+            "quran_search"
+          ],
+          "helps": [
+            "apis_mcp_layer"
+          ],
+          "skills": [
+            "ai",
+            "web"
+          ],
           "done_when": "التحقق الحرفي الآلي من كل آية وتفسير يخرجه أي نموذج لغوي",
           "watch_out": "النماذج التوليدية قد تعيد صياغة حكم النموذج المتخصص أو تغير حرفاً في الآية",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد محرك مفتوح مربوط بعد — ابنِ سكربت تحقق بسيطاً يستقبل نصاً مولّداً من LLM ويطابق كل آية فيه حرفياً مع النص العثماني الموثّق وينبّه لأي تحريف."
         },
         {
           "id": "deepfake_detector",
@@ -720,12 +1082,20 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 5,
-          "deps": ["master_audio", "audio_capture_clean"],
-          "helps": ["forced_alignment"],
-          "skills": ["ai"],
+          "deps": [
+            "master_audio",
+            "audio_capture_clean"
+          ],
+          "helps": [
+            "forced_alignment"
+          ],
+          "skills": [
+            "ai"
+          ],
           "done_when": "تمييز التلاوات المولّدة أو المستنسخة المنسوبة زوراً للقراء",
           "watch_out": "ضغط الصوت في الشبكات الاجتماعية يطمس بعض آثار الاستنساخ",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — ابدأ بمقارنة أدوات كشف التزييف الصوتي المفتوحة على 5 مقاطع تلاوة حقيقية ومثلها مقاطع مستنسخة مع ضغط واتساب/يوتيوب."
         },
         {
           "id": "trust_seals_monitor",
@@ -734,12 +1104,20 @@
           "domain": "mushaf",
           "status": "gap",
           "build_step": 5,
-          "deps": ["uthmani_text"],
-          "helps": ["apis_mcp_layer"],
-          "skills": ["web", "volunteer"],
+          "deps": [
+            "uthmani_text"
+          ],
+          "helps": [
+            "apis_mcp_layer"
+          ],
+          "skills": [
+            "web",
+            "volunteer"
+          ],
           "done_when": "فحص آلي وتوقيع تشفيري يضمن سلامة المصحف المنشور في التطبيقات",
           "watch_out": "تتطلب إعادة فحص تلقائية مع كل تحديث جديد للتطبيق",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مرصد مربوط بعد — اقترح قائمة فحص آلية (Checklist) من 5 نقاط تتحقق من سلامة النص العثماني ومطابقة الصوت للآية في التطبيقات القرآنية."
         }
       ]
     },
@@ -759,12 +1137,21 @@
           "domain": "education",
           "status": "gap",
           "build_step": 5,
-          "deps": ["uthmani_text", "quran_search"],
-          "helps": ["quran_ontology_kg"],
-          "skills": ["ai", "ux"],
+          "deps": [
+            "uthmani_text",
+            "quran_search"
+          ],
+          "helps": [
+            "quran_ontology_kg"
+          ],
+          "skills": [
+            "ai",
+            "ux"
+          ],
           "done_when": "يتنبأ بالآيات والمتشابهات التي يوشك الحافظ على نسيانها ويجدولها تلقائياً",
           "watch_out": "خوارزميات التكرار المتباعد العامة لا تكفي دون مراعاة تشابه الآيات اللفظي",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — ابدأ بخوارزمية مراجعة بسيطة لجزء واحد تربط جدول التكرار المتباعد بأشهر الآيات المتشابهة لفظياً."
         },
         {
           "id": "native_lang_atlas",
@@ -773,12 +1160,21 @@
           "domain": "education",
           "status": "gap",
           "build_step": 6,
-          "deps": ["learner_recordings", "error_taxonomy"],
-          "helps": ["human_verified_marks"],
-          "skills": ["tajweed", "ai"],
+          "deps": [
+            "learner_recordings",
+            "error_taxonomy"
+          ],
+          "helps": [
+            "human_verified_marks"
+          ],
+          "skills": [
+            "tajweed",
+            "ai"
+          ],
           "done_when": "خريطة عملية بأكثر أخطاء النطق شيوعاً لمتحدثي الأردية والإندونيسية والتركية وغيرها",
           "watch_out": "يُبنى من تسجيلات حقيقية لا من توقعات نظرية فقط",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — اختر لغة أم واحدة (مثل الأردية أو الإندونيسية أو التركية) وسجّل أشهر 10 أخطاء نطقية يقع فيها متعلموها في سورة الفاتحة."
         }
       ]
     },
@@ -798,14 +1194,29 @@
           "domain": "mushaf",
           "status": "ready",
           "build_step": 4,
-          "deps": ["uthmani_fonts", "word_coordinates"],
-          "helps": ["forced_alignment", "quran_search", "quran_translations"],
-          "skills": ["mobile", "web", "ux"],
+          "deps": [
+            "uthmani_fonts",
+            "word_coordinates"
+          ],
+          "helps": [
+            "forced_alignment",
+            "quran_search",
+            "quran_translations"
+          ],
+          "skills": [
+            "mobile",
+            "web",
+            "ux"
+          ],
           "done_when": "تجربة قراءة وتفسير واستماع سلسة ومطابقة للورق دون تشتيت",
           "watch_out": "لا تُعِد بناء تطبيق مصحف تقليدي مكرر دون حل ثغرة حقيقية أو إضافة نوعية",
           "evidence": [
-            {"label": "تطبيق Quran.re", "url": "https://community.itqan.dev/d/974"}
-          ]
+            {
+              "label": "تطبيق Quran.re",
+              "url": "https://community.itqan.dev/d/974"
+            }
+          ],
+          "first_step": "اطّلع على تطبيق «Quran.re» في إتقان، وشارك مراجعة تجربة مستخدم (UX) أو ميزة نوعية تخدم التدبر والمراجعة بدل تكرار تطبيق مصحف تقليدي."
         },
         {
           "id": "car_eink_devices",
@@ -814,15 +1225,30 @@
           "domain": "mushaf",
           "status": "wip",
           "build_step": 5,
-          "deps": ["master_audio", "uthmani_fonts"],
-          "helps": ["apis_mcp_layer"],
-          "skills": ["mobile", "ux"],
+          "deps": [
+            "master_audio",
+            "uthmani_fonts"
+          ],
+          "helps": [
+            "apis_mcp_layer"
+          ],
+          "skills": [
+            "mobile",
+            "ux"
+          ],
           "done_when": "تجربة صوتية آمنة أثناء القيادة، أو جهاز قراءة مريح للعين بشاشة E-Ink",
           "watch_out": "في السيارة سلامة الطريق أولاً: الأولوية للصوت والأوامر البسيطة لا القراءة",
           "evidence": [
-            {"label": "مسلم بيديا لـ CarPlay", "url": "https://community.itqan.dev/d/764"},
-            {"label": "هل نحتاج كيندل خاص بالقرآن؟", "url": "https://community.itqan.dev/d/106"}
-          ]
+            {
+              "label": "مسلم بيديا لـ CarPlay",
+              "url": "https://community.itqan.dev/d/764"
+            },
+            {
+              "label": "هل نحتاج كيندل خاص بالقرآن؟",
+              "url": "https://community.itqan.dev/d/106"
+            }
+          ],
+          "first_step": "راجع نقاشي «مسلم بيديا لـ CarPlay» و«كيندل خاص بالقرآن» في إتقان، واقترح سيناريو استخدام صوتي آمن للاستماع والمراجعة أثناء القيادة."
         },
         {
           "id": "editorial_plugins",
@@ -831,12 +1257,20 @@
           "domain": "mushaf",
           "status": "gap",
           "build_step": 5,
-          "deps": ["uthmani_fonts", "apis_mcp_layer"],
-          "helps": ["anti_hallucination"],
-          "skills": ["web"],
+          "deps": [
+            "uthmani_fonts",
+            "apis_mcp_layer"
+          ],
+          "helps": [
+            "anti_hallucination"
+          ],
+          "skills": [
+            "web"
+          ],
           "done_when": "إدراج الآيات بالرسم العثماني الموثّق وتدقيق الاستشهادات تلقائياً داخل المحررات",
           "watch_out": "اختبار بقاء التشكيل سليماً عند التصدير إلى PDF والطباعة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد إضافة مفتوحة مربوطة بعد — ابدأ بنموذج أولي بسيط (Add-in لـ Word أو Google Docs) يدرج الآية بالرسم العثماني الموثّق بضغطة واحدة."
         }
       ]
     },
@@ -856,12 +1290,23 @@
           "domain": "recitation",
           "status": "gap",
           "build_step": 8,
-          "deps": ["judge_madd_ghunnah", "eval_learners", "eval_masters"],
-          "helps": ["judge_qalqalah_heavy_waqf", "judge_words_letters"],
-          "skills": ["ai", "web"],
+          "deps": [
+            "judge_madd_ghunnah",
+            "eval_learners",
+            "eval_masters"
+          ],
+          "helps": [
+            "judge_qalqalah_heavy_waqf",
+            "judge_words_letters"
+          ],
+          "skills": [
+            "ai",
+            "web"
+          ],
           "done_when": "يأخذها أي تطبيق: يُدخل الصوت والآية فيستلم حكماً موثقاً ومقيساً",
           "watch_out": "لا تُفعَّل أي حزمة للمستخدمين قبل أن تجتاز اختبار المتقنين بنجاح",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد حزمة SDK مربوطة بعد — اقترح واجهة API بسيطة (المدخل: ملف صوت + رقم آية؛ المخرج: JSON بموضع الخطأ ونوعه ونسبة الثقة) لتوحيد التكامل مع التطبيقات."
         },
         {
           "id": "pedagogical_priority",
@@ -870,12 +1315,22 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 8,
-          "deps": ["judge_words_letters", "error_taxonomy"],
-          "helps": ["plugin_packages"],
-          "skills": ["ux", "tajweed", "volunteer"],
+          "deps": [
+            "judge_words_letters",
+            "error_taxonomy"
+          ],
+          "helps": [
+            "plugin_packages"
+          ],
+          "skills": [
+            "ux",
+            "tajweed",
+            "volunteer"
+          ],
           "done_when": "عرض تنبيه واحد واضح في كل مرة (الأثقل أولاً) بإرشاد بشري مسجّل",
           "watch_out": "كثرة التنبيهات تحبط المتعلم، والآلة لا يجوز أن تتلو القرآن بصوت اصطناعي مولّد",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا توجد مسودة مربوطة بعد — رتّب كأستاذ أو مقرئ أولوية 6 أنواع من الأخطاء عند وقوعها في آية واحدة: أيها يُنبَّه عليه أولاً وما العبارة التربوية الأنسب لعدم إحباط المتعلم؟"
         },
         {
           "id": "offline_recitation_apps",
@@ -884,14 +1339,30 @@
           "domain": "recitation",
           "status": "wip",
           "build_step": 9,
-          "deps": ["on_device_quant", "live_reader_tracking", "pedagogical_priority", "audio_capture_clean", "privacy_consent"],
-          "helps": ["plugin_packages"],
-          "skills": ["mobile", "web", "ux"],
+          "deps": [
+            "on_device_quant",
+            "live_reader_tracking",
+            "pedagogical_priority",
+            "audio_capture_clean",
+            "privacy_consent"
+          ],
+          "helps": [
+            "plugin_packages"
+          ],
+          "skills": [
+            "mobile",
+            "web",
+            "ux"
+          ],
           "done_when": "تجربة تسميع كاملة بلا إنترنت مع سجل أخطاء متكررة يملكه المتعلم وحده",
           "watch_out": "الهاتف المتوسط هو معيار الاختبار لا أحدث هاتف رائد، وسجل المتعلم يُحذف متى شاء",
           "evidence": [
-            {"label": "تطبيق المُقرئ على أندرويد", "url": "https://community.itqan.dev/d/723"}
-          ]
+            {
+              "label": "تطبيق المُقرئ على أندرويد",
+              "url": "https://community.itqan.dev/d/723"
+            }
+          ],
+          "first_step": "جرّب تطبيق «المُقرئ» على أندرويد في إتقان، واختبره في وضع الطيران على هاتف متوسط وسجّل ملاحظاتك حول السرعة وتجربة سجل الأخطاء."
         },
         {
           "id": "sheikh_copilot_judging",
@@ -900,12 +1371,22 @@
           "domain": "education",
           "status": "gap",
           "build_step": 9,
-          "deps": ["live_reader_tracking", "pedagogical_priority"],
-          "helps": ["eval_learners"],
-          "skills": ["web", "ux", "tajweed"],
+          "deps": [
+            "live_reader_tracking",
+            "pedagogical_priority"
+          ],
+          "helps": [
+            "eval_learners"
+          ],
+          "skills": [
+            "web",
+            "ux",
+            "tajweed"
+          ],
           "done_when": "توثيق جلسة الإقراء أو المسابقة وتلخيص الملاحظات دون استبدال الشيخ",
           "watch_out": "المرجعية دائماً لحكم الشيخ البشري، ولا يُعرض تقييم الآلة كبديل عن الإجازة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — اكتب سيناريو جلسة إقراء أو تحكيم مسابقة واحدة: ما البيانات التي يحتاج الشيخ تسجيلها بضغطة سريعة دون أن تشغله الشاشة عن الاستماع؟"
         }
       ]
     },
@@ -925,12 +1406,22 @@
           "domain": "education",
           "status": "gap",
           "build_step": 7,
-          "deps": ["native_lang_atlas", "asr_learners"],
-          "helps": ["visual_lip_articulation"],
-          "skills": ["mobile", "tajweed", "ux"],
+          "deps": [
+            "native_lang_atlas",
+            "asr_learners"
+          ],
+          "helps": [
+            "visual_lip_articulation"
+          ],
+          "skills": [
+            "mobile",
+            "tajweed",
+            "ux"
+          ],
           "done_when": "مسار نطقي متدرّج يعالج أخطاء المتعلم حسب لغته الأم",
           "watch_out": "الاعتماد على الحروف اللاتينية المقاربة (Transliteration) يرسّخ أخطاء المخارج",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — صمّم شاشة تفاعلية لدرس واحد من القاعدة النورانية (مخارج الحروف المتقاربة) دون الاعتماد على الحروف اللاتينية المقاربة."
         },
         {
           "id": "low_resource_sign_games",
@@ -939,14 +1430,28 @@
           "domain": "education",
           "status": "wip",
           "build_step": 6,
-          "deps": ["on_device_quant", "quran_translations"],
-          "helps": ["braille_engine", "spaced_hifz_engine"],
-          "skills": ["mobile", "ux", "volunteer"],
+          "deps": [
+            "on_device_quant",
+            "quran_translations"
+          ],
+          "helps": [
+            "braille_engine",
+            "spaced_hifz_engine"
+          ],
+          "skills": [
+            "mobile",
+            "ux",
+            "volunteer"
+          ],
           "done_when": "وصول حقيقي على الهواتف البسيطة أو عبر الهاتف الصوتي IVR ولغة الإشارة",
           "watch_out": "الالتزام بقدسية النص القرآني وعدم استهلاك بيانات عالية",
           "evidence": [
-            {"label": "قسم الألعاب القرآنية التعليمية", "url": "https://community.itqan.dev/t/quranic-learning-games"}
-          ]
+            {
+              "label": "قسم الألعاب القرآنية التعليمية",
+              "url": "https://community.itqan.dev/t/quranic-learning-games"
+            }
+          ],
+          "first_step": "تصفّح قسم «الألعاب القرآنية التعليمية» في إتقان، واقترح فكرة لعبة أو مسار تعليمي يعمل بلا إنترنت تماماً وبحجم صغير على الهواتف البسيطة."
         }
       ]
     },
@@ -966,12 +1471,21 @@
           "domain": "education",
           "status": "gap",
           "build_step": 7,
-          "deps": ["live_reader_tracking", "quran_translations"],
-          "helps": ["uthmani_fonts"],
-          "skills": ["web", "ai"],
+          "deps": [
+            "live_reader_tracking",
+            "quran_translations"
+          ],
+          "helps": [
+            "uthmani_fonts"
+          ],
+          "skills": [
+            "web",
+            "ai"
+          ],
           "done_when": "تتبع تلاوة الإمام في التراويح وعرض الآية وترجمتها لحظياً دون تأخير",
           "watch_out": "صدى المسجد وضجيج المصلين يختلف جذرياً عن تسجيلات الاستوديو الهادئة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — صمّم نموذج واجهة شاشة مسجد تعرض الآية الجارية وترجمتها بخط واضح من بعيد مع اختبار زمن الاستجابة."
         },
         {
           "id": "imam_prompter",
@@ -980,12 +1494,21 @@
           "domain": "education",
           "status": "wip",
           "build_step": 7,
-          "deps": ["live_reader_tracking", "audio_capture_clean"],
-          "helps": ["uthmani_text"],
-          "skills": ["ai", "mobile"],
+          "deps": [
+            "live_reader_tracking",
+            "audio_capture_clean"
+          ],
+          "helps": [
+            "uthmani_text"
+          ],
+          "skills": [
+            "ai",
+            "mobile"
+          ],
           "done_when": "تنبيه خفي وسريع بالكلمة التالية عند توقف أو تردد الإمام",
           "watch_out": "أي تأخير فوق 300ms أو خطأ في الكلمة المقترحة يربك الإمام في الصلاة",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — حدّد متطلبات التأخير القصوى (<300ms) وتجربة التنبيه الخفي المناسبة للإمام في الصلاة دون تشويش."
         },
         {
           "id": "media_quote_verifier",
@@ -994,12 +1517,21 @@
           "domain": "knowledge",
           "status": "gap",
           "build_step": 7,
-          "deps": ["live_reader_tracking", "anti_hallucination"],
-          "helps": ["apis_mcp_layer"],
-          "skills": ["ai", "web"],
+          "deps": [
+            "live_reader_tracking",
+            "anti_hallucination"
+          ],
+          "helps": [
+            "apis_mcp_layer"
+          ],
+          "skills": [
+            "ai",
+            "web"
+          ],
           "done_when": "رصد أي آية يُستشهد بها في محاضرة أو فيديو وعرض نصها الموثّق فوراً",
           "watch_out": "فصل الكلام العادي باللهجات المختلفة عن الآية المقتبسة وسط المؤثرات",
-          "evidence": []
+          "evidence": [],
+          "first_step": "لا يوجد مشروع مربوط بعد — ابدأ بتجربة رصد الآيات المقتبسة داخل مقطع محاضرة مدته 5 دقائق ومطابقتها مع النص العثماني الموثّق."
         }
       ]
     }
@@ -1029,23 +1561,53 @@
   "start_paths": [
     {
       "title": "أريد أن أبدأ من الصفر في التسميع",
-      "nodes": ["uthmani_text", "quran_g2p", "asr_masters", "live_reader_tracking", "judge_words_letters", "pedagogical_priority"]
+      "nodes": [
+        "uthmani_text",
+        "quran_g2p",
+        "asr_masters",
+        "live_reader_tracking",
+        "judge_words_letters",
+        "pedagogical_priority"
+      ]
     },
     {
       "title": "أريد بناء حكم للمدود والغنن",
-      "nodes": ["tajweed_rule_map", "forced_alignment", "acoustic_timing_limits", "human_verified_marks", "judge_madd_ghunnah", "eval_masters"]
+      "nodes": [
+        "tajweed_rule_map",
+        "forced_alignment",
+        "acoustic_timing_limits",
+        "human_verified_marks",
+        "judge_madd_ghunnah",
+        "eval_masters"
+      ]
     },
     {
       "title": "أنا مختص تجويد ولا أبرمج",
-      "nodes": ["error_taxonomy", "human_verified_marks", "allowed_variants", "eval_learners"]
+      "nodes": [
+        "error_taxonomy",
+        "human_verified_marks",
+        "allowed_variants",
+        "eval_learners"
+      ]
     },
     {
       "title": "أريد نقل التسميع إلى الهاتف بلا إنترنت",
-      "nodes": ["on_device_quant", "audio_capture_clean", "privacy_consent", "offline_recitation_apps"]
+      "nodes": [
+        "on_device_quant",
+        "audio_capture_clean",
+        "privacy_consent",
+        "offline_recitation_apps"
+      ]
     },
     {
       "title": "أريد بناء تطبيق مصحف ذكي",
-      "nodes": ["uthmani_text", "uthmani_fonts", "word_coordinates", "forced_alignment", "smart_mushaf_apps"]
+      "nodes": [
+        "uthmani_text",
+        "uthmani_fonts",
+        "word_coordinates",
+        "forced_alignment",
+        "smart_mushaf_apps"
+      ]
     }
   ]
 }
