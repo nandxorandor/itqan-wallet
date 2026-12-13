@@ -382,13 +382,12 @@ header {
 }
 .path-chip:hover, .path-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
-.build-layout { display: grid; grid-template-columns: 1fr 340px; gap: 18px; align-items: start; }
+.build-layout { display: grid; grid-template-columns: 1fr 330px; gap: 18px; align-items: start; }
 .steps-scroll {
   display: grid;
-  grid-template-columns: repeat(9, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 12px;
+  align-items: start;
 }
 .step-col {
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
@@ -510,6 +509,20 @@ body.edit-mode .edit-only { display: inline-flex !important; }
   .inspector { position: static; }
   .ov-grid { grid-template-columns: 1fr; gap: 18px; }
   #ovSvg { display: none; }
+}
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .head-inner, .sub-bar { padding-left: 12px; padding-right: 12px; }
+  .page-wrap { padding: 14px 12px 48px; }
+  .brand h1 { font-size: 16px; }
+  .view-tabs { width: 100%; justify-content: center; }
+  .v-tab { font-size: 12px; padding: 5px 9px; }
+  .draft-note { border-radius: 10px; line-height: 1.45; }
+  .finder-card { padding: 16px 14px; }
+  .q-opt { font-size: 12.5px; padding: 7px 11px; }
+  .rec-grid { grid-template-columns: 1fr; }
+  .ibd-select { min-width: 0; width: 100%; }
+  .steps-scroll { grid-template-columns: 1fr; }
 }
 </style>
 </head>
