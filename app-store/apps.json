@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12 13:22 UTC",
+  "updated_at": "2026-12-13 11:16 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 326,
+  "total": 331,
   "apps": [
     {
       "id": "257",
@@ -381,8 +381,8 @@
       ],
       "platforms": [
         "apple",
-        "android",
-        "web"
+        "web",
+        "android"
       ],
       "pricing": "مجاني 100%",
       "store_status": "published",
@@ -393,7 +393,7 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/DigitalKhatt/digitalkhatt-js/blob/78372d7a1e211bbab677cc0304384f278f508657/apps/site-angular/src/app/services/quran_text_madina.ts",
-        "web": "https://web.alketab.app/",
+        "web": "https://www.alfanous.org/api-doc",
         "extension": null
       },
       "images": [
@@ -405,6 +405,46 @@
       "itqan_url": "https://community.itqan.dev/d/158",
       "replies": 23,
       "created_at": "2025-12-20"
+    },
+    {
+      "id": "1063",
+      "name": "كاف",
+      "full_title": "كاف: لوحة مفاتيح ذكية آمنة، تتيح البحث في القرآن والحديث الشريف",
+      "tagline": "أعمل على تطوير لوحة مفاتيح تركز على الخصوصية أولًا، وتوفر ميزات مخصصة تهم المسلمين.",
+      "description": "أعمل على تطوير لوحة مفاتيح تركز على الخصوصية أولًا، وتوفر ميزات مخصصة تهم المسلمين.\n\nينبغي أن تكون مشاركة النصوص الدينية سهلة وفورية؛ فمع كثرة التطبيقات والتشتت، قد تنسى ما كنت تبحث عنه عند محاولة الوصول إلى آية أو حديث. لذلك، تعد ميزة البحث المباشر في القرآن الكريم والحديث الشريف أولى ميزات التطبيق، مع المزيد من التحديثات القادمة قريبًا.\n\nلوحة المفاتيح حاليًا في مرحلة الاختبار التجريبي المغلق. تواصل معي إذا كنت مهتمًا بتجربتها.",
+      "features": [
+        "متاح على: android",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 20 تعليق ومشاركة"
+      ],
+      "author": "mibrahimdev",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/XwjEsTHxRApsigpY.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-05/1796510374-461364-feature-graphic-1024x500-v2.png",
+      "category": "games",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.mibrahimdev.kaf",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": null,
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-05/1796510374-461364-feature-graphic-1024x500-v2.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1063",
+      "replies": 20,
+      "created_at": "2026-12-05"
     },
     {
       "id": "576",
@@ -447,46 +487,6 @@
       "itqan_url": "https://community.itqan.dev/d/576",
       "replies": 20,
       "created_at": "2026-07-18"
-    },
-    {
-      "id": "1063",
-      "name": "كاف",
-      "full_title": "كاف: لوحة مفاتيح ذكية آمنة، تتيح البحث في القرآن والحديث الشريف",
-      "tagline": "أعمل على تطوير لوحة مفاتيح تركز على الخصوصية أولًا، وتوفر ميزات مخصصة تهم المسلمين.",
-      "description": "أعمل على تطوير لوحة مفاتيح تركز على الخصوصية أولًا، وتوفر ميزات مخصصة تهم المسلمين.\n\nينبغي أن تكون مشاركة النصوص الدينية سهلة وفورية؛ فمع كثرة التطبيقات والتشتت، قد تنسى ما كنت تبحث عنه عند محاولة الوصول إلى آية أو حديث. لذلك، تعد ميزة البحث المباشر في القرآن الكريم والحديث الشريف أولى ميزات التطبيق، مع المزيد من التحديثات القادمة قريبًا.\n\nلوحة المفاتيح حاليًا في مرحلة الاختبار التجريبي المغلق. تواصل معي إذا كنت مهتمًا بتجربتها.",
-      "features": [
-        "متاح على: android",
-        "الحالة: منشور في Google Play",
-        "تفاعل المجتمع: 19 تعليق ومشاركة"
-      ],
-      "author": "mibrahimdev",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/XwjEsTHxRApsigpY.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-05/1796510374-461364-feature-graphic-1024x500-v2.png",
-      "category": "games",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.mibrahimdev.kaf",
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": null,
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-05/1796510374-461364-feature-graphic-1024x500-v2.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1063",
-      "replies": 19,
-      "created_at": "2026-12-05"
     },
     {
       "id": "524",
@@ -1703,12 +1703,12 @@
       "store_status": "published",
       "store_label": "منشور في Google Play",
       "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.zikola.suratul_fatiha_quran.app16973948168",
+        "google_play": "https://play.google.com/store/apps/details?id=appinventor.ai_sami00880.Alfatiha",
         "app_store": null,
         "apk": null,
         "desktop": null,
         "github": null,
-        "web": null,
+        "web": "https://play.google.com/store/apps/details?id=com.zikola.suratul_fatiha_quran.app16973948168",
         "extension": null
       },
       "images": [
@@ -1815,7 +1815,7 @@
       "tagline": "وغريب القرآن من السراج مظللا على الكلمات",
       "description": "وغريب القرآن من السراج مظللا على الكلمات\n\nومتابعة القراءة والختمات\n\nرابط التحميل على جوجل بلاي\n\nhttps://play.google.com/store/apps/details?id=com.zemam.werdquran",
       "features": [
-        "متاح على: android, web",
+        "متاح على: android",
         "الحالة: منشور في Google Play",
         "تفاعل المجتمع: 11 تعليق ومشاركة"
       ],
@@ -2080,7 +2080,7 @@
       ],
       "author": "Hamad M ",
       "author_avatar": "https://community.itqan.dev/assets/avatars/EeAlQgUbpjmRe8Eu.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/0f/fb/c00ffb5a-6040-599b-be1d-ac2e5f61ff0e/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/88/f1/1c88f18a-b07b-dfb3-969b-7396e4dc0ec0/Placeholder.mill/1200x630wa.jpg",
       "category": "recitation",
       "tags": [
         " فضاء الأفكار",
@@ -2890,8 +2890,8 @@
     },
     {
       "id": "901",
-      "name": "Awwab: Quran Hifz, App Blocker",
-      "full_title": "أوّاب: تلاوة وحفظ وتدبّر في تطبيق واحد، وقريبًا مفتوح المصدر",
+      "name": "Awwab: Quran Hifz, App Blocker App",
+      "full_title": "تطبيق وردان: أول تطبيقاتي الاسلامية ,آراؤكم",
       "tagline": "بفضل الله أطلقنا أوّاب 🌙",
       "description": "بفضل الله أطلقنا أوّاب 🌙\n\nرفيقك اليومي مع القرآن: تلاوة، حفظ، مراجعة، وتدبّر، مع صلاتك وأذكارك في مكان واحد.\n\n🎙️ معلّم ذكي يسمعك: اقرأ بصوتك وهو يتابعك كلمةً كلمة على الصفحة، وينبّهك عند الخطأ.\n\n🧠 وضع التسميع: تُخفى الآيات وتقرأ من حفظك، والصفحة تتكشّف معك.\n\n👥 السُّبَع: راجع حفظك في حلقة مع كبار القرّاء، يقرؤون بالتناوب، وفجأة يأتي دورك!\n\n📖 خمس روايات: حفص، ورش، قالون، الدوري، شعبة، كلها للقراءة دون إنترنت.",
       "features": [
@@ -2903,7 +2903,7 @@
       ],
       "author": "ilyasabdul",
       "author_avatar": "https://community.itqan.dev/assets/avatars/LbXvet14Chku4SBA.png",
-      "icon": "https://play-lh.googleusercontent.com/YfAO5f_-9Npf7PmCISxkUnXMVLUaAFO9E7Seaanj2Uh06bjAn6ixEbzFQyNuD6YqIsMvEQ1KtpPTrAP78IXU=s0-br30",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4e/09/00/4e0900cf-09cf-aedb-ce39-b1964192d428/Placeholder.mill/1200x630wa.jpg",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون",
@@ -2915,7 +2915,7 @@
       ],
       "pricing": "مفتوح المصدر • مجاني",
       "store_status": "published",
-      "store_label": "منشور في Google Play و App Store",
+      "store_label": "منشور في App Store",
       "links": {
         "google_play": "https://play.google.com/store/apps/details?id=com.rakkaz.app",
         "app_store": "https://apps.apple.com/us/app/awwab-quran-hifz-app-blocker/id6756137403",
@@ -3153,45 +3153,6 @@
       "created_at": "2026-05-09"
     },
     {
-      "id": "401",
-      "name": "Awwab: Quran Hifz, App Blocker App",
-      "full_title": "تطبيق وردان: أول تطبيقاتي الاسلامية ,آراؤكم",
-      "tagline": "يسعدني أن أعلن عن إطلاق تطبيق",
-      "description": "يسعدني أن أعلن عن إطلاق تطبيق\n\n\"وردان\" على متجر آب ستور ✨\n\nفكرة التطبيق بدأت من سؤال بسيط:\n\nكم مرة فتحنا الجوال لنقرأ وردنا أو نفتح المصحف، فإذا بنا ننجرف خلف الإشعارات وتطبيقات التواصل؟ 📱\n\nالميزة الأساسية: قفل التطبيقات المشتتة\n\nيساعدك \"وردان\" على إقفال التطبيقات التي تشتتك في أوقات العبادة والذكر، لتعطي قلبك وعقلك مساحة للخشوع والتركيز مع الله.",
-      "features": [
-        "متاح على: apple",
-        "الحالة: منشور في App Store",
-        "تفاعل المجتمع: 7 تعليق ومشاركة"
-      ],
-      "author": "ilyasabdul",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/LbXvet14Chku4SBA.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4e/09/00/4e0900cf-09cf-aedb-ce39-b1964192d428/Placeholder.mill/1200x630wa.jpg",
-      "category": "recitation",
-      "tags": [
-        "نقاشات المطورين",
-        "تطبيقات الأذكار والعبادات"
-      ],
-      "platforms": [
-        "apple"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في App Store",
-      "links": {
-        "google_play": null,
-        "app_store": "https://apps.apple.com/us/app/wirdan/id6756137403",
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": null,
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/401",
-      "replies": 7,
-      "created_at": "2026-04-26"
-    },
-    {
       "id": "974",
       "name": "Join the 13 Line Quran – Quran.re beta",
       "full_title": "Quran.re: مصحف 13 و15 سطرًا مطابق للورقي، 44 قارئًا، ودرس اليوم برابط واحد",
@@ -3204,7 +3165,7 @@
       ],
       "author": "Baraw",
       "author_avatar": "https://community.itqan.dev/assets/avatars/eCNdSseXpsujYODH.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/22/65/912265c0-fde9-4884-e406-02ddeb16569e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1920x1080ia-80.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/14/9a/9c149ac3-9edc-845e-7637-9fd091458429/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1920x1080ia-80.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون",
@@ -3678,7 +3639,7 @@
       "tagline": "مشروعٌ وقفي يهدف إلى توثيق تسجيلات القراءات العشر صوتيًا بطريقة محكمة علميًا وتقنيًا، بحيث تُصبح مرجعًا موثوقًا لطُلاب القراءات والمطوِّرين والبا…",
       "description": "مشروعٌ وقفي يهدف إلى توثيق تسجيلات القراءات العشر صوتيًا بطريقة محكمة علميًا وتقنيًا، بحيث تُصبح مرجعًا موثوقًا لطُلاب القراءات والمطوِّرين والباحثين ومؤسسات التحفيظ.\n\nالمشروع يقدّم تسجيلات فرديّة وجمعًا للأوجه والروايات وفق ضوابط مراجعة متعدِّدة، ويُتَاح عبر تطبيقات وقناة يوتيوب ومنصات بودكاست.\n\nبدأ المشروع قبل حوالي 7 سنوات بهدف خدمة طلاب القراءات وتوفير مصاحف صوتية محكمة لهم.\n\nيتميز المشروع بمنهجية علمية صارمة:\n\nالتسجيل الاحترافي: في استوديو مجهز بعزل صوتي\n\nالمراجعة متعددة المستويات:",
       "features": [
-        "متاح على: android, apple, web",
+        "متاح على: android, apple",
         "الحالة: منشور في Google Play و App Store",
         "تفاعل المجتمع: 5 تعليق ومشاركة"
       ],
@@ -4475,15 +4436,15 @@
         "تطبيقات الحفظ والمراجعة"
       ],
       "platforms": [
+        "web",
         "android",
         "apple",
         "windows",
-        "linux",
-        "web"
+        "linux"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "open_source",
-      "store_label": "مفتوح المصدر (GitHub)",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
       "links": {
         "google_play": null,
         "app_store": null,
@@ -5071,7 +5032,7 @@
       "tagline": "متابعة وتصحيح التلاوة والتسميع الصوتي لحظيًا من أهم المزايا التي نريد تطويرها في تطبيقات القرآن لأن لها الكثير من الفوائد للمسلمين، لكن عند النظر…",
       "description": "متابعة وتصحيح التلاوة والتسميع الصوتي لحظيًا من أهم المزايا التي نريد تطويرها في تطبيقات القرآن لأن لها الكثير من الفوائد للمسلمين، لكن عند النظر إلى التطبيقات الموجودة حاليًا رأيت أن معظمها يعتمد على خوادم سحابية أو يتطلب كروت شاشة GPU قوية.\n\nولذلك كنموذج أولي لتجريب التسميع بدون إنترنت عملت على تطبيق محفوظ الذي يعمل على CPU، وهو يعتمد على نموذج الذكاء الاصطناعي الذي شاركه معنا الأخ @Iam-Muslim في هذا الموضوع ، لكن بدلًا من الطريقة التي كان يتعامل بها النموذج مع البيانات وهي معالجة الملفات المسجلة، عملت على دعم التسميع اللحظي المباشر عبر الميكروفون.\n\nكيفية استخدام تطبيق محفوظ؟\n\nالتطبيق مبني وجاهز للاستخدام ومتوفر على شكل ملف تنفيذي exe يمكن تثبيته على ويندوز، حيث يمكن تحميله من خلال هذا الرابط مباشرة:\n\nhttps://github.com/alinice1998/mahfoodh/releases/tag/v1.0.0\n\nثم بعد ذلك نثبت التطبيق عبر ملف exe بالطريقة المعتادة لتثبيت تطبيقات ويندوز، ونفتحه فتظهر نافذة للتأكد من توفر كل المتطلبات اللازمة لعمل البرنامج، وإذا كانت متوفرة كلها يمكن النقر على الانتقال إلى محفوظ.",
       "features": [
-        "متاح على: android, windows, web",
+        "متاح على: android, windows",
         "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
         "تفاعل المجتمع: 23 تعليق ومشاركة"
       ],
@@ -5150,6 +5111,46 @@
       "itqan_url": "https://community.itqan.dev/d/478",
       "replies": 23,
       "created_at": "2026-06-09"
+    },
+    {
+      "id": "1094",
+      "name": "فاتح",
+      "full_title": "فاتح: مرشد الإمام في التراويح وقيام الليل",
+      "tagline": "فاتح: مرشد الإمام في التراويح وقيام الليل",
+      "description": "فاتح: مرشد الإمام في التراويح وقيام الليل\n\nDec 11, 2026 · @أحمد شمس\n\nهذه الفكرة لفت نظري لها الدكتور خالد رمضان جزاه الله خيرا وهو دكتور متخصص في التفسير وعلوم القرآن حيث أخبرني لما عرضت عليه تطبيق مبين أحاول أن أجد من يعجب به فيستخدمه وينصح غيره بالاستخدام فأخبرني أن هناك احتياج لبرنامج يقوم بالفكرة فلبيته مستعينا بالله تعالى مسترشدا بهدايته في كتابة الفكرة بوضوح والتجربة مع كلود كود في تسجيل ما يقال في الصلاة من الفاتحة والتلاوة والتكبيرات ومشيت معه خطوة بخطوة حتى خرجت الأداة بفضل الله تعالى.\n\nوالموضوع ليس معقدا والحمد لله فمع نموذج تجويد فورمر الذي قدمه الأخوة في مشروع قرآن لاب تقبل الله منا ومنهم تصبح التطبيقات العملية والأفكار سهلة التطبيق المهم أن تقدم بطريقة جميلة وسهلة.\n\nفاتح خدمة في تطبيق مبين يمكن من خلالها أن يتابع الإمام قراءته من التطبيق في صلاة التراويح وكذلك يمكن لأي مسلم أن يستخدمها في قيام الليل والنوافل، وتظلّل الكلمة التي يقرؤها القارئ في المصحف الظاهر أمامه، دون أن يلمس الشاشة. سواء في وضع إظهار الآيات بتتبع ما يقرأه أو في وضع إخفائها حيث يسمع وهو يصلي فإذا تردّد أو",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 21 تعليق ومشاركة"
+      ],
+      "author": "أحمد شمس",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
+      "icon": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
+      "category": "recitation",
+      "tags": [
+        " فضاء الأفكار",
+        "تطبيقات ملهمة",
+        "تقنيات التسميع"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://mobin.app/",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1094",
+      "replies": 21,
+      "created_at": "2026-12-10"
     },
     {
       "id": "143",
@@ -5358,46 +5359,6 @@
       "itqan_url": "https://community.itqan.dev/d/233",
       "replies": 20,
       "created_at": "2026-02-09"
-    },
-    {
-      "id": "1094",
-      "name": "فاتح",
-      "full_title": "فاتح: مرشد الإمام في التراويح وقيام الليل",
-      "tagline": "فاتح: مرشد الإمام في التراويح وقيام الليل",
-      "description": "فاتح: مرشد الإمام في التراويح وقيام الليل\n\nDec 11, 2026 · @أحمد شمس\n\nهذه الفكرة لفت نظري لها الدكتور خالد رمضان جزاه الله خيرا وهو دكتور متخصص في التفسير وعلوم القرآن حيث أخبرني لما عرضت عليه تطبيق مبين أحاول أن أجد من يعجب به فيستخدمه وينصح غيره بالاستخدام فأخبرني أن هناك احتياج لبرنامج يقوم بالفكرة فلبيته مستعينا بالله تعالى مسترشدا بهدايته في كتابة الفكرة بوضوح والتجربة مع كلود كود في تسجيل ما يقال في الصلاة من الفاتحة والتلاوة والتكبيرات ومشيت معه خطوة بخطوة حتى خرجت الأداة بفضل الله تعالى.\n\nوالموضوع ليس معقدا والحمد لله فمع نموذج تجويد فورمر الذي قدمه الأخوة في مشروع قرآن لاب تقبل الله منا ومنهم تصبح التطبيقات العملية والأفكار سهلة التطبيق المهم أن تقدم بطريقة جميلة وسهلة.\n\nفاتح خدمة في تطبيق مبين يمكن من خلالها أن يتابع الإمام قراءته من التطبيق في صلاة التراويح وكذلك يمكن لأي مسلم أن يستخدمها في قيام الليل والنوافل، وتظلّل الكلمة التي يقرؤها القارئ في المصحف الظاهر أمامه، دون أن يلمس الشاشة. سواء في وضع إظهار الآيات بتتبع ما يقرأه أو في وضع إخفائها حيث يسمع وهو يصلي فإذا تردّد أو",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 19 تعليق ومشاركة"
-      ],
-      "author": "أحمد شمس",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "category": "recitation",
-      "tags": [
-        " فضاء الأفكار",
-        "تطبيقات ملهمة",
-        "تقنيات التسميع"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://mobin.app/",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1094",
-      "replies": 19,
-      "created_at": "2026-12-10"
     },
     {
       "id": "854",
@@ -5857,11 +5818,14 @@
         "apk": null,
         "desktop": null,
         "github": "https://github.com/Itqan-community/itqan-community-public/blob/main/CONTRIBUTING.md",
-        "web": null,
+        "web": "https://nandxorandor.github.io/itqan-library/",
         "extension": null
       },
       "images": [
-        "https://community.itqan.dev/assets/files/2026-08-23/1787500122-313808-image.png"
+        "https://community.itqan.dev/assets/files/2026-08-23/1787500122-313808-image.png",
+        "https://community.itqan.dev/assets/files/2026-12-13/1797127187-77043-01-overview-full.png",
+        "https://community.itqan.dev/assets/files/2026-12-13/1797127187-347411-02-overview-trace-recitation.png",
+        "https://community.itqan.dev/assets/files/2026-12-13/1797127189-459213-10-ibd-recitation-models.png"
       ],
       "itqan_url": "https://community.itqan.dev/d/706",
       "replies": 17,
@@ -6039,7 +6003,7 @@
       "description": "نظام مخصص لتتبع تلاوة القرآن الكريم\n\nمشروع مفتوح المصدر يعتمد على الذكاء الاصطناعي يتيح تتبع التلاوة القرآنية كلمة بكلمة، يهدف المشروع إلى دعم حفظ القرآن وتحسين الدقة، مع التركيز على الوصولية للمسلمين عالميًا، من خلال تقنيات التعرف على الكلام ASR Models\n\nتحقيق تتبع فوري للتلاوة كلمة بكلمة مقارنة بالنص القرآني الكريم.\n\nكشف الأخطاء مثل تخطي الآيات أو عدم تطابق الصفحات أو التسلسل العكسي.\n\nالتعامل مع الاختلافات اللهجية والتجويدية عبر مطابقة نصية غامضة (fuzzy matching).\n\nتوفير تعليقات منخفضة التأخير، مُحسَّنة للأجهزة المحمولة والويب.",
       "features": [
         "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
+        "الحالة: مفتوح المصدر (GitHub)",
         "تفاعل المجتمع: 17 تعليق ومشاركة"
       ],
       "author": "yahyamahroof",
@@ -7011,6 +6975,48 @@
       "created_at": "2026-03-04"
     },
     {
+      "id": "1097",
+      "name": "**متجر إتقان لتطبيقات القرآن**",
+      "full_title": "**متجر إتقان لتطبيقات القرآن**: بيت واحد لكل التطبيقات القرآنية",
+      "tagline": "السلام عليكم ورحمة الله وبركاته....",
+      "description": "السلام عليكم ورحمة الله وبركاته....\n\nحياكم الله إخواني وأخواتي في الله و بياكم و إستعملنا جميعا لخدمة دينه ... اللهم آمين\n\nكم من مطور مسلم بنى تطبيقا قرآنيا متقنا ومفيدا، وبذل فيه شهورا من وقته وجهده، ثم توقف عند عقبة النشر على Google Play و Apple App Store ؟\n\nالواقع الذي يعاني منه الكثير من المطورين اليوم أن النشر في المتاجر العالمية بات رحلة شاقة ومعقدة لأسباب عديدة، منها:\n\nشروط Google Play الجديدة الصارمة:\n\nالرسوم السنوية والقيود البنكية:",
+      "features": [
+        "**[تصفح متجر ومعرض تطبيقات إتقان التجريبي من هنا]"
+      ],
+      "author": "Ahmed Al Tamimi",
+      "author_avatar": "",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-11/1797012781-436203-image.png",
+      "category": "mushaf",
+      "tags": [
+        "نقاشات المطورين",
+        " فضاء الأفكار",
+        "التسويق للتطبيقات القرآنية"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://nandxorandor.github.io/itqan-wallet/app-store/",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-11/1797012781-436203-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1097",
+      "replies": 13,
+      "created_at": "2026-12-11"
+    },
+    {
       "id": "1029",
       "name": "الإتقان في تدبر القران",
       "full_title": "\"\"الإتقان في تدبر القران\"\" - رؤية لتطبيق تفاعلي يركز على التدبر في قراءة القرآن",
@@ -7328,12 +7334,12 @@
         "تقنيات التسميع"
       ],
       "platforms": [
-        "apple",
-        "web"
+        "web",
+        "apple"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "open_source",
-      "store_label": "مفتوح المصدر (GitHub)",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
       "links": {
         "google_play": null,
         "app_store": null,
@@ -7739,6 +7745,86 @@
       "itqan_url": "https://community.itqan.dev/d/197",
       "replies": 13,
       "created_at": "2026-01-08"
+    },
+    {
+      "id": "1084",
+      "name": "Listen2quran",
+      "full_title": "واذا قرئ القران فاستمعوا له و انصتوا لعلكم ترحمون | Listen2Quran",
+      "tagline": "ربنا تقبّل منا إنك أنت السميع العليم — وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ .",
+      "description": "ربنا تقبّل منا إنك أنت السميع العليم — وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ .\n\nقبل اي مشروع ينشر زي ما بقول انا لم افعل شئ و ليس عندي اي علم\n\nوما النصر الا من عند الله العزيز الحكيم\n\nListen2Quran — تلاوات قرآن كريم مطهر صافي 48 kHz مطهر بدون تشويش ولا مؤثرات ، مع استوديو مقارنة حي (قبل وبعد) و API مجاني للمطورين بدون مفتاح .\n\nإيه اللي يميّز المنصة في 10 ثواني؟\n\n23 قارئ حتى الان (سوف يتم اضافة قراء باذن الله سبحانه و تعالى ) : صوت مطهر 48 kHz بدون وشّ ولا ضوضاء ، معالَج بموديل SAWT V6.2 Pro مفتوح المصدر من Quran Lab .",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 12 تعليق ومشاركة"
+      ],
+      "author": "Iam-Muslim",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/LUTCBR0rYl4PwzCm.png",
+      "icon": "https://community.itqan.dev/assets/avatars/LUTCBR0rYl4PwzCm.png",
+      "category": "mushaf",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "بيانات التلاوة الصوتية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://listen2quran.app",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1084",
+      "replies": 12,
+      "created_at": "2026-12-09"
+    },
+    {
+      "id": "1069",
+      "name": "Recitation",
+      "full_title": "حزمة React Native لدمج TajweedFormer V4 نسخة تجريبية على npm ودعوة للمساهمة",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأثناء عملنا على دمج TajweedFormer V4 من Quran Lab في تطبيق QuranLingo، طوّرنا حزمة React Native لتسهيل استخدامه على Android وiOS، ونشاركها معكم مفتوحة المصدر ليستفيد منها مطورو التطبيقات القرآنية.\n\nhttps://www.npmjs.com/package/@quranlingoapp/recitation\n\n💻 الكود والمساهمة على GitHub:\n\nhttps://github.com/quralingo/recitation\n\nالحزمة حاليًا مدمجة في تطبيق قرآن لينغو، ونعمل على تجهيز الإصدار العام الأول v1.0.0. هدفنا تسهيل الربط مع حزم Quran Lab الأصلية، وتوفير الوقت والجهد على مطوري React Native.",
+      "features": [
+        "متاح على: android, apple, web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 12 تعليق ومشاركة"
+      ],
+      "author": "د.​ هيثم مؤنس",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/4NUNa0fZikd8jGEW.png",
+      "icon": "https://community.itqan.dev/assets/avatars/4NUNa0fZikd8jGEW.png",
+      "category": "mushaf",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/quralingo/recitation",
+        "web": "https://www.npmjs.com/package/@quranlingoapp/recitation",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1069",
+      "replies": 12,
+      "created_at": "2026-12-06"
     },
     {
       "id": "916",
@@ -8206,86 +8292,6 @@
       "itqan_url": "https://community.itqan.dev/d/63",
       "replies": 12,
       "created_at": "2025-10-26"
-    },
-    {
-      "id": "1084",
-      "name": "Listen2quran",
-      "full_title": "واذا قرئ القران فاستمعوا له و انصتوا لعلكم ترحمون | Listen2Quran",
-      "tagline": "ربنا تقبّل منا إنك أنت السميع العليم — وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ .",
-      "description": "ربنا تقبّل منا إنك أنت السميع العليم — وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ .\n\nقبل اي مشروع ينشر زي ما بقول انا لم افعل شئ و ليس عندي اي علم\n\nوما النصر الا من عند الله العزيز الحكيم\n\nListen2Quran — تلاوات قرآن كريم مطهر صافي 48 kHz مطهر بدون تشويش ولا مؤثرات ، مع استوديو مقارنة حي (قبل وبعد) و API مجاني للمطورين بدون مفتاح .\n\nإيه اللي يميّز المنصة في 10 ثواني؟\n\n23 قارئ حتى الان (سوف يتم اضافة قراء باذن الله سبحانه و تعالى ) : صوت مطهر 48 kHz بدون وشّ ولا ضوضاء ، معالَج بموديل SAWT V6.2 Pro مفتوح المصدر من Quran Lab .",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 11 تعليق ومشاركة"
-      ],
-      "author": "Iam-Muslim",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/LUTCBR0rYl4PwzCm.png",
-      "icon": "https://community.itqan.dev/assets/avatars/LUTCBR0rYl4PwzCm.png",
-      "category": "mushaf",
-      "tags": [
-        "المشاريع والتعاون",
-        "الأدوات والموارد",
-        "بيانات التلاوة الصوتية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://listen2quran.app",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1084",
-      "replies": 11,
-      "created_at": "2026-12-09"
-    },
-    {
-      "id": "1069",
-      "name": "Recitation",
-      "full_title": "حزمة React Native لدمج TajweedFormer V4 نسخة تجريبية على npm ودعوة للمساهمة",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأثناء عملنا على دمج TajweedFormer V4 من Quran Lab في تطبيق QuranLingo، طوّرنا حزمة React Native لتسهيل استخدامه على Android وiOS، ونشاركها معكم مفتوحة المصدر ليستفيد منها مطورو التطبيقات القرآنية.\n\nhttps://www.npmjs.com/package/@quranlingoapp/recitation\n\n💻 الكود والمساهمة على GitHub:\n\nhttps://github.com/quralingo/recitation\n\nالحزمة حاليًا مدمجة في تطبيق قرآن لينغو، ونعمل على تجهيز الإصدار العام الأول v1.0.0. هدفنا تسهيل الربط مع حزم Quran Lab الأصلية، وتوفير الوقت والجهد على مطوري React Native.",
-      "features": [
-        "متاح على: android, apple, web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 11 تعليق ومشاركة"
-      ],
-      "author": "د.​ هيثم مؤنس",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/4NUNa0fZikd8jGEW.png",
-      "icon": "https://community.itqan.dev/assets/avatars/4NUNa0fZikd8jGEW.png",
-      "category": "mushaf",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/quralingo/recitation",
-        "web": "https://www.npmjs.com/package/@quranlingoapp/recitation",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1069",
-      "replies": 11,
-      "created_at": "2026-12-06"
     },
     {
       "id": "985",
@@ -9000,6 +9006,48 @@
       "created_at": "2025-10-22"
     },
     {
+      "id": "1093",
+      "name": "راصد",
+      "full_title": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
+      "tagline": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
+      "description": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة\n\nDec 10, 2026 · @أحمد شمس\n\nبسم الله والحمد لله والصلاة والسلام على رسول الله صلى الله عليه وسلم، وبعد:\n\nفانطلاقا من حاجتي أنا وانطلاقا من صنعتي وخبرتي في مجال تزمين التلاوات قمت بتطوير هذه الأداة التي أرجو أن تكون هي الأحسن بين أدوات تزمين التلاوات.\n\nأنا لا أريد أن أعرف زمن الفونيم ولا أريد أن ألون الحرف وهو يقرأ ولا أريد أن أقطع كلمات التلاوة المرتلة بل أرى أن تقطيع التلاوة المرتلة المتتابعة خطأً كبيرا لأنها تقطع أصوات الأحكام المولدة من التقاء الكلمات.\n\nببساطة أنا أريد برنامج يساعدني على تزمين التلاوات فأعرف زمن كل كلمة وكل جملة وكل آية ويتعامل بشكل صحيح مع المواضع المعادة بسبب الوقف والابتداء لغرضين أساسيين:",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 10 تعليق ومشاركة"
+      ],
+      "author": "أحمد شمس",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "بيانات التلاوة الصوتية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/ashamsITQAN/rased",
+        "web": "https://mobin.app/",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1093",
+      "replies": 10,
+      "created_at": "2026-12-10"
+    },
+    {
       "id": "1054",
       "name": "Matloo",
       "full_title": "مَتلوّ، برنامجك لتلاوة القرآن في سطح المكتب",
@@ -9702,48 +9750,6 @@
       "itqan_url": "https://community.itqan.dev/d/81",
       "replies": 10,
       "created_at": "2025-11-06"
-    },
-    {
-      "id": "1097",
-      "name": "**متجر إتقان لتطبيقات القرآن**",
-      "full_title": "**متجر إتقان لتطبيقات القرآن**: بيت واحد لكل التطبيقات القرآنية",
-      "tagline": "السلام عليكم ورحمة الله وبركاته....",
-      "description": "السلام عليكم ورحمة الله وبركاته....\n\nحياكم الله إخواني وأخواتي في الله و بياكم و إستعملنا جميعا لخدمة دينه ... اللهم آمين\n\nكم من مطور مسلم بنى تطبيقا قرآنيا متقنا ومفيدا، وبذل فيه شهورا من وقته وجهده، ثم توقف عند عقبة النشر على Google Play و Apple App Store ؟\n\nالواقع الذي يعاني منه الكثير من المطورين اليوم أن النشر في المتاجر العالمية بات رحلة شاقة ومعقدة لأسباب عديدة، منها:\n\nشروط Google Play الجديدة الصارمة:\n\nالرسوم السنوية والقيود البنكية:",
-      "features": [
-        "**[تصفح متجر ومعرض تطبيقات إتقان التجريبي من هنا]"
-      ],
-      "author": "Ahmed Al Tamimi",
-      "author_avatar": "",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-11/1797012781-436203-image.png",
-      "category": "mushaf",
-      "tags": [
-        "نقاشات المطورين",
-        " فضاء الأفكار",
-        "التسويق للتطبيقات القرآنية"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://nandxorandor.github.io/itqan-wallet/app-store/",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-11/1797012781-436203-image.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1097",
-      "replies": 9,
-      "created_at": "2026-12-11"
     },
     {
       "id": "1059",
@@ -10471,6 +10477,51 @@
       "created_at": "2026-03-06"
     },
     {
+      "id": "278",
+      "name": "مسلم بيديا",
+      "full_title": "من الفكرة لـ\"مسلم بيديا\": تسخير الذكاء الاصطناعي لخدمة المحتوى الإسلامي",
+      "tagline": "بصفتنا فريقاً شغوفاً بالتقنية في \"كلمات\" (Kalimat)، لطالما أثار اهتمامنا التطور المتسارع في عالم الذكاء الاصطناعي وتطبيقاته. كان السؤال الذي يشغل…",
+      "description": "بصفتنا فريقاً شغوفاً بالتقنية في \"كلمات\" (Kalimat)، لطالما أثار اهتمامنا التطور المتسارع في عالم الذكاء الاصطناعي وتطبيقاته. كان السؤال الذي يشغلنا دائماً: كيف يمكننا سد الفجوة بين أحدث التقنيات العالمية وبين احتياجات المسلم اليومية؟ اليوم، أشارككم رحلة بناء وتطوير تطبيق Muslim Pedia، وكيف انتقلنا من مجرد فكرة إلى منصة ذكية تخدم أكثر من 100 ألف مستخدم حول العالم.\n\n1. التحدي الأول: تجاوز حدود البحث التقليدي (Neural Search)\n\nكان التحدي الأكبر الذي لاحظناه في التطبيقات الإسلامية هو محركات البحث. أغلب محركات البحث كانت تعتمد على \"التطابق النصي\" (Exact Match)، مما يعني أن المستخدم يجب أن يتذكر الكلمة القرآنية بدقة ليعثر عليها.\n\nقمنا بتطوير محرك بحث عصبي (Neural Search) مدعوم بالذكاء الاصطناعي، وظيفته فهم \"السياق والمعنى\" (Semantic Understanding) بدلاً من الحروف فقط.\n\nهذا المحرك لا يدعم العربية فحسب، بل يفهم أكثر من 70 لغة مختلفة.\n\nواليوم، نفخر بأن هذه التقنية المعقدة هي المحرك الأساسي لموقع Quran.com، وتخدم ملايين الباحثين شهرياً.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 9 تعليق ومشاركة"
+      ],
+      "author": "AhmedAli",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/21IWPmRVQ2XURUfr.png",
+      "icon": "https://kalimat.uk/itqan-post/03.png",
+      "category": "games",
+      "tags": [
+        "المشاريع والتعاون",
+        "محركات البحث القرآنية"
+      ],
+      "platforms": [
+        "web",
+        "apple"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://muslimpedia.site/download",
+        "extension": null
+      },
+      "images": [
+        "https://kalimat.uk/itqan-post/03.png",
+        "https://kalimat.uk/itqan-post/04.png",
+        "https://kalimat.uk/itqan-post/1771434031140.jpeg",
+        "https://kalimat.uk/itqan-post/1771434029916.jpeg"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/278",
+      "replies": 9,
+      "created_at": "2026-02-24"
+    },
+    {
       "id": "276",
       "name": "Onelink",
       "full_title": "استشارة تجارب خطط المراجعة",
@@ -10640,46 +10691,6 @@
       "created_at": "2025-10-13"
     },
     {
-      "id": "1093",
-      "name": "راصد",
-      "full_title": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
-      "tagline": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
-      "description": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة\n\nDec 10, 2026 · @أحمد شمس\n\nبسم الله والحمد لله والصلاة والسلام على رسول الله صلى الله عليه وسلم، وبعد:\n\nفانطلاقا من حاجتي أنا وانطلاقا من صنعتي وخبرتي في مجال تزمين التلاوات قمت بتطوير هذه الأداة التي أرجو أن تكون هي الأحسن بين أدوات تزمين التلاوات.\n\nأنا لا أريد أن أعرف زمن الفونيم ولا أريد أن ألون الحرف وهو يقرأ ولا أريد أن أقطع كلمات التلاوة المرتلة بل أرى أن تقطيع التلاوة المرتلة المتتابعة خطأً كبيرا لأنها تقطع أصوات الأحكام المولدة من التقاء الكلمات.\n\nببساطة أنا أريد برنامج يساعدني على تزمين التلاوات فأعرف زمن كل كلمة وكل جملة وكل آية ويتعامل بشكل صحيح مع المواضع المعادة بسبب الوقف والابتداء لغرضين أساسيين:",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 8 تعليق ومشاركة"
-      ],
-      "author": "أحمد شمس",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "الأدوات والموارد",
-        "بيانات التلاوة الصوتية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/ashamsITQAN/rased",
-        "web": "https://mobin.app/",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1093",
-      "replies": 8,
-      "created_at": "2026-12-10"
-    },
-    {
       "id": "1048",
       "name": "Salah Launcher",
       "full_title": "Salah Launcher: شاشة رئيسية للصلاة والقرآن لتلفزيونات سامسونج (مجاني ومفتوح)",
@@ -10701,8 +10712,8 @@
         "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "open_source",
-      "store_label": "مفتوح المصدر (GitHub)",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
       "links": {
         "google_play": null,
         "app_store": null,
@@ -11335,6 +11346,45 @@
       "created_at": "2025-12-18"
     },
     {
+      "id": "124",
+      "name": "وضع القيادة",
+      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 8 تعليق ومشاركة"
+      ],
+      "author": "linaalbaroudi",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
+      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
+      "category": "extensions",
+      "tags": [
+        "نقاشات المطورين",
+        "تجربة المستخدم UX"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/quran",
+        "web": "https://nuqayah.com/blog/hams",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/124",
+      "replies": 8,
+      "created_at": "2025-12-04"
+    },
+    {
       "id": "84",
       "name": "Iqraa-irtaqi",
       "full_title": "ختمة مسجلة برواية قالون عن نافع",
@@ -11783,8 +11833,8 @@
         "web"
       ],
       "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "open_source",
-      "store_label": "مفتوح المصدر (GitHub)",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
       "links": {
         "google_play": null,
         "app_store": null,
@@ -12272,6 +12322,51 @@
       "itqan_url": "https://community.itqan.dev/d/1070",
       "replies": 6,
       "created_at": "2026-12-06"
+    },
+    {
+      "id": "1061",
+      "name": "مِحراب القرآن",
+      "full_title": "مِحراب القرآن: استمع، وتابع الكلمات،… حتى على شاشة سيارتك 🚗📖",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأحببت أن أشارككم التحديث الجديد من مِحراب القرآن ، وهو تطبيق بدأت فكرته من رغبة بسيطة:\n\nأن أستمع إلى القرآن وأتابع الآية والكلمة التي يتلوها القارئ، ثم أصل بسهولة إلى معناها أو أبحث عنها وأشاركها.\n\nومع تطور العمل، أصبح محراب يجمع بين الاستماع المتزامن، والبحث في أربع روايات، وحفظ التلاوات، ومشاركة الآيات بأشكال متعددة.\n\nنسخة المتصفح: افتح محراب القرآن\n\nنسخة Android: تحميل التطبيق",
+      "features": [
+        "متاح على: android, windows, web",
+        "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
+        "تفاعل المجتمع: 6 تعليق ومشاركة"
+      ],
+      "author": "NacerTahri",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/nJxImu4SEBpIC7G4.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-11-28/1795878628-820498-image.png",
+      "category": "hifz",
+      "tags": [
+        "تطبيقات ملهمة"
+      ],
+      "platforms": [
+        "android",
+        "windows",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "apk_only",
+      "store_label": "تحميل مباشر (غير منشور بالمتاجر)",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": "https://drive.google.com/file/d/1mTatRNXJ4Lg8peOQon_Uadb5RSWTdixd/view",
+        "desktop": null,
+        "github": null,
+        "web": "https://nacer80.github.io/mihrab/",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-11-28/1795878628-820498-image.png",
+        "https://community.itqan.dev/assets/files/2026-11-30/1796081062-297020-image.png",
+        "https://community.itqan.dev/assets/files/2026-11-30/1796043881-452498-img-20261130-wa0005.jpg",
+        "https://community.itqan.dev/assets/files/2026-11-28/1795878746-607241-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1061",
+      "replies": 6,
+      "created_at": "2026-12-05"
     },
     {
       "id": "972",
@@ -12904,51 +12999,6 @@
       "created_at": "2026-12-06"
     },
     {
-      "id": "1061",
-      "name": "مِحراب القرآن",
-      "full_title": "مِحراب القرآن: استمع، وتابع الكلمات،… حتى على شاشة سيارتك 🚗📖",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأحببت أن أشارككم التحديث الجديد من مِحراب القرآن ، وهو تطبيق بدأت فكرته من رغبة بسيطة:\n\nأن أستمع إلى القرآن وأتابع الآية والكلمة التي يتلوها القارئ، ثم أصل بسهولة إلى معناها أو أبحث عنها وأشاركها.\n\nومع تطور العمل، أصبح محراب يجمع بين الاستماع المتزامن، والبحث في أربع روايات، وحفظ التلاوات، ومشاركة الآيات بأشكال متعددة.\n\nنسخة المتصفح: افتح محراب القرآن\n\nنسخة Android: تحميل التطبيق",
-      "features": [
-        "متاح على: android, windows, web",
-        "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
-        "تفاعل المجتمع: 5 تعليق ومشاركة"
-      ],
-      "author": "NacerTahri",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/nJxImu4SEBpIC7G4.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-11-28/1795878628-820498-image.png",
-      "category": "hifz",
-      "tags": [
-        "تطبيقات ملهمة"
-      ],
-      "platforms": [
-        "android",
-        "windows",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "apk_only",
-      "store_label": "تحميل مباشر (غير منشور بالمتاجر)",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": "https://drive.google.com/file/d/1mTatRNXJ4Lg8peOQon_Uadb5RSWTdixd/view",
-        "desktop": null,
-        "github": null,
-        "web": "https://nacer80.github.io/mihrab/",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-11-28/1795878628-820498-image.png",
-        "https://community.itqan.dev/assets/files/2026-11-30/1796081062-297020-image.png",
-        "https://community.itqan.dev/assets/files/2026-11-30/1796043881-452498-img-20261130-wa0005.jpg",
-        "https://community.itqan.dev/assets/files/2026-11-28/1795878746-607241-image.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1061",
-      "replies": 5,
-      "created_at": "2026-12-05"
-    },
-    {
       "id": "1034",
       "name": "مصحف برواية شعبة",
       "full_title": "مصحف برواية شعبة عن عاصم: صور عالية الجودة وبيانات جاهزة لكل آية، مفتوحة المصدر",
@@ -13365,6 +13415,44 @@
       "itqan_url": "https://community.itqan.dev/d/46",
       "replies": 5,
       "created_at": "2025-10-13"
+    },
+    {
+      "id": "1099",
+      "name": "قطوف للمصاحف الرقمية",
+      "full_title": "منصة قطوف للمصاحف الرقمية — المصحف المفهرس ومصحف تكامل المعاني برسم مصحف المدينة",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،،",
+      "description": "السلام عليكم ورحمة الله وبركاته،،\n\nيسرّنا مشاركة مجتمع إتقان «منصة قطوف للمصاحف الرقمية» ، وهي منصة علمية وقفية مجانية بالكامل للتلاوة والتدبّر والبحث القرآني، مصمّمة برسم مصحف المدينة المنورة وخطّه المعتمد برواية حفص عن عاصم في 604 صفحات كاملة، وتعمل بسلاسة على الحاسوب والجوال دون إعلانات.\n\n🔗 البوابة الرئيسة: https://qutuf.net/\n\nأولًا: المصحف المفهرس للألفاظ وجذورها ونظائرها\n\nhttps://qutuf.net/mufahras/\n\nفهرسة تفاعلية لـ 52,092 كلمة (من أصل 77,429 كلمة قرآنية) موزّعة على 52,193 موضعًا، تنتظم تحت 11,782 صيغة لفظية و1,651 جذرًا عربيًّا في 6,236 آية و114 سورة.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 4 تعليق ومشاركة"
+      ],
+      "author": "محمد عبدالله",
+      "author_avatar": "",
+      "icon": "",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://qutuf.net/",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1099",
+      "replies": 4,
+      "created_at": "2026-12-12"
     },
     {
       "id": "1074",
@@ -13860,6 +13948,47 @@
       "created_at": "2025-10-16"
     },
     {
+      "id": "1096",
+      "name": "Brilliant Quran",
+      "full_title": "أحتاج إلى مختبرين Testers على أندرويد لتطبيق Brilliant Quran - برواية ورش",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأبحث عن متطوعين ومختبرين من مستخدمي هواتف أندرويد (Android) لتجربة تطبيق «Brilliant Quran - المصحف المحمدي الشريف» ومساعدتي في نشره على متجر Google Play.\n\n«Brilliant Quran» هو تطبيق مصحف رقمي متكامل ومجاني 100% (بدون إنترنت وبدون أي إعلانات أو تتبع)، يجمع بين:\n\n• المصحف المحمدي برواية ورش عن نافع (604 صفحات) مع إمكانية تكبير الخط و3 مظاهر قراءة مريحة للعين.\n\n• التفسير المزدوج بدون إنترنت: «التفسير الميسر» و«تفسير الإمام القرطبي».\n\n• البحث القرآني الفوري والمعجم اللغوي المدمج («مختار الصحاح» للرازي + تحليل الجذور والمشتقات).",
+      "features": [
+        "المصحف المحمدي برواية ورش عن نافع (604 صفحات) مع إمكانية تكبير الخط و3 مظاهر قراءة مريحة للعين.",
+        "التفسير المزدوج بدون إنترنت: «التفسير الميسر» و«تفسير الإمام القرطبي».",
+        "البحث القرآني الفوري والمعجم اللغوي المدمج («مختار الصحاح» للرازي + تحليل الجذور والمشتقات).",
+        "الإحصاء القرآني الدقيق للكلمات والسور والأحزاب، وقسم التجويد وأصول ورش وسجود التلاوة ودعاء ختم القرآن."
+      ],
+      "author": "AA",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/mZTV0qFBeeeLFHAV.png",
+      "icon": "https://community.itqan.dev/assets/avatars/mZTV0qFBeeeLFHAV.png",
+      "category": "tafsir",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://groups.google.com/g/brilliant-quran-testers",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1096",
+      "replies": 2,
+      "created_at": "2026-12-11"
+    },
+    {
       "id": "1091",
       "name": "Mutashabihat Hafs",
       "full_title": "مشروع متشابهات القرآن رواية حفص",
@@ -13940,47 +14069,6 @@
       "itqan_url": "https://community.itqan.dev/d/188",
       "replies": 2,
       "created_at": "2026-01-05"
-    },
-    {
-      "id": "1096",
-      "name": "Brilliant Quran",
-      "full_title": "أحتاج إلى مختبرين Testers على أندرويد لتطبيق Brilliant Quran - برواية ورش",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأبحث عن متطوعين ومختبرين من مستخدمي هواتف أندرويد (Android) لتجربة تطبيق «Brilliant Quran - المصحف المحمدي الشريف» ومساعدتي في نشره على متجر Google Play.\n\n«Brilliant Quran» هو تطبيق مصحف رقمي متكامل ومجاني 100% (بدون إنترنت وبدون أي إعلانات أو تتبع)، يجمع بين:\n\n• المصحف المحمدي برواية ورش عن نافع (604 صفحات) مع إمكانية تكبير الخط و3 مظاهر قراءة مريحة للعين.\n\n• التفسير المزدوج بدون إنترنت: «التفسير الميسر» و«تفسير الإمام القرطبي».\n\n• البحث القرآني الفوري والمعجم اللغوي المدمج («مختار الصحاح» للرازي + تحليل الجذور والمشتقات).",
-      "features": [
-        "المصحف المحمدي برواية ورش عن نافع (604 صفحات) مع إمكانية تكبير الخط و3 مظاهر قراءة مريحة للعين.",
-        "التفسير المزدوج بدون إنترنت: «التفسير الميسر» و«تفسير الإمام القرطبي».",
-        "البحث القرآني الفوري والمعجم اللغوي المدمج («مختار الصحاح» للرازي + تحليل الجذور والمشتقات).",
-        "الإحصاء القرآني الدقيق للكلمات والسور والأحزاب، وقسم التجويد وأصول ورش وسجود التلاوة ودعاء ختم القرآن."
-      ],
-      "author": "AA",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/mZTV0qFBeeeLFHAV.png",
-      "icon": "https://community.itqan.dev/assets/avatars/mZTV0qFBeeeLFHAV.png",
-      "category": "tafsir",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://groups.google.com/g/brilliant-quran-testers",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1096",
-      "replies": 1,
-      "created_at": "2026-12-11"
     },
     {
       "id": "829",
