@@ -1,0 +1,22 @@
+name: Validate Know-Your-Place (اعرف ثغرك)
+
+on:
+  push:
+    paths:
+      - 'know-your-place/data/**'
+      - 'know-your-place/build_network.py'
+  pull_request:
+    paths:
+      - 'know-your-place/data/**'
+      - 'know-your-place/build_network.py'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run MBSE model validator & build network.json
+        run: python know-your-place/build_network.py
