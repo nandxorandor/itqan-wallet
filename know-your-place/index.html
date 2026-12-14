@@ -650,7 +650,7 @@ body.edit-mode .edit-only { display: inline-flex !important; }
     </div>
     <div class="finder-card">
       <div class="q-block">
-        <h3>1. ما هي مهارتك الأساسية؟</h3>
+        <h3>1. ما هي مهاراتك الأساسية؟ <small style="font-weight:600;color:var(--muted);font-size:12.5px;">(يمكنك اختيار أكثر من مهارة لتضييق النتائج إلى الفرص المشتركة بينها)</small></h3>
         <div class="q-opts" id="fqSkills"></div>
       </div>
       <div class="q-block">
@@ -666,6 +666,7 @@ body.edit-mode .edit-only { display: inline-flex !important; }
         </div>
       </div>
     </div>
+    <div id="finderSummary" style="margin-bottom:14px;font-size:13.2px;font-weight:700;color:var(--brand);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
     <div class="rec-grid" id="finderResults"></div>
   </section>
 
@@ -771,7 +772,7 @@ let activeBuildPath = null;
 let editMode = false;
 
 // Finder state
-let fSkill = 'ai';
+let fSkills = ['ai'];
 let fDomain = 'all';
 let fMode = 'gap';
 
@@ -1153,9 +1154,18 @@ function toggleBuildPath(idx) {
 }
 
 /* ==================== VIEW 4: "YOUR THAGR" FINDER ==================== */
+function toggleFinderSkill(k) {
+  if (fSkills.includes(k)) {
+    if (fSkills.length > 1) fSkills = fSkills.filter(s => s !== k);
+  } else {
+    fSkills = [...fSkills, k];
+  }
+  renderFinder();
+}
+
 function renderFinder() {
   document.getElementById('fqSkills').innerHTML = Object.entries(NET.skills).map(([k, lbl]) =>
-    `<button class="q-opt ${fSkill === k ? 'active' : ''}" onclick="fSkill='${k}'; renderFinder();">${lbl}</button>`
+    `<button class="q-opt ${fSkills.includes(k) ? 'active' : ''}" onclick="toggleFinderSkill('${k}')">${fSkills.includes(k) && fSkills.length > 1 ? '✓ ' : ''}${lbl}</button>`
   ).join('');
   document.getElementById('fqDomains').innerHTML =
     `<button class="q-opt ${fDomain === 'all' ? 'active' : ''}" onclick="fDomain='all'; renderFinder();">كل المجالات</button>` +
@@ -1165,16 +1175,31 @@ function renderFinder() {
   document.querySelectorAll('#fqMode .q-opt').forEach(b => b.classList.toggle('active', b.dataset.m === fMode));
 
   const matches = Object.values(PART_MAP).filter(p => {
-    if (!(p.skills || []).includes(fSkill)) return false;
+    if (!fSkills.every(sk => (p.skills || []).includes(sk))) return false;
     if (fDomain !== 'all' && p.domain !== fDomain) return false;
     if (fMode === 'gap' && p.status !== 'gap') return false;
     if (fMode === 'wip' && p.status !== 'wip') return false;
     return true;
   }).sort((a, b) => (a.build_step || 9) - (b.build_step || 9));
 
+  const skillLabels = fSkills.map(k => NET.skills[k]).filter(Boolean);
+  const sumEl = document.getElementById('finderSummary');
+  if (sumEl) {
+    const labelTxt = fSkills.length > 1
+      ? `🎯 الفرص التي تجمع معاً (${skillLabels.join(' + ')}): ${matches.length}`
+      : `الفرص المطابقة لـ (${skillLabels[0] || ''}): ${matches.length}`;
+    const resetBtn = fSkills.length > 1
+      ? `<button class="path-chip" style="padding:3px 11px;font-size:12px;" onclick="fSkills=[fSkills[0]]; renderFinder();">↺ الاكتفاء بمهارة واحدة</button>`
+      : '';
+    sumEl.innerHTML = `<span>${labelTxt}</span>${resetBtn}`;
+  }
+
   const resEl = document.getElementById('finderResults');
   if (!matches.length) {
-    resEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;background:#fff;border-radius:14px;border:1px solid var(--line);color:var(--muted);">لا توجد عناصر مطابقة لهذا الاختيار — جرّب «كل المجالات» أو «اعرض كل الفرص».</div>`;
+    const emptyMsg = fSkills.length > 1
+      ? `لا يوجد جزء يجمع كل المهارات المختارة معاً (${skillLabels.join(' + ')}) ضمن هذا الاختيار — جرّب تقليل المهارات المختارة، أو اختر «كل المجالات» و«اعرض كل الفرص».`
+      : 'لا توجد عناصر مطابقة لهذا الاختيار — جرّب «كل المجالات» أو «اعرض كل الفرص».';
+    resEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;background:#fff;border-radius:14px;border:1px solid var(--line);color:var(--muted);">${emptyMsg}</div>`;
     return;
   }
 
@@ -1186,10 +1211,16 @@ function renderFinder() {
     const footerAction = primaryEv
       ? `<a href="${primaryEv.url}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;">🔗 ${primaryEv.label} ↗</a>`
       : `<a href="https://community.itqan.dev/t/projects-collabs" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800;color:#92400e;">✍️ لا مسودة مربوطة بعد — ابدأ نقاشها في إتقان ↗</a>`;
+    const comboBadge = fSkills.length > 1
+      ? `<span class="step-pill" style="background:var(--brand-soft);color:var(--brand);border-color:#a7f3d0;">🎯 يجمع مهاراتك</span>`
+      : '';
     return `
       <article class="rec-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          ${statusBadge(p.status)}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            ${statusBadge(p.status)}
+            ${comboBadge}
+          </div>
           <span class="step-pill">الخطوة ${p.build_step} من 9</span>
         </div>
         <h4>${p.name}</h4>
@@ -1439,7 +1470,10 @@ async function init() {
   if (qp.get('sys') && SYS_MAP[qp.get('sys')]) activeIbdSys = qp.get('sys');
   if (qp.get('part') && PART_MAP[qp.get('part')]) selectedPartId = qp.get('part');
   if (qp.get('path') !== null && qp.get('path') !== '') activeBuildPath = parseInt(qp.get('path'), 10);
-  if (qp.get('skill')) fSkill = qp.get('skill');
+  if (qp.get('skill')) {
+    const parsed = qp.get('skill').split(',').map(s => s.trim()).filter(s => NET.skills[s]);
+    if (parsed.length) fSkills = parsed;
+  }
   if (qp.get('domain')) fDomain = qp.get('domain');
   if (qp.get('mode')) fMode = qp.get('mode');
   if (qp.get('edit') === '1') {
