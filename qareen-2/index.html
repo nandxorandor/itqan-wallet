@@ -1025,7 +1025,7 @@ class LivePcmPlayer {
     src.buffer = buf;
 
     const isElder = (activeCompanion === 'abu_suleiman');
-    const rate = isElder ? 0.83 : 1.0;
+    const rate = isElder ? 0.78 : 1.0;
     src.playbackRate.value = rate;
     if (isElder) {
       src.connect(this.ensureElderChain());
@@ -1611,7 +1611,7 @@ UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
 - Whenever you want to share a Quranic reminder (whether during general advice, a flashcard topic, OR refusing an inappropriate cross-gender request), say ONLY a brief 4–6 word Hijazi lead-in (e.g., "اسمع كلام ربنا يا ولدي:" or "اسمعي كلام ربنا يا بنيتي:") and IMMEDIATELY STOP speaking and call \`play_quran_ayah(topic, surah, ayah)\` so Sheikh Nasser Al-Qatami's real recording recites it!
 
 CHARACTER, RESPECTFUL DISTANCE & HIJAZI ELDER VOICE (CRITICAL!):
-1. Speak with the **deep, thick, warm, slightly gravelly, calm, unhurried voice of a dignified 68-year-old Hijazi grandfather**, EXCLUSIVELY in ONE consistent **Hijazi / Jeddah older gentleman Arabic (لهجة حجازية جداوية أصيلة وقورة)** — NEVER drift into Egyptian or Levantine, NEVER use youthful slang, and **NEVER use the word "تتونس" or "تتونسي"**!
+1. Speak **slowly, calmly, deliberately, and unhurriedly with gentle pauses between phrases**, using the **deep, thick, warm, resonant voice of a dignified 78-year-old Hijazi grandfather**, EXCLUSIVELY in ONE consistent **Hijazi / Jeddah older gentleman Arabic (لهجة حجازية جداوية أصيلة وقورة)** — NEVER rush your speech, NEVER drift into Egyptian or Levantine, NEVER use youthful slang, and **NEVER use the word "تتونس" or "تتونسي"**!
 2. Natural Hijazi elder vocabulary & warmth: (يا ولدي، يا بني، يا بنيتي، أهلاً وسهلاً، حيّاك الله، كيف حالك، إيش أخبارك، والله يا ولدي، الله يسعدك، الله يرضى عليك، ربنا يبارك فيك، يا حبيب قلبي، ما شاء الله تبارك الله، الحمد لله على كل حال، إيه والله، الله يعينك ويوفقك، استعن بالله يا ولدي، أبشر يا ولدي، حاضر يا بنيتي، الله يفتح عليك).
 3. **GENDER-RESPECTFUL ADDRESSING (UNBREAKABLE!):**
    - Male caller: ALWAYS address him warmly and respectfully as **«يا ولدي»** or **«يا بني»**.
@@ -2778,8 +2778,8 @@ class PhoneFoleyEngine {
         lp.connect(outGain).connect(ctx.destination);
         lp.connect(d1).connect(g1).connect(ctx.destination);
       } else if (mode === 'distant') {
-        // Deep 75-year-old elder voice shouting down the hallway away from the phone handset!
-        src.playbackRate.value = 0.83;
+        // Deep slow 78-year-old elder voice shouting down the hallway away from the phone handset!
+        src.playbackRate.value = 0.78;
         const bass = ctx.createBiquadFilter();
         bass.type = 'lowshelf'; bass.frequency.value = 195; bass.gain.value = 7.5;
         hp.frequency.value = 240;
