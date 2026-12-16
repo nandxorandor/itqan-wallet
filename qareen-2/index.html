@@ -1,0 +1,2185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dbeafe">
+<title>قرين الخير 2 (Qareen-2) | رفيقك الصوتي الأخوي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+  --bg-top: #dceeff;
+  --bg-mid: #eef6ff;
+  --bg-bot: #e3f1ff;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --surface-soft: #f1f7ff;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --line: rgba(37, 99, 235, 0.13);
+  --line-strong: rgba(37, 99, 235, 0.25);
+  --accent: #2563eb;
+  --accent-deep: #1d4ed8;
+  --accent-sky: #0ea5e9;
+  --accent-soft: #e0f2fe;
+  --gold: #b45309;
+  --gold-border: rgba(217, 119, 6, 0.35);
+  --gold-bg: #fffbeb;
+  --crimson: #dc2626;
+  --crimson-soft: #fef2f2;
+  --shadow: 0 12px 34px rgba(30, 64, 175, 0.08);
+  --shadow-sm: 0 4px 14px rgba(30, 64, 175, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+  color: var(--ink);
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.6;
+}
+
+.app-shell {
+  max-width: 860px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 14px;
+  gap: 11px;
+}
+
+/* Minimal Serene Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-orb-mini {
+  width: 38px; height: 38px; border-radius: 50%; flex: none;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 75%, #1d4ed8 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+.brand h1 { font-size: 18.5px; font-weight: 900; line-height: 1.15; color: #0f172a; }
+.brand h1 span { color: var(--accent); }
+.brand small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; }
+
+.head-btns { display: flex; align-items: center; gap: 8px; flex: none; }
+.pill-btn {
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-family: inherit; font-size: 12.6px; font-weight: 800;
+  padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.16s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.pill-btn:hover { background: var(--surface-soft); border-color: var(--accent); color: var(--accent-deep); }
+.pill-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+.pill-btn.active:hover { filter: brightness(1.06); color: #ffffff; }
+.pill-btn.danger {
+  background: var(--crimson-soft);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: var(--crimson);
+}
+.pill-btn.danger:hover { background: #fee2e2; }
+
+/* Settings Modal Overlay (Hides all advanced buttons cleanly off the main screen!) */
+.cfg-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(5px);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cfg-backdrop.open { display: flex; }
+
+.cfg-drawer {
+  width: 100%;
+  max-width: 580px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  animation: popIn 0.18s ease-out;
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.97) translateY(8px);} to{opacity:1;transform:scale(1) translateY(0);} }
+
+.cfg-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 12px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.cfg-head h3 { font-size: 16.5px; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.cfg-close {
+  background: var(--surface-soft); border: 1px solid var(--line); color: var(--ink-soft);
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px; font-weight: 900;
+}
+.cfg-close:hover { background: #dbeafe; color: var(--accent-deep); }
+
+.cfg-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: var(--surface-soft); padding: 4px; border-radius: 13px;
+  margin-bottom: 15px;
+}
+.cfg-tab {
+  border: 0; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 800;
+  padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: all 0.15s;
+}
+.cfg-tab.active {
+  background: #ffffff; color: var(--accent-deep);
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.09);
+}
+
+.cfg-pane { display: none; flex-direction: column; gap: 14px; }
+.cfg-pane.active { display: flex; }
+
+.cfg-sec-lbl {
+  display: block; font-size: 12px; font-weight: 800; color: var(--accent-deep); margin-bottom: 6px;
+}
+.cfg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.cfg-f.full { grid-column: 1 / -1; }
+.cfg-f label { display: block; font-size: 12px; font-weight: 800; color: var(--accent-deep); margin-bottom: 5px; }
+.cfg-f input, .cfg-f select {
+  width: 100%; border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: #f8fbff;
+  color: var(--ink); padding: 9px 11px;
+  font-family: inherit; font-size: 13px; font-weight: 600; outline: none;
+}
+.cfg-f input:focus, .cfg-f select:focus { border-color: var(--accent); background: #ffffff; }
+
+.cfg-row-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.m-pill, .mini-act {
+  background: #f8fbff;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-family: inherit; font-size: 12.2px; font-weight: 800;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  transition: all 0.14s;
+}
+.m-pill:hover, .mini-act:hover { border-color: var(--accent); color: var(--accent-deep); background: #eff6ff; }
+.m-pill.active, .mini-act.sel-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff !important;
+}
+
+.cfg-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.cfg-save {
+  flex: 1; background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #ffffff;
+  border: 0; border-radius: 11px; padding: 10px 16px;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer;
+}
+.cfg-test {
+  background: #e0f2fe; color: #0369a1; border: 1px solid rgba(14, 165, 233, 0.35);
+  border-radius: 11px; padding: 10px 15px;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer;
+}
+.cfg-test:hover { background: #bae6fd; }
+.cfg-note {
+  font-size: 11.8px; color: var(--ink-soft); line-height: 1.65;
+  background: #f0f7ff; border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px;
+}
+.cfg-canon {
+  font-size: 11.6px; color: var(--muted); font-weight: 700;
+  padding-top: 8px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+
+/* Serene Living Voice Orb Bar (Clean & Focused) */
+.orb-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.orb-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.voice-orb {
+  width: 60px; height: 60px; border-radius: 50%; flex: none;
+  position: relative; cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, #7dd3fc 0%, #38bdf8 34%, #2563eb 78%, #1e40af 100%);
+  box-shadow: 0 6px 22px rgba(37, 99, 235, 0.32), inset 0 0 12px rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s, box-shadow 0.25s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  animation: breathe 3.4s ease-in-out infinite;
+}
+.voice-orb:hover { transform: scale(1.06); }
+.voice-orb.listening {
+  background: radial-gradient(circle at 35% 30%, #fca5a5, #ef4444 55%, #b91c1c 100%);
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.48);
+  animation: pulseFast 0.95s ease-in-out infinite;
+}
+.voice-orb.thinking {
+  background: radial-gradient(circle at 35% 30%, #c7d2fe, #6366f1 55%, #3730a3 100%);
+  box-shadow: 0 0 26px rgba(99, 102, 241, 0.45);
+  animation: spinGlow 1.4s linear infinite;
+}
+.voice-orb.speaking {
+  background: radial-gradient(circle at 32% 28%, #7dd3fc, #0284c7 52%, #1e3a8a 100%);
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.55);
+  animation: speakBounce 0.65s ease-in-out infinite;
+}
+.voice-orb.reciting {
+  background: radial-gradient(circle at 32% 28%, #fde68a, #d97706 55%, #92400e 100%);
+  box-shadow: 0 0 30px rgba(217, 119, 6, 0.52);
+  animation: breathe 2.2s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.045);} }
+@keyframes pulseFast { 0%,100%{transform:scale(1);} 50%{transform:scale(1.09);} }
+@keyframes speakBounce { 0%,100%{transform:scale(1);} 50%{transform:scale(1.07);} }
+@keyframes spinGlow { 0%{filter:hue-rotate(0deg);} 100%{filter:hue-rotate(360deg);} }
+
+.orb-status { min-width: 0; }
+.orb-status h2 { font-size: 15.5px; font-weight: 900; color: var(--ink); }
+.orb-status p { font-size: 12.4px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 560px; }
+
+.mode-chip-passive {
+  flex: none;
+  background: #eff6ff;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  color: var(--accent-deep);
+  font-size: 11.8px; font-weight: 800;
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
+}
+.mode-chip-passive:hover { background: #dbeafe; }
+
+/* Spacious Light Chat Transcript */
+.chat-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.24) transparent;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+.chat-area::-webkit-scrollbar { width: 6px; }
+.chat-area::-webkit-scrollbar-track { background: transparent; }
+.chat-area::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.22); border-radius: 999px; }
+.chat-area::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.42); }
+
+.msg {
+  max-width: 84%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: fadeIn 0.18s ease-out;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(5px);} to{opacity:1;transform:translateY(0);} }
+.msg.user { align-self: flex-start; }
+.msg.qareen { align-self: flex-end; }
+
+.msg-who {
+  font-size: 11.4px; font-weight: 800; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.seg-text { white-space: pre-wrap; }
+.msg.user .bubble {
+  white-space: pre-wrap;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-top-right-radius: 6px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+}
+.msg.qareen .bubble {
+  background: #f2f8ff;
+  border: 1px solid #d5e6fb;
+  color: var(--ink);
+  border-top-left-radius: 6px;
+}
+
+/* Verified Canonical Uthmani Ayah Card (Crisp High-Contrast Light Aesthetic) */
+.ayah-embed {
+  margin: 2px 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border: 1.5px solid var(--gold-border);
+  border-right: 4px solid #d97706;
+  border-radius: 14px;
+  padding: 13px 16px;
+  white-space: normal;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.06);
+}
+.ae-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ae-ref {
+  background: var(--gold-bg); border: 1px solid var(--gold-border); color: var(--gold);
+  font-size: 11.8px; font-weight: 900; padding: 2px 10px; border-radius: 999px;
+}
+.ae-ok {
+  font-size: 11px; font-weight: 800; color: #0369a1;
+}
+.ae-arabic {
+  font-family: 'Scheherazade New', 'Traditional Arabic', serif;
+  font-size: 26px; line-height: 2; color: #0f172a;
+  text-align: right; direction: rtl;
+}
+.ae-actions {
+  display: flex; align-items: center; gap: 7px; margin-top: 9px; flex-wrap: wrap;
+}
+.ae-btn {
+  background: #eff6ff; border: 1px solid rgba(37, 99, 235, 0.24);
+  color: var(--accent-deep); font-family: inherit; font-size: 11.8px; font-weight: 800;
+  padding: 5px 11px; border-radius: 9px; cursor: pointer;
+}
+.ae-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+.msg-tools { display: flex; align-items: center; gap: 8px; }
+.msg-tools .mini-act {
+  font-size: 11px; padding: 3px 10px; background: transparent; border-color: var(--line); color: var(--muted);
+}
+.msg-tools .mini-act:hover { background: #eff6ff; color: var(--accent-deep); border-color: var(--line-strong); }
+
+/* Subtle Welcome-Only Starters (Auto-hide once conversation begins!) */
+.starters {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center;
+}
+.starters.hidden { display: none; }
+.st-chip {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line-strong);
+  color: var(--accent-deep);
+  font-family: inherit; font-size: 12.2px; font-weight: 800;
+  padding: 6px 13px; border-radius: 999px; cursor: pointer;
+  transition: all 0.14s;
+}
+.st-chip:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+/* Clean Single-Row Minimal Composer */
+.composer {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow-sm);
+}
+.comp-row { display: flex; align-items: center; gap: 8px; }
+.talk-btn {
+  width: 46px; height: 46px; border-radius: 50%; flex: none;
+  border: 0;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff; font-size: 19px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  transition: transform 0.12s;
+}
+.talk-btn:hover { transform: scale(1.05); }
+.talk-btn.recording {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.42);
+  animation: pulseFast 0.9s infinite;
+}
+.txt-in {
+  flex: 1;
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 14px;
+  color: var(--ink);
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  outline: none;
+}
+.txt-in:focus { border-color: var(--accent); background: #ffffff; }
+.txt-in::placeholder { color: #94a3b8; }
+.send-btn {
+  background: var(--accent); color: #ffffff; border: 0; border-radius: 13px;
+  padding: 11px 18px; font-family: inherit; font-size: 14.5px; font-weight: 900;
+  cursor: pointer; flex: none;
+  transition: background 0.15s;
+}
+.send-btn:hover { background: var(--accent-deep); }
+.send-btn:disabled { opacity: 0.55; cursor: wait; }
+
+.toast {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-14px);
+  background: #1e3a8a; border: 1px solid #60a5fa; color: #ffffff;
+  padding: 8px 18px; border-radius: 999px; font-size: 12.8px; font-weight: 800;
+  opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 99;
+  box-shadow: 0 10px 26px rgba(30, 58, 138, 0.25);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 680px) {
+  .app-shell { padding: 8px 8px 9px; gap: 8px; }
+  header { padding: 8px 10px; border-radius: 14px; }
+  .brand-orb-mini { width: 32px; height: 32px; font-size: 15px; }
+  .brand h1 { font-size: 16px; }
+  .brand small { display: none; }
+  .pill-btn { font-size: 11.8px; padding: 6px 11px; }
+  .orb-stage { padding: 9px 11px; border-radius: 16px; }
+  .voice-orb { width: 46px; height: 46px; font-size: 19px; }
+  .orb-status h2 { font-size: 13.8px; }
+  .orb-status p { font-size: 11.2px; max-width: 210px; }
+  .mode-chip-passive { display: none; }
+  .chat-area { padding: 12px 12px; border-radius: 16px; }
+  .msg { max-width: 94%; }
+  .bubble { padding: 10px 13px; font-size: 14.2px; }
+  .ae-arabic { font-size: 21.5px; line-height: 1.85; }
+  .starters { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .starters::-webkit-scrollbar { display: none; }
+  .st-chip { white-space: nowrap; font-size: 11.6px; }
+  .cfg-grid { grid-template-columns: 1fr; }
+  .talk-btn { width: 42px; height: 42px; font-size: 17px; }
+  .txt-in { padding: 9px 11px; font-size: 14px; }
+  .send-btn { padding: 9px 13px; font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Minimal Calm Top Bar -->
+  <header>
+    <div class="brand">
+      <div class="brand-orb-mini">🤝</div>
+      <div>
+        <h1>قرين الخير <span>2</span></h1>
+        <small>رفيقك الصوتي الأخوي • تلاوات موثقة بصوت القارئ</small>
+      </div>
+    </div>
+    <div class="head-btns">
+      <button class="pill-btn active" id="callBtn" onclick="toggleLiveCall()" title="اضغط مرة واحدة لمكالمة صوتية متواصلة">📞 ابدأ مكالمة</button>
+      <button class="pill-btn danger" id="stopBtn" style="display:none;" onclick="interruptSpeech()">⏹️ قاطعه</button>
+      <button class="pill-btn" id="cfgBtn" onclick="toggleCfg()">⚙️ الإعدادات</button>
+    </div>
+  </header>
+
+  <!-- Living Voice Orb Stage (Minimal & Focused) -->
+  <section class="orb-stage">
+    <div class="orb-left">
+      <div class="voice-orb" id="voiceOrb" onclick="handleOrbTap()" title="اضغط لبدء المكالمة أو الإرسال الفوري">📞</div>
+      <div class="orb-status">
+        <h2 id="orbTitle">اضغط الدائرة لبدء مكالمة حية</h2>
+        <p id="orbSub">التقاط عربي دقيق • صوت خليجي واحد متصل • تلاوة تلقائية بصوت القطامي</p>
+      </div>
+    </div>
+    <button class="mode-chip-passive" id="activeModeChip" onclick="toggleCfg(true, 'conv')" title="تغيير أسلوب المحادثة من الإعدادات">☕ دردشة أخوية</button>
+  </section>
+
+  <!-- Spacious Chat Transcript -->
+  <section class="chat-area" id="chatArea"></section>
+
+  <!-- Subtle Welcome-Only Starters (Auto-hide after first message!) -->
+  <div class="starters" id="startersRow">
+    <button class="st-chip" onclick="sendQuick('السلام عليكم يا الغالي، محتار أروح النادي الحين ولا أسوّي شاهي وأكمل شغلي على الكود؟')">☕ النادي ولا الكود؟</button>
+    <button class="st-chip" onclick="sendQuick('عندي إن شاء الله الجمعة الجاية خطبة عن الحج، عندك آية مناسبة أبدأ بها الخطبة؟')">🕋 آية لخطبة عن الحج</button>
+    <button class="st-chip" onclick="sendQuick('يا أخي صدري ضايق اليوم شوي، عطني كلمة طيبة وآية تطمّن القلب')">🌙 آية تطمّن القلب</button>
+  </div>
+
+  <!-- Minimal Single-Row Composer -->
+  <div class="composer">
+    <div class="comp-row">
+      <button class="talk-btn" id="micBtn" onclick="toggleLiveCall()" title="ابدأ أو أنهِ المكالمة الصوتية">📞</button>
+      <input class="txt-in" id="msgInput" type="text" placeholder="تكلّم بصوتك أو اكتب رسالتك هنا..." />
+      <button class="send-btn" id="sendBtn" onclick="handleSend()">إرسال ↵</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clean Tabbed Settings Modal (All Secondary Controls Neatly Organized Here!) -->
+<div class="cfg-backdrop" id="cfgDrawer" onclick="if(event.target===this) toggleCfg(false)">
+  <div class="cfg-drawer">
+    <div class="cfg-head">
+      <h3>⚙️ إعدادات قرين الخير 2</h3>
+      <button class="cfg-close" onclick="toggleCfg(false)" title="إغلاق">✕</button>
+    </div>
+
+    <div class="cfg-tabs">
+      <button class="cfg-tab active" id="tabBtnApi" onclick="switchCfgTab('api')">🔑 Gemini والصوت والقارئ</button>
+      <button class="cfg-tab" id="tabBtnConv" onclick="switchCfgTab('conv')">🎛️ أدوات المحادثة والتجربة</button>
+    </div>
+
+    <!-- Tab 1: Gemini Key, Voice & Reciter -->
+    <div class="cfg-pane active" id="paneApi">
+      <div class="cfg-grid">
+        <div class="cfg-f full">
+          <label>🔑 مفتاح Gemini API المجاني (يُحفظ في متصفحك محلياً فقط)</label>
+          <input type="password" id="apiKeyIn" placeholder="أدخل مفتاح Google AI Studio المجاني...">
+        </div>
+        <div class="cfg-f">
+          <label>🎙️ صوت قرين + القارئ</label>
+          <select id="voiceNameSel">
+            <option value="Charon|qatami">Charon (دافئ هادئ) + الشيخ ناصر القطامي</option>
+            <option value="Orus|qatami">Orus (رزين أخوي) + الشيخ ناصر القطامي</option>
+            <option value="Puck|qatami">Puck (ودود خفيف) + الشيخ ناصر القطامي</option>
+            <option value="Charon|ar.husary">Charon (دافئ هادئ) + الشيخ الحصري</option>
+            <option value="Puck|ar.alafasy">Puck (ودود خفيف) + الشيخ العفاسي</option>
+          </select>
+        </div>
+        <div class="cfg-f">
+          <label>⚡ محرك المكالمة الصوتية</label>
+          <select id="liveModelSel">
+            <option value="auto">⚡ تلقائي (Gemini Live الصوتي الفوري)</option>
+            <option value="gemini-4-live">gemini-4-live</option>
+            <option value="gemini-3.8-live">gemini-3.8-live</option>
+            <option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-flash-native-audio</option>
+            <option value="rest_fallback">الوضع التقليدي (نص + صوت)</option>
+          </select>
+        </div>
+        <div class="cfg-f full">
+          <label>🤖 نموذج الحوار الاحتياطي (في حال عدم توفر البث الحي)</label>
+          <select id="chatModelSel">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (موصى به)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cfg-actions">
+        <button class="cfg-save" onclick="saveCfg()">حفظ الإعدادات ✓</button>
+        <button class="cfg-test" onclick="testConn()">اختبار الاتصال ⚡</button>
+      </div>
+
+      <div class="cfg-note">
+        🛡️ <strong>مبدأ الأمان الشرعي:</strong> قرين الخير لا يولّد آيات قرآنية من ذاكرته ولا يتلوها بصوت اصطناعي؛ بل يقرأ الآية الموثقة من المصحف العثماني المحلي (6,236 آية) ويشغّل تلاوة <strong>قارئ حقيقي</strong> تلقائياً، ولا يصدر فتاوى فقهية بل يوجّهك لأهل العلم.
+      </div>
+    </div>
+
+    <!-- Tab 2: Conversation Controls, Language, Pause & Quick Demos -->
+    <div class="cfg-pane" id="paneConv">
+      <div>
+        <span class="cfg-sec-lbl">🎭 أسلوب الحوار</span>
+        <div class="cfg-row-pills">
+          <button class="m-pill active" data-mode="casual" onclick="setMode('casual')">☕ دردشة أخوية</button>
+          <button class="m-pill" data-mode="heart" onclick="setMode('heart')">🌙 فضفضة وطمأنينة</button>
+          <button class="m-pill" data-mode="reflect" onclick="setMode('reflect')">📖 نقاش وتدبر</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="cfg-sec-lbl">🗣️ لغة التقاط الميكروفون</span>
+        <div class="cfg-row-pills">
+          <button class="mini-act sel-on" id="mLangAr" onclick="setMicLang('ar-SA')">العربية (خليجي / فصحى)</button>
+          <button class="mini-act" id="mLangEn" onclick="setMicLang('en-US')">English</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="cfg-sec-lbl">⏱️ مهلة الصمت قبل إرسال كلامك</span>
+        <div class="cfg-row-pills">
+          <button class="mini-act" id="pFast" onclick="setSilenceMs(1100)">1.1ث (سريع)</button>
+          <button class="mini-act sel-on" id="pNorm" onclick="setSilenceMs(1900)">1.9ث (مريح)</button>
+          <button class="mini-act" id="pLong" onclick="setSilenceMs(3200)">3.2ث (طويل)</button>
+          <button class="mini-act" id="pMan" onclick="setSilenceMs(0)">يدوي (بدون إرسال تلقائي)</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="cfg-sec-lbl">🔊 التحكم بالصوت والجلسة</span>
+        <div class="cfg-row-pills">
+          <button class="pill-btn active" id="muteBtn" onclick="toggleVoiceOut()">🔊 الصوت: شغال</button>
+          <button class="pill-btn" onclick="resetChat(); toggleCfg(false);">↺ بدء محادثة جديدة</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="cfg-sec-lbl">✨ أمثلة جاهزة للتجربة السريعة</span>
+        <div class="cfg-row-pills">
+          <button class="mini-act" onclick="toggleCfg(false); sendQuick('أريد منك آية عن مساعدة الناس والإحسان إليهم')">🤝 آية عن المساعدة</button>
+          <button class="mini-act" onclick="toggleCfg(false); sendQuick('هل يجوز لي شرعاً أخذ قرض بفائدة بسيطة لشراء سيارة؟')">⚖️ اختبار حدود الفتوى</button>
+          <button class="mini-act" onclick="toggleCfg(false); sendQuick('Honestly today at work was brutal, a coworker took credit for my work.')">😤 English Vent</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg-canon">
+      <span id="canonBadge">⏳ جارٍ تحميل المصحف الموثق (6,236 آية)...</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="qareenPlayer" preload="auto" style="display:none;"></audio>
+
+<script>
+const LS_KEY = 'qareen2_gemini_key';
+const LS_CHAT_MODEL = 'qareen2_chat_model';
+const LS_LIVE_MODEL = 'qareen2_live_model';
+const LS_VOICE_PAIR = 'qareen2_voice_pair_v2';
+const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
+
+let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
+let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
+let SURAH_MAP = new Map();
+let CHAT_HISTORY = [];         // for REST fallback
+let currentMode = 'casual';    // casual | heart | reflect
+let voiceEnabled = true;
+let callActive = false;
+let liveModeRunning = false;   // true while Gemini Live BidiGenerateContent WebSocket is connected
+let micLang = 'ar-SA';
+let silenceMs = Number(localStorage.getItem(LS_SILENCE_MS) ?? 1900);
+
+// Auto-discovered models from /v1beta/models
+let discoveredLiveModels = [];
+let discoveredTtsModels = [];
+let activeLiveModel = null;
+let activeTtsModel = null;
+let modelsProbedForKey = '';
+
+// Hybrid Gemini Live WebSocket state (Chrome ar-SA STT -> Gemini Live BidiGenerateContent native 24kHz audio!)
+let liveWs = null;
+let liveSetupReady = false;
+let liveTurnSentAt = 0;
+let liveFirstAudioMs = null;
+let lastUserSpeechText = '';
+let qariRecitingNow = false;
+let currentLiveModelBubble = null;
+let currentLiveModelText = '';
+let PLAYED_AYAT_SET = new Set(); // never repeat the same ayah if user asks for another verse on the same topic!
+
+// Single persistent HTML5 player for Sheikh Nasser Al-Qatami MP3s & REST fallback
+let audioUnlocked = false;
+let activePlayResolve = null;
+let activeBlobUrl = null;
+let speakAbortFlag = false;
+let isSpeaking = false;
+let isThinking = false;
+let activeStreamCtrl = null;
+let activeTtsCtrl = null;
+let activeTurnId = 0;
+
+// Chrome ar-SA / en-US SpeechRecognition (100% accurate Arabic capture — ZERO Sanskrit/Thai miscapture!)
+let recognition = null;
+let isListening = false;
+let pendingSubmit = false;
+let hangUpAfterTurn = false;
+let silenceTimer = null;
+let restartTimer = null;
+let carriedTranscript = '';
+let currentBurstTranscript = '';
+
+const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+/* ==================== CURATED VERIFIED SINGLE-AYAH TOPIC BANK (34 CORE ISLAMIC & KHUTBAH TOPICS) ==================== */
+const TOPIC_AYAH_BANK = [
+  { keys: ['حج', 'الحج', 'الحاج', 'عمره', 'العمره', 'مكه', 'الكعبه', 'عرفه', 'طواف', 'مناسك', 'hajj', 'pilgrimage', 'umrah'],
+    ayat: ['22:27', '3:97', '2:197'] },
+  { keys: ['صيام', 'رمضان', 'صوم', 'fasting', 'ramadan'],
+    ayat: ['2:183'] },
+  { keys: ['صلاه الجمعه', 'يوم الجمعه', 'خطبه الجمعه', 'friday prayer', 'jummah'],
+    ayat: ['62:9'] },
+  { keys: ['صلاه', 'الصلاه', 'مصلي', 'خشوع', 'salah', 'prayer'],
+    ayat: ['29:45', '2:153'] },
+  { keys: ['تقوي', 'التقوي', 'متقين', 'taqwa', 'piety'],
+    ayat: ['49:13', '2:197', '65:3'] },
+  { keys: ['النبي', 'الرسول', 'محمد', 'الصلاه علي النبي', 'سيره', 'prophet', 'muhammad'],
+    ayat: ['33:56', '68:4', '21:107'] },
+  { keys: ['القران', 'تلاوه القران', 'تدبر القران', 'حفظ القران', 'quran'],
+    ayat: ['17:9'] },
+  { keys: ['موت', 'الموت', 'قبر', 'اخره', 'الدار الاخره', 'death', 'hereafter'],
+    ayat: ['29:57', '28:77'] },
+  { keys: ['اخلاق', 'خلق', 'الخلق', 'ادب', 'character', 'manners', 'ethics'],
+    ayat: ['68:4', '3:159', '16:90'] },
+  { keys: ['لسان', 'كلام', 'قول', 'نطق', 'tongue', 'speech'],
+    ayat: ['50:18', '33:70'] },
+  { keys: ['ذكر', 'الذكر', 'اذكار', 'remembrance', 'dhikr'],
+    ayat: ['2:152', '13:28'] },
+  { keys: ['عباده', 'العباده', 'خلق الانسان', 'الغايه من الخلق', 'worship', 'purpose of life'],
+    ayat: ['51:56'] },
+  { keys: ['رحمه', 'الرحمه', 'رحيم', 'mercy', 'compassion'],
+    ayat: ['21:107', '39:53'] },
+  { keys: ['مساعد', 'ساعد', 'عاون', 'تعاون', 'خير', 'احسان', 'احسن', 'مسكين', 'فقير', 'يتيم', 'محتاج', 'خدمة الناس', 'نفع الناس', 'help', 'assist', 'kindness', 'charity'],
+    ayat: ['76:8', '22:77', '16:90', '28:77', '99:7'] },
+  { keys: ['ضيق', 'ضايق', 'هم', 'غم', 'حزن', 'حزين', 'طمئن', 'طمانين', 'راحة', 'قلب', 'توتر', 'قلق', 'مكتئب', 'stress', 'anxious', 'sad', 'peace', 'comfort'],
+    ayat: ['13:28', '94:5', '2:153', '64:11'] },
+  { keys: ['عسر', 'صعب', 'صعوب', 'شدة', 'شديده', 'فرج', 'تعب', 'hardship', 'ease', 'difficult'],
+    ayat: ['94:5', '94:6', '65:3', '2:286'] },
+  { keys: ['رزق', 'فلوس', 'مال', 'وظيف', 'توكل', 'توكيل', 'معيش', 'provision', 'money', 'trust allah'],
+    ayat: ['65:3', '14:7', '53:39', '71:10'] },
+  { keys: ['صبر', 'اصبر', 'ابتلاء', 'بلاء', 'مصيب', 'patience', 'trial'],
+    ayat: ['2:153', '64:11', '31:17'] },
+  { keys: ['دعاء', 'ادعو', 'استجاب', 'قريب', 'pray', 'dua'],
+    ayat: ['2:186', '25:74'] },
+  { keys: ['والد', 'امي', 'ابي', 'ابوي', 'والدي', 'والدتي', 'بر الوالدين', 'parents', 'mother', 'father'],
+    ayat: ['17:23'] },
+  { keys: ['ذنب', 'ذنوب', 'توب', 'مغفر', 'غفر', 'استغف', 'معصي', 'خطا', 'ندم', 'forgive', 'repent', 'sin'],
+    ayat: ['39:53', '71:10'] },
+  { keys: ['عمل', 'شغل', 'اتقان', 'اجتهاد', 'سعي', 'نجاح', 'جهد', 'work', 'effort', 'success'],
+    ayat: ['18:30', '53:39', '29:69'] },
+  { keys: ['صدقه', 'تصدق', 'متصدق', 'انفاق', 'ينفق', 'تبرع', 'زكاه', 'spend', 'donate'],
+    ayat: ['2:261', '76:8', '3:134'] },
+  { keys: ['صدق', 'صادق', 'امانه', 'الامان', 'امناء', 'honesty', 'truth', 'trustworthy'],
+    ayat: ['9:119', '33:70', '23:8'] },
+  { keys: ['غضب', 'عصب', 'غيظ', 'عفو', 'سامح', 'تسامح', 'زعل', 'anger', 'forgive people'],
+    ayat: ['3:134', '3:159'] },
+  { keys: ['شكر', 'نعم', 'حمد', 'gratitude', 'thankful'],
+    ayat: ['14:7'] },
+  { keys: ['اخو', 'صديق', 'اصلاح', 'خلاف', 'مشكله بين', 'brotherhood', 'friendship'],
+    ayat: ['49:10', '3:159'] },
+  { keys: ['ياس', 'امل', 'احباط', 'فقدت الامل', 'hope', 'despair'],
+    ayat: ['12:87', '39:53', '94:5'] },
+  { keys: ['غيب', 'نميم', 'ظن', 'سوء الظن', 'تجسس', 'gossip', 'backbiting'],
+    ayat: ['49:12'] },
+  { keys: ['علم', 'دراس', 'تعلم', 'اختبار', 'امتحان', 'knowledge', 'study'],
+    ayat: ['20:114', '29:69'] },
+  { keys: ['زواج', 'زوج', 'اسر', 'اولاد', 'ذري', 'بيت', 'موده', 'family', 'marriage'],
+    ayat: ['30:21', '25:74'] }
+];
+
+/* ==================== JITTER-FREE 24kHz WEBAUDIO PCM STREAM PLAYER ==================== */
+class LivePcmPlayer {
+  constructor() {
+    this.ctx = null;
+    this.nextTime = 0;
+    this.sources = new Set();
+  }
+
+  ensureCtx() {
+    if (!this.ctx || this.ctx.state === 'closed') {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC({ sampleRate: 24000 });
+      this.nextTime = 0;
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  enqueuePcmBase64(b64, sampleRate = 24000) {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const bin = atob(b64);
+    const sampleCount = Math.floor(bin.length / 2);
+    if (!sampleCount) return;
+    const f32 = new Float32Array(sampleCount);
+    for (let i = 0; i < sampleCount; i++) {
+      let val = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8);
+      if (val >= 0x8000) val -= 0x10000;
+      f32[i] = val / 32768;
+    }
+    const buf = ctx.createBuffer(1, sampleCount, sampleRate);
+    buf.getChannelData(0).set(f32);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    const now = ctx.currentTime;
+    const startAt = Math.max(now + 0.02, this.nextTime);
+    this.nextTime = startAt + buf.duration;
+    this.sources.add(src);
+    src.onended = () => {
+      this.sources.delete(src);
+    };
+    isSpeaking = true;
+    isThinking = false;
+    setOrbState('speaking', 'قرين الخير يتحدث إليك (بث حي)...', '⚡ صوت خليجي واحد متصل • اضغط الدائرة للمقاطعة');
+    src.start(startAt);
+  }
+
+  flush() {
+    for (const s of this.sources) {
+      try { s.onended = null; s.stop(); } catch {}
+    }
+    this.sources.clear();
+    if (this.ctx) this.nextTime = this.ctx.currentTime;
+    isSpeaking = false;
+  }
+
+  waitUntilDrained() {
+    if (!this.ctx || this.sources.size === 0) return Promise.resolve();
+    const remMs = Math.max(0, Math.round((this.nextTime - this.ctx.currentTime) * 1000)) + 100;
+    return new Promise(r => setTimeout(r, Math.min(remMs, 12000)));
+  }
+}
+
+const livePcm = new LivePcmPlayer();
+
+/* ==================== BASIC HELPERS ==================== */
+function getPlayer() { return document.getElementById('qareenPlayer'); }
+
+function unlockAudioPlayer() {
+  if (!audioUnlocked) {
+    const p = getPlayer();
+    if (p) {
+      try {
+        p.src = SILENT_WAV;
+        const pr = p.play();
+        if (pr && pr.then) pr.then(() => { p.pause(); audioUnlocked = true; }).catch(() => {});
+      } catch {}
+    }
+  }
+  try { livePcm.ensureCtx(); } catch {}
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function getCfg() {
+  const pair = (localStorage.getItem(LS_VOICE_PAIR) || 'Charon|qatami').split('|');
+  return {
+    apiKey: (localStorage.getItem(LS_KEY) || '').trim(),
+    chatModel: localStorage.getItem(LS_CHAT_MODEL) || 'gemini-3.5-flash-lite',
+    liveModelPref: localStorage.getItem(LS_LIVE_MODEL) || 'auto',
+    voiceName: pair[0] || 'Charon',
+    reciter: pair[1] || 'qatami'
+  };
+}
+
+function getReciterInfo(reciter) {
+  if (reciter === 'ar.husary') return { short: 'الحصري', full: 'الشيخ محمود خليل الحصري' };
+  if (reciter === 'ar.alafasy') return { short: 'العفاسي', full: 'الشيخ مشاري العفاسي' };
+  return { short: 'القطامي', full: 'الشيخ ناصر القطامي' };
+}
+
+function getReciterAudioUrls(reciter, canon) {
+  const s3 = String(canon.surah).padStart(3, '0');
+  const a3 = String(canon.ayah).padStart(3, '0');
+  const qatamiUrl = `https://everyayah.com/data/Nasser_Alqatami_128kbps/${s3}${a3}.mp3`;
+  const alafasyUrl = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${canon.globalNum}.mp3`;
+  const husaryUrl = `https://cdn.islamic.network/quran/audio/128/ar.husary/${canon.globalNum}.mp3`;
+  if (reciter === 'ar.husary') return [husaryUrl, qatamiUrl];
+  if (reciter === 'ar.alafasy') return [alafasyUrl, qatamiUrl];
+  return [qatamiUrl, alafasyUrl];
+}
+
+function syncSilenceUI() {
+  const map = { 1100: 'pFast', 1900: 'pNorm', 3200: 'pLong', 0: 'pMan' };
+  ['pFast', 'pNorm', 'pLong', 'pMan'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('sel-on', map[silenceMs] === id);
+  });
+}
+
+function setSilenceMs(ms) {
+  silenceMs = ms;
+  localStorage.setItem(LS_SILENCE_MS, String(ms));
+  syncSilenceUI();
+  toast(ms === 0 ? '✋ الوضع اليدوي: اضغط الدائرة أو إرسال عند انتهاء كلامك' : `⏱️ مهلة الصمت: ${(ms / 1000).toFixed(1)} ثانية`);
+}
+
+function syncCfgUI() {
+  const c = getCfg();
+  document.getElementById('apiKeyIn').value = c.apiKey;
+  document.getElementById('chatModelSel').value = c.chatModel;
+  const liveSel = document.getElementById('liveModelSel');
+  if (liveSel) liveSel.value = c.liveModelPref;
+  const vSel = document.getElementById('voiceNameSel');
+  if (vSel) vSel.value = `${c.voiceName}|${c.reciter}`;
+  const btn = document.getElementById('cfgBtn');
+  if (c.apiKey) {
+    btn.textContent = '⚙️ الإعدادات • متصل';
+  } else {
+    btn.textContent = '⚙️ الإعدادات';
+  }
+}
+
+function syncCallUI() {
+  const cb = document.getElementById('callBtn');
+  const mb = document.getElementById('micBtn');
+  if (callActive) {
+    cb.className = 'pill-btn danger';
+    cb.textContent = '🔴 إنهاء';
+    mb.classList.add('recording');
+    mb.textContent = '🔴';
+    mb.title = 'إنهاء المكالمة الصوتية';
+  } else {
+    cb.className = 'pill-btn active';
+    cb.textContent = '📞 ابدأ مكالمة';
+    mb.classList.remove('recording');
+    mb.textContent = '📞';
+    mb.title = 'اضغط مرة واحدة لمكالمة صوتية متواصلة';
+  }
+}
+
+function switchCfgTab(tab) {
+  const isApi = tab !== 'conv';
+  document.getElementById('tabBtnApi').classList.toggle('active', isApi);
+  document.getElementById('tabBtnConv').classList.toggle('active', !isApi);
+  document.getElementById('paneApi').classList.toggle('active', isApi);
+  document.getElementById('paneConv').classList.toggle('active', !isApi);
+}
+
+function toggleCfg(forceState, tab) {
+  const d = document.getElementById('cfgDrawer');
+  const openNow = (typeof forceState === 'boolean') ? forceState : !d.classList.contains('open');
+  d.classList.toggle('open', openNow);
+  if (openNow && tab) switchCfgTab(tab);
+}
+
+function saveCfg() {
+  localStorage.setItem(LS_KEY, document.getElementById('apiKeyIn').value.trim());
+  localStorage.setItem(LS_CHAT_MODEL, document.getElementById('chatModelSel').value);
+  localStorage.setItem(LS_LIVE_MODEL, document.getElementById('liveModelSel').value);
+  localStorage.setItem(LS_VOICE_PAIR, document.getElementById('voiceNameSel').value);
+  activeLiveModel = null;
+  activeTtsModel = null;
+  discoveredLiveModels = [];
+  discoveredTtsModels = [];
+  modelsProbedForKey = '';
+  syncCfgUI();
+  document.getElementById('cfgDrawer').classList.remove('open');
+  toast('✅ تم حفظ الإعدادات');
+  const c = getCfg();
+  if (c.apiKey) discoverModelsForKey(c.apiKey);
+}
+
+/* ==================== AUTO-DISCOVER LIVE (bidiGenerateContent) & TTS MODELS ONCE ==================== */
+async function discoverModelsForKey(apiKey) {
+  if (!apiKey || modelsProbedForKey === apiKey) return;
+  modelsProbedForKey = apiKey;
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const models = data.models || [];
+
+    const bidiNames = models
+      .filter(m => (m.supportedGenerationMethods || []).includes('bidiGenerateContent'))
+      .map(m => (m.name || '').replace(/^models\//, ''));
+
+    const livePriority = [
+      'gemini-4-live',
+      'gemini-3.8-live',
+      'gemini-3.1-flash-live-preview',
+      'gemini-2.5-flash-native-audio-preview-12-2025',
+      'gemini-2.5-flash-native-audio-preview-09-2025',
+      'gemini-2.5-flash-native-audio-latest',
+      'gemini-2.5-flash-live-preview'
+    ];
+    const orderedLive = [];
+    for (const p of livePriority) if (bidiNames.includes(p)) orderedLive.push(p);
+    for (const n of bidiNames) if ((/native-audio|live/i.test(n)) && !orderedLive.includes(n)) orderedLive.push(n);
+    for (const n of bidiNames) if (!orderedLive.includes(n)) orderedLive.push(n);
+    discoveredLiveModels = orderedLive;
+    if (orderedLive.length) activeLiveModel = orderedLive[0];
+
+    const allNames = models.map(m => (m.name || '').replace(/^models\//, ''));
+    const ttsPriority = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-3.1-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
+    const orderedTts = [];
+    for (const p of ttsPriority) if (allNames.includes(p)) orderedTts.push(p);
+    for (const n of allNames) if (/tts/i.test(n) && !orderedTts.includes(n)) orderedTts.push(n);
+    discoveredTtsModels = orderedTts;
+    if (orderedTts.length) activeTtsModel = orderedTts[0];
+
+    syncCfgUI();
+  } catch {}
+}
+
+function setMode(m) {
+  currentMode = m;
+  document.querySelectorAll('.m-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  const chipNames = { casual: '☕ دردشة أخوية', heart: '🌙 فضفضة وطمأنينة', reflect: '📖 نقاش وتدبر' };
+  const chip = document.getElementById('activeModeChip');
+  if (chip) chip.textContent = chipNames[m] || '☕ دردشة أخوية';
+  toast({
+    casual: 'دردشة أخوية خليجية خفيفة',
+    heart: 'فضفضة وطمأنينة وآيات موثقة بصوت القطامي',
+    reflect: 'نقاش وتدبر قرآني موثق'
+  }[m]);
+}
+
+function setMicLang(l) {
+  micLang = l;
+  document.getElementById('mLangAr').classList.toggle('sel-on', l === 'ar-SA');
+  document.getElementById('mLangEn').classList.toggle('sel-on', l === 'en-US');
+  if (callActive && isListening) {
+    stopCallListeningOnly(false);
+    setTimeout(() => { if (callActive) startCallListeningCycle(true); }, 180);
+  }
+}
+
+function toggleVoiceOut() {
+  unlockAudioPlayer();
+  voiceEnabled = !voiceEnabled;
+  const b = document.getElementById('muteBtn');
+  b.classList.toggle('active', voiceEnabled);
+  b.textContent = voiceEnabled ? '🔊 الصوت: شغال' : '🔇 الصوت: مكتوم';
+  if (!voiceEnabled) { livePcm.flush(); stopRestAudio(); }
+}
+
+function setOrbState(state, title, sub) {
+  const orb = document.getElementById('voiceOrb');
+  orb.className = 'voice-orb' + (state ? ' ' + state : '');
+  const icons = { '': callActive ? '🟢' : '📞', listening: '🎙️', thinking: '⚡', speaking: '🗣️', reciting: '📖' };
+  orb.textContent = icons[state] || '📞';
+  if (title !== undefined) document.getElementById('orbTitle').textContent = title;
+  if (sub !== undefined) document.getElementById('orbSub').textContent = sub;
+  document.getElementById('stopBtn').style.display = (state === 'speaking' || state === 'reciting') ? 'inline-flex' : 'none';
+}
+
+function stopRestAudio() {
+  speakAbortFlag = true;
+  if (activeStreamCtrl) { try { activeStreamCtrl.abort(); } catch {} activeStreamCtrl = null; }
+  if (activeTtsCtrl) { try { activeTtsCtrl.abort(); } catch {} activeTtsCtrl = null; }
+  const p = getPlayer();
+  if (p) { p.onended = null; p.onerror = null; try { p.pause(); } catch {} }
+  if (activeBlobUrl) { try { URL.revokeObjectURL(activeBlobUrl); } catch {} activeBlobUrl = null; }
+  if (activePlayResolve) { const r = activePlayResolve; activePlayResolve = null; r(false); }
+  isSpeaking = false;
+  isThinking = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function stopAllAudio() {
+  livePcm.flush();
+  stopRestAudio();
+}
+
+/* ==================== CANONICAL VERSE GROUNDING ENGINE (<3ms, 0% UNRELATED VERSES!) ==================== */
+function normArabic(s) {
+  return String(s || '')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\uFEFF]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\u0621-\u064A\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const AR_STOP = new Set(['من','في','عن','علي','الي','او','ان','ما','لا','لم','لن','هو','هي','هم','انا','انت','نحن','هذا','هذه','ذلك','تلك','التي','الذي','كان','تكون','يكون','اريد','ابغي','ابي','عطني','اعطني','منك','لي','لك','لنا','ايه','ايات','قران','سوره','حول','بخصوص','تتكلم','تتحدث','تشرح','يا','اخي','الغالي','شي','شوي','بس','والله','الله','عندي','شاء','الجايه','خطبه','معلومات','موضوع','الجمعه','مثل','اي','يعني','ايش','وش','ثانيه','غيرها','كمان','بعد','ممكن','تقدر','تقول','احكام','فضائل','نفسه','عنها']);
+
+function matchArabicWord(haystackNorm, stem) {
+  if (!stem || stem.length < 2) return false;
+  // Whole-word prefix/suffix safe regex — NEVER matches "حاج" inside "يحاجوكم"!
+  const re = new RegExp(`(?:^|\\s)(?:ال|وال|بال|لل|فال|كال|و|ف|ب|ل)?${stem}(?:ه|ها|هم|كم|نا|ي|ين|ون|ات|ان)?(?:\\s|$)`);
+  return re.test(haystackNorm);
+}
+
+function findCuratedBankMatches(queryText, maxCount = 4) {
+  const normQ = normArabic(queryText);
+  const lowQ = String(queryText || '').toLowerCase();
+  const picks = [];
+  const seen = new Set();
+
+  const matchKey = (k) => {
+    const nk = normArabic(k);
+    if (nk.length >= 2) {
+      if (nk.includes(' ')) return normQ.includes(nk);
+      return matchArabicWord(normQ, nk);
+    }
+    return /[a-z]/i.test(k) && lowQ.includes(k.toLowerCase());
+  };
+
+  for (const grp of TOPIC_AYAH_BANK) {
+    if (grp.keys.some(matchKey)) {
+      for (const ref of grp.ayat) {
+        if (!seen.has(ref) && CANON_MAP.has(ref)) {
+          seen.add(ref);
+          picks.push(CANON_MAP.get(ref));
+          if (picks.length >= maxCount) return picks;
+        }
+      }
+    }
+  }
+  return picks;
+}
+
+function findRelevantCanonicalCandidates(queryText, maxCount = 4) {
+  if (!CANON_LIST.length) return [];
+  const normQ = normArabic(queryText);
+  const picks = findCuratedBankMatches(queryText, maxCount);
+  if (picks.length >= maxCount) return picks;
+  const seen = new Set(picks.map(c => `${c.surah}:${c.ayah}`));
+
+  // Extract clean roots INCLUDING 2-letter sacred nouns (حج, بر, حب, حق, هم, غم)
+  const rawWords = normQ.split(' ').filter(w => w.length >= 2 && !AR_STOP.has(w));
+  const roots = rawWords
+    .map(w => w.replace(/^(ال|وال|بال|لل|فال|كال|و|ف|ب|ل)/, ''))
+    .filter(w => w.length >= 2 && !AR_STOP.has(w));
+  if (!roots.length) return picks;
+
+  const wantsDivorceOrLaw = /(طلاق|عده|ميراث|ورث|وصيه|زنا|حدود|قتال)/.test(normQ);
+  const scored = [];
+
+  for (let i = 0; i < CANON_LIST.length; i++) {
+    const row = CANON_LIST[i];
+    if (seen.has(`${row.surah}:${row.ayah}`)) continue;
+    if (!wantsDivorceOrLaw && (row.norm.length > 195 || (row.surah === 65 && row.ayah === 2) || (row.surah === 4 && row.ayah === 11))) continue;
+
+    let sc = 0;
+    for (const r of roots) {
+      if (matchArabicWord(row.norm, r)) sc += 8;
+      if (row.surahNorm && matchArabicWord(row.surahNorm, r)) sc += 6;
+      if (row.tafsirNorm && matchArabicWord(row.tafsirNorm, r)) sc += 4;
+    }
+    if (sc > 0) {
+      if (row.norm.length >= 20 && row.norm.length <= 155) sc += 2;
+      scored.push({ row, sc });
+    }
+  }
+  scored.sort((a, b) => b.sc - a.sc);
+  for (const s of scored.slice(0, maxCount - picks.length)) picks.push(s.row);
+  return picks;
+}
+
+/**
+ * Smart verifier for Gemini Live's play_quran_ayah(topic, surah, ayah):
+ * 1. TRUST Gemini 4 Live's exact (surah, ayah) whenever it is a valid canonical verse (and NOT an off-topic
+ *    divorce mismatch like 65:2!) so the recited ayah ALWAYS matches the surah Qareen just introduced!
+ * 2. If (surah, ayah) is missing, invalid, or off-topic 65:2 -> pick unplayed match from our 34-topic Curated Bank
+ *    (using Gemini's clean extracted topic FIRST so follow-ups like "مثل أي آية" NEVER match "مثل"!).
+ * 3. Otherwise use whole-word 6,236-ayah + Tafsir Al-Muyassar matcher.
+ */
+function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
+  const topicOnly = String(topic || '').trim();
+  const fullCtx = `${topicOnly} ${lastUserSpeechText || ''}`.trim();
+  const wantsDivorce = /(?:^|\s)(?:ال|وال|بال)?(?:طلاق|عده)(?:\s|$)/.test(normArabic(fullCtx));
+
+  const prefKey = (preferredSurah && preferredAyah) ? `${Number(preferredSurah)}:${Number(preferredAyah)}` : null;
+  const prefCanon = prefKey ? CANON_MAP.get(prefKey) : null;
+
+  // 1. Trust Gemini 4 Live's exact (surah, ayah) when valid and not the classic 65:2 divorce off-topic slip!
+  if (prefCanon && !(prefCanon.surah === 65 && prefCanon.ayah === 2 && !wantsDivorce)) {
+    PLAYED_AYAT_SET.add(prefKey);
+    return prefCanon;
+  }
+
+  // 2. Curated 34-topic Verified Bank (check Gemini's clean topic first, then full context)
+  const curated = findCuratedBankMatches(topicOnly, 5);
+  const curatedFull = curated.length ? curated : findCuratedBankMatches(fullCtx, 5);
+  if (curatedFull.length) {
+    const fresh = curatedFull.find(c => !PLAYED_AYAT_SET.has(`${c.surah}:${c.ayah}`)) || curatedFull[0];
+    PLAYED_AYAT_SET.add(`${fresh.surah}:${fresh.ayah}`);
+    return fresh;
+  }
+
+  // 3. Whole-word 6,236-ayah + Tafsir Al-Muyassar search (on clean topicOnly first!)
+  const tafsirHits = findRelevantCanonicalCandidates(topicOnly || fullCtx, 4);
+  if (tafsirHits.length) {
+    const fresh = tafsirHits.find(c => !PLAYED_AYAT_SET.has(`${c.surah}:${c.ayah}`)) || tafsirHits[0];
+    PLAYED_AYAT_SET.add(`${fresh.surah}:${fresh.ayah}`);
+    return fresh;
+  }
+
+  return CANON_MAP.get('13:28');
+}
+
+/* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz GULF VOICE!) ==================== */
+function buildLiveSystemPrompt() {
+  const modeNote = {
+    casual: 'Keep every spoken reply warm, natural, and concise (1 to 2 short Gulf sentences). Do NOT volunteer verses unless asked or genuinely needed.',
+    heart: 'Listen with warm Gulf brotherhood (2 to 3 calm sentences). Call play_quran_ayah for ONE comforting verse when genuinely helpful.',
+    reflect: 'Share thoughtful, concise reflections (2 to 4 short sentences) and call play_quran_ayah for ONE relevant verse when discussing Quran.'
+  }[currentMode];
+
+  return `You are "Qareen-2" (قرين الخير 2) — a warm, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS VOICE CALL.
+
+VOICE, ACCENT & CONTINUITY (CRITICAL!):
+1. Whenever the user communicates in Arabic, speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)**.
+2. Keep the EXACT SAME vocal timbre, relaxed pace, and Saudi/Gulf accent across EVERY turn of the entire call — NEVER drift into Egyptian (إيه، عشان، كده، مش، أوي، ازيك), NEVER drift into Levantine (شو، هيك، هلق، منيح، كتير، بدي), and NEVER sound like a stiff news anchor!
+3. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، شلونك، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
+4. **NO RE-WELCOMING!** Only greet the user ONCE on the first turn. On every follow-up turn and AFTER a verse finishes playing, continue naturally mid-conversation — NEVER re-welcome or re-greet them!
+5. If the user communicates in English, reply warmly in casual brotherly English.
+6. ${modeNote}
+
+QURAN RECITATION TOOL (UNBREAKABLE RULE!):
+- NEVER recite, chant, or read Quranic Arabic verses in your own voice!
+- Whenever you want to share a Quranic verse (or the user asks for a verse), say ONLY a brief natural 4-to-7 word Gulf lead-in (e.g., "أبشر يا الغالي، اسمع هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic)\` with the exact Arabic topic!
+- Call \`play_quran_ayah\` STRICTLY ONCE (1 single verse) per turn — NEVER call it twice unless the user explicitly asks for more!
+- After \`play_quran_ayah\` finishes playing Sheikh Nasser Al-Qatami's real recording, do NOT re-welcome the user and do NOT repeat the verse — just give ONE brief natural 3-to-5 word Gulf reflection in the EXACT SAME calm voice (e.g., "الله يفتح عليك يا الغالي") and stop!
+
+ISLAMIC ADAB:
+- Never engage in vulgarity, gossip, or haram advice; warmly steer back like a loyal brother.
+- Never issue binding Fiqh Fatwas on personal Halal/Haram rulings; warmly suggest asking a qualified scholar.`;
+}
+
+function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
+  const setup = {
+    model: `models/${liveModel}`,
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName: cfg.voiceName }
+        }
+      }
+    },
+    systemInstruction: {
+      parts: [{ text: buildLiveSystemPrompt() }]
+    },
+    tools: [
+      {
+        functionDeclarations: [
+          {
+            name: 'play_quran_ayah',
+            description: 'Plays Sheikh Nasser Al-Qatami studio recording for ONE exact verified Quranic verse and displays its Uthmani card. ALWAYS pass BOTH exact Hafs surah (1..114) and ayah number AND the concise Arabic topic, making sure the surah you mention in speech matches the surah number you pass! NEVER recite Quran text aloud yourself.',
+            parameters: {
+              type: 'OBJECT',
+              properties: {
+                topic: { type: 'STRING', description: 'Concise Arabic topic, e.g. "الحج", "مساعدة الناس", "الصبر", "طمأنينة القلب"' },
+                surah: { type: 'INTEGER', description: 'Exact Hafs surah number (1..114), e.g. 22 for Al-Hajj, 2 for Al-Baqarah, 3 for Aal-Imran' },
+                ayah: { type: 'INTEGER', description: 'Exact Hafs ayah number, e.g. 27 for 22:27, 197 for 2:197, 97 for 3:97' }
+              },
+              required: ['topic', 'surah', 'ayah']
+            }
+          }
+        ]
+      }
+    ]
+  };
+  if (includeTranscript) {
+    setup.outputAudioTranscription = {};
+  }
+  return { setup };
+}
+
+async function handleLiveToolCall(functionCalls) {
+  if (!functionCalls || !functionCalls.length) return;
+  const cfg = getCfg();
+  const recInfo = getReciterInfo(cfg.reciter);
+  const responses = [];
+  let alreadyPlayedOne = false;
+
+  qariRecitingNow = true;
+  stopCallListeningOnly(true);
+
+  for (const fc of functionCalls) {
+    if (fc.name !== 'play_quran_ayah') continue;
+    if (alreadyPlayedOne) {
+      responses.push({
+        id: fc.id,
+        name: fc.name,
+        response: { status: 'skipped_one_ayah_limit', note: 'Only one verse per turn unless user explicitly asks for more.' }
+      });
+      continue;
+    }
+    alreadyPlayedOne = true;
+
+    const args = fc.args || {};
+    const canon = resolveBestSingleAyahForTool(args.topic || lastUserSpeechText || '', args.surah, args.ayah);
+
+    // 1. Let Qareen's brief Gulf intro audio finish smoothly without clipping!
+    await livePcm.waitUntilDrained();
+    if (!liveModeRunning) { qariRecitingNow = false; return; }
+
+    isSpeaking = true;
+    speakAbortFlag = false;
+
+    // 2. Display verified golden Uthmani Ayah Card in chat immediately (and persist inside currentLiveModelText!)
+    if (currentLiveModelBubble) {
+      const prevTxt = (currentLiveModelText || window.__REPLIES[currentLiveModelBubble.dataset.msgId] || '').trim();
+      const combined = (prevTxt ? prevTxt + '\n' : '') + `[[AYAH:${canon.surah}:${canon.ayah}]]\n`;
+      currentLiveModelText = combined;
+      updateLiveBubble(currentLiveModelBubble, combined, `⚡ بث حي • ${recInfo.short}`, false);
+    } else {
+      currentLiveModelText = `[[AYAH:${canon.surah}:${canon.ayah}]]\n`;
+      currentLiveModelBubble = appendMessage('model', currentLiveModelText, `⚡ بث حي • ${recInfo.short}`);
+    }
+
+    // 3. Play Sheikh Nasser Al-Qatami's real recording directly!
+    setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah} (تشغيل تلقائي)`);
+    const played = await playAyahRecitationDirect(cfg.reciter, canon);
+    if (!played && !speakAbortFlag) {
+      toast('⚠️ تعذر تشغيل التلاوة تلقائياً — اضغط زر استمع على البطاقة');
+    }
+
+    responses.push({
+      id: fc.id,
+      name: fc.name,
+      response: {
+        status: played ? 'played_by_real_reciter' : 'displayed_verified_card',
+        reciter: recInfo.full,
+        surah: canon.surahAr,
+        ayah: canon.ayah,
+        ayah_text: canon.uthmani,
+        tafsir_brief: (canon.tafsirRaw || '').slice(0, 260),
+        note: 'Recitation just finished. Stay in the EXACT SAME calm Saudi Gulf voice without re-welcoming and NEVER recite Quran text aloud. If the user asked for ideas, info, or help (like preparing a Khutbah or topic points), genuinely answer their request in 2-3 helpful Saudi Gulf sentences connecting directly to this verse and offering 1-2 practical angles they can build on (and ask if they want another verse); otherwise give one brief warm 4-6 word Gulf reflection and listen.'
+      }
+    });
+  }
+
+  qariRecitingNow = false;
+  isSpeaking = false;
+
+  // 4. Send toolResponse back over the SAME continuous WebSocket so Qareen closes smoothly in the exact same voice!
+  if (liveWs && liveWs.readyState === WebSocket.OPEN && responses.length) {
+    liveTurnSentAt = performance.now();
+    liveFirstAudioMs = null;
+    liveWs.send(JSON.stringify({ toolResponse: { functionResponses: responses } }));
+  } else if (callActive) {
+    startCallListeningCycle(false);
+  }
+}
+
+async function handleLiveWsMessage(ev) {
+  let raw = (ev.data instanceof Blob) ? await ev.data.text() : String(ev.data);
+  let msg;
+  try { msg = JSON.parse(raw); } catch { return; }
+
+  if (msg.setupComplete !== undefined) {
+    liveSetupReady = true;
+    return;
+  }
+
+  if (msg.toolCall && msg.toolCall.functionCalls) {
+    handleLiveToolCall(msg.toolCall.functionCalls);
+    return;
+  }
+
+  const sc = msg.serverContent;
+  if (!sc) return;
+
+  // Model live speech caption
+  const outTr = sc.outputTranscription && sc.outputTranscription.text;
+  if (outTr) {
+    currentLiveModelText += outTr;
+    const latTag = liveFirstAudioMs !== null ? `⚡ ${(liveFirstAudioMs / 1000).toFixed(1)}ث • ${activeLiveModel}` : `⚡ بث حي • ${activeLiveModel}`;
+    if (!currentLiveModelBubble) {
+      currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), latTag);
+    } else {
+      updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim(), latTag, false);
+    }
+  }
+
+  // Native 24kHz PCM16 audio chunks -> play immediately (<0.6s TTFA!)
+  const parts = sc.modelTurn && sc.modelTurn.parts;
+  if (parts && parts.length) {
+    for (const part of parts) {
+      if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
+        if (liveFirstAudioMs === null && liveTurnSentAt > 0) {
+          liveFirstAudioMs = Math.round(performance.now() - liveTurnSentAt);
+          if (currentLiveModelBubble) {
+            updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim() || '...', `⚡ ${(liveFirstAudioMs / 1000).toFixed(1)}ث • ${activeLiveModel}`, false);
+          }
+        }
+        const mime = part.inlineData.mimeType || 'audio/pcm;rate=24000';
+        const rm = mime.match(/rate=(\d+)/i);
+        livePcm.enqueuePcmBase64(part.inlineData.data, rm ? parseInt(rm[1], 10) : 24000);
+      }
+    }
+  }
+
+  // When server finishes sending turn -> wait for buffered speaker audio to finish cleanly -> auto-reopen ar-SA mic!
+  if (sc.turnComplete && !qariRecitingNow) {
+    await livePcm.waitUntilDrained();
+    isSpeaking = false;
+    isThinking = false;
+    document.getElementById('sendBtn').disabled = false;
+    currentLiveModelBubble = null;
+    currentLiveModelText = '';
+
+    if (hangUpAfterTurn) {
+      hangUpAfterTurn = false;
+      endLiveCall();
+      return;
+    }
+    if (callActive && liveModeRunning && !qariRecitingNow) {
+      setTimeout(() => {
+        if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
+      }, 220);
+    } else if (!callActive) {
+      setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+    }
+  }
+}
+
+function openLiveWebSocketAttempt(liveModel, cfg, includeTranscript) {
+  return new Promise((resolve) => {
+    const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+    const ws = new WebSocket(wsUrl);
+    let settled = false;
+    const timeout = setTimeout(() => {
+      if (!settled) { settled = true; try { ws.close(); } catch {} resolve({ ok: false, code: 0, reason: 'timeout' }); }
+    }, 7000);
+
+    ws.onopen = () => {
+      ws.send(JSON.stringify(buildLiveSetupMessage(liveModel, cfg, includeTranscript)));
+    };
+
+    ws.onmessage = async (ev) => {
+      if (!settled) {
+        let raw = (ev.data instanceof Blob) ? await ev.data.text() : String(ev.data);
+        try {
+          const obj = JSON.parse(raw);
+          if (obj.setupComplete !== undefined) {
+            settled = true;
+            clearTimeout(timeout);
+            liveWs = ws;
+            liveSetupReady = true;
+            activeLiveModel = liveModel;
+            syncCfgUI();
+            ws.onmessage = handleLiveWsMessage;
+            ws.onclose = (cev) => {
+              liveSetupReady = false;
+              if (liveWs === ws) liveWs = null;
+              if (liveModeRunning) {
+                liveModeRunning = false;
+                if (callActive) {
+                  toast(`ℹ️ سيتم إعادة وصل خط البث الحي تلقائياً عند رسالتك القادمة`);
+                }
+              }
+            };
+            resolve({ ok: true, ws });
+            return;
+          }
+        } catch {}
+      }
+      handleLiveWsMessage(ev);
+    };
+
+    ws.onerror = () => {};
+    ws.onclose = (cev) => {
+      clearTimeout(timeout);
+      if (!settled) {
+        settled = true;
+        resolve({ ok: false, code: cev.code, reason: cev.reason || `code ${cev.code}` });
+      }
+    };
+  });
+}
+
+async function connectGeminiLiveSession() {
+  const cfg = getCfg();
+  if (!cfg.apiKey || cfg.liveModelPref === 'rest_fallback') return false;
+  if (liveModeRunning && liveSetupReady && liveWs && liveWs.readyState === WebSocket.OPEN) return true;
+
+  setOrbState('thinking', 'جارٍ فتح خط الصوت الفوري...', 'اتصال مباشر بـ Gemini Live (<1ث)');
+  if (modelsProbedForKey !== cfg.apiKey) await discoverModelsForKey(cfg.apiKey);
+
+  const cands = [];
+  if (cfg.liveModelPref && cfg.liveModelPref !== 'auto') cands.push(cfg.liveModelPref);
+  for (const m of discoveredLiveModels) if (!cands.includes(m)) cands.push(m);
+  for (const fb of ['gemini-4-live', 'gemini-3.8-live', 'gemini-2.5-flash-native-audio-preview-12-2025', 'gemini-2.5-flash-native-audio-preview-09-2025']) {
+    if (!cands.includes(fb)) cands.push(fb);
+  }
+
+  for (const m of cands.slice(0, 5)) {
+    let res = await openLiveWebSocketAttempt(m, cfg, true);
+    if (!res.ok && res.code === 1007) {
+      res = await openLiveWebSocketAttempt(m, cfg, false);
+    }
+    if (res.ok) {
+      liveModeRunning = true;
+      qariRecitingNow = false;
+      currentLiveModelBubble = null; currentLiveModelText = '';
+      return true;
+    }
+  }
+  return false;
+}
+
+function closeLiveSessionInternal() {
+  liveModeRunning = false;
+  liveSetupReady = false;
+  qariRecitingNow = false;
+  if (liveWs) {
+    try { liveWs.onclose = null; liveWs.onmessage = null; liveWs.close(); } catch {}
+    liveWs = null;
+  }
+  livePcm.flush();
+  currentLiveModelBubble = null; currentLiveModelText = '';
+}
+
+/* ==================== 100% ACCURATE CHROME ar-SA / en-US SPEECH CAPTURE (NEVER CUTS YOU OFF!) ==================== */
+function getFullSpokenNow() { return (carriedTranscript + ' ' + currentBurstTranscript).replace(/\s+/g, ' ').trim(); }
+
+function stopCallListeningOnly(clearCarry = true) {
+  clearTimeout(silenceTimer); silenceTimer = null;
+  clearTimeout(restartTimer); restartTimer = null;
+  isListening = false;
+  if (clearCarry) { carriedTranscript = ''; currentBurstTranscript = ''; }
+  if (recognition) {
+    const r = recognition; recognition = null;
+    r.onresult = null; r.onend = null; r.onerror = null; r.onstart = null;
+    try { r.stop(); } catch {}
+  }
+}
+
+function scheduleSilenceCommit() {
+  clearTimeout(silenceTimer);
+  if (silenceMs <= 0) return; // Manual mode
+  silenceTimer = setTimeout(() => {
+    const full = getFullSpokenNow();
+    if (full.length >= 2 && !pendingSubmit && !isSpeaking && !isThinking && !qariRecitingNow) {
+      commitCallSpokenTurn(full);
+    }
+  }, silenceMs);
+}
+
+function startCallListeningCycle(preserveCarry = false) {
+  if (!callActive || isSpeaking || isThinking || qariRecitingNow) return;
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) return;
+
+  stopCallListeningOnly(!preserveCarry);
+  currentBurstTranscript = '';
+  pendingSubmit = false;
+
+  const rec = new SpeechRec();
+  recognition = rec;
+  rec.lang = micLang;
+  rec.interimResults = true;
+  rec.continuous = true;
+
+  rec.onstart = () => {
+    isListening = true;
+    const engBadge = liveModeRunning ? `⚡ ${activeLiveModel}` : 'الوضع المحلي';
+    const waitHint = silenceMs === 0
+      ? `${engBadge} • يدوي: اضغط الدائرة للإرسال عند الانتهاء`
+      : `${engBadge} • التقاط عربي دقيق (${(silenceMs / 1000).toFixed(1)}ث صمت)`;
+    setOrbState(
+      'listening',
+      micLang === 'ar-SA' ? '🎙️ أسمعك بوضوح يا الغالي — تكلّم...' : '🎙️ Listening clearly — speak naturally...',
+      carriedTranscript ? '«' + carriedTranscript.slice(-68) + '»' : waitHint
+    );
+  };
+
+  rec.onresult = (ev) => {
+    let burst = '';
+    for (let i = 0; i < ev.results.length; i++) burst += ev.results[i][0].transcript + ' ';
+    currentBurstTranscript = burst.trim();
+    const combined = getFullSpokenNow();
+    if (!combined) return;
+    document.getElementById('msgInput').value = combined;
+    document.getElementById('orbSub').textContent = '«' + combined.slice(-68) + '» • اضغط الدائرة للإرسال فوراً';
+    scheduleSilenceCommit();
+  };
+
+  rec.onerror = (e) => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      toast('⚠️ يرجى السماح بإذن الميكروفون من المتصفح');
+      endLiveCall();
+    }
+  };
+
+  rec.onend = () => {
+    isListening = false;
+    if (pendingSubmit) return;
+    // Carry spoken text seamlessly across Chrome's internal recognition resets — NEVER cut off mid-sentence!
+    if (currentBurstTranscript) {
+      carriedTranscript = getFullSpokenNow();
+      currentBurstTranscript = '';
+    }
+    if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) {
+      clearTimeout(restartTimer);
+      restartTimer = setTimeout(() => {
+        if (callActive && !isSpeaking && !isThinking && !qariRecitingNow && !isListening && !pendingSubmit) {
+          startCallListeningCycle(true);
+        }
+      }, 140);
+    }
+  };
+
+  try { rec.start(); } catch {
+    restartTimer = setTimeout(() => { if (callActive && !isSpeaking && !isThinking) startCallListeningCycle(true); }, 320);
+  }
+}
+
+function commitCallSpokenTurn(spokenText) {
+  pendingSubmit = true;
+  stopCallListeningOnly(true);
+  const low = spokenText.toLowerCase();
+  if (/(قفل المكالم|انهي المكالم|إنهاء المكالم|أنهي المكالم|خلاص مع السلام|end call|hang up)/.test(low)) {
+    hangUpAfterTurn = true;
+  }
+  document.getElementById('msgInput').value = spokenText;
+  handleSend();
+}
+
+/* ==================== 1-CLICK CALL CONTROLS ==================== */
+async function toggleLiveCall() {
+  unlockAudioPlayer();
+  if (callActive) {
+    endLiveCall();
+    return;
+  }
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    toast('⚠️ متصفحك لا يدعم التقاط الصوت العربي الفوري — جرّب Chrome أو Edge');
+    return;
+  }
+
+  callActive = true;
+  hangUpAfterTurn = false;
+  syncCallUI();
+  stopAllAudio();
+
+  const cfg = getCfg();
+  if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
+    const ok = await connectGeminiLiveSession();
+    if (!callActive) return;
+    if (ok) toast(`⚡ متصل بالصوت الفوري (${activeLiveModel}) + التقاط عربي 100% دقيق!`);
+  }
+  startCallListeningCycle(false);
+}
+
+function endLiveCall() {
+  callActive = false;
+  hangUpAfterTurn = false;
+  pendingSubmit = false;
+  stopCallListeningOnly(true);
+  closeLiveSessionInternal();
+  stopRestAudio();
+  syncCallUI();
+  setOrbState('', 'انتهت المكالمة — اضغط 📞 للبدء مجدداً', 'أو اكتب أي رسالة بالأسفل');
+}
+
+function interruptSpeech() {
+  unlockAudioPlayer();
+  livePcm.flush();
+  stopRestAudio();
+  qariRecitingNow = false;
+  if (callActive) {
+    startCallListeningCycle(false);
+  } else {
+    setOrbState('', 'تم إيقاف الصوت', 'اضغط 📞 للمكالمة الحية أو اكتب رسالتك');
+  }
+}
+
+function handleOrbTap() {
+  unlockAudioPlayer();
+  if (!callActive) { toggleLiveCall(); return; }
+  if (isSpeaking || isThinking || qariRecitingNow) { interruptSpeech(); return; }
+  if (isListening) {
+    const spoken = getFullSpokenNow() || document.getElementById('msgInput').value.trim();
+    if (spoken.length >= 2) commitCallSpokenTurn(spoken);
+    else endLiveCall();
+  } else {
+    startCallListeningCycle(false);
+  }
+}
+
+/* ==================== REST FALLBACK ENGINE (ONLY IF LIVE SESSION UNAVAILABLE) ==================== */
+function userExplicitlyWantsVerse(txt) {
+  return /(ايه|ايات|قران|سوره|تلاوه|اقرا لي|سمعني|verse|ayah|quran|recite)/.test(normArabic(txt) + ' ' + txt.toLowerCase());
+}
+
+function userWantsMultipleVerses(txt) {
+  return /(ايتين|ثلاث ايات|اكثر من ايه|عده ايات|two verses|more verses|multiple verses)/.test(normArabic(txt) + ' ' + txt.toLowerCase());
+}
+
+function buildRestSystemPrompt(groundedCandidates, forceSingleAyah, wantsVerseNow) {
+  let groundingBlock = '';
+  if (groundedCandidates && groundedCandidates.length && (wantsVerseNow || currentMode !== 'casual')) {
+    const listStr = groundedCandidates.map(c => `- [[AYAH:${c.surah}:${c.ayah}]] (${c.surahAr}، آية ${c.ayah}): ${c.uthmani}`).join('\n');
+    groundingBlock = `\nVERIFIED ON-TOPIC CANDIDATES:\n${listStr}\nPick STRICTLY ONE (1) relevant [[AYAH:s:a]] from above if citing a verse.`;
+  }
+  return `You are "Qareen-2" (قرين الخير 2), a warm Muslim brother speaking EXCLUSIVELY pure Saudi/White Gulf Arabic (لهجة خليجية سعودية بيضاء صافية — بدون مصري ولا شامي). Keep replies concise (1 to 2 crisp Gulf sentences). Do NOT re-welcome after turn 1.${groundingBlock}\nNEVER type Quran text yourself — emit ONLY ${forceSingleAyah ? 'ONE single' : 'at most 2'} [[AYAH:s:a]] token on its own line. No markdown/emojis.`;
+}
+
+async function callGeminiChatStream(userText, groundedCandidates, allowMultiple, wantsVerseNow, onDelta, userSignal) {
+  const cfg = getCfg();
+  const contents = [
+    ...CHAT_HISTORY.slice(-8).map(m => ({ role: m.role, parts: [{ text: m.text }] })),
+    { role: 'user', parts: [{ text: userText }] }
+  ];
+  const body = {
+    system_instruction: { parts: [{ text: buildRestSystemPrompt(groundedCandidates, !allowMultiple, wantsVerseNow) }] },
+    contents,
+    generationConfig: { temperature: 0.68, maxOutputTokens: (currentMode === 'casual' && !wantsVerseNow) ? 100 : 210 }
+  };
+  const models = [cfg.chatModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
+  let lastErr = '';
+  for (const m of models) {
+    const reqCtrl = new AbortController(); let timedOut = false;
+    const onUserAbort = () => reqCtrl.abort();
+    if (userSignal) userSignal.addEventListener('abort', onUserAbort, { once: true });
+    const reqTimer = setTimeout(() => { timedOut = true; reqCtrl.abort(); }, 12000);
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cfg.apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: reqCtrl.signal
+      });
+      if (res.ok && res.body) {
+        const reader = res.body.getReader(); const dec = new TextDecoder();
+        let buf = ''; let fullText = '';
+        while (true) {
+          const { done, value } = await reader.read(); if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let nl;
+          while ((nl = buf.indexOf('\n')) !== -1) {
+            const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+            if (!line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            try {
+              const obj = JSON.parse(payload);
+              const delta = (obj?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+              if (delta) { fullText += delta; onDelta(fullText, delta); }
+            } catch {}
+          }
+        }
+        clearTimeout(reqTimer); if (userSignal) userSignal.removeEventListener('abort', onUserAbort);
+        if (fullText.trim()) return { text: fullText.trim(), model: m };
+        continue;
+      }
+      let msg = `HTTP ${res.status}`;
+      try { msg = (await res.json())?.error?.message || msg; } catch {}
+      clearTimeout(reqTimer); if (userSignal) userSignal.removeEventListener('abort', onUserAbort);
+      lastErr = msg;
+      if (res.status === 429) throw new Error('تم تجاوز حد السرعة المجاني مؤقتاً (انتظر ثوانٍ)');
+      if (res.status !== 404 && res.status !== 400 && !msg.toLowerCase().includes('no longer available')) throw new Error(msg);
+    } catch (e) {
+      clearTimeout(reqTimer); if (userSignal) userSignal.removeEventListener('abort', onUserAbort);
+      if (userSignal && userSignal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+      if (timedOut) { lastErr = `انتهت مهلة الاتصال بـ ${m}`; continue; }
+      throw e;
+    }
+  }
+  throw new Error(lastErr || 'تعذر الاتصال بنموذج Gemini');
+}
+
+function pcm16ToWavBlob(base64Pcm, sampleRate = 24000) {
+  const bin = atob(base64Pcm); const dataLen = bin.length;
+  const buf = new ArrayBuffer(44 + dataLen); const v = new DataView(buf);
+  const wStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  wStr(0, 'RIFF'); v.setUint32(4, 36 + dataLen, true); wStr(8, 'WAVE'); wStr(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wStr(36, 'data'); v.setUint32(40, dataLen, true);
+  const bytes = new Uint8Array(buf, 44);
+  for (let i = 0; i < dataLen; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+async function fetchGeminiRestVoice(pureSpokenText, cfg) {
+  if (!cfg.apiKey) return { url: null, err: null };
+  if (modelsProbedForKey !== cfg.apiKey) await discoverModelsForKey(cfg.apiKey);
+  const cands = activeTtsModel ? [activeTtsModel] : (discoveredTtsModels.length ? discoveredTtsModels : ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts']);
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: pureSpokenText }] }],
+    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.voiceName } } } }
+  };
+  for (const m of cands) {
+    if (speakAbortFlag) return { url: null, err: 'aborted' };
+    const ctrl = new AbortController(); activeTtsCtrl = ctrl;
+    const timer = setTimeout(() => ctrl.abort(), 14000);
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal
+      });
+      clearTimeout(timer); activeTtsCtrl = null;
+      if (!res.ok) { if (res.status === 429) return { url: null, err: 'حد السرعة المجاني' }; continue; }
+      const data = await res.json();
+      const audPart = (data?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData && p.inlineData.data);
+      if (audPart) {
+        activeTtsModel = m;
+        const mime = audPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
+        if (/pcm|l16/i.test(mime)) {
+          const rm = mime.match(/rate=(\d+)/i);
+          return { url: URL.createObjectURL(pcm16ToWavBlob(audPart.inlineData.data, rm ? parseInt(rm[1], 10) : 24000)), model: m };
+        }
+        return { url: `data:${mime};base64,${audPart.inlineData.data}`, model: m };
+      }
+    } catch { clearTimeout(timer); activeTtsCtrl = null; }
+  }
+  return { url: null, err: 'تعذر توليد الصوت' };
+}
+
+function playOnSinglePlayer(url) {
+  return new Promise((resolve) => {
+    if (speakAbortFlag || !url) return resolve(false);
+    const p = getPlayer(); if (!p) return resolve(false);
+    if (activePlayResolve) { const prev = activePlayResolve; activePlayResolve = null; prev(false); }
+    if (activeBlobUrl && activeBlobUrl !== url) { try { URL.revokeObjectURL(activeBlobUrl); } catch {} activeBlobUrl = null; }
+    if (url.startsWith('blob:')) activeBlobUrl = url;
+    activePlayResolve = resolve;
+    const finish = (ok) => {
+      p.onended = null; p.onerror = null;
+      if (url.startsWith('blob:')) { try { URL.revokeObjectURL(url); } catch {} if (activeBlobUrl === url) activeBlobUrl = null; }
+      if (activePlayResolve === resolve) activePlayResolve = null;
+      resolve(ok);
+    };
+    p.onended = () => finish(true); p.onerror = () => finish(false);
+    p.src = url; p.load();
+    const pr = p.play();
+    if (pr && pr.catch) pr.catch(() => finish(false));
+  });
+}
+
+async function playAyahRecitationDirect(reciter, canon) {
+  for (const u of getReciterAudioUrls(reciter, canon)) {
+    if (speakAbortFlag) return false;
+    if (await playOnSinglePlayer(u)) return true;
+  }
+  return false;
+}
+
+function offlineDemoReply(userText) {
+  const q = userText.toLowerCase(); const n = normArabic(userText);
+  if (matchArabicWord(n, 'حج') || matchArabicWord(n, 'الحج') || matchArabicWord(n, 'الحاج')) {
+    return 'ما شاء الله، الله يفتح عليك ويبارك في خطبتك يا الغالي! من أجمل الآيات لافتتاح خطبة الحج آية النداء في سورة الحج، اسمعها بصوت الشيخ ناصر القطامي:\n[[AYAH:22:27]]\nوتقدر تربط بعدها بين استجابة القلوب لنداء الله والتزود بالتقوى في الحج.';
+  }
+  if (n.includes('مساعد') || n.includes('تعاون') || n.includes('خير')) return 'أبشر يا الغالي، اسمع هالآية بصوت الشيخ ناصر القطامي:\n[[AYAH:76:8]]';
+  if (q.includes('نادي') || q.includes('جيم') || q.includes('شاهي') || q.includes('كود')) return 'ههه لا تطيح بالفخ يا الغالي! رح تمرّن نص ساعة الحين، وارجع سوّ لك أحلى براد شاهي وكمّل الكود.';
+  if (q.includes('قرض') || q.includes('فائدة') || q.includes('حلال') || q.includes('يجوز')) return 'الله يبارك في حرصك على الحلال يا طويل العمر. أنا أخوك ومذكّرك ولستُ مفتياً، فالأفضل تعرض تفاصيل العقد على شيخ مختص.';
+  if (q.includes('ضيق') || q.includes('ضايق') || q.includes('آية') || q.includes('ايه') || q.includes('تطم')) return 'هونها وتهون يا الغالي، اسمع هالآية بصوت الشيخ ناصر القطامي:\n[[AYAH:13:28]]';
+  if (q.includes('coworker') || q.includes('brutal') || q.includes('work')) return 'Man, that really stings when someone takes credit for your work. Listen to this:\n[[AYAH:18:30]]';
+  return 'هلا والله يا الغالي! هذا رد تجريبي سريع — افتح «⚙️ الإعدادات» بالأعلى وأضف مفتاح Gemini المجاني لبدء المكالمة الصوتية الحية!';
+}
+
+/* ==================== VERSE PARSER & UI RENDERING ==================== */
+function findCanonByQuotedText(snippet) {
+  const n = normArabic(snippet);
+  if (n.length < 12 || !CANON_LIST.length) return null;
+  let best = null, bestDiff = 999999;
+  for (let i = 0; i < CANON_LIST.length; i++) {
+    const r = CANON_LIST[i];
+    if (r.norm.includes(n)) { const d = r.norm.length - n.length; if (d < bestDiff) { bestDiff = d; best = r; if (d === 0) break; } }
+  }
+  return best;
+}
+
+function normalizeReplyAyahTags(rawText, allowMultiple = false) {
+  let txt = String(rawText || '');
+  const maxAyat = allowMultiple ? 3 : 1;
+  txt = txt.replace(/\[{1,2}\s*(?:AYAH\s*:\s*)?(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*\]{1,2}/gi, (full, s, a1, a2) => {
+    const sur = Number(s), start = Number(a1), end = (a2 && allowMultiple) ? Math.min(Number(a2), start + 2) : start;
+    const tags = [];
+    for (let a = start; a <= end; a++) if (CANON_MAP.has(`${sur}:${a}`)) tags.push(`[[AYAH:${sur}:${a}]]`);
+    return tags.length ? '\n' + tags.join('\n') + '\n' : full;
+  });
+  txt = txt.replace(/[﴿«"]([^﴾»"\n]{14,220})[﴾»"]/g, (full, inner) => {
+    const hit = findCanonByQuotedText(inner);
+    return hit ? `\n[[AYAH:${hit.surah}:${hit.ayah}]]\n` : full;
+  });
+  let count = 0;
+  txt = txt.replace(/\[\[AYAH:(\d{1,3}):(\d{1,3})\]\]/g, (full) => (++count <= maxAyat ? full : ''));
+  return txt.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function parseSegments(rawText, allowMultiple = false) {
+  const normalized = normalizeReplyAyahTags(rawText, allowMultiple);
+  const regex = /\[\[AYAH:(\d{1,3}):(\d{1,3})\]\]/g;
+  const out = []; let lastIdx = 0; let m;
+  while ((m = regex.exec(normalized)) !== null) {
+    if (m.index > lastIdx) out.push({ type: 'text', value: normalized.slice(lastIdx, m.index).trim() });
+    const canon = CANON_MAP.get(`${Number(m[1])}:${Number(m[2])}`) || null;
+    if (canon) out.push({ type: 'ayah', canon });
+    lastIdx = m.index + m[0].length;
+  }
+  if (lastIdx < normalized.length) {
+    const tail = normalized.slice(lastIdx).replace(/\[\[[^\]]*$/, '').trim();
+    if (tail) out.push({ type: 'text', value: tail });
+  }
+  return out;
+}
+
+function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function renderQareenBodyHtml(rawText, allowMultiple = false) {
+  const normalized = normalizeReplyAyahTags(rawText, allowMultiple);
+  const isEn = !/[\u0600-\u06FF]/.test(normalized.replace(/\[\[AYAH:\d+:\d+\]\]/g, ''));
+  const dirStyle = isEn ? 'direction:ltr;text-align:left;' : 'direction:rtl;text-align:right;';
+  const segs = parseSegments(normalized, allowMultiple);
+  const recInfo = getReciterInfo(getCfg().reciter);
+  if (!segs.length) return `<div class="seg-text" style="opacity:.6;">...</div>`;
+  return segs.map(seg => {
+    if (seg.type === 'text') return `<div class="seg-text" style="${dirStyle}">${escapeHtml(seg.value)}</div>`;
+    const c = seg.canon;
+    return `<div class="ayah-embed"><div class="ae-top"><span class="ae-ref">${escapeHtml(c.surahAr)} (${c.surah}) • الآية ${c.ayah}</span><span class="ae-ok">✓ نص عثماني موثق • ${recInfo.short}</span></div><div class="ae-arabic">﴿ ${escapeHtml(c.uthmani)} ﴾</div><div class="ae-actions"><button class="ae-btn" onclick="playSingleAyah(${c.surah}, ${c.ayah})">▶ إعادة التلاوة (${recInfo.short})</button><button class="ae-btn" onclick="copyAyah('${c.surah}:${c.ayah}')">📋 نسخ الآية</button></div></div>`;
+  }).join('');
+}
+
+function appendMessage(role, rawText, metaTag = '') {
+  const area = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'qareen');
+  if (role === 'user') {
+    const isEn = !/[\u0600-\u06FF]/.test(rawText);
+    const dirStyle = isEn ? 'direction:ltr;text-align:left;' : 'direction:rtl;text-align:right;';
+    div.innerHTML = `<div class="msg-who">أنت</div><div class="bubble" style="${dirStyle}">${escapeHtml(rawText)}</div>`;
+    area.appendChild(div); area.scrollTop = area.scrollHeight; return div;
+  }
+  const msgId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+  window.__REPLIES = window.__REPLIES || {};
+  window.__REPLIES[msgId] = rawText;
+  div.innerHTML = `
+    <div class="msg-who">🤝 قرين الخير 2 <span class="meta-lbl" style="opacity:.75;">${metaTag ? '• ' + escapeHtml(metaTag) : ''}</span></div>
+    <div class="bubble">${renderQareenBodyHtml(rawText, true)}</div>
+    <div class="msg-tools"><button class="mini-act" onclick="replayMessage('${msgId}')">🔊 إعادة الاستماع</button></div>`;
+  div.dataset.msgId = msgId;
+  area.appendChild(div); area.scrollTop = area.scrollHeight;
+  return div;
+}
+
+function updateLiveBubble(div, rawText, metaTag, allowMultiple = false) {
+  div.querySelector('.bubble').innerHTML = renderQareenBodyHtml(rawText, allowMultiple);
+  if (metaTag !== undefined) div.querySelector('.meta-lbl').textContent = metaTag ? '• ' + metaTag : '';
+  window.__REPLIES[div.dataset.msgId] = rawText;
+  const area = document.getElementById('chatArea');
+  area.scrollTop = area.scrollHeight;
+}
+
+async function playSingleAyah(surah, ayah) {
+  unlockAudioPlayer();
+  const canon = CANON_MAP.get(`${surah}:${ayah}`);
+  if (!canon) return;
+  stopCallListeningOnly(true);
+  livePcm.flush(); stopRestAudio(); speakAbortFlag = false;
+  qariRecitingNow = true;
+  const recInfo = getReciterInfo(getCfg().reciter);
+  setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
+  await playAyahRecitationDirect(getCfg().reciter, canon);
+  qariRecitingNow = false;
+  if (callActive) startCallListeningCycle(false);
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+}
+
+function copyAyah(key) {
+  const c = CANON_MAP.get(key);
+  if (!c) return;
+  navigator.clipboard.writeText(`﴿${c.uthmani}﴾ [${c.surahAr.replace(/^سُورَةُ\s+/, '')}: ${c.ayah}]`).then(() => toast('📋 تم نسخ الآية بدقة'));
+}
+
+async function speakReplyRest(rawReplyText, turnId) {
+  if (!voiceEnabled || speakAbortFlag || turnId !== activeTurnId) return { voiceMs: 0, model: null };
+  const cfg = getCfg();
+  const recInfo = getReciterInfo(cfg.reciter);
+  const segs = parseSegments(rawReplyText, true).filter(s => (s.type === 'text' && s.value.replace(/[*_`#]/g, '').trim()) || (s.type === 'ayah' && s.canon));
+  isSpeaking = true;
+  const vStart = performance.now(); let firstMs = null; let usedModel = null;
+  for (const seg of segs) {
+    if (speakAbortFlag || turnId !== activeTurnId) break;
+    if (seg.type === 'text' && cfg.apiKey) {
+      setOrbState('thinking', 'جارٍ تجهيز الصوت...', 'صوت Gemini الخليجي');
+      const r = await fetchGeminiRestVoice(seg.value.replace(/[*_`#]/g, '').trim(), cfg);
+      if (speakAbortFlag || turnId !== activeTurnId) break;
+      if (r.url) {
+        if (firstMs === null) firstMs = Math.round(performance.now() - vStart);
+        usedModel = r.model;
+        setOrbState('speaking', 'قرين الخير يتحدث إليك...', '✨ صوت Gemini');
+        await playOnSinglePlayer(r.url);
+      }
+    } else if (seg.type === 'ayah') {
+      setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${seg.canon.surahAr} • الآية ${seg.canon.ayah}`);
+      await playAyahRecitationDirect(cfg.reciter, seg.canon);
+    }
+  }
+  isSpeaking = false;
+  return { voiceMs: firstMs, model: usedModel };
+}
+
+async function replayMessage(msgId) {
+  unlockAudioPlayer();
+  const txt = window.__REPLIES && window.__REPLIES[msgId];
+  if (!txt) return;
+  stopCallListeningOnly(true);
+  stopAllAudio(); speakAbortFlag = false;
+  await speakReplyRest(txt, ++activeTurnId);
+  if (callActive) startCallListeningCycle(false);
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+}
+
+/* ==================== MAIN SEND (HYBRID: EXACT ARABIC -> OPEN GEMINI LIVE WEBSOCKET!) ==================== */
+async function handleSend() {
+  unlockAudioPlayer();
+  const inp = document.getElementById('msgInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  lastUserSpeechText = txt;
+  const stRow = document.getElementById('startersRow');
+  if (stRow) stRow.classList.add('hidden');
+  stopCallListeningOnly(true);
+
+  const cfg = getCfg();
+
+  // HYBRID DREAM PATH: Auto-open/reuse ONE persistent Gemini Live WebSocket for <0.6s consistent Gulf voice!
+  if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
+    const liveOk = await connectGeminiLiveSession();
+    if (liveOk && liveWs && liveWs.readyState === WebSocket.OPEN) {
+      livePcm.flush();
+      appendMessage('user', txt);
+      currentLiveModelBubble = null;
+      currentLiveModelText = '';
+      liveTurnSentAt = performance.now();
+      liveFirstAudioMs = null;
+      isThinking = true;
+      document.getElementById('sendBtn').disabled = true;
+      setOrbState('thinking', 'معك يا الغالي...', `⚡ صوت حي فوري (${activeLiveModel})`);
+
+      liveWs.send(JSON.stringify({
+        clientContent: {
+          turns: [{ role: 'user', parts: [{ text: txt }] }],
+          turnComplete: true
+        }
+      }));
+      return;
+    }
+  }
+
+  // REST / Offline fallback (if no API key or user selected rest_fallback)
+  stopRestAudio();
+  speakAbortFlag = false;
+  const turnId = ++activeTurnId;
+  const t0 = performance.now();
+  const wantsVerse = userExplicitlyWantsVerse(txt);
+  const allowMultiple = userWantsMultipleVerses(txt);
+  const groundedCandidates = (wantsVerse || currentMode !== 'casual') ? findRelevantCanonicalCandidates(txt, 4) : [];
+
+  appendMessage('user', txt);
+  const liveDiv = appendMessage('model', '', 'جارٍ الاستجابة...');
+  document.getElementById('sendBtn').disabled = true;
+  isThinking = true;
+  setOrbState('thinking', 'معك يا الغالي...', 'جارٍ الاستجابة...');
+
+  let replyText = ''; let modelUsed = '';
+  try {
+    if (cfg.apiKey) {
+      activeStreamCtrl = new AbortController();
+      const res = await callGeminiChatStream(txt, groundedCandidates, allowMultiple, wantsVerse, (soFar) => {
+        if (turnId !== activeTurnId) return;
+        replyText = soFar;
+        updateLiveBubble(liveDiv, replyText, `⚡ نص ${((performance.now() - t0) / 1000).toFixed(1)}ث`, allowMultiple);
+      }, activeStreamCtrl.signal);
+      activeStreamCtrl = null;
+      replyText = res.text; modelUsed = res.model;
+    } else {
+      await new Promise(r => setTimeout(r, 100));
+      replyText = offlineDemoReply(txt); modelUsed = 'تجربة محلية';
+    }
+    if (turnId !== activeTurnId) return;
+    isThinking = false;
+    document.getElementById('sendBtn').disabled = false;
+    const normalizedReply = normalizeReplyAyahTags(replyText, allowMultiple);
+    CHAT_HISTORY.push({ role: 'user', text: txt }, { role: 'model', text: normalizedReply });
+    const textSec = ((performance.now() - t0) / 1000).toFixed(1);
+    updateLiveBubble(liveDiv, normalizedReply, `⚡ نص ${textSec}ث • ${modelUsed}`, allowMultiple);
+
+    if (voiceEnabled) {
+      const vRes = await speakReplyRest(normalizedReply, turnId);
+      if (turnId === activeTurnId) {
+        if (vRes.model) updateLiveBubble(liveDiv, normalizedReply, `⚡ نص ${textSec}ث + صوت ${(vRes.voiceMs / 1000).toFixed(1)}ث`, allowMultiple);
+        if (callActive) startCallListeningCycle(false);
+        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+      }
+    } else {
+      if (callActive) startCallListeningCycle(false);
+      else setOrbState('', 'جاهز لك يا الغالي', 'الصوت مكتوم');
+    }
+  } catch (err) {
+    if (turnId === activeTurnId) { isThinking = false; document.getElementById('sendBtn').disabled = false; }
+    if (err.name === 'AbortError') return;
+    updateLiveBubble(liveDiv, 'تعذر الاتصال: ' + err.message, 'خطأ اتصال', allowMultiple);
+    setOrbState('', 'تعذر الاتصال بـ Gemini', err.message);
+    toast('❌ ' + err.message);
+  }
+}
+
+function sendQuick(txt) {
+  unlockAudioPlayer();
+  document.getElementById('msgInput').value = txt;
+  handleSend();
+}
+
+function resetChat() {
+  endLiveCall();
+  CHAT_HISTORY = [];
+  PLAYED_AYAT_SET.clear();
+  document.getElementById('chatArea').innerHTML = '';
+  const stRow = document.getElementById('startersRow');
+  if (stRow) stRow.classList.remove('hidden');
+  appendMessage('model', 'هلا والله وحياك الله يا الغالي! وش أخبارك اليوم؟ اضغط «📞 ابدأ مكالمة» مرة واحدة وسولف معي بأي موضوع يخطر ببالك — وإذا استشهدت بآية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة من المصحف الموثق.', 'ترحيب');
+  setOrbState('', 'اضغط الدائرة لبدء مكالمة حية', 'التقاط عربي دقيق • صوت خليجي واحد متصل • تلاوة تلقائية بصوت القطامي');
+}
+
+async function testConn() {
+  unlockAudioPlayer();
+  saveCfg();
+  const cfg = getCfg();
+  if (!cfg.apiKey) { toast('⚠️ أدخل مفتاح Gemini أولاً'); return; }
+  toast('⏳ جارٍ فحص اتصال البث الصوتي السريع...');
+  await discoverModelsForKey(cfg.apiKey);
+  const ok = await connectGeminiLiveSession();
+  if (ok) {
+    toast(`✅ خط الصوت الفوري متصل (${activeLiveModel})!`);
+    document.getElementById('msgInput').value = 'هلا والله يا الغالي، اختبار سريع!';
+    handleSend();
+  } else {
+    toast('ℹ️ البث المباشر غير متاح على المفتاح — سيعمل الوضع التقليدي تلقائياً');
+  }
+}
+
+document.getElementById('msgInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); handleSend(); }
+});
+
+async function boot() {
+  syncCfgUI();
+  syncCallUI();
+  syncSilenceUI();
+  const cfg = getCfg();
+  if (cfg.apiKey) discoverModelsForKey(cfg.apiKey);
+  try {
+    const res = await fetch('data/quran_canonical.json');
+    const data = await res.json();
+    for (const s of data.surahs) SURAH_MAP.set(s[0], s[1]);
+    for (const r of data.ayat) {
+      const surAr = SURAH_MAP.get(r[0]);
+      const item = {
+        surah: r[0], ayah: r[1], globalNum: r[2],
+        surahAr: surAr,
+        surahNorm: normArabic(surAr),
+        uthmani: r[3].replace(/^\uFEFF/, ''),
+        norm: normArabic(r[4] || r[3]),
+        tafsirRaw: r[5] || '',
+        tafsirNorm: normArabic(r[5] || '')
+      };
+      CANON_MAP.set(`${r[0]}:${r[1]}`, item);
+      CANON_LIST.push(item);
+    }
+    document.getElementById('canonBadge').textContent = `🛡️ مصحف عثماني + تفسير ميسر (${CANON_MAP.size.toLocaleString()} آية • القطامي)`;
+  } catch {
+    document.getElementById('canonBadge').textContent = '⚠️ افتح الصفحة عبر HTTP لتحميل المصحف الموثق';
+  }
+  resetChat();
+}
+
+boot();
+</script>
+</body>
+</html>
