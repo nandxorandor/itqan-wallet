@@ -1,0 +1,10 @@
+{
+  "name": "بما معناه — البحث بالمعنى في القرآن الكريم",
+  "short_name": "بما معناه",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0c4d3f",
+  "dir": "rtl",
+  "lang": "ar"
+}
