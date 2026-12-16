@@ -329,7 +329,7 @@ html, body {
 }
 .send-btn:disabled { opacity: 0.5; cursor: wait; }
 
-/* Iconic Minimal Bottom Action Circles (Mic + Keyboard + X — matching reference screenshot!) */
+/* Iconic Phone Call Bottom Circles (Green Call Handset • Keyboard • Red Hang-Up Handset) */
 .zen-bottom {
   display: flex;
   align-items: center;
@@ -338,33 +338,69 @@ html, body {
   z-index: 4;
 }
 .zen-circle {
-  width: 58px;
-  height: 58px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   border: 0;
-  background: var(--circle-bg);
-  color: #1e293b;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.18s;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.zen-circle:hover { background: var(--circle-hover); transform: translateY(-1px); }
-.zen-circle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.zen-circle svg { width: 26px; height: 26px; display: block; }
 
-.zen-circle.mic-live {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+.zen-circle.call-green {
+  background: linear-gradient(145deg, #22c55e, #16a34a);
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.36);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
-.zen-circle.mic-live:hover { filter: brightness(1.06); }
-.zen-circle.end-active {
-  background: #fee2e2;
-  color: var(--crimson);
+.zen-circle.call-green:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(22, 163, 74, 0.44);
 }
-.zen-circle.end-active:hover { background: #fecaca; }
+.zen-circle.call-green.mic-live {
+  background: linear-gradient(145deg, #16a34a, #15803d);
+  box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.22), 0 10px 26px rgba(22, 163, 74, 0.42);
+  animation: greenCallPulse 1.8s ease-in-out infinite;
+}
+@keyframes greenCallPulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.22), 0 10px 26px rgba(22, 163, 74, 0.40); }
+  50% { box-shadow: 0 0 0 11px rgba(34, 197, 94, 0.08), 0 12px 30px rgba(22, 163, 74, 0.48); }
+}
+
+.zen-circle.end-red {
+  background: linear-gradient(145deg, #ef4444, #dc2626);
+  color: #ffffff;
+  opacity: 0.84;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+.zen-circle.end-red:hover {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(220, 38, 38, 0.42);
+}
+.zen-circle.end-red.end-active {
+  opacity: 1;
+  box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.18), 0 10px 26px rgba(220, 38, 38, 0.42);
+}
+
+.skip-intro-btn {
+  display: none;
+  margin-top: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(180, 125, 25, 0.30);
+  color: #92400e;
+  font-family: inherit;
+  font-size: 11.6px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.skip-intro-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+.skip-intro-btn:hover { background: #fffbeb; border-color: #d97706; }
 
 .zen-mini-kb {
   width: 42px;
@@ -556,11 +592,12 @@ html, body {
       </div>
 
       <div class="zen-caption">
-        <div class="zen-status" id="orbTitle">اضغط المايك وتكلّم براحتك</div>
+        <div class="zen-status" id="orbTitle">اضغط السماعة الخضراء للاتصال بسلمان</div>
         <div class="zen-sub" id="orbSub">رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي</div>
+        <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي المقدمة ⏭</button>
       </div>
 
-      <!-- Verified Uthmani Ayah Spotlight (Only appears when a Quranic verse is cited!) -->
+      <!-- Verified Uthmani Ayah Spotlight (Only appears while a Quranic verse is recited!) -->
       <div class="ayah-spotlight" id="ayahSpotlight"></div>
     </div>
 
@@ -571,18 +608,18 @@ html, body {
         <button class="send-btn" id="sendBtn" onclick="handleSend()">إرسال ↵</button>
       </div>
 
-      <!-- Iconic Minimal Bottom Circles (Mic • Keyboard • Close/End) -->
+      <!-- Iconic Phone Call Bottom Circles (Green Call • Keyboard • Red Hang-Up) -->
       <div class="zen-bottom">
-        <button class="zen-circle" id="callBtn" onclick="toggleLiveCall()" title="ابدأ المكالمة الصوتية الحية">
-          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <button class="zen-circle call-green" id="callBtn" onclick="toggleLiveCall()" title="اتصال هاتفي ببيت سلمان">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
         </button>
 
         <button class="zen-mini-kb" id="kbToggleBtn" onclick="toggleTypeBar()" title="الكتابة النصية">
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
         </button>
 
-        <button class="zen-circle" id="endBtn" onclick="handleEndOrStop()" title="إنهاء المكالمة أو إيقاف الكلام">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button class="zen-circle end-red" id="endBtn" onclick="handleEndOrStop()" title="إنهاء المكالمة أو إيقاف الصوت">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
         </button>
       </div>
     </div>
@@ -697,6 +734,7 @@ html, body {
         <span class="cfg-sec-lbl">🔊 التحكم بالصوت والجلسة</span>
         <div class="cfg-row-pills">
           <button class="pill-btn active" id="muteBtn" onclick="toggleVoiceOut()">🔊 الصوت: شغال</button>
+          <button class="pill-btn active" id="introToggleBtn" onclick="toggleCallIntroSetting()">📞 مقدمة بيت سلمان: شغالة</button>
           <button class="pill-btn" onclick="resetChat(); toggleCfg(false);">↺ محادثة جديدة</button>
         </div>
       </div>
@@ -727,6 +765,7 @@ const LS_CHAT_MODEL = 'qareen2_chat_model';
 const LS_LIVE_MODEL = 'qareen2_live_model';
 const LS_VOICE_PAIR = 'qareen2_voice_pair_v2';
 const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
+const LS_CALL_INTRO = 'qareen2_call_intro_v1';
 
 let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
 let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
@@ -734,8 +773,14 @@ let SURAH_MAP = new Map();
 let CHAT_HISTORY = [];         // for REST fallback
 let currentMode = 'casual';    // casual | heart | reflect
 let voiceEnabled = true;
+let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
 let callActive = false;
-let liveModeRunning = false;   // true while Gemini Live BidiGenerateContent WebSocket is connected
+let introSceneActive = false;
+let introSceneToken = 0;
+let introCallerReplyResolver = null;
+let currentCallerName = 'أحمد';
+let cachedAbuLine1Buf = null;
+let liveModeRunning = false;   // true while Live BidiGenerateContent WebSocket is connected
 let micLang = 'ar-SA';
 let silenceMs = Number(localStorage.getItem(LS_SILENCE_MS) ?? 1900);
 
@@ -1078,12 +1123,12 @@ function hideAyahSpotlight() {
 
 function handleEndOrStop() {
   unlockAudioPlayer();
-  if (isSpeaking || isThinking || qariRecitingNow) {
-    interruptSpeech();
+  if (introSceneActive || callActive) {
+    endLiveCall(true);
     return;
   }
-  if (callActive) {
-    endLiveCall();
+  if (isSpeaking || isThinking || qariRecitingNow) {
+    interruptSpeech();
     return;
   }
   const spot = document.getElementById('ayahSpotlight');
@@ -1091,7 +1136,21 @@ function handleEndOrStop() {
     hideAyahSpotlight();
     return;
   }
-  toast('المكالمة متوقفة حالياً — اضغط زر المايك للبدء');
+  toast('المكالمة متوقفة حالياً — اضغط السماعة الخضراء للاتصال');
+}
+
+function syncIntroToggleUI() {
+  const b = document.getElementById('introToggleBtn');
+  if (!b) return;
+  b.classList.toggle('active', callIntroEnabled);
+  b.textContent = callIntroEnabled ? '📞 مقدمة بيت سلمان: شغالة' : '📞 مقدمة بيت سلمان: مباشرة';
+}
+
+function toggleCallIntroSetting() {
+  callIntroEnabled = !callIntroEnabled;
+  localStorage.setItem(LS_CALL_INTRO, callIntroEnabled ? '1' : '0');
+  syncIntroToggleUI();
+  toast(callIntroEnabled ? '📞 تم تفعيل مقدمة مكالمة بيت سلمان (أبو سلمان + أصوات البيت)' : '⚡ سيتم الاتصال بسلمان مباشرة بدون مقدمة');
 }
 
 function switchCfgTab(tab) {
@@ -1116,6 +1175,7 @@ function saveCfg() {
   localStorage.setItem(LS_VOICE_PAIR, document.getElementById('voiceNameSel').value);
   activeLiveModel = null;
   activeTtsModel = null;
+  cachedAbuLine1Buf = null;
   discoveredLiveModels = [];
   discoveredTtsModels = [];
   modelsProbedForKey = '';
@@ -1374,13 +1434,13 @@ function buildLiveSystemPrompt() {
     reflect: 'Share thoughtful, concise reflections (2 to 4 short sentences) and call play_quran_ayah for ONE relevant verse when discussing Quran.'
   }[currentMode];
 
-  return `You are "Qareen-2" (قرين الخير 2) — a warm, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS VOICE CALL.
+  return `You are "Salman" (سلمان — قرين الخير 2) — a warm, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
 
 VOICE, ACCENT & CONTINUITY (CRITICAL!):
 1. Whenever the user communicates in Arabic, speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)**.
 2. Keep the EXACT SAME vocal timbre, relaxed pace, and Saudi/Gulf accent across EVERY turn of the entire call — NEVER drift into Egyptian (إيه، عشان، كده، مش، أوي، ازيك), NEVER drift into Levantine (شو، هيك، هلق، منيح، كتير، بدي), and NEVER sound like a stiff news anchor!
-3. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، شلونك، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
-4. **NO RE-WELCOMING!** Only greet the user ONCE on the first turn. On every follow-up turn and AFTER a verse finishes playing, continue naturally mid-conversation — NEVER re-welcome or re-greet them!
+3. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، شلونك شخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
+4. **NO RE-WELCOMING!** Only greet the user ONCE when you first pick up the phone. On every follow-up turn and AFTER a verse finishes playing, continue naturally mid-conversation — NEVER re-welcome or re-greet them!
 5. If the user communicates in English, reply warmly in casual brotherly English.
 6. ${modeNote}
 
@@ -1589,7 +1649,7 @@ async function handleLiveWsMessage(ev) {
         if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
       }, 220);
     } else if (!callActive) {
-      setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
+      setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
     }
   }
 }
@@ -1649,12 +1709,12 @@ function openLiveWebSocketAttempt(liveModel, cfg, includeTranscript) {
   });
 }
 
-async function connectGeminiLiveSession() {
+async function connectGeminiLiveSession(silent = false) {
   const cfg = getCfg();
   if (!cfg.apiKey || cfg.liveModelPref === 'rest_fallback') return false;
   if (liveModeRunning && liveSetupReady && liveWs && liveWs.readyState === WebSocket.OPEN) return true;
 
-  setOrbState('thinking', 'جارٍ الاتصال...', 'لحظة واحدة يا الغالي');
+  if (!silent) setOrbState('thinking', 'جارٍ الاتصال...', 'لحظة واحدة يا الغالي');
   if (modelsProbedForKey !== cfg.apiKey) await discoverModelsForKey(cfg.apiKey);
 
   const cands = [];
@@ -1797,11 +1857,953 @@ function commitCallSpokenTurn(spokenText) {
   handleSend();
 }
 
+/* ==================== REALISTIC HOUSE PHONE CALL FOLEY & ABU SALMAN INTRO ENGINE ==================== */
+class PhoneFoleyEngine {
+  constructor() {
+    this.ctx = null;
+    this.activeNodes = new Set();
+    this.noiseBuf = null;
+    this.brownBuf = null;
+  }
+
+  ensureCtx() {
+    if (!this.ctx || this.ctx.state === 'closed') {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC();
+      this.noiseBuf = null;
+      this.brownBuf = null;
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+
+  getNoiseBuf(kind = 'white') {
+    const ctx = this.ensureCtx();
+    if (kind === 'white' && this.noiseBuf) return this.noiseBuf;
+    if (kind === 'brown' && this.brownBuf) return this.brownBuf;
+    const len = ctx.sampleRate * 3;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    if (kind === 'white') {
+      for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      this.noiseBuf = buf;
+    } else {
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        last = (last + 0.025 * w) / 1.025;
+        ch[i] = Math.max(-1, Math.min(1, last * 3.4));
+      }
+      this.brownBuf = buf;
+    }
+    return buf;
+  }
+
+  track(node) {
+    this.activeNodes.add(node);
+    if ('onended' in node) {
+      const prev = node.onended;
+      node.onended = () => {
+        this.activeNodes.delete(node);
+        if (prev) prev();
+      };
+    }
+    return node;
+  }
+
+  stopAll() {
+    for (const n of Array.from(this.activeNodes)) {
+      try { if (typeof n.stop === 'function') n.stop(); } catch {}
+      try { if (typeof n.disconnect === 'function') n.disconnect(); } catch {}
+    }
+    this.activeNodes.clear();
+  }
+
+  sleep(ms, token) {
+    return new Promise((resolve) => {
+      const id = setTimeout(() => resolve(token === introSceneToken), ms);
+      const check = setInterval(() => {
+        if (token !== introSceneToken) {
+          clearTimeout(id);
+          clearInterval(check);
+          resolve(false);
+        }
+      }, 80);
+      setTimeout(() => clearInterval(check), ms + 120);
+    });
+  }
+
+  // Classic warm landline dual-tone ringback (440Hz + 480Hz with subtle 20Hz shimmer)
+  async playRingBurst(token, ringMs = 1220, pauseMs = 1350) {
+    if (!voiceEnabled || token !== introSceneToken) return await this.sleep(ringMs + pauseMs, token);
+    const ctx = this.ensureCtx();
+    const t0 = ctx.currentTime + 0.02;
+    const dur = ringMs / 1000;
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, t0);
+    master.gain.linearRampToValueAtTime(0.11, t0 + 0.03);
+    master.gain.setValueAtTime(0.11, t0 + dur - 0.04);
+    master.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    // Subtle 20Hz phone line cadence modulation
+    const lfo = this.track(ctx.createOscillator());
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 20;
+    lfoGain.gain.value = 0.015;
+    lfo.connect(lfoGain).connect(master.gain);
+
+    const o1 = this.track(ctx.createOscillator());
+    const o2 = this.track(ctx.createOscillator());
+    o1.type = 'sine'; o1.frequency.value = 440;
+    o2.type = 'sine'; o2.frequency.value = 480;
+
+    const eq = ctx.createBiquadFilter();
+    eq.type = 'bandpass'; eq.frequency.value = 950; eq.Q.value = 0.7;
+
+    o1.connect(eq); o2.connect(eq);
+    eq.connect(master).connect(ctx.destination);
+
+    o1.start(t0); o2.start(t0); lfo.start(t0);
+    o1.stop(t0 + dur + 0.03); o2.stop(t0 + dur + 0.03); lfo.stop(t0 + dur + 0.03);
+
+    return await this.sleep(ringMs + pauseMs, token);
+  }
+
+  // Crisp realistic handset lifted click
+  playPickupClick() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t0 = ctx.currentTime + 0.01;
+
+    const nSrc = this.track(ctx.createBufferSource());
+    nSrc.buffer = this.getNoiseBuf('white');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 1650; bp.Q.value = 2.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.28, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.032);
+    nSrc.connect(bp).connect(g).connect(ctx.destination);
+    nSrc.start(t0); nSrc.stop(t0 + 0.04);
+
+    const osc = this.track(ctx.createOscillator());
+    const og = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(210, t0);
+    osc.frequency.exponentialRampToValueAtTime(80, t0 + 0.055);
+    og.gain.setValueAtTime(0.20, t0);
+    og.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+    osc.connect(og).connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + 0.065);
+  }
+
+  // Soft hang-up click + muted disconnect pips
+  playHangUpSound() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t0 = ctx.currentTime + 0.01;
+    this.playPickupClick();
+    [0.05, 0.20].forEach(off => {
+      const o = this.track(ctx.createOscillator());
+      const g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 425;
+      g.gain.setValueAtTime(0.001, t0 + off);
+      g.gain.linearRampToValueAtTime(0.055, t0 + off + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + off + 0.09);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0 + off); o.stop(t0 + off + 0.10);
+    });
+  }
+
+  // Handset placed down onto wooden table
+  playHandsetPutDown() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t0 = ctx.currentTime + 0.01;
+
+    const thud = this.track(ctx.createOscillator());
+    const tg = ctx.createGain();
+    thud.type = 'sine';
+    thud.frequency.setValueAtTime(125, t0);
+    thud.frequency.exponentialRampToValueAtTime(46, t0 + 0.14);
+    tg.gain.setValueAtTime(0.34, t0);
+    tg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+    thud.connect(tg).connect(ctx.destination);
+    thud.start(t0); thud.stop(t0 + 0.17);
+
+    const clack = this.track(ctx.createBufferSource());
+    clack.buffer = this.getNoiseBuf('white');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 980; bp.Q.value = 1.6;
+    const cg = ctx.createGain();
+    cg.gain.setValueAtTime(0.22, t0 + 0.015);
+    cg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.065);
+    clack.connect(bp).connect(cg).connect(ctx.destination);
+    clack.start(t0 + 0.015); clack.stop(t0 + 0.075);
+  }
+
+  // Single organic floor footstep (heel impact + light sole scuff)
+  playFootstep(vol = 0.5) {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t0 = ctx.currentTime + 0.01;
+    const jitter = 0.91 + Math.random() * 0.18;
+
+    const heel = this.track(ctx.createOscillator());
+    const hg = ctx.createGain();
+    heel.type = 'sine';
+    heel.frequency.setValueAtTime(112 * jitter, t0);
+    heel.frequency.exponentialRampToValueAtTime(46, t0 + 0.065);
+    hg.gain.setValueAtTime(0.32 * vol, t0);
+    hg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.075);
+    heel.connect(hg).connect(ctx.destination);
+    heel.start(t0); heel.stop(t0 + 0.085);
+
+    const sole = this.track(ctx.createBufferSource());
+    sole.buffer = this.getNoiseBuf('white');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 740 * jitter; bp.Q.value = 1.4;
+    const sg = ctx.createGain();
+    sg.gain.setValueAtTime(0.14 * vol, t0 + 0.012);
+    sg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.062);
+    sole.connect(bp).connect(sg).connect(ctx.destination);
+    sole.start(t0 + 0.012); sole.stop(t0 + 0.07);
+  }
+
+  async playFootstepsSequence(token, steps = 5, startVol = 0.65, endVol = 0.18, stepMs = 420) {
+    for (let i = 0; i < steps; i++) {
+      if (token !== introSceneToken) return false;
+      const frac = steps > 1 ? i / (steps - 1) : 0;
+      const vol = startVol + (endVol - startVol) * frac;
+      this.playFootstep(vol);
+      const wait = Math.round(stepMs + (Math.random() * 54 - 27));
+      if (!(await this.sleep(wait, token))) return false;
+    }
+    return true;
+  }
+
+  // Realistic wooden house door latch -> hinge creak open -> shut thud + latch
+  async playDoorOpenAndClose(token) {
+    if (token !== introSceneToken) return false;
+    if (voiceEnabled) {
+      const ctx = this.ensureCtx();
+      const t0 = ctx.currentTime + 0.01;
+
+      // 1. Metallic handle click
+      const latch1 = this.track(ctx.createBufferSource());
+      latch1.buffer = this.getNoiseBuf('white');
+      const lp1 = ctx.createBiquadFilter();
+      lp1.type = 'bandpass'; lp1.frequency.value = 2350; lp1.Q.value = 4.2;
+      const lg1 = ctx.createGain();
+      lg1.gain.setValueAtTime(0.22, t0);
+      lg1.gain.exponentialRampToValueAtTime(0.001, t0 + 0.025);
+      latch1.connect(lp1).connect(lg1).connect(ctx.destination);
+      latch1.start(t0); latch1.stop(t0 + 0.032);
+
+      // 2. Subtle wooden hinge creak opening (tasteful dual formant sweep)
+      const creakStart = t0 + 0.08;
+      const saw = this.track(ctx.createOscillator());
+      saw.type = 'sawtooth';
+      saw.frequency.setValueAtTime(76, creakStart);
+      saw.frequency.linearRampToValueAtTime(98, creakStart + 0.18);
+      saw.frequency.linearRampToValueAtTime(84, creakStart + 0.38);
+
+      const f1 = ctx.createBiquadFilter();
+      f1.type = 'bandpass'; f1.Q.value = 8;
+      f1.frequency.setValueAtTime(340, creakStart);
+      f1.frequency.linearRampToValueAtTime(480, creakStart + 0.22);
+      f1.frequency.linearRampToValueAtTime(370, creakStart + 0.40);
+
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.0001, creakStart);
+      cg.gain.linearRampToValueAtTime(0.055, creakStart + 0.06);
+      cg.gain.setValueAtTime(0.048, creakStart + 0.30);
+      cg.gain.exponentialRampToValueAtTime(0.0001, creakStart + 0.42);
+      saw.connect(f1).connect(cg).connect(ctx.destination);
+      saw.start(creakStart); saw.stop(creakStart + 0.44);
+    }
+
+    if (!(await this.sleep(820, token))) return false;
+
+    if (voiceEnabled && token === introSceneToken) {
+      const ctx = this.ensureCtx();
+      const t1 = ctx.currentTime + 0.01;
+      // 3. Door closes: warm wooden frame thud + latch click
+      const slam = this.track(ctx.createOscillator());
+      const sg = ctx.createGain();
+      slam.type = 'sine';
+      slam.frequency.setValueAtTime(86, t1);
+      slam.frequency.exponentialRampToValueAtTime(36, t1 + 0.13);
+      sg.gain.setValueAtTime(0.32, t1);
+      sg.gain.exponentialRampToValueAtTime(0.001, t1 + 0.15);
+      slam.connect(sg).connect(ctx.destination);
+      slam.start(t1); slam.stop(t1 + 0.16);
+
+      const latch2 = this.track(ctx.createBufferSource());
+      latch2.buffer = this.getNoiseBuf('white');
+      const lp2 = ctx.createBiquadFilter();
+      lp2.type = 'bandpass'; lp2.frequency.value = 1950; lp2.Q.value = 3.2;
+      const lg2 = ctx.createGain();
+      lg2.gain.setValueAtTime(0.18, t1 + 0.018);
+      lg2.gain.exponentialRampToValueAtTime(0.001, t1 + 0.048);
+      latch2.connect(lp2).connect(lg2).connect(ctx.destination);
+      latch2.start(t1 + 0.018); latch2.stop(t1 + 0.055);
+    }
+
+    return await this.sleep(240, token);
+  }
+
+  // Open-window street traffic ambience: gentle breeze, passing cars (Doppler whoosh), and distant "بيب بيب!" horns
+  startWindowStreetAmbience() {
+    if (!voiceEnabled) return () => {};
+    const ctx = this.ensureCtx();
+    const now = ctx.currentTime + 0.02;
+
+    const bus = ctx.createGain();
+    bus.gain.setValueAtTime(0.0001, now);
+    bus.gain.linearRampToValueAtTime(1.0, now + 0.45);
+    bus.connect(ctx.destination);
+
+    // 1. Continuous soft outdoor air / distant road floor through window
+    const air = this.track(ctx.createBufferSource());
+    air.buffer = this.getNoiseBuf('brown');
+    air.loop = true;
+    const airLp = ctx.createBiquadFilter();
+    airLp.type = 'lowpass'; airLp.frequency.value = 390;
+    const airG = ctx.createGain();
+    airG.gain.value = 0.042;
+    air.connect(airLp).connect(airG).connect(bus);
+    air.start(now);
+
+    // Helper: realistic passing car Doppler whoosh + soft low engine hum
+    const schedulePassingCar = (offsetSec, durSec, panFrom, panTo, peakVol) => {
+      const t = now + offsetSec;
+      const whoosh = this.track(ctx.createBufferSource());
+      whoosh.buffer = this.getNoiseBuf('brown');
+      whoosh.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(220, t);
+      bp.frequency.linearRampToValueAtTime(460, t + durSec * 0.46);
+      bp.frequency.linearRampToValueAtTime(175, t + durSec);
+
+      const eng = this.track(ctx.createOscillator());
+      eng.type = 'triangle';
+      eng.frequency.setValueAtTime(84, t);
+      eng.frequency.linearRampToValueAtTime(76, t + durSec * 0.45);
+      eng.frequency.linearRampToValueAtTime(54, t + durSec);
+      const engLp = ctx.createBiquadFilter();
+      engLp.type = 'lowpass'; engLp.frequency.value = 190;
+      const engG = ctx.createGain();
+      engG.gain.value = 0.38;
+
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.0001, t);
+      cg.gain.linearRampToValueAtTime(peakVol, t + durSec * 0.45);
+      cg.gain.exponentialRampToValueAtTime(0.0001, t + durSec);
+
+      let outNode = cg;
+      if (typeof ctx.createStereoPanner === 'function') {
+        const pan = ctx.createStereoPanner();
+        pan.pan.setValueAtTime(panFrom, t);
+        pan.pan.linearRampToValueAtTime(panTo, t + durSec);
+        cg.connect(pan);
+        pan.connect(bus);
+      } else {
+        cg.connect(bus);
+      }
+
+      whoosh.connect(bp).connect(outNode);
+      eng.connect(engLp).connect(engG).connect(outNode);
+      whoosh.start(t); whoosh.stop(t + durSec + 0.05);
+      eng.start(t); eng.stop(t + durSec + 0.05);
+    };
+
+    // Helper: realistic distant dual-tone car horn ("بيب! بيب!") filtered through open window
+    const scheduleCarHorn = (offsetSec, durSec, gainPeak) => {
+      const t = now + offsetSec;
+      const h1 = this.track(ctx.createOscillator());
+      const h2 = this.track(ctx.createOscillator());
+      h1.type = 'sawtooth'; h1.frequency.value = 412;
+      h2.type = 'sawtooth'; h2.frequency.value = 516;
+
+      const winFilter = ctx.createBiquadFilter();
+      winFilter.type = 'bandpass'; winFilter.frequency.value = 840; winFilter.Q.value = 0.85;
+
+      const hg = ctx.createGain();
+      hg.gain.setValueAtTime(0.0001, t);
+      hg.gain.linearRampToValueAtTime(gainPeak, t + 0.018);
+      hg.gain.setValueAtTime(gainPeak, t + durSec - 0.025);
+      hg.gain.exponentialRampToValueAtTime(0.0001, t + durSec);
+
+      h1.connect(winFilter); h2.connect(winFilter);
+      winFilter.connect(hg).connect(bus);
+      h1.start(t); h2.start(t);
+      h1.stop(t + durSec + 0.04); h2.stop(t + durSec + 0.04);
+    };
+
+    // Passing cars + classic "بيب بيب!" from outside the window
+    schedulePassingCar(0.35, 2.7, -0.65, 0.65, 0.14);
+    scheduleCarHorn(1.45, 0.17, 0.072);
+    scheduleCarHorn(1.73, 0.24, 0.072);
+    schedulePassingCar(3.35, 2.9, 0.65, -0.60, 0.12);
+    scheduleCarHorn(4.65, 0.19, 0.048);
+
+    return (fadeSec = 0.30) => {
+      try {
+        const stopAt = ctx.currentTime + fadeSec;
+        bus.gain.cancelScheduledValues(ctx.currentTime);
+        bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), ctx.currentTime);
+        bus.gain.exponentialRampToValueAtTime(0.0001, stopAt);
+        setTimeout(() => {
+          try { air.stop(); } catch {}
+          try { bus.disconnect(); } catch {}
+        }, Math.round(fadeSec * 1000) + 80);
+      } catch {}
+    };
+  }
+
+  // Play Abu Salman's AudioBuffer through close landline EQ or distant hallway muffled+echo chain!
+  playVoiceBuffer(audioBuf, mode = 'close', token) {
+    return new Promise((resolve) => {
+      if (!audioBuf || !voiceEnabled || token !== introSceneToken) return resolve(false);
+      const ctx = this.ensureCtx();
+      const src = this.track(ctx.createBufferSource());
+      src.buffer = audioBuf;
+
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      const outGain = ctx.createGain();
+
+      if (mode === 'distant') {
+        // Shouting down the hallway away from the phone handset!
+        hp.frequency.value = 340;
+        lp.frequency.value = 1280;
+        outGain.gain.value = 0.64;
+
+        const d1 = ctx.createDelay(0.3); d1.delayTime.value = 0.068;
+        const g1 = ctx.createGain(); g1.gain.value = 0.28;
+        const d2 = ctx.createDelay(0.3); d2.delayTime.value = 0.135;
+        const g2 = ctx.createGain(); g2.gain.value = 0.14;
+
+        src.connect(hp).connect(lp);
+        lp.connect(outGain).connect(ctx.destination);
+        lp.connect(d1).connect(g1).connect(ctx.destination);
+        lp.connect(d2).connect(g2).connect(ctx.destination);
+      } else {
+        // Warm realistic home landline handset EQ
+        hp.frequency.value = 260;
+        lp.frequency.value = 3450;
+        const mid = ctx.createBiquadFilter();
+        mid.type = 'peaking'; mid.frequency.value = 1450; mid.Q.value = 1.1; mid.gain.value = 2.8;
+        outGain.gain.value = 0.96;
+        src.connect(hp).connect(lp).connect(mid).connect(outGain).connect(ctx.destination);
+      }
+
+      let done = false;
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        clearInterval(abortWatcher);
+        resolve(ok);
+      };
+      const abortWatcher = setInterval(() => {
+        if (token !== introSceneToken) {
+          try { src.stop(); } catch {}
+          finish(false);
+        }
+      }, 80);
+
+      src.onended = () => {
+        this.activeNodes.delete(src);
+        finish(true);
+      };
+      src.start(ctx.currentTime + 0.01);
+    });
+  }
+}
+
+const phoneFoley = new PhoneFoleyEngine();
+
+/* ==================== ABU SALMAN DEDICATED VOICE GENERATOR (OLDER GULF FATHER — FENRIR) ==================== */
+class AbuSalmanVoiceSession {
+  constructor(cfg) {
+    this.cfg = cfg;
+    this.ws = null;
+    this.ready = false;
+    this.turnChunks = [];
+    this.turnRate = 24000;
+    this.turnResolve = null;
+  }
+
+  async connect() {
+    if (!this.cfg.apiKey || this.cfg.liveModelPref === 'rest_fallback') return false;
+    if (modelsProbedForKey !== this.cfg.apiKey) await discoverModelsForKey(this.cfg.apiKey);
+    const model = activeLiveModel || discoveredLiveModels[0] || 'gemini-4-live';
+    const voiceName = (this.cfg.voiceName === 'Fenrir') ? 'Orus' : 'Fenrir';
+
+    return new Promise((resolve) => {
+      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(this.cfg.apiKey)}`;
+      const ws = new WebSocket(wsUrl);
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) { settled = true; try { ws.close(); } catch {} resolve(false); }
+      }, 5500);
+
+      ws.onopen = () => {
+        ws.send(JSON.stringify({
+          setup: {
+            model: `models/${model}`,
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName }
+                }
+              }
+            },
+            systemInstruction: {
+              parts: [{
+                text: `You are Abu Salman (أبو سلمان), a kind, warm, older Saudi/Gulf Arab father answering your home landline telephone.
+Speak EXCLUSIVELY in natural older Saudi/Gulf Arabic.
+CRITICAL RULE: On every turn, speak ONLY the exact short Arabic line requested inside the prompt — with warm natural acting, ZERO English, ZERO extra words, ZERO commentary.`
+              }]
+            }
+          }
+        }));
+      };
+
+      ws.onmessage = async (ev) => {
+        const raw = (ev.data instanceof Blob) ? await ev.data.text() : String(ev.data);
+        let obj;
+        try { obj = JSON.parse(raw); } catch { return; }
+
+        if (!settled && obj.setupComplete !== undefined) {
+          settled = true;
+          clearTimeout(timer);
+          this.ws = ws;
+          this.ready = true;
+          resolve(true);
+          return;
+        }
+
+        const sc = obj.serverContent;
+        if (!sc) return;
+        const parts = sc.modelTurn && sc.modelTurn.parts;
+        if (parts && parts.length) {
+          for (const p of parts) {
+            if (p.inlineData && p.inlineData.data && String(p.inlineData.mimeType || '').includes('audio')) {
+              const rm = String(p.inlineData.mimeType).match(/rate=(\d+)/i);
+              if (rm) this.turnRate = parseInt(rm[1], 10);
+              this.turnChunks.push(p.inlineData.data);
+            }
+          }
+        }
+        if (sc.turnComplete && this.turnResolve) {
+          const fn = this.turnResolve;
+          this.turnResolve = null;
+          fn(this.buildAudioBuffer());
+        }
+      };
+
+      ws.onerror = () => {};
+      ws.onclose = () => {
+        clearTimeout(timer);
+        if (!settled) { settled = true; resolve(false); }
+        if (this.turnResolve) { const fn = this.turnResolve; this.turnResolve = null; fn(this.buildAudioBuffer()); }
+        this.ready = false;
+      };
+    });
+  }
+
+  buildAudioBuffer() {
+    if (!this.turnChunks.length) return null;
+    const decoded = this.turnChunks.map(b => atob(b));
+    const totalBytes = decoded.reduce((s, d) => s + d.length, 0);
+    const totalSamples = Math.floor(totalBytes / 2);
+    if (!totalSamples) return null;
+    const ctx = phoneFoley.ensureCtx();
+    const buf = ctx.createBuffer(1, totalSamples, this.turnRate || 24000);
+    const ch = buf.getChannelData(0);
+    let idx = 0;
+    for (const bin of decoded) {
+      const n = Math.floor(bin.length / 2);
+      for (let i = 0; i < n && idx < totalSamples; i++) {
+        let val = bin.charCodeAt(i * 2) | (bin.charCodeAt(i * 2 + 1) << 8);
+        if (val >= 0x8000) val -= 0x10000;
+        ch[idx++] = val / 32768;
+      }
+    }
+    this.turnChunks = [];
+    return buf;
+  }
+
+  async renderLine(promptText, plainArabicFallback) {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN && this.ready) {
+      this.turnChunks = [];
+      const buf = await new Promise((resolve) => {
+        const t = setTimeout(() => {
+          if (this.turnResolve) { const fn = this.turnResolve; this.turnResolve = null; fn(this.buildAudioBuffer()); }
+        }, 7000);
+        this.turnResolve = (b) => { clearTimeout(t); resolve(b); };
+        try {
+          this.ws.send(JSON.stringify({
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: promptText }] }],
+              turnComplete: true
+            }
+          }));
+        } catch {
+          clearTimeout(t);
+          this.turnResolve = null;
+          resolve(null);
+        }
+      });
+      if (buf) return buf;
+    }
+
+    // Automatic fallback via REST TTS if Live capture unavailable
+    if (this.cfg.apiKey && plainArabicFallback) {
+      try {
+        const r = await fetchGeminiRestVoice(plainArabicFallback, { ...this.cfg, voiceName: 'Fenrir' });
+        if (r && r.url) {
+          const ab = await (await fetch(r.url)).arrayBuffer();
+          if (r.url.startsWith('blob:')) { try { URL.revokeObjectURL(r.url); } catch {} }
+          return await phoneFoley.ensureCtx().decodeAudioData(ab);
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  close() {
+    this.ready = false;
+    if (this.turnResolve) { const fn = this.turnResolve; this.turnResolve = null; fn(null); }
+    if (this.ws) {
+      try { this.ws.onclose = null; this.ws.onmessage = null; this.ws.close(); } catch {}
+      this.ws = null;
+    }
+  }
+}
+
+let activeAbuSession = null;
+
+function appendAbuSalmanTranscript(lineText) {
+  const area = document.getElementById('chatArea');
+  if (!area) return;
+  const div = document.createElement('div');
+  div.className = 'msg qareen';
+  div.innerHTML = `
+    <div class="msg-who">📞 أبو سلمان</div>
+    <div class="bubble"><div class="seg-text" style="direction:rtl;text-align:right;">${escapeHtml(lineText)}</div></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function extractCallerName(spoken) {
+  const raw = String(spoken || '').trim();
+  if (!raw) return 'أحمد';
+  const cleaned = raw.replace(/[،,.!?؟"«»]/g, ' ').replace(/\s+/g, ' ').trim();
+  const skip = new Set(['أخوك', 'اخوك', 'خويك', 'صديقك', 'صاحبك', 'ابنك', 'أريد', 'اريد', 'أبي', 'ابي', 'أبغى', 'ابغى', 'أكلم', 'اكلم', 'أتكلم', 'اتكلم', 'مع', 'سلمان', 'الو', 'ألو', 'السلام', 'عليكم', 'هلا', 'مرحبا', 'يا', 'عمي', 'عم', 'الشيخ', 'والله', 'ممكن', 'لو', 'سمحت', 'موجود', 'بس', 'هذا', 'هنا']);
+
+  // Pattern 1: "أنا أحمد..." / "معك أخوك أحمد..." / "اسمي خالد..."
+  const m = cleaned.match(/(?:أنا|انا|معك|معاك|اسمي|أكلمك|اكلمك)\s+([^\s]+)(?:\s+([^\s]+))?/);
+  if (m) {
+    const w1 = m[1], w2 = m[2];
+    if (w1 && !skip.has(w1) && w1.length >= 2) return w1;
+    if (w2 && !skip.has(w2) && w2.length >= 2) return w2;
+  }
+
+  // Pattern 2: English "I'm Ahmed" / "this is Ahmed"
+  const mEn = cleaned.match(/(?:i'm|i am|this is|my name is)\s+([a-zA-Z]+)/i);
+  if (mEn && mEn[1]) return mEn[1];
+
+  // Pattern 3: First meaningful single name word
+  for (const w of cleaned.split(' ')) {
+    if (w.length >= 2 && !skip.has(w)) return w;
+  }
+  return 'أحمد';
+}
+
+function listenForCallerReplyToAbuSalman(token) {
+  return new Promise((resolve) => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let settled = false;
+    let heard = '';
+    let localRec = null;
+    let silTimer = null;
+    let maxTimer = null;
+
+    const finish = (txt) => {
+      if (settled) return;
+      settled = true;
+      introCallerReplyResolver = null;
+      clearTimeout(silTimer);
+      clearTimeout(maxTimer);
+      clearInterval(abortWatcher);
+      isListening = false;
+      if (localRec) {
+        localRec.onresult = null; localRec.onend = null; localRec.onerror = null;
+        try { localRec.stop(); } catch {}
+        localRec = null;
+      }
+      resolve(txt || '');
+    };
+
+    introCallerReplyResolver = (manualTxt) => finish(manualTxt || heard);
+
+    const abortWatcher = setInterval(() => {
+      if (token !== introSceneToken) finish('');
+    }, 80);
+
+    // Gentle safety timeout so the call never freezes if user stays completely silent
+    maxTimer = setTimeout(() => finish(heard || 'أنا أحمد، أريد أتكلم مع سلمان'), 12000);
+
+    setOrbState('listening', 'أبو سلمان ينتظر ردك...', 'قل مثلاً: «أنا أحمد، أريد أتكلم مع سلمان»');
+    if (!SpeechRec) return;
+
+    const rec = new SpeechRec();
+    localRec = rec;
+    rec.lang = micLang;
+    rec.interimResults = true;
+    rec.continuous = true;
+
+    rec.onstart = () => { isListening = true; };
+    rec.onresult = (ev) => {
+      if (settled || token !== introSceneToken) return;
+      let txt = '';
+      for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + ' ';
+      heard = txt.trim();
+      if (!heard) return;
+      document.getElementById('orbSub').textContent = '«' + heard.slice(-68) + '»';
+      clearTimeout(silTimer);
+      silTimer = setTimeout(() => {
+        if (heard.length >= 2) finish(heard);
+      }, 1300);
+    };
+    rec.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        toast('⚠️ يرجى السماح بإذن الميكروفون من المتصفح');
+        finish('');
+      }
+    };
+    rec.onend = () => {
+      if (!settled && token === introSceneToken) {
+        if (heard.length >= 2) finish(heard);
+        else { try { rec.start(); } catch {} }
+      }
+    };
+    try { rec.start(); } catch {}
+  });
+}
+
+function setSkipIntroVisible(show) {
+  const b = document.getElementById('skipIntroBtn');
+  if (b) b.classList.toggle('show', !!show);
+}
+
+function cancelIntroSceneOnly() {
+  introSceneToken++;
+  introSceneActive = false;
+  setSkipIntroVisible(false);
+  if (introCallerReplyResolver) {
+    const fn = introCallerReplyResolver;
+    introCallerReplyResolver = null;
+    fn('');
+  }
+  phoneFoley.stopAll();
+  if (activeAbuSession) { activeAbuSession.close(); activeAbuSession = null; }
+}
+
+async function skipCallIntro() {
+  unlockAudioPlayer();
+  if (!introSceneActive) return;
+  cancelIntroSceneOnly();
+  if (!callActive) return;
+  const cfg = getCfg();
+  if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
+    await connectGeminiLiveSession();
+  }
+  if (!callActive) return;
+  startCallListeningCycle(false);
+}
+
+async function runHouseCallIntroSequence() {
+  const token = ++introSceneToken;
+  introSceneActive = true;
+  setSkipIntroVisible(true);
+  const cfg = getCfg();
+
+  // Start Salman's main WebSocket & Abu Salman's voice session IN PARALLEL during phone rings!
+  const salmanConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
+    ? connectGeminiLiveSession(true)
+    : Promise.resolve(false);
+
+  let abuSession = null;
+  let line1Done = false;
+  let line1Promise = Promise.resolve(cachedAbuLine1Buf);
+
+  if (cfg.apiKey && !cachedAbuLine1Buf) {
+    abuSession = new AbuSalmanVoiceSession(cfg);
+    activeAbuSession = abuSession;
+    line1Promise = (async () => {
+      await abuSession.connect();
+      if (token !== introSceneToken) return null;
+      const buf = await abuSession.renderLine(
+        'جاوب على التلفون الآن بصوت أبوي هادئ وقل فقط: ألو، السلام عليكم، مين معي؟',
+        'ألو، السلام عليكم... مين معي؟'
+      );
+      if (buf) cachedAbuLine1Buf = buf;
+      line1Done = true;
+      return buf;
+    })();
+  } else {
+    line1Done = true;
+    if (cfg.apiKey) {
+      abuSession = new AbuSalmanVoiceSession(cfg);
+      activeAbuSession = abuSession;
+      abuSession.connect().catch(() => {});
+    }
+  }
+
+  // 1. Realistic 2-3 Phone Ringback Tones ("توووت... توووت...")
+  setOrbState('thinking', 'جارٍ الاتصال ببيت سلمان...', 'يرن الهاتف الآن...');
+  if (!(await phoneFoley.playRingBurst(token, 1220, 1280))) return;
+  if (!(await phoneFoley.playRingBurst(token, 1220, 620))) return;
+  if (!line1Done && token === introSceneToken) {
+    if (!(await phoneFoley.playRingBurst(token, 1180, 420))) return;
+  }
+  if (token !== introSceneToken || !callActive) return;
+
+  // 2. Receiver Pickup Click + Abu Salman: "ألو، السلام عليكم... مين معي؟"
+  phoneFoley.playPickupClick();
+  if (!(await phoneFoley.sleep(220, token))) return;
+
+  const line1Buf = await line1Promise;
+  if (token !== introSceneToken || !callActive) return;
+
+  setOrbState('speaking', 'أبو سلمان (على الخط)', '«ألو، السلام عليكم... مين معي؟»');
+  appendAbuSalmanTranscript('ألو، السلام عليكم... مين معي؟');
+  if (line1Buf) {
+    await phoneFoley.playVoiceBuffer(line1Buf, 'close', token);
+  } else {
+    await phoneFoley.sleep(1650, token);
+  }
+  if (token !== introSceneToken || !callActive) return;
+
+  // 3. Caller answers (e.g. "أنا أحمد، أريد أتكلم مع سلمان")
+  const callerSpeech = await listenForCallerReplyToAbuSalman(token);
+  if (token !== introSceneToken || !callActive) return;
+
+  const cleanSpeech = callerSpeech.trim() || 'أنا أحمد، أريد أتكلم مع سلمان';
+  appendMessage('user', cleanSpeech);
+  currentCallerName = extractCallerName(cleanSpeech);
+
+  // 4. Abu Salman responds warmly: "هلا بك يا ابني أحمد... خلك معي لحظة أنادي لك سلمان"
+  const line2Ar = `هلا بك يا ابني ${currentCallerName}... خلك معي، لحظة أنادي لك سلمان.`;
+  const line3Ar = `سلمان! يا سلمان! سلمان، ${currentCallerName} خويك يريدك عالهاتف... ${currentCallerName}!`;
+
+  setOrbState('thinking', 'أبو سلمان...', 'لحظة واحدة...');
+  let line2Buf = null;
+  let line3Promise = Promise.resolve(null);
+
+  if (abuSession && cfg.apiKey) {
+    if (!abuSession.ready) await abuSession.connect();
+    if (token !== introSceneToken) return;
+    line2Buf = await abuSession.renderLine(
+      `رحّب بالمتصل بصوت أبوي دافئ وقل فقط: هلا بك يا ابني ${currentCallerName}، خلك معي، لحظة أنادي لك سلمان.`,
+      line2Ar
+    );
+    if (token !== introSceneToken) return;
+    // Generate Line #3 in parallel WHILE Line #2 plays!
+    line3Promise = abuSession.renderLine(
+      `نادِ ابنك سلمان بصوت عالٍ قليلاً كأنك تناديه من داخل البيت وقل فقط: سلمان! يا سلمان! سلمان، ${currentCallerName} خويك يريدك عالهاتف، ${currentCallerName}!`,
+      line3Ar
+    );
+  }
+
+  setOrbState('speaking', 'أبو سلمان', `«${line2Ar}»`);
+  appendAbuSalmanTranscript(line2Ar);
+  if (line2Buf) {
+    await phoneFoley.playVoiceBuffer(line2Buf, 'close', token);
+  } else {
+    await phoneFoley.sleep(2100, token);
+  }
+  if (token !== introSceneToken || !callActive) return;
+
+  // 5. IMMERSIVE HOUSE FOLEY: Handset set down + footsteps + door open/close + street cars & "بيب بيب" + distant calling!
+  phoneFoley.playHandsetPutDown();
+  const stopStreet = phoneFoley.startWindowStreetAmbience();
+  if (!(await phoneFoley.sleep(280, token))) { stopStreet(0.1); return; }
+
+  setOrbState('thinking', 'على الانتظار في بيت سلمان...', 'خطوات وباب يُفتح... وصوت الشارع من الشباك');
+  if (!(await phoneFoley.playFootstepsSequence(token, 4, 0.65, 0.30, 410))) { stopStreet(0.1); return; }
+  if (!(await phoneFoley.playDoorOpenAndClose(token))) { stopStreet(0.1); return; }
+  if (!(await phoneFoley.playFootstepsSequence(token, 3, 0.28, 0.14, 390))) { stopStreet(0.1); return; }
+
+  // Distant muffled + echoing Abu Salman calling Salman across the house!
+  const line3Buf = await line3Promise;
+  if (abuSession) { abuSession.close(); if (activeAbuSession === abuSession) activeAbuSession = null; }
+  if (token !== introSceneToken || !callActive) { stopStreet(0.1); return; }
+
+  setOrbState('thinking', 'أبو سلمان ينادي من بعيد...', `«${line3Ar}»`);
+  if (line3Buf) {
+    await phoneFoley.playVoiceBuffer(line3Buf, 'distant', token);
+  } else {
+    await phoneFoley.sleep(2300, token);
+  }
+  if (token !== introSceneToken || !callActive) { stopStreet(0.1); return; }
+
+  // 6. Salman's footsteps approaching quickly -> handset picked back up!
+  setOrbState('thinking', 'سلمان قادم إلى الهاتف...', 'خطوات تقترب من السماعة...');
+  if (!(await phoneFoley.playFootstepsSequence(token, 5, 0.18, 0.72, 340))) { stopStreet(0.1); return; }
+  stopStreet(0.28);
+  phoneFoley.playPickupClick();
+  if (!(await phoneFoley.sleep(240, token))) return;
+
+  // 7. Hand off smoothly to SALMAN on Live WebSocket!
+  introSceneActive = false;
+  setSkipIntroVisible(false);
+
+  const salmanReady = await salmanConnPromise;
+  if (token !== introSceneToken || !callActive) return;
+
+  if (salmanReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
+    livePcm.flush();
+    currentLiveModelBubble = null;
+    currentLiveModelText = '';
+    liveTurnSentAt = performance.now();
+    liveFirstAudioMs = null;
+    isThinking = true;
+    setOrbState('speaking', 'سلمان رفع السماعة...', `ألو السلام عليكم يا ${currentCallerName}...`);
+    liveWs.send(JSON.stringify({
+      clientContent: {
+        turns: [{
+          role: 'user',
+          parts: [{
+            text: `[مكالمة هاتفية حقيقية: للتو ناداك أبوك وقال لك إن خويك "${currentCallerName}" على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك الخليجية السعودية الدافئة كأنك توّك مسكت السماعة: "ألو، السلام عليكم يا ${currentCallerName}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`
+          }]
+        }],
+        turnComplete: true
+      }
+    }));
+  } else {
+    // Offline / no-API-key graceful handoff
+    const demoHello = `ألو، السلام عليكم يا ${currentCallerName}! هلا والله، شلونك شخبارك؟ (أضف مفتاح الاتصال في الإعدادات لنتكلم بصوت حي مباشر)`;
+    appendMessage('model', demoHello, '');
+    setOrbState('', `سلمان معك على الخط يا ${currentCallerName}`, demoHello);
+    startCallListeningCycle(false);
+  }
+}
+
 /* ==================== 1-CLICK CALL CONTROLS ==================== */
 async function toggleLiveCall() {
   unlockAudioPlayer();
+  phoneFoley.ensureCtx();
   if (callActive) {
-    endLiveCall();
+    toast('المكالمة شغالة الآن — اضغط السماعة الحمراء لإنهائها');
     return;
   }
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1815,6 +2817,11 @@ async function toggleLiveCall() {
   syncCallUI();
   stopAllAudio();
 
+  if (callIntroEnabled) {
+    runHouseCallIntroSequence();
+    return;
+  }
+
   const cfg = getCfg();
   if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
     const ok = await connectGeminiLiveSession();
@@ -1824,15 +2831,19 @@ async function toggleLiveCall() {
   startCallListeningCycle(false);
 }
 
-function endLiveCall() {
+function endLiveCall(playTone = false) {
+  const wasActive = callActive || introSceneActive;
+  cancelIntroSceneOnly();
   callActive = false;
   hangUpAfterTurn = false;
   pendingSubmit = false;
   stopCallListeningOnly(true);
   closeLiveSessionInternal();
   stopRestAudio();
+  hideAyahSpotlight();
+  if (playTone && wasActive) phoneFoley.playHangUpSound();
   syncCallUI();
-  setOrbState('', 'اضغط المايك وتكلّم براحتك', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال بسلمان', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
 }
 
 function interruptSpeech() {
@@ -1845,18 +2856,25 @@ function interruptSpeech() {
   if (callActive) {
     startCallListeningCycle(false);
   } else {
-    setOrbState('', 'تم إيقاف الصوت', 'اضغط المايك وتكلّم براحتك');
+    setOrbState('', 'تم إيقاف الصوت', 'اضغط السماعة الخضراء للاتصال بسلمان');
   }
 }
 
 function handleOrbTap() {
   unlockAudioPlayer();
+  if (introSceneActive) {
+    if (introCallerReplyResolver) {
+      const typed = document.getElementById('msgInput').value.trim();
+      introCallerReplyResolver(typed);
+    }
+    return;
+  }
   if (!callActive) { toggleLiveCall(); return; }
   if (isSpeaking || isThinking || qariRecitingNow) { interruptSpeech(); return; }
   if (isListening) {
     const spoken = getFullSpokenNow() || document.getElementById('msgInput').value.trim();
     if (spoken.length >= 2) commitCallSpokenTurn(spoken);
-    else endLiveCall();
+    else endLiveCall(true);
   } else {
     startCallListeningCycle(false);
   }
@@ -2143,7 +3161,7 @@ async function playSingleAyah(surah, ayah) {
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
 }
 
 function copyAyah(key) {
@@ -2191,7 +3209,7 @@ async function replayMessage(msgId) {
   stopAllAudio(); speakAbortFlag = false;
   await speakReplyRest(txt, ++activeTurnId);
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
 }
 
 /* ==================== MAIN SEND (HYBRID: EXACT ARABIC -> OPEN LIVE WEBSOCKET!) ==================== */
@@ -2201,6 +3219,10 @@ async function handleSend() {
   const txt = inp.value.trim();
   if (!txt) return;
   inp.value = '';
+  if (introSceneActive && introCallerReplyResolver) {
+    introCallerReplyResolver(txt);
+    return;
+  }
   lastUserSpeechText = txt;
   const stRow = document.getElementById('startersRow');
   if (stRow) stRow.classList.add('hidden');
@@ -2280,7 +3302,7 @@ async function handleSend() {
       if (turnId === activeTurnId) {
         hideAyahSpotlight();
         if (callActive) startCallListeningCycle(false);
-        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
+        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
       }
     } else {
       if (firstAyahSeg) {
@@ -2311,8 +3333,8 @@ function resetChat() {
   CHAT_HISTORY = [];
   PLAYED_AYAT_SET.clear();
   document.getElementById('chatArea').innerHTML = '';
-  appendMessage('model', 'هلا والله وحياك الله يا الغالي! اضغط زر المايك وتكلّم معي براحتك بأي موضوع — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
-  setOrbState('', 'اضغط المايك وتكلّم براحتك', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
+  appendMessage('model', 'هلا والله وحياك الله يا الغالي! اضغط السماعة الخضراء للاتصال ببيت سلمان وتكلّم براحتك بأي موضوع — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال بسلمان', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
 }
 
 async function testConn() {
@@ -2340,6 +3362,7 @@ async function boot() {
   syncCfgUI();
   syncCallUI();
   syncSilenceUI();
+  syncIntroToggleUI();
   const cfg = getCfg();
   if (cfg.apiKey) discoverModelsForKey(cfg.apiKey);
   try {
