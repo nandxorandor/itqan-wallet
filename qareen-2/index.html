@@ -468,13 +468,16 @@ header {
 .txt-in:focus { border-color: var(--accent); background: #ffffff; }
 .txt-in::placeholder { color: #94a3b8; }
 .send-btn {
-  background: var(--accent); color: #ffffff; border: 0; border-radius: 13px;
-  padding: 11px 18px; font-family: inherit; font-size: 14.5px; font-weight: 900;
-  cursor: pointer; flex: none;
-  transition: background 0.15s;
+  background: #eff6ff; color: var(--accent-deep); border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 13px; padding: 10px 15px; font-family: inherit; font-size: 14px; font-weight: 900;
+  cursor: pointer; flex: none; transition: all 0.15s;
 }
-.send-btn:hover { background: var(--accent-deep); }
+.send-btn:hover { background: #dbeafe; border-color: var(--accent); }
 .send-btn:disabled { opacity: 0.55; cursor: wait; }
+.call-comp-btn {
+  border-radius: 13px !important; padding: 10px 15px !important; font-size: 14px !important;
+  flex: none; white-space: nowrap;
+}
 
 .toast {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-14px);
@@ -501,15 +504,16 @@ header {
   .starters::-webkit-scrollbar { display: none; }
   .st-chip { white-space: nowrap; font-size: 11.6px; }
   .cfg-grid { grid-template-columns: 1fr; }
-  .txt-in { padding: 9px 11px; font-size: 14px; }
-  .send-btn { padding: 9px 13px; font-size: 13.5px; }
+  .txt-in { padding: 9px 10px; font-size: 13.8px; min-width: 0; }
+  .send-btn { padding: 9px 11px; font-size: 12.8px; }
+  .call-comp-btn { padding: 9px 11px !important; font-size: 12.8px !important; }
 }
 </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- Single Clean Unified Header (ONLY ONE Call Button + Settings!) -->
+  <!-- Single Clean Unified Header -->
   <header>
     <div class="brand">
       <div class="brand-orb-mini" id="voiceOrb">🤝</div>
@@ -522,7 +526,6 @@ header {
       </div>
     </div>
     <div class="head-btns">
-      <button class="pill-btn active" id="callBtn" onclick="toggleLiveCall()" title="اضغط مرة واحدة لمكالمة صوتية متواصلة">📞 ابدأ مكالمة</button>
       <button class="pill-btn danger" id="stopBtn" style="display:none;" onclick="interruptSpeech()">⏹️ قاطعه</button>
       <button class="pill-btn" id="cfgBtn" onclick="toggleCfg()">⚙️ الإعدادات</button>
     </div>
@@ -538,11 +541,12 @@ header {
     <button class="st-chip" onclick="sendQuick('يا أخي صدري ضايق اليوم شوي، عطني كلمة طيبة وآية تطمّن القلب')">🌙 آية تطمّن القلب</button>
   </div>
 
-  <!-- Ultra-Clean Single-Row Composer (ZERO duplicate call buttons!) -->
+  <!-- Ultra-Clean Single-Row Composer (Send + Single Call Button right next to each other!) -->
   <div class="composer">
     <div class="comp-row">
-      <input class="txt-in" id="msgInput" type="text" placeholder="اكتب رسالتك هنا أو اضغط «📞 ابدأ مكالمة» بالأعلى للتحدث بصوتك..." />
+      <input class="txt-in" id="msgInput" type="text" placeholder="اكتب رسالتك هنا أو اضغط «📞 ابدأ مكالمة» للتحدث بصوتك..." />
       <button class="send-btn" id="sendBtn" onclick="handleSend()">إرسال ↵</button>
+      <button class="pill-btn active call-comp-btn" id="callBtn" onclick="toggleLiveCall()" title="اضغط مرة واحدة لمكالمة صوتية متواصلة">📞 ابدأ مكالمة</button>
     </div>
   </div>
 </div>
@@ -961,10 +965,10 @@ function syncCallUI() {
   const cb = document.getElementById('callBtn');
   if (!cb) return;
   if (callActive) {
-    cb.className = 'pill-btn danger';
-    cb.textContent = '🔴 إنهاء المكالمة';
+    cb.className = 'pill-btn danger call-comp-btn';
+    cb.textContent = '🔴 إنهاء';
   } else {
-    cb.className = 'pill-btn active';
+    cb.className = 'pill-btn active call-comp-btn';
     cb.textContent = '📞 ابدأ مكالمة';
   }
 }
@@ -1704,7 +1708,7 @@ function endLiveCall() {
   closeLiveSessionInternal();
   stopRestAudio();
   syncCallUI();
-  setOrbState('', 'جاهز للمكالمة', 'اضغط «📞 ابدأ مكالمة» بالأعلى أو اكتب رسالتك بالأسفل');
+  setOrbState('', 'جاهز للمكالمة', 'اضغط «📞 ابدأ مكالمة» أو اكتب رسالتك بالأسفل');
 }
 
 function interruptSpeech() {
@@ -2168,7 +2172,7 @@ function resetChat() {
   document.getElementById('chatArea').innerHTML = '';
   const stRow = document.getElementById('startersRow');
   if (stRow) stRow.classList.remove('hidden');
-  appendMessage('model', 'هلا والله وحياك الله يا الغالي! وش أخبارك اليوم؟ اضغط «📞 ابدأ مكالمة» بالأعلى مرة واحدة وسولف معي بأي موضوع يخطر ببالك — وإذا استشهدت بآية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة من المصحف الموثق.', 'ترحيب');
+  appendMessage('model', 'هلا والله وحياك الله يا الغالي! وش أخبارك اليوم؟ اضغط «📞 ابدأ مكالمة» بالأسفل مرة واحدة وسولف معي بأي موضوع يخطر ببالك — وإذا استشهدت بآية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة من المصحف الموثق.', 'ترحيب');
   setOrbState('', 'جاهز للمكالمة', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت الشيخ ناصر القطامي');
 }
 
