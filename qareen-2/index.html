@@ -1023,19 +1023,12 @@ class LivePcmPlayer {
     buf.getChannelData(0).set(f32);
     const src = ctx.createBufferSource();
     src.buffer = buf;
-
-    const isElder = (activeCompanion === 'abu_suleiman');
-    const rate = isElder ? 0.78 : 1.0;
-    src.playbackRate.value = rate;
-    if (isElder) {
-      src.connect(this.ensureElderChain());
-    } else {
-      src.connect(ctx.destination);
-    }
+    // Pure untouched 1.0x natural human neural voice (Algenib gravelly voice for Abu Suleiman — ZERO robotic DSP!)
+    src.connect(ctx.destination);
 
     const now = ctx.currentTime;
     const startAt = Math.max(now + 0.02, this.nextTime);
-    this.nextTime = startAt + (buf.duration / rate);
+    this.nextTime = startAt + buf.duration;
     this.lastChunkAt = performance.now();
     this.sources.add(src);
     src.onended = () => {
@@ -1239,7 +1232,8 @@ function handleEndOrStop() {
 }
 
 const FEMALE_VOICES = new Set(['Aoede', 'Kore', 'Leda', 'Zephyr']);
-const MALE_VOICES = new Set(['Charon', 'Orus', 'Puck', 'Fenrir']);
+const MALE_VOICES = new Set(['Charon', 'Orus', 'Puck', 'Fenrir', 'Algenib']);
+let abuElderVoiceFallback = false;
 
 function getSpeakerMeta(comp = activeCompanion) {
   if (comp === 'abu_suleiman') {
@@ -1268,9 +1262,9 @@ function getSpeakerMeta(comp = activeCompanion) {
 
 function getEffectiveVoiceName(cfg, comp = activeCompanion) {
   const chosen = (cfg && cfg.voiceName) || 'Charon';
-  if (comp === 'abu_suleiman') return 'Fenrir';
+  if (comp === 'abu_suleiman') return abuElderVoiceFallback ? 'Fenrir' : 'Algenib';
   if (comp === 'salma') return FEMALE_VOICES.has(chosen) ? chosen : 'Aoede';
-  return (MALE_VOICES.has(chosen) && chosen !== 'Fenrir') ? chosen : 'Charon';
+  return (MALE_VOICES.has(chosen) && chosen !== 'Fenrir' && chosen !== 'Algenib') ? chosen : 'Charon';
 }
 
 function syncCompanionUI() {
@@ -2154,6 +2148,10 @@ async function connectGeminiLiveSession(silent = false) {
 
   for (const m of cands.slice(0, 5)) {
     let res = await openLiveWebSocketAttempt(m, cfg, true);
+    if (!res.ok && res.code === 1007 && activeCompanion === 'abu_suleiman' && !abuElderVoiceFallback) {
+      abuElderVoiceFallback = true;
+      res = await openLiveWebSocketAttempt(m, cfg, true);
+    }
     if (!res.ok && res.code === 1007) {
       res = await openLiveWebSocketAttempt(m, cfg, false);
     }
@@ -2778,20 +2776,17 @@ class PhoneFoleyEngine {
         lp.connect(outGain).connect(ctx.destination);
         lp.connect(d1).connect(g1).connect(ctx.destination);
       } else if (mode === 'distant') {
-        // Deep slow 78-year-old elder voice shouting down the hallway away from the phone handset!
-        src.playbackRate.value = 0.78;
-        const bass = ctx.createBiquadFilter();
-        bass.type = 'lowshelf'; bass.frequency.value = 195; bass.gain.value = 7.5;
-        hp.frequency.value = 240;
-        lp.frequency.value = 1220;
-        outGain.gain.value = 0.70;
+        // Natural rough elder voice shouting down the hallway away from the phone handset!
+        hp.frequency.value = 320;
+        lp.frequency.value = 1300;
+        outGain.gain.value = 0.66;
 
         const d1 = ctx.createDelay(0.3); d1.delayTime.value = 0.068;
         const g1 = ctx.createGain(); g1.gain.value = 0.28;
         const d2 = ctx.createDelay(0.3); d2.delayTime.value = 0.135;
         const g2 = ctx.createGain(); g2.gain.value = 0.14;
 
-        src.connect(bass).connect(hp).connect(lp);
+        src.connect(hp).connect(lp);
         lp.connect(outGain).connect(ctx.destination);
         lp.connect(d1).connect(g1).connect(ctx.destination);
         lp.connect(d2).connect(g2).connect(ctx.destination);
@@ -2832,9 +2827,9 @@ const phoneFoley = new PhoneFoleyEngine();
 
 /* ==================== DEDICATED HOUSEHOLD VOICE RENDERER (ABU SULEIMAN & LIVING-ROOM CHATTER) ==================== */
 class AbuSalmanVoiceSession {
-  constructor(cfg, voiceOverride = 'Fenrir', systemOverride = '') {
+  constructor(cfg, voiceOverride = '', systemOverride = '') {
     this.cfg = cfg;
-    this.voiceOverride = voiceOverride || 'Fenrir';
+    this.voiceOverride = voiceOverride || (abuElderVoiceFallback ? 'Fenrir' : 'Algenib');
     this.systemOverride = systemOverride || `You are Abu Suleiman (العم أبو سليمان), a warm, pious older Hijazi / Jeddah father.
 Speak EXCLUSIVELY in natural older Hijazi / Jeddah Arabic (لهجة حجازية جداوية وقورة).
 CRITICAL RULE: Speak ONLY the exact short Arabic line requested inside the prompt — with warm natural acting, ZERO English, ZERO extra words, ZERO commentary.`;
