@@ -460,6 +460,7 @@ footer {
       </div>
       <div class="head-actions">
         <span class="shield-pill" id="canonStatus">⏳ جارٍ تحميل 6,236 آية...</span>
+        <a class="cfg-btn" id="mobileSwitchBtn" href="mobile.html" style="text-decoration:none;">📱 نسخة الهاتف</a>
         <button class="cfg-btn" id="cfgToggleBtn" onclick="toggleCfg()">⚙️ Gemini المجاني والإعدادات</button>
       </div>
     </div>
@@ -1016,6 +1017,10 @@ async function boot() {
     document.getElementById('canonStatus').textContent = `🛡️ مصحف عثماني موثق (${data.ayat.length.toLocaleString()} آية • 0% هلوسة)`;
 
     const qp = new URLSearchParams(location.search);
+    if (qp.get('view') === 'mobile' || window.self !== window.top) {
+      const mb = document.getElementById('mobileSwitchBtn');
+      if (mb) mb.style.display = 'none';
+    }
     if (qp.get('q')) {
       document.getElementById('queryInput').value = qp.get('q');
       await runSearch();

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c4d3f">
+<link rel="manifest" href="manifest.json">
+<title>بما معناه — نسخة الهاتف التفاعلية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100vh;
+  font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #e7f2ed 0%, #f4f7f5 55%, #f5efe3 100%);
+  color: #122621;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 14px 28px;
+}
+.topbar {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tb-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14.5px; font-weight: 900; color: #0c4d3f;
+}
+.tb-badge {
+  background: #0c4d3f; color: #fde68a;
+  font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+}
+.switch-btn {
+  background: #ffffff;
+  border: 1.5px solid #b7cfc5;
+  color: #0c4d3f;
+  text-decoration: none;
+  font-size: 12.5px; font-weight: 800;
+  padding: 6px 13px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px;
+  box-shadow: 0 2px 8px rgba(12, 77, 63, 0.07);
+  transition: all 0.14s;
+}
+.switch-btn:hover { background: #0c4d3f; color: #ffffff; border-color: #0c4d3f; }
+
+.phone-bezel {
+  width: 422px;
+  max-width: 100%;
+  height: min(850px, calc(100vh - 86px));
+  min-height: 640px;
+  background: #141c1a;
+  border-radius: 44px;
+  padding: 11px;
+  box-shadow: 0 24px 60px rgba(9, 44, 36, 0.28), 0 0 0 2px #344440;
+  display: flex;
+  flex-direction: column;
+}
+.phone-screen {
+  flex: 1;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #073229;
+  display: flex;
+  flex-direction: column;
+}
+.status-bar {
+  height: 34px;
+  flex: none;
+  background: #073229;
+  color: #e6f4ef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 12px;
+  font-weight: 800;
+  direction: ltr;
+  position: relative;
+}
+.island {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 20px;
+  border-radius: 999px;
+  background: #0b110f;
+}
+.phone-screen iframe {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  display: block;
+  background: #f4f7f5;
+}
+.foot-tip {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #526b64;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* On an actual smartphone, go cleanly fullscreen without an outer fake bezel */
+@media (max-width: 520px) {
+  body { padding: 0; background: #073229; }
+  .topbar, .status-bar, .foot-tip { display: none; }
+  .phone-bezel {
+    width: 100vw; height: 100vh; min-height: 100vh;
+    border-radius: 0; padding: 0; box-shadow: none; background: transparent;
+  }
+  .phone-screen { border-radius: 0; }
+}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="tb-title">📱 بما معناه <span class="tb-badge">نسخة الهاتف</span></div>
+    <a class="switch-btn" id="deskLink" href="index.html">💻 نسخة الحاسوب</a>
+  </div>
+
+  <div class="phone-bezel">
+    <div class="phone-screen">
+      <div class="status-bar">
+        <span id="clockTxt">9:41</span>
+        <div class="island"></div>
+        <span>5G 🔋</span>
+      </div>
+      <iframe id="appFrame" src="index.html?view=mobile" allow="microphone"></iframe>
+    </div>
+  </div>
+
+  <div class="foot-tip">يمكنك التفاعل الكامل بالصوت أو الكتابة هنا مباشرة — أو فتح الرابط على جوالك وإضافته للشاشة الرئيسية كتطبيق.</div>
+
+  <script>
+    // Preserve any query parameters (?q=...) cleanly into the mobile iframe & desktop link
+    const qs = location.search;
+    if (qs) {
+      document.getElementById('appFrame').src = 'index.html' + qs + (qs.includes('?') ? '&' : '?') + 'view=mobile';
+      document.getElementById('deskLink').href = 'index.html' + qs;
+    }
+    const now = new Date();
+    document.getElementById('clockTxt').textContent =
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  </script>
+</body>
+</html>
