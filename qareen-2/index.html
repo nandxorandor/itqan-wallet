@@ -403,6 +403,23 @@ html, body {
 .skip-intro-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 .skip-intro-btn:hover { background: #fffbeb; border-color: #d97706; }
 
+/* Prominent Ringing Guidance Notice (Visible ONLY while phone is ringing!) */
+.ring-hint-banner {
+  display: none;
+  margin-top: 16px;
+  text-align: center;
+  color: #933384;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.72;
+  max-width: 96%;
+  animation: riseIn 0.28s ease-out;
+}
+.ring-hint-banner.show { display: block; }
+@media (max-width: 420px) {
+  .ring-hint-banner { font-size: 17.5px; }
+}
+
 .zen-mini-kb {
   width: 42px;
   height: 42px;
@@ -596,6 +613,12 @@ html, body {
         <div class="zen-status" id="orbTitle">إتصل على بيت العم أبو سليمان</div>
         <div class="zen-sub" id="orbSub">تحدّث مع العم أبو سليمان، أو اطلب إبنه سليمان (للإخوة) أو أطلبي سلمى (للأخوات)</div>
         <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي الانتظار ⏭</button>
+      </div>
+
+      <!-- Prominent Guidance Notice While Ringing -->
+      <div class="ring-hint-banner" id="ringHintBanner">
+        <div>أطلب التحدث مع إبنه سليمان (للأخوة)</div>
+        <div>أطلبي التحدث مع بنته سلمى (للأخوات)</div>
       </div>
 
       <!-- Verified Uthmani Ayah Spotlight (Only appears while a Quranic verse is recited!) -->
@@ -2969,10 +2992,16 @@ function setSkipIntroVisible(show) {
   if (b) b.classList.toggle('show', !!show);
 }
 
+function setRingHintVisible(show) {
+  const el = document.getElementById('ringHintBanner');
+  if (el) el.classList.toggle('show', !!show);
+}
+
 function cancelIntroSceneOnly() {
   introSceneToken++;
   introSceneActive = false;
   setSkipIntroVisible(false);
+  setRingHintVisible(false);
   if (introCallerReplyResolver) {
     const fn = introCallerReplyResolver;
     introCallerReplyResolver = null;
@@ -3002,25 +3031,25 @@ async function startLiveHousePhoneCall() {
   const token = ++introSceneToken;
   introSceneActive = true;
   setSkipIntroVisible(true);
+  setRingHintVisible(true);
   const cfg = getCfg();
 
   // Ringing Beit Abu Suleiman -> Abu Suleiman (pious Hijazi/Jeddah elder) picks up LIVE for full conversation!
   setCompanion('abu_suleiman', true);
-  let abuConnected = false;
   const abuConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
-    ? connectGeminiLiveSession(true).then(ok => { abuConnected = ok; return ok; })
+    ? connectGeminiLiveSession(true)
     : Promise.resolve(false);
 
-  // 1. Realistic 2-3 Landline Phone Ringback Tones while Abu Suleiman's live voice connects silently
-  setOrbState('thinking', 'جارٍ الاتصال ببيت أبو سليمان...', 'يرن الهاتف الآن...');
-  if (!(await phoneFoley.playRingBurst(token, 1220, 1280))) return;
-  if (!(await phoneFoley.playRingBurst(token, 1220, 620))) return;
-  if (cfg.apiKey && !abuConnected && token === introSceneToken) {
-    if (!(await phoneFoley.playRingBurst(token, 1180, 420))) return;
+  // 1. Realistic 6 Landline Phone Ringback Beeps while Abu Suleiman's live voice connects silently
+  setOrbState('thinking', 'جارٍ الاتصال ببيت العم أبو سليمان...', 'يرن الهاتف الآن...');
+  for (let r = 0; r < 6; r++) {
+    const gap = (r === 5) ? 450 : 850;
+    if (!(await phoneFoley.playRingBurst(token, 960, gap))) return;
   }
   if (token !== introSceneToken || !callActive) return;
 
-  // 2. Receiver Pickup Click -> Abu Suleiman answers LIVE (full give-and-take Hijazi elder!)
+  // 2. Receiver Pickup Click -> Hide ringing guidance & Abu Suleiman answers LIVE!
+  setRingHintVisible(false);
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(220, token))) return;
 
