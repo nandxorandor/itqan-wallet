@@ -101,7 +101,7 @@ html, body {
 .icon-ghost:hover { background: rgba(37, 99, 235, 0.08); color: var(--accent-deep); }
 .icon-ghost svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Centerpiece Floating Sky-Cloud Orb Stage */
+/* Centerpiece Floating Golden Calligraphy Medallion Stage */
 .zen-center {
   flex: 1;
   min-height: 0;
@@ -116,116 +116,117 @@ html, body {
 
 .orb-halo {
   position: relative;
-  width: 214px;
-  height: 214px;
+  width: 222px;
+  height: 222px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
   cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s;
 }
 .orb-halo.compact {
-  width: 126px;
-  height: 126px;
+  width: 124px;
+  height: 124px;
 }
 
-/* Soft pulsing rings behind orb when active */
+/* Soft pulsing rings behind golden medallion when active */
 .orb-ring {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 1.5px solid rgba(56, 189, 248, 0.0);
+  border: 1.8px solid rgba(217, 119, 6, 0);
   pointer-events: none;
   transition: opacity 0.25s;
 }
 .orb-halo.listening .orb-ring {
-  border-color: rgba(56, 189, 248, 0.38);
+  border-color: rgba(56, 189, 248, 0.45);
   animation: ringExpand 1.9s ease-out infinite;
 }
 .orb-halo.speaking .orb-ring {
-  border-color: rgba(37, 99, 235, 0.36);
+  border-color: rgba(217, 119, 6, 0.44);
   animation: ringExpand 1.15s ease-out infinite;
 }
 .orb-halo.reciting .orb-ring {
-  border-color: rgba(217, 119, 6, 0.38);
-  animation: ringExpand 2.2s ease-out infinite;
+  border-color: rgba(180, 83, 9, 0.50);
+  animation: ringExpand 2.1s ease-out infinite;
 }
 @keyframes ringExpand {
-  0% { transform: scale(0.92); opacity: 0.85; }
+  0% { transform: scale(0.92); opacity: 0.88; }
   100% { transform: scale(1.24); opacity: 0; }
 }
 
-/* Watercolor Sky-Cloud Sphere matching reference screenshot! */
-.cloud-orb {
+/* Sculptural 24k Gold Calligraphy Medallion — «الصحبة الصالحة» */
+.golden-orb {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 30% 22%, #f4fbff 0%, #dff3ff 36%, #93d5ff 68%, #2589f5 94%, #1368e0 100%);
+  background: radial-gradient(circle at 32% 24%, #ffffff 0%, #fffdf8 78%, #fef6e4 100%);
   box-shadow:
-    0 18px 42px rgba(37, 137, 245, 0.24),
-    inset 0 -18px 34px rgba(19, 104, 224, 0.32),
-    inset 0 12px 24px rgba(255, 255, 255, 0.85);
-  animation: orbFloat 4.8s ease-in-out infinite;
-  transition: box-shadow 0.35s, background 0.45s;
+    0 18px 44px rgba(180, 125, 25, 0.20),
+    0 5px 16px rgba(30, 64, 175, 0.08),
+    0 0 0 1px rgba(212, 160, 48, 0.24);
+  animation: orbFloat 5s ease-in-out infinite;
+  transition: box-shadow 0.35s, transform 0.35s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-/* Swirling internal cloud plumes */
-.cloud-orb::before {
+.golden-orb .emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.golden-orb::after {
   content: '';
   position: absolute;
-  inset: -22%;
-  background:
-    radial-gradient(ellipse 68% 54% at 28% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.35) 52%, transparent 74%),
-    radial-gradient(ellipse 65% 58% at 72% 78%, rgba(14, 116, 240, 0.88) 0%, rgba(56, 189, 248, 0.45) 50%, transparent 75%),
-    radial-gradient(ellipse 52% 48% at 68% 30%, rgba(224, 242, 254, 0.82) 0%, transparent 68%);
-  filter: blur(11px);
-  animation: cloudDrift 10s ease-in-out infinite alternate;
-}
-.cloud-orb::after {
-  content: '';
-  position: absolute;
-  inset: -18%;
-  background:
-    radial-gradient(ellipse 58% 45% at 42% 84%, rgba(29, 78, 216, 0.72) 0%, transparent 66%),
-    radial-gradient(ellipse 50% 42% at 22% 58%, rgba(255, 255, 255, 0.78) 0%, transparent 65%);
-  filter: blur(14px);
-  animation: cloudDriftRev 13s ease-in-out infinite alternate;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 42%, rgba(255, 245, 204, 0.42) 50%, transparent 58%);
+  transform: translateX(-100%) rotate(12deg);
+  pointer-events: none;
+  opacity: 0;
 }
 
-.orb-halo:hover .cloud-orb { transform: scale(1.03); }
-.orb-halo.listening .cloud-orb {
-  box-shadow: 0 20px 50px rgba(14, 165, 233, 0.38), inset 0 -18px 34px rgba(2, 132, 199, 0.42), inset 0 12px 24px rgba(255,255,255,0.9);
+.orb-halo:hover .golden-orb { transform: scale(1.03); }
+.orb-halo.listening .golden-orb {
+  box-shadow:
+    0 20px 50px rgba(14, 165, 233, 0.30),
+    0 0 0 3px rgba(56, 189, 248, 0.32);
   animation: orbListen 1.8s ease-in-out infinite;
 }
-.orb-halo.thinking .cloud-orb::before { animation-duration: 2.2s; }
-.orb-halo.thinking .cloud-orb::after { animation-duration: 2.8s; }
-.orb-halo.speaking .cloud-orb {
-  box-shadow: 0 22px 54px rgba(37, 99, 235, 0.42), inset 0 -20px 36px rgba(29, 78, 216, 0.45), inset 0 12px 24px rgba(255,255,255,0.88);
-  animation: orbSpeak 0.72s ease-in-out infinite;
+.orb-halo.thinking .golden-orb::after {
+  opacity: 1;
+  animation: goldShimmer 1.6s ease-in-out infinite;
 }
-.orb-halo.reciting .cloud-orb {
-  background: radial-gradient(circle at 30% 22%, #fffdf4 0%, #fef3c7 38%, #fcd34d 70%, #d97706 96%, #b45309 100%);
-  box-shadow: 0 20px 52px rgba(217, 119, 6, 0.34), inset 0 -18px 32px rgba(180, 83, 9, 0.34), inset 0 12px 22px rgba(255,255,255,0.9);
+.orb-halo.speaking .golden-orb {
+  box-shadow:
+    0 22px 54px rgba(217, 119, 6, 0.36),
+    0 0 0 3px rgba(245, 158, 11, 0.34);
+  animation: orbSpeak 0.78s ease-in-out infinite;
+}
+.orb-halo.reciting .golden-orb {
+  box-shadow:
+    0 22px 56px rgba(180, 83, 9, 0.42),
+    0 0 0 3.5px rgba(217, 119, 6, 0.42);
   animation: orbFloat 3s ease-in-out infinite;
 }
-.orb-halo.reciting .cloud-orb::before {
-  background:
-    radial-gradient(ellipse 68% 54% at 30% 26%, rgba(255, 255, 255, 0.9) 0%, transparent 70%),
-    radial-gradient(ellipse 65% 58% at 70% 78%, rgba(217, 119, 6, 0.75) 0%, rgba(251, 191, 36, 0.4) 55%, transparent 76%);
+.orb-halo.reciting .golden-orb::after {
+  opacity: 1;
+  animation: goldShimmer 2.8s ease-in-out infinite;
 }
 
-@keyframes orbFloat { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.035) translateY(-4px);} }
-@keyframes orbListen { 0%,100%{transform:scale(1);} 50%{transform:scale(1.055);} }
-@keyframes orbSpeak { 0%,100%{transform:scale(1);} 50%{transform:scale(1.075);} }
-@keyframes cloudDrift {
-  0% { transform: rotate(0deg) translate(0%, 0%) scale(1); }
-  100% { transform: rotate(24deg) translate(6%, -5%) scale(1.08); }
-}
-@keyframes cloudDriftRev {
-  0% { transform: rotate(0deg) translate(0%, 0%) scale(1.04); }
-  100% { transform: rotate(-22deg) translate(-6%, 5%) scale(0.96); }
+@keyframes orbFloat { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.028) translateY(-4px);} }
+@keyframes orbListen { 0%,100%{transform:scale(1);} 50%{transform:scale(1.045);} }
+@keyframes orbSpeak { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+@keyframes goldShimmer {
+  0% { transform: translateX(-95%) rotate(12deg); }
+  100% { transform: translateX(95%) rotate(12deg); }
 }
 
 /* Soft Floating Status & Live Caption Below Orb */
@@ -545,11 +546,13 @@ html, body {
       </div>
     </div>
 
-    <!-- Centerpiece Breathing Sky-Cloud Orb + Floating Ayah Spotlight -->
+    <!-- Centerpiece Golden Calligraphy Medallion + Temporary Ayah Spotlight -->
     <div class="zen-center">
-      <div class="orb-halo" id="voiceOrb" onclick="handleOrbTap()" title="اضغط للتحدث أو المقاطعة">
+      <div class="orb-halo" id="voiceOrb" onclick="handleOrbTap()" title="الصحبة الصالحة — اضغط للتحدث أو المقاطعة">
         <div class="orb-ring"></div>
-        <div class="cloud-orb"></div>
+        <div class="golden-orb">
+          <img class="emblem-img" src="assets/suhba_emblem.png" alt="الصحبة الصالحة" draggable="false" />
+        </div>
       </div>
 
       <div class="zen-caption">
@@ -606,45 +609,51 @@ html, body {
     </div>
 
     <div class="cfg-tabs">
-      <button class="cfg-tab active" id="tabBtnApi" onclick="switchCfgTab('api')">🔑 Gemini والقارئ</button>
+      <button class="cfg-tab active" id="tabBtnApi" onclick="switchCfgTab('api')">🔑 الاتصال والقارئ</button>
       <button class="cfg-tab" id="tabBtnConv" onclick="switchCfgTab('conv')">🎛️ المحادثة والتجربة</button>
     </div>
 
     <div class="cfg-pane active" id="paneApi">
       <div class="cfg-grid">
         <div class="cfg-f full">
-          <label>🔑 مفتاح Gemini API المجاني (يُحفظ في متصفحك محلياً فقط)</label>
-          <input type="password" id="apiKeyIn" placeholder="أدخل مفتاح Google AI Studio المجاني...">
-        </div>
-        <div class="cfg-f">
-          <label>🎙️ صوت قرين + القارئ</label>
-          <select id="voiceNameSel">
-            <option value="Charon|qatami">Charon (دافئ هادئ) + الشيخ ناصر القطامي</option>
-            <option value="Orus|qatami">Orus (رزين أخوي) + الشيخ ناصر القطامي</option>
-            <option value="Puck|qatami">Puck (ودود خفيف) + الشيخ ناصر القطامي</option>
-            <option value="Charon|ar.husary">Charon (دافئ هادئ) + الشيخ الحصري</option>
-            <option value="Puck|ar.alafasy">Puck (ودود خفيف) + الشيخ العفاسي</option>
-          </select>
-        </div>
-        <div class="cfg-f">
-          <label>⚡ محرك المكالمة الصوتية</label>
-          <select id="liveModelSel">
-            <option value="auto">⚡ تلقائي (Gemini Live الصوتي الفوري)</option>
-            <option value="gemini-4-live">gemini-4-live</option>
-            <option value="gemini-3.8-live">gemini-3.8-live</option>
-            <option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-flash-native-audio</option>
-            <option value="rest_fallback">الوضع التقليدي (نص + صوت)</option>
-          </select>
+          <label>🔑 مفتاح الاتصال المجاني (يُحفظ في متصفحك محلياً فقط)</label>
+          <input type="password" id="apiKeyIn" placeholder="أدخل مفتاح API المجاني...">
         </div>
         <div class="cfg-f full">
-          <label>🤖 نموذج الحوار الاحتياطي</label>
-          <select id="chatModelSel">
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (موصى به)</option>
-            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          <label>🎙️ الصوت والقارئ</label>
+          <select id="voiceNameSel">
+            <option value="Charon|qatami">صوت دافئ هادئ + الشيخ ناصر القطامي</option>
+            <option value="Orus|qatami">صوت رزين أخوي + الشيخ ناصر القطامي</option>
+            <option value="Puck|qatami">صوت ودود خفيف + الشيخ ناصر القطامي</option>
+            <option value="Charon|ar.husary">صوت دافئ هادئ + الشيخ الحصري</option>
+            <option value="Puck|ar.alafasy">صوت ودود خفيف + الشيخ العفاسي</option>
           </select>
         </div>
       </div>
+
+      <details style="border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#f8fbff;">
+        <summary style="cursor:pointer;font-size:11.8px;font-weight:800;color:var(--muted);">خيارات تقنية متقدمة</summary>
+        <div class="cfg-grid" style="margin-top:8px;">
+          <div class="cfg-f">
+            <label>⚡ وضع الاتصال الصوتي</label>
+            <select id="liveModelSel">
+              <option value="auto">تلقائي (موصى به)</option>
+              <option value="gemini-4-live">بث صوتي مباشر (الأحدث)</option>
+              <option value="gemini-3.8-live">بث صوتي مباشر (بديل)</option>
+              <option value="gemini-2.5-flash-native-audio-preview-12-2025">بث صوتي متوافق</option>
+              <option value="rest_fallback">الوضع التقليدي (نص + صوت)</option>
+            </select>
+          </div>
+          <div class="cfg-f">
+            <label>🤖 المسار الاحتياطي</label>
+            <select id="chatModelSel">
+              <option value="gemini-3.5-flash-lite">سريع وخفيف (موصى به)</option>
+              <option value="gemini-3.5-flash">متوازن</option>
+              <option value="gemini-2.5-flash-lite">متوافق</option>
+            </select>
+          </div>
+        </div>
+      </details>
 
       <div class="cfg-actions">
         <button class="cfg-save" onclick="saveCfg()">حفظ الإعدادات ✓</button>
@@ -890,7 +899,7 @@ class LivePcmPlayer {
     };
     isSpeaking = true;
     isThinking = false;
-    setOrbState('speaking', 'قرين الخير يتحدث إليك (بث حي)...', '⚡ صوت خليجي واحد متصل • اضغط الدائرة للمقاطعة');
+    setOrbState('speaking', 'قرين الخير يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
     src.start(startAt);
   }
 
@@ -987,7 +996,7 @@ function setSilenceMs(ms) {
   silenceMs = ms;
   localStorage.setItem(LS_SILENCE_MS, String(ms));
   syncSilenceUI();
-  toast(ms === 0 ? '✋ الوضع اليدوي: اضغط الدائرة أو إرسال عند انتهاء كلامك' : `⏱️ مهلة الصمت: ${(ms / 1000).toFixed(1)} ثانية`);
+  toast(ms === 0 ? '✋ الوضع اليدوي: اضغط الشعار أو إرسال عند انتهاء كلامك' : `⏱️ مهلة الصمت: ${(ms / 1000).toFixed(1)} ثانية`);
 }
 
 function syncCfgUI() {
@@ -1001,7 +1010,7 @@ function syncCfgUI() {
   const btn = document.getElementById('cfgBtn');
   if (btn) {
     btn.style.color = c.apiKey ? 'var(--accent)' : '#64748b';
-    btn.title = c.apiKey ? 'الإعدادات (Gemini متصل)' : 'الإعدادات';
+    btn.title = 'الإعدادات';
   }
 }
 
@@ -1462,27 +1471,28 @@ async function handleLiveToolCall(functionCalls) {
     isSpeaking = true;
     speakAbortFlag = false;
 
-    // 3. Display verified golden Uthmani Ayah Spotlight right below the orb + save in transcript!
+    // 3. Display verified golden Uthmani Ayah Spotlight right below the emblem + save in transcript!
     showAyahSpotlight(canon);
     if (currentLiveModelBubble) {
       const prevTxt = (currentLiveModelText || window.__REPLIES[currentLiveModelBubble.dataset.msgId] || '').trim();
       const combined = (prevTxt ? prevTxt + '\n' : '') + `[[AYAH:${canon.surah}:${canon.ayah}]]\n`;
       currentLiveModelText = combined;
-      updateLiveBubble(currentLiveModelBubble, combined, `⚡ بث حي • ${recInfo.short}`, false);
+      updateLiveBubble(currentLiveModelBubble, combined, recInfo.short, false);
     } else {
       currentLiveModelText = `[[AYAH:${canon.surah}:${canon.ayah}]]\n`;
-      currentLiveModelBubble = appendMessage('model', currentLiveModelText, `⚡ بث حي • ${recInfo.short}`);
+      currentLiveModelBubble = appendMessage('model', currentLiveModelText, recInfo.short);
     }
 
-    // 4. Play Sheikh Nasser Al-Qatami's real recording cleanly with ZERO Gemini voice interference!
-    setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah} (تشغيل تلقائي)`);
+    // 4. Play Sheikh Nasser Al-Qatami's real recording cleanly with ZERO voice interference!
+    setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
     const played = await playAyahRecitationDirect(cfg.reciter, canon);
     if (!played && !speakAbortFlag) {
-      toast('⚠️ تعذر تشغيل التلاوة تلقائياً — اضغط زر استمع على البطاقة');
+      toast('⚠️ تعذر تشغيل التلاوة تلقائياً — اضغط زر استمع في السجل');
     }
 
-    // Respectful 220ms pause after Qari finishes before releasing mutex
-    await new Promise(r => setTimeout(r, 220));
+    // Auto-hide the Ayah spotlight smoothly once the recitation finishes! (Still saved in 💬 transcript)
+    await new Promise(r => setTimeout(r, 750));
+    hideAyahSpotlight();
 
     responses.push({
       id: fc.id,
@@ -1531,31 +1541,27 @@ async function handleLiveWsMessage(ev) {
   const sc = msg.serverContent;
   if (!sc) return;
 
-  // Model live speech caption (also floats softly beneath the Zen orb!)
+  // Model live speech caption (also floats softly beneath the emblem, ZERO technical model tags!)
   const outTr = sc.outputTranscription && sc.outputTranscription.text;
   if (outTr && !qariRecitingNow) {
     currentLiveModelText += outTr;
     const cleanCap = currentLiveModelText.replace(/\[\[AYAH:\d+:\d+\]\]/g, '').trim();
     const sEl = document.getElementById('orbSub');
     if (sEl && cleanCap) sEl.textContent = cleanCap.length > 115 ? '…' + cleanCap.slice(-115) : cleanCap;
-    const latTag = liveFirstAudioMs !== null ? `⚡ ${(liveFirstAudioMs / 1000).toFixed(1)}ث • ${activeLiveModel}` : `⚡ بث حي • ${activeLiveModel}`;
     if (!currentLiveModelBubble) {
-      currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), latTag);
+      currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), '');
     } else {
-      updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim(), latTag, false);
+      updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim(), '', false);
     }
   }
 
-  // Native 24kHz PCM16 audio chunks -> play immediately (<0.6s TTFA!), STRICTLY blocked while Qari recites!
+  // Native 24kHz PCM16 audio chunks -> play immediately, STRICTLY blocked while Qari recites!
   const parts = sc.modelTurn && sc.modelTurn.parts;
   if (parts && parts.length && !qariRecitingNow && !livePcm.lockedForQari) {
     for (const part of parts) {
       if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
         if (liveFirstAudioMs === null && liveTurnSentAt > 0) {
           liveFirstAudioMs = Math.round(performance.now() - liveTurnSentAt);
-          if (currentLiveModelBubble) {
-            updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim() || '...', `⚡ ${(liveFirstAudioMs / 1000).toFixed(1)}ث • ${activeLiveModel}`, false);
-          }
         }
         const mime = part.inlineData.mimeType || 'audio/pcm;rate=24000';
         const rm = mime.match(/rate=(\d+)/i);
@@ -1583,7 +1589,7 @@ async function handleLiveWsMessage(ev) {
         if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
       }, 220);
     } else if (!callActive) {
-      setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+      setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
     }
   }
 }
@@ -1620,7 +1626,7 @@ function openLiveWebSocketAttempt(liveModel, cfg, includeTranscript) {
               if (liveModeRunning) {
                 liveModeRunning = false;
                 if (callActive) {
-                  toast(`ℹ️ سيتم إعادة وصل خط البث الحي تلقائياً عند رسالتك القادمة`);
+                  toast('سيتم إعادة الاتصال تلقائياً عند رسالتك القادمة');
                 }
               }
             };
@@ -1648,7 +1654,7 @@ async function connectGeminiLiveSession() {
   if (!cfg.apiKey || cfg.liveModelPref === 'rest_fallback') return false;
   if (liveModeRunning && liveSetupReady && liveWs && liveWs.readyState === WebSocket.OPEN) return true;
 
-  setOrbState('thinking', 'جارٍ فتح خط الصوت الفوري...', 'اتصال مباشر بـ Gemini Live (<1ث)');
+  setOrbState('thinking', 'جارٍ الاتصال...', 'لحظة واحدة يا الغالي');
   if (modelsProbedForKey !== cfg.apiKey) await discoverModelsForKey(cfg.apiKey);
 
   const cands = [];
@@ -1729,13 +1735,12 @@ function startCallListeningCycle(preserveCarry = false) {
 
   rec.onstart = () => {
     isListening = true;
-    const engBadge = liveModeRunning ? `⚡ ${activeLiveModel}` : 'الوضع المحلي';
     const waitHint = silenceMs === 0
-      ? `${engBadge} • يدوي: اضغط الدائرة للإرسال عند الانتهاء`
-      : `${engBadge} • التقاط عربي دقيق (${(silenceMs / 1000).toFixed(1)}ث صمت)`;
+      ? 'تكلّم براحتك ثم اضغط الشعار للإرسال'
+      : 'تكلّم براحتك يا الغالي — أسمعك الآن';
     setOrbState(
       'listening',
-      micLang === 'ar-SA' ? '🎙️ أسمعك بوضوح يا الغالي — تكلّم...' : '🎙️ Listening clearly — speak naturally...',
+      micLang === 'ar-SA' ? 'أسمعك يا الغالي...' : 'Listening...',
       carriedTranscript ? '«' + carriedTranscript.slice(-68) + '»' : waitHint
     );
   };
@@ -1747,7 +1752,7 @@ function startCallListeningCycle(preserveCarry = false) {
     const combined = getFullSpokenNow();
     if (!combined) return;
     document.getElementById('msgInput').value = combined;
-    document.getElementById('orbSub').textContent = '«' + combined.slice(-68) + '» • اضغط الدائرة للإرسال فوراً';
+    document.getElementById('orbSub').textContent = '«' + combined.slice(-68) + '» • اضغط الشعار للإرسال فوراً';
     scheduleSilenceCommit();
   };
 
@@ -1814,7 +1819,7 @@ async function toggleLiveCall() {
   if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
     const ok = await connectGeminiLiveSession();
     if (!callActive) return;
-    if (ok) toast(`⚡ متصل بالصوت الفوري (${activeLiveModel}) + التقاط عربي 100% دقيق!`);
+    if (ok) toast('تم فتح المكالمة — تكلّم براحتك يا الغالي');
   }
   startCallListeningCycle(false);
 }
@@ -1836,10 +1841,11 @@ function interruptSpeech() {
   livePcm.flush();
   stopRestAudio();
   qariRecitingNow = false;
+  hideAyahSpotlight();
   if (callActive) {
     startCallListeningCycle(false);
   } else {
-    setOrbState('', 'تم إيقاف الصوت', 'اضغط 📞 للمكالمة الحية أو اكتب رسالتك');
+    setOrbState('', 'تم إيقاف الصوت', 'اضغط المايك وتكلّم براحتك');
   }
 }
 
@@ -1928,11 +1934,11 @@ async function callGeminiChatStream(userText, groundedCandidates, allowMultiple,
     } catch (e) {
       clearTimeout(reqTimer); if (userSignal) userSignal.removeEventListener('abort', onUserAbort);
       if (userSignal && userSignal.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
-      if (timedOut) { lastErr = `انتهت مهلة الاتصال بـ ${m}`; continue; }
+      if (timedOut) { lastErr = 'انتهت مهلة الاتصال — يرجى المحاولة مجدداً'; continue; }
       throw e;
     }
   }
-  throw new Error(lastErr || 'تعذر الاتصال بنموذج Gemini');
+  throw new Error(lastErr || 'تعذر الاتصال حالياً');
 }
 
 function pcm16ToWavBlob(base64Pcm, sampleRate = 24000) {
@@ -2024,7 +2030,7 @@ function offlineDemoReply(userText) {
   if (q.includes('قرض') || q.includes('فائدة') || q.includes('حلال') || q.includes('يجوز')) return 'الله يبارك في حرصك على الحلال يا طويل العمر. أنا أخوك ومذكّرك ولستُ مفتياً، فالأفضل تعرض تفاصيل العقد على شيخ مختص.';
   if (q.includes('ضيق') || q.includes('ضايق') || q.includes('آية') || q.includes('ايه') || q.includes('تطم')) return 'هونها وتهون يا الغالي، اسمع هالآية بصوت الشيخ ناصر القطامي:\n[[AYAH:13:28]]';
   if (q.includes('coworker') || q.includes('brutal') || q.includes('work')) return 'Man, that really stings when someone takes credit for your work. Listen to this:\n[[AYAH:18:30]]';
-  return 'هلا والله يا الغالي! هذا رد تجريبي سريع — افتح «⚙️ الإعدادات» بالأعلى وأضف مفتاح Gemini المجاني لبدء المكالمة الصوتية الحية!';
+  return 'هلا والله يا الغالي! افتح الإعدادات بالأعلى وأضف مفتاح الاتصال للبدء بالمحادثة الصوتية الحية.';
 }
 
 /* ==================== VERSE PARSER & UI RENDERING ==================== */
@@ -2132,10 +2138,12 @@ async function playSingleAyah(surah, ayah) {
   showAyahSpotlight(canon);
   setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
   await playAyahRecitationDirect(getCfg().reciter, canon);
+  await new Promise(r => setTimeout(r, 750));
+  hideAyahSpotlight();
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
 }
 
 function copyAyah(key) {
@@ -2154,19 +2162,21 @@ async function speakReplyRest(rawReplyText, turnId) {
   for (const seg of segs) {
     if (speakAbortFlag || turnId !== activeTurnId) break;
     if (seg.type === 'text' && cfg.apiKey) {
-      setOrbState('thinking', 'جارٍ تجهيز الصوت...', 'صوت Gemini الخليجي');
+      setOrbState('thinking', 'جارٍ تجهيز الصوت...', 'لحظة واحدة يا الغالي');
       const r = await fetchGeminiRestVoice(seg.value.replace(/[*_`#]/g, '').trim(), cfg);
       if (speakAbortFlag || turnId !== activeTurnId) break;
       if (r.url) {
         if (firstMs === null) firstMs = Math.round(performance.now() - vStart);
         usedModel = r.model;
-        setOrbState('speaking', 'قرين الخير يتحدث إليك...', '✨ صوت Gemini');
+        setOrbState('speaking', 'قرين الخير يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
         await playOnSinglePlayer(r.url);
       }
     } else if (seg.type === 'ayah') {
       showAyahSpotlight(seg.canon);
       setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${seg.canon.surahAr} • الآية ${seg.canon.ayah}`);
       await playAyahRecitationDirect(cfg.reciter, seg.canon);
+      await new Promise(r => setTimeout(r, 750));
+      hideAyahSpotlight();
     }
   }
   isSpeaking = false;
@@ -2181,10 +2191,10 @@ async function replayMessage(msgId) {
   stopAllAudio(); speakAbortFlag = false;
   await speakReplyRest(txt, ++activeTurnId);
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
 }
 
-/* ==================== MAIN SEND (HYBRID: EXACT ARABIC -> OPEN GEMINI LIVE WEBSOCKET!) ==================== */
+/* ==================== MAIN SEND (HYBRID: EXACT ARABIC -> OPEN LIVE WEBSOCKET!) ==================== */
 async function handleSend() {
   unlockAudioPlayer();
   const inp = document.getElementById('msgInput');
@@ -2198,7 +2208,7 @@ async function handleSend() {
 
   const cfg = getCfg();
 
-  // HYBRID DREAM PATH: Auto-open/reuse ONE persistent Gemini Live WebSocket for <0.6s consistent Gulf voice!
+  // HYBRID PATH: Auto-open/reuse ONE persistent Live WebSocket for <0.6s consistent Gulf voice!
   if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
     const liveOk = await connectGeminiLiveSession();
     if (liveOk && liveWs && liveWs.readyState === WebSocket.OPEN) {
@@ -2210,7 +2220,7 @@ async function handleSend() {
       liveFirstAudioMs = null;
       isThinking = true;
       document.getElementById('sendBtn').disabled = true;
-      setOrbState('thinking', 'معك يا الغالي...', `⚡ صوت حي فوري (${activeLiveModel})`);
+      setOrbState('thinking', 'معك يا الغالي...', 'لحظة واحدة...');
 
       liveWs.send(JSON.stringify({
         clientContent: {
@@ -2226,64 +2236,66 @@ async function handleSend() {
   stopRestAudio();
   speakAbortFlag = false;
   const turnId = ++activeTurnId;
-  const t0 = performance.now();
   const wantsVerse = userExplicitlyWantsVerse(txt);
   const allowMultiple = userWantsMultipleVerses(txt);
   const groundedCandidates = (wantsVerse || currentMode !== 'casual') ? findRelevantCanonicalCandidates(txt, 4) : [];
 
   appendMessage('user', txt);
-  const liveDiv = appendMessage('model', '', 'جارٍ الاستجابة...');
+  const liveDiv = appendMessage('model', '', '');
   document.getElementById('sendBtn').disabled = true;
   isThinking = true;
   setOrbState('thinking', 'معك يا الغالي...', 'جارٍ الاستجابة...');
 
-  let replyText = ''; let modelUsed = '';
+  let replyText = '';
   try {
     if (cfg.apiKey) {
       activeStreamCtrl = new AbortController();
       const res = await callGeminiChatStream(txt, groundedCandidates, allowMultiple, wantsVerse, (soFar) => {
         if (turnId !== activeTurnId) return;
         replyText = soFar;
-        updateLiveBubble(liveDiv, replyText, `⚡ نص ${((performance.now() - t0) / 1000).toFixed(1)}ث`, allowMultiple);
+        updateLiveBubble(liveDiv, replyText, '', allowMultiple);
       }, activeStreamCtrl.signal);
       activeStreamCtrl = null;
-      replyText = res.text; modelUsed = res.model;
+      replyText = res.text;
     } else {
       await new Promise(r => setTimeout(r, 100));
-      replyText = offlineDemoReply(txt); modelUsed = 'تجربة محلية';
+      replyText = offlineDemoReply(txt);
     }
     if (turnId !== activeTurnId) return;
     isThinking = false;
     document.getElementById('sendBtn').disabled = false;
-  const normalizedReply = normalizeReplyAyahTags(replyText, allowMultiple);
-  const firstAyahSeg = parseSegments(normalizedReply, allowMultiple).find(s => s.type === 'ayah');
-  if (firstAyahSeg) showAyahSpotlight(firstAyahSeg.canon);
-  else {
-    hideAyahSpotlight();
-    const sEl = document.getElementById('orbSub');
-    if (sEl) sEl.textContent = normalizedReply.slice(0, 115);
-  }
-  CHAT_HISTORY.push({ role: 'user', text: txt }, { role: 'model', text: normalizedReply });
-    const textSec = ((performance.now() - t0) / 1000).toFixed(1);
-    updateLiveBubble(liveDiv, normalizedReply, `⚡ نص ${textSec}ث • ${modelUsed}`, allowMultiple);
+    const normalizedReply = normalizeReplyAyahTags(replyText, allowMultiple);
+    const firstAyahSeg = parseSegments(normalizedReply, allowMultiple).find(s => s.type === 'ayah');
+    const recInfo = getReciterInfo(cfg.reciter);
+    if (!firstAyahSeg) {
+      hideAyahSpotlight();
+      const sEl = document.getElementById('orbSub');
+      if (sEl) sEl.textContent = normalizedReply.slice(0, 115);
+    }
+    CHAT_HISTORY.push({ role: 'user', text: txt }, { role: 'model', text: normalizedReply });
+    updateLiveBubble(liveDiv, normalizedReply, firstAyahSeg ? recInfo.short : '', allowMultiple);
 
     if (voiceEnabled) {
-      const vRes = await speakReplyRest(normalizedReply, turnId);
+      await speakReplyRest(normalizedReply, turnId);
       if (turnId === activeTurnId) {
-        if (vRes.model) updateLiveBubble(liveDiv, normalizedReply, `⚡ نص ${textSec}ث + صوت ${(vRes.voiceMs / 1000).toFixed(1)}ث`, allowMultiple);
+        hideAyahSpotlight();
         if (callActive) startCallListeningCycle(false);
-        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
+        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط المايك وتكلّم براحتك');
       }
     } else {
+      if (firstAyahSeg) {
+        showAyahSpotlight(firstAyahSeg.canon);
+        setTimeout(() => { if (turnId === activeTurnId) hideAyahSpotlight(); }, 6000);
+      }
       if (callActive) startCallListeningCycle(false);
       else setOrbState('', 'جاهز لك يا الغالي', 'الصوت مكتوم');
     }
   } catch (err) {
     if (turnId === activeTurnId) { isThinking = false; document.getElementById('sendBtn').disabled = false; }
     if (err.name === 'AbortError') return;
-    updateLiveBubble(liveDiv, 'تعذر الاتصال: ' + err.message, 'خطأ اتصال', allowMultiple);
-    setOrbState('', 'تعذر الاتصال بـ Gemini', err.message);
-    toast('❌ ' + err.message);
+    updateLiveBubble(liveDiv, 'تعذر الاتصال حالياً: ' + err.message, '', allowMultiple);
+    setOrbState('', 'تعذر الاتصال حالياً', 'تحقق من المفتاح في الإعدادات وحاول مجدداً');
+    toast('❌ تعذر الاتصال حالياً');
   }
 }
 
@@ -2299,7 +2311,7 @@ function resetChat() {
   CHAT_HISTORY = [];
   PLAYED_AYAT_SET.clear();
   document.getElementById('chatArea').innerHTML = '';
-  appendMessage('model', 'هلا والله وحياك الله يا الغالي! اضغط زر المايك وتكلّم معي براحتك بأي موضوع — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', 'ترحيب');
+  appendMessage('model', 'هلا والله وحياك الله يا الغالي! اضغط زر المايك وتكلّم معي براحتك بأي موضوع — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
   setOrbState('', 'اضغط المايك وتكلّم براحتك', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
 }
 
@@ -2307,16 +2319,16 @@ async function testConn() {
   unlockAudioPlayer();
   saveCfg();
   const cfg = getCfg();
-  if (!cfg.apiKey) { toast('⚠️ أدخل مفتاح Gemini أولاً'); return; }
-  toast('⏳ جارٍ فحص اتصال البث الصوتي السريع...');
+  if (!cfg.apiKey) { toast('⚠️ أدخل مفتاح الاتصال في الإعدادات أولاً'); return; }
+  toast('⏳ جارٍ فحص الاتصال الصوتي...');
   await discoverModelsForKey(cfg.apiKey);
   const ok = await connectGeminiLiveSession();
   if (ok) {
-    toast(`✅ خط الصوت الفوري متصل (${activeLiveModel})!`);
+    toast('✅ الاتصال الصوتي جاهز!');
     document.getElementById('msgInput').value = 'هلا والله يا الغالي، اختبار سريع!';
     handleSend();
   } else {
-    toast('ℹ️ البث المباشر غير متاح على المفتاح — سيعمل الوضع التقليدي تلقائياً');
+    toast('ℹ️ سيعمل الصوت بالوضع الاحتياطي تلقائياً');
   }
 }
 
