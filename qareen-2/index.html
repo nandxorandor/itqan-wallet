@@ -593,7 +593,7 @@ html, body {
 
       <div class="zen-caption">
         <div class="zen-status" id="orbTitle">اضغط السماعة الخضراء للاتصال ببيت أبو سليمان</div>
-        <div class="zen-sub" id="orbSub">اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي</div>
+        <div class="zen-sub" id="orbSub">اطلب سليمان (للإخوة) أو سلمى (للأخوات)</div>
         <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي المقدمة ⏭</button>
       </div>
 
@@ -2963,7 +2963,7 @@ function endLiveCall(playTone = false) {
   hideAyahSpotlight();
   if (playTone && wasActive) phoneFoley.playHangUpSound();
   syncCallUI();
-  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات)');
 }
 
 function interruptSpeech() {
@@ -3458,7 +3458,7 @@ function resetChat() {
   PLAYED_AYAT_SET.clear();
   document.getElementById('chatArea').innerHTML = '';
   appendMessage('model', 'هلا والله وحياك الله! اضغط السماعة الخضراء للاتصال ببيت أبو سليمان، واطلب سليمان (للإخوة) أو سلمى (للأخوات) — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
-  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات)');
 }
 
 async function testConn() {
