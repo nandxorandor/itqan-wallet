@@ -773,12 +773,14 @@ const TOPIC_AYAH_BANK = [
     ayat: ['30:21', '25:74'] }
 ];
 
-/* ==================== JITTER-FREE 24kHz WEBAUDIO PCM STREAM PLAYER ==================== */
+/* ==================== JITTER-FREE 24kHz WEBAUDIO PCM STREAM PLAYER (WITH HARD AUDIO MUTEX) ==================== */
 class LivePcmPlayer {
   constructor() {
     this.ctx = null;
     this.nextTime = 0;
     this.sources = new Set();
+    this.lastChunkAt = 0;
+    this.lockedForQari = false;
   }
 
   ensureCtx() {
@@ -794,7 +796,11 @@ class LivePcmPlayer {
   }
 
   enqueuePcmBase64(b64, sampleRate = 24000) {
-    if (!voiceEnabled) return;
+    // HARD AUDIO MUTEX: NEVER allow Gemini PCM audio to play while Sheikh Nasser Al-Qatami is reciting!
+    if (!voiceEnabled || this.lockedForQari || qariRecitingNow) return;
+    const p = getPlayer();
+    if (p && !p.paused) { try { p.pause(); } catch {} }
+
     const ctx = this.ensureCtx();
     const bin = atob(b64);
     const sampleCount = Math.floor(bin.length / 2);
@@ -813,6 +819,7 @@ class LivePcmPlayer {
     const now = ctx.currentTime;
     const startAt = Math.max(now + 0.02, this.nextTime);
     this.nextTime = startAt + buf.duration;
+    this.lastChunkAt = performance.now();
     this.sources.add(src);
     src.onended = () => {
       this.sources.delete(src);
@@ -836,6 +843,16 @@ class LivePcmPlayer {
     if (!this.ctx || this.sources.size === 0) return Promise.resolve();
     const remMs = Math.max(0, Math.round((this.nextTime - this.ctx.currentTime) * 1000)) + 100;
     return new Promise(r => setTimeout(r, Math.min(remMs, 12000)));
+  }
+
+  // Waits until ALL in-flight Gemini intro chunks have finished playing AND remained silent for quietGapMs!
+  async waitUntilQuiet(quietGapMs = 300) {
+    for (let i = 0; i < 25; i++) {
+      await this.waitUntilDrained();
+      const snap = this.lastChunkAt;
+      await new Promise(r => setTimeout(r, quietGapMs));
+      if (this.sources.size === 0 && this.lastChunkAt === snap) break;
+    }
   }
 }
 
@@ -1283,7 +1300,7 @@ async function handleLiveToolCall(functionCalls) {
   const responses = [];
   let alreadyPlayedOne = false;
 
-  qariRecitingNow = true;
+  // Prevent mic from reopening early while waiting for intro to finish
   stopCallListeningOnly(true);
 
   for (const fc of functionCalls) {
@@ -1301,14 +1318,18 @@ async function handleLiveToolCall(functionCalls) {
     const args = fc.args || {};
     const canon = resolveBestSingleAyahForTool(args.topic || lastUserSpeechText || '', args.surah, args.ayah);
 
-    // 1. Let Qareen's brief Gulf intro audio finish smoothly without clipping!
-    await livePcm.waitUntilDrained();
-    if (!liveModeRunning) { qariRecitingNow = false; return; }
+    // 1. Wait until Qareen's ENTIRE intro sentence finishes AND stays silent for 300ms (ZERO overlap!)
+    await livePcm.waitUntilQuiet(300);
+    if (!liveModeRunning) { qariRecitingNow = false; livePcm.lockedForQari = false; return; }
 
+    // 2. ENGAGE HARD AUDIO MUTEX: flush & lock Gemini WebAudio channel so ONLY Sheikh Nasser Al-Qatami can be heard!
+    qariRecitingNow = true;
+    livePcm.lockedForQari = true;
+    livePcm.flush();
     isSpeaking = true;
     speakAbortFlag = false;
 
-    // 2. Display verified golden Uthmani Ayah Card in chat immediately (and persist inside currentLiveModelText!)
+    // 3. Display verified golden Uthmani Ayah Card in chat immediately (and persist inside currentLiveModelText!)
     if (currentLiveModelBubble) {
       const prevTxt = (currentLiveModelText || window.__REPLIES[currentLiveModelBubble.dataset.msgId] || '').trim();
       const combined = (prevTxt ? prevTxt + '\n' : '') + `[[AYAH:${canon.surah}:${canon.ayah}]]\n`;
@@ -1319,12 +1340,15 @@ async function handleLiveToolCall(functionCalls) {
       currentLiveModelBubble = appendMessage('model', currentLiveModelText, `⚡ بث حي • ${recInfo.short}`);
     }
 
-    // 3. Play Sheikh Nasser Al-Qatami's real recording directly!
+    // 4. Play Sheikh Nasser Al-Qatami's real recording cleanly with ZERO Gemini voice interference!
     setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah} (تشغيل تلقائي)`);
     const played = await playAyahRecitationDirect(cfg.reciter, canon);
     if (!played && !speakAbortFlag) {
       toast('⚠️ تعذر تشغيل التلاوة تلقائياً — اضغط زر استمع على البطاقة');
     }
+
+    // Respectful 220ms pause after Qari finishes before releasing mutex
+    await new Promise(r => setTimeout(r, 220));
 
     responses.push({
       id: fc.id,
@@ -1342,9 +1366,10 @@ async function handleLiveToolCall(functionCalls) {
   }
 
   qariRecitingNow = false;
+  livePcm.lockedForQari = false;
   isSpeaking = false;
 
-  // 4. Send toolResponse back over the SAME continuous WebSocket so Qareen closes smoothly in the exact same voice!
+  // 5. Send toolResponse back over the SAME continuous WebSocket so Qareen closes smoothly AFTER Qatami!
   if (liveWs && liveWs.readyState === WebSocket.OPEN && responses.length) {
     liveTurnSentAt = performance.now();
     liveFirstAudioMs = null;
@@ -1384,9 +1409,9 @@ async function handleLiveWsMessage(ev) {
     }
   }
 
-  // Native 24kHz PCM16 audio chunks -> play immediately (<0.6s TTFA!)
+  // Native 24kHz PCM16 audio chunks -> play immediately (<0.6s TTFA!), STRICTLY blocked while Qari recites!
   const parts = sc.modelTurn && sc.modelTurn.parts;
-  if (parts && parts.length) {
+  if (parts && parts.length && !qariRecitingNow && !livePcm.lockedForQari) {
     for (const part of parts) {
       if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
         if (liveFirstAudioMs === null && liveTurnSentAt > 0) {
@@ -1515,6 +1540,7 @@ function closeLiveSessionInternal() {
   liveModeRunning = false;
   liveSetupReady = false;
   qariRecitingNow = false;
+  livePcm.lockedForQari = false;
   if (liveWs) {
     try { liveWs.onclose = null; liveWs.onmessage = null; liveWs.close(); } catch {}
     liveWs = null;
@@ -1669,6 +1695,7 @@ function endLiveCall() {
 
 function interruptSpeech() {
   unlockAudioPlayer();
+  livePcm.lockedForQari = false;
   livePcm.flush();
   stopRestAudio();
   qariRecitingNow = false;
@@ -1822,6 +1849,8 @@ async function fetchGeminiRestVoice(pureSpokenText, cfg) {
 function playOnSinglePlayer(url) {
   return new Promise((resolve) => {
     if (speakAbortFlag || !url) return resolve(false);
+    // HARD MUTEX: ensure Gemini WebAudio PCM channel is 100% silent before playing MP3!
+    livePcm.flush();
     const p = getPlayer(); if (!p) return resolve(false);
     if (activePlayResolve) { const prev = activePlayResolve; activePlayResolve = null; prev(false); }
     if (activeBlobUrl && activeBlobUrl !== url) { try { URL.revokeObjectURL(activeBlobUrl); } catch {} activeBlobUrl = null; }
@@ -1959,12 +1988,14 @@ async function playSingleAyah(surah, ayah) {
   const canon = CANON_MAP.get(`${surah}:${ayah}`);
   if (!canon) return;
   stopCallListeningOnly(true);
+  livePcm.lockedForQari = true;
   livePcm.flush(); stopRestAudio(); speakAbortFlag = false;
   qariRecitingNow = true;
   const recInfo = getReciterInfo(getCfg().reciter);
   setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
   await playAyahRecitationDirect(getCfg().reciter, canon);
   qariRecitingNow = false;
+  livePcm.lockedForQari = false;
   if (callActive) startCallListeningCycle(false);
   else setOrbState('', 'جاهز لك يا الغالي', 'اضغط 📞 للمكالمة الحية السريعة');
 }
