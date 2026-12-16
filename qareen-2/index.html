@@ -1548,6 +1548,271 @@ function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
   return CANON_MAP.get('13:28');
 }
 
+/* ==================== 36-DOMAIN QURANIC INTELLIGENCE, ANTI-REPETITION STYLE & 52 SLICE-OF-LIFE ENGINE ==================== */
+const LS_USED_VIBES = 'qareen2_used_vibes_v1';
+const LS_USED_CARDS = 'qareen2_used_cards_v1';
+const LS_USED_LIFE = 'qareen2_used_life_v1';
+
+let callTurnCount = 0;
+let lastLifeMomentAt = 0;
+let nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3); // naturally fires once around turn 3-5, then max once per ~9 min!
+
+function loadUsedSet(lsKey) {
+  try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch { return new Set(); }
+}
+function saveUsedSet(lsKey, setObj, maxKeep = 80) {
+  try {
+    const arr = Array.from(setObj).slice(-maxKeep);
+    localStorage.setItem(lsKey, JSON.stringify(arr));
+  } catch {}
+}
+
+function pickFreshItems(pool, lsKey, count = 1, prefix = '') {
+  const used = loadUsedSet(lsKey);
+  let avail = pool.map((item, idx) => ({ item, key: prefix + idx })).filter(x => !used.has(x.key));
+  if (avail.length < count) {
+    // Reset only this prefix cleanly when user has enjoyed the entire pool!
+    for (const k of Array.from(used)) if (k.startsWith(prefix)) used.delete(k);
+    avail = pool.map((item, idx) => ({ item, key: prefix + idx }));
+  }
+  // Fisher-Yates shuffle
+  for (let i = avail.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [avail[i], avail[j]] = [avail[j], avail[i]];
+  }
+  const picked = avail.slice(0, count);
+  for (const p of picked) used.add(p.key);
+  saveUsedSet(lsKey, used, 140);
+  return picked.map(p => p.item);
+}
+
+const QURANIC_FLASHCARD_POOL = [
+  'أسرار الكون وتوازن النجوم والبحار في القرآن (مثل التقاء البحرين ومسار الشمس)',
+  'عجائب هندسة النحل والشفاء في سورة النحل وكيف يهدي الله أصغر المخلوقات',
+  'علم النفس القرآني: كيف يداوي القرآن القلق وضيق الصدر والاحتراق الوظيفي',
+  'إدارة الغضب وضبط الأعصاب وتحويل الانفعال إلى حلم وعفو',
+  'فن الحوار الذكي والقول اللين مع من نختلف معهم في الرأي أو العمل',
+  'أثر الكلمة الطيبة كالشجرة المثمرة وكيف تصنع الكلمة مستقبلاً أو تهدمه',
+  'التخطيط الاستراتيجي وإدارة الأزمات الاقتصادية من قصة نبي الله يوسف عليه السلام',
+  'إتقان العمل وروح المبادرة وأثر السعي والتوكل في النجاح',
+  'فن القيادة الحكيمة والشورى وكسب القلوب باللين لا بالفظاظة',
+  'التثبت من الأخبار وحماية العقل والسمعة في زمن السوشيال ميديا',
+  'سر البركة في الرزق والمال وكيف تضاعف الصدقة الأثر والأجر',
+  'فن الاستماع وحسن الظن بالناس وحماية المجالس من الغيبة',
+  'بر الوالدين ولطف المصاحبة وخفض جناح الرحمة لهما',
+  'أسرار المودة والرحمة والسكينة في العلاقات الأسرية والزواج',
+  'تربية الشخصية القوية المتوازنة من وصايا لقمان لابنه',
+  'الحكمة الخفية خلف الأقدار الصعبة من قصة موسى والخضر عليهما السلام',
+  'قرب الله من الداعي واستجابة الدعاء بلا وسطاء ولا حواجز',
+  'مفتاح الشكر ولماذا يفتح الامتنان أبواب الزيادة والطمأنينة',
+  'مشاهد نعيم الجنة وما أعده الله لأهلها مما لا عين رأت',
+  'قوة الأمل وعدم اليأس من رحمة الله مهما كثرت العثرات',
+  'عجائب النوم والليل والنهار وكيف جعلها الله آية للراحة والتفكر',
+  'سنن الله في صعود وسقوط الأمم والحضارات وكيف يبدأ التغيير من الداخل',
+  'العدل والأمانة والموضوعية حتى مع من نختلف معه أو لا نحبه',
+  'قيمة الصحبة الصالحة وأثر الصديق على قلبك ومسارك في الدنيا والآخرة',
+  'ثبات الشباب على القيم وسط الفتن من قصة أصحاب الكهف',
+  'طمأنينة الرزق والتفريق بين السعي المطلوب والقلق المنهي عنه',
+  'آداب الاستئذان واحترام خصوصية البيوت والناس في القرآن',
+  'لذة الإحسان وإطعام المسكين واليتيم وقضاء حوائج الناس',
+  'التدبر في أسماء الله الحسنى: اللطيف، الودود، الشكور، الجبار',
+  'التوازن الذكي بين عمارة الدنيا والاستعداد للآخرة بلا غلو ولا غفلة',
+  'معنى السكينة التي ينزلها الله على القلوب في أصعب اللحظات',
+  'قصة نبي الله سليمان وذكاء الهدهد ومسؤولية النملة في العمل الجماعي',
+  'قوة الصبر والثقة بالله في أشد المحن من قصة السيدة مريم عليها السلام',
+  'قيمة الوقت ولماذا أقسم الله بالعصر وكيف نحفظ أعمارنا من الضياع',
+  'لذة الخلوة والمناجاة والقيام في هدوء الليل',
+  'كيف يحوّل العفو والإحسان العداوة القديمة إلى مودة وقرب'
+];
+
+const STYLE_VIBES = {
+  suleiman: [
+    'أسلوب حكواتي مشوّق يحكي المواقف القرآنية والتاريخية بروح حية وممتعة',
+    'أسلوب مفكر هادئ يربط الواقع والحياة اليومية والتقنية والعمل بالقرآن بذكاء',
+    'أسلوب أخ حيوي متفاعل يطرح أسئلة ذكية تفتح آفاق التفكير ويشارك الحماس',
+    'أسلوب عملي متزن يبسط الأفكار العميقة إلى خطوات حياتية ملموسة',
+    'أسلوب ذوّاق لجمال اللغة القرآنية ودقة اختيار الكلمات والصور البلاغية',
+    'أسلوب سمر أخوي دافئ وهادئ كجلسة شاهي مسائية مريحة للقلب',
+    'أسلوب لطيف بابتسامة خفيفة وروح مرحة وقورة تبعث التفاؤل والأمل',
+    'أسلوب مستمع عميق يتقاطع مع كلامك بلمحات قرآنية مفاجئة ومؤثرة'
+  ],
+  salma: [
+    'أسلوب أخت قريبة حنونة تتحدث بدفء وراحة نفسية كجلسة قهوة هادئة',
+    'أسلوب مشرق ومحفّز يزرع الأمل والثقة بالله ويذكّر بجمال الحياة الطيبة',
+    'أسلوب تأملي رقيق يتذوق لطائف القرآن ويربطها بتفاصيل اليوم والمشاعر',
+    'أسلوب تفاعلي شيّق يحب تبادل القصص والخواطر الذكية والأسئلة اللطيفة',
+    'أسلوب عملي مرتب يساعد على تنظيم الفكر والوقت والتوازن الأسري والعملي',
+    'أسلوب حكواتي عذب يستحضر قصص الصالحات والأنبياء بأسلوب قريب للقلب',
+    'أسلوب هادئ مطمئن يخفف التوتر والضغط بكلمات طيبة مختارة بعناية',
+    'أسلوب مثقف وواعٍ يربط العلم والواقع والتربية بهداية القرآن'
+  ],
+  abu_suleiman: [
+    'أسلوب الجد الحجازي الحكيم الذي يمزج خبرة السنين بحلاوة النصيحة اللطيفة',
+    'أسلوب أب حنون مطمئن يكثر من الدعاء ويخفف هموم الحياة بنظرة واسعة',
+    'أسلوب راوٍ وقور يحكي عبَر الأولين والقصص القرآنية بنبرة دافئة مؤثرة',
+    'أسلوب ناصح عملي ذكي يختصر تجارب الدنيا في جمل موجزة عميقة الأثر',
+    'أسلوب متأمل شاكر يذكّر بنعم الله الخفية ولطفه في الأقدار',
+    'أسلوب مضياف كريم يرحب بكل فكرة نافعة ويوجّه بلطف ووقار'
+  ]
+};
+
+const VARIETY_PHRASE_BANKS = {
+  suleiman: [
+    'والله فكرة رهيبة، تدري وش اللي يلفت النظر فيها؟',
+    'عجبتني هالزاوية يا الغالي، خلني أضيف لك لمسة حلوة',
+    'سبحان الله، قد مرة تأملت هالمعنى من هالجهة؟',
+    'تصدق يا أخوي، هالموضوع بالذات يلمس واقعنا اليوم بقوة',
+    'يا زين هالطرح، كأنك قرأت أفكاري والله',
+    'على طاري هالشي، تذكرت لفتة قرآنية عجيبة',
+    'شف الجمال في هالنقطة يا طويل العمر',
+    'والله صدقت، وأجمل ما في الأمر إنه...',
+    'إيه والله كلامك في الصميم، وتعرف وش الأجمل؟',
+    'خلنا نأخذها ببساطة ومن زاوية عملية تريح البال',
+    'الله يفتح عليك، فتحت باب سوالف من ذهب',
+    'بيننا وبينك، هذي من أكثر المعاني اللي توقفني كل مرة أقرأها'
+  ],
+  salma: [
+    'يا الله قد إيش هالنقطة جميلة وعميقة!',
+    'تصدقين يا الغالية، هالمعنى دايم يلمس قلبي كل ما تذكرته',
+    'ما شاء الله عليكِ، زاويتكِ في التفكير مرة حلوة ومرتبة',
+    'على طاري هالسالفة، خطرت ببالي لفتة لطيفة جداً من القرآن',
+    'والله كلامكِ مريح وصادق، وتدرين وش اللي يطمن أكثر؟',
+    'سبحان الله، شوفي كيف القرآن يعطي القلب راحة ما توصف في هالنقطة',
+    'يا زين سوالفكِ يا أختي، فتحتِ موضوع يجنن والله',
+    'خلينا نتأملها مع بعض بهدوء كذا...',
+    'إيه والله صدقتِ، وأحلى شي فيها إنها تطبق في يومنا بكل بساطة',
+    'الله يسعد قلبكِ، هذي من أجمل الخواطر اللي ممكن نتشاركها اليوم',
+    'فكرتكِ ذكية مرة، وذكّرتني بقصة عجيبة في كتاب الله',
+    'شوفي الجمال واللطف في هالآية لما نربطها بحياتنا اليومية'
+  ],
+  abu_suleiman: [
+    'ما شاء الله تبارك الله، كلامك يدل على عقل راجح يا ولدي',
+    'والله إنك جبتها على الجرح، واسمع من شايبك هالكلمتين',
+    'سبحان الله، الدنيا دي مدرسة كبيرة والقرآن نورها',
+    'الله يرضى عليك، فتحت موضوع يسرّ الخاطر ويحيي القلب',
+    'إيه والله، ياما شفت في عمري مواقف تثبت هالحقيقة',
+    'ربنا يبارك فيك، تأمل كيف لطَف الله بعباده في هالأمر',
+    'يا حبيب قلبي، خذها قاعدة في حياتك وتذكر كلامي',
+    'الحمد لله الذي هدانا لهذا، واسمع هاللفتة الطيبة',
+    'الله يفتح عليك أبواب الخير، هذي من أنفع السوالف والله',
+    'سبحان من نزّل هالكتاب رحمة وشفاء للصدور'
+  ]
+};
+
+const SULEIMAN_LIFE_MOMENTS = [
+  { foley: 'none', cue: 'استأذن ثانية من {name} ونادِ أخوك الصغير صالح بصوت جانبي: "معليش ثانية يا {name}... يا صالح! صالح الله يسعدك جيب لي كاسة شاهي، جالس أسولف مع أخوي {name} في سوالف حلوة وممتعة..." ثم ارجع واعتذر بلطف: "العذر منك يا {name}، والله أحب أشرب الشاهي وأنا أسولف معك في كلام الله!"' },
+  { foley: 'door_knock', cue: 'توقّف ثانية كأنك سمعت طق الباب الآن: "لحظة يا {name} أحد يدق باب غرفتي... تفضل يا صالح!... يعطيك العافية يا بطل..." ثم ارجع واعتذر: "المعذرة يا الغالي، هذا أخوي صالح جاب الشاهي، الله يجزاه خير... وين كنا؟"' },
+  { foley: 'cup_clink', cue: 'استأذن ثانية لارتشاف رشفة شاهي: "ثانية بس أرتشف رشفة من الشاهي قبل ما يبرد... بسم الله... آه الحمد لله! والله الجلسة والسوالف الطيبة معك يا {name} تعدّل المزاج... كمّل الله يسعدك"' },
+  { foley: 'none', cue: 'استأذن ثانية كأن الوالد ناداك من الصالة: "دقيقة واحدة يا {name} الوالد يناديني... سمّ يا يبه؟ أبشر إن شاء الله بعد شوي أطلع أجيبها..." ثم ارجع واعتذر: "المعذرة يا الغالي، الوالد كان يوصيني على شغلة للبيت... كنا نقول..."' },
+  { foley: 'none', cue: 'نادِ أخوك صالح بخفة لتخفيض الصوت: "لحظة بس يا {name}... يا صالح الله يهديك قصّر صوت التلفزيون شوي، جالس أكلم أخوي {name} في موضوع مهم... أيوه كفو عليك..." ثم ارجع: "آسف يا {name} نكمل!"' },
+  { foley: 'rustle', cue: 'التفت ثانية لدفترك: "ثانية أفتح الدفتر اللي قدامي لأني دايم أكتب فيه الفوائد الحلوة مثل كلامك هذا يا {name}... أيوه تمام، كمّل الله يسعدك"' },
+  { foley: 'door_knock', cue: 'سمعت طق باب خفيف — الوالدة أرسلت قهوة وتمر: "لحظة الباب يدق... حيّ الله الوالدة! تسلم يدك يا يمّه..." ثم ارجع: "العذر منك يا {name}، الوالدة الله يحفظها جابت تمر وقهوة عربية، لو إنك قريب كان قلّطتك معنا!"' },
+  { foley: 'none', cue: 'نادِ صالح بعفوية عن الشاحن: "ثانية واحدة بس... يا صالح شاحني عندك؟ لا خلاص لقيته جنبي يعطيك العافية..." ثم اضحك بخفة: "ههه العذر منك يا {name}، تعرف إخوانك الصغار! يلا نرجع لموضوعنا"' },
+  { foley: 'cup_clink', cue: 'تصب لنفسك فنجان قهوة: "لحظة أصبّ لي فنجان قهوة بسم الله... والله سوالفك يا {name} تفتح النفس وتذكّر بالخير، خلنا نكمّل"' },
+  { foley: 'none', cue: 'تغلق الشباك لتقليل صوت الشارع: "ثانية أقفل الشباك شوي عشان صوت الشارع ما يشوّش عليك... أيوه الحين أهدأ بكثير! تفضل يا الغالي"' },
+  { foley: 'none', cue: 'توصي أخوك صالح لو سأل الوالد: "معليش ثانية... يا صالح إذا سأل الوالد عني قلّه إني في المجلس أسولف مع أخوي {name} في مواضيع قرآنية حلوة..." ثم ارجع: "المعذرة يا {name} نرجع لك"' },
+  { foley: 'door_knock', cue: 'سمعت طق الباب الخارجي: "لحظة أحد يدق الباب... يا صالح شف من عند الباب الله يعافيك... تمام..." ثم ارجع: "العذر منك يا الغالي، كمّل الله يبارك فيك"' },
+  { foley: 'cup_clink', cue: 'تضع كوب النعناع على الطاولة: "بسم الله... والله كوب النعناع هذا مع سوالفك الطيبة يا {name} نعمة من رب العالمين، تفضل"' },
+  { foley: 'none', cue: 'تذكّر صالح بإغلاق نور الحوش: "ثانية يا {name}... يا صالح لا تنسى تقفل نور الحوش قبل ما تدخل، الله يرضى عليك..." ثم ارجع: "العذر منك يا أخوي، مسؤولية الأخ الأكبر! وين وصلنا؟"' },
+  { foley: 'rustle', cue: 'تعدّل جلستك في المجلس: "لحظة بس أعدل جلستي في المجلس عشان أركز معك صح يا {name}... أيوه الحين تمام التمام، كمّل"' },
+  { foley: 'none', cue: 'تطلب من صالح ماء بارد: "معليش ثانية... يا صالح الله يسعدك وأنت جاي هات معك كاسة موية باردة... يعطيك العافية..." ثم ارجع: "آسف على المقاطعة يا {name}، نرجع لفكرتنا"' },
+  { foley: 'door_knock', cue: 'صالح يطل من الباب يسأل عن كتاب: "لحظة... هلا صالح؟ أيوه الكتاب على الرف الثاني فوق... خذه يا بطل..." ثم اضحك بلطف: "ههه معليش يا {name} أخوي الصغير كان يدور كتابه، نكمّل كلامنا"' },
+  { foley: 'none', cue: 'الوالدة تنادي تسأل عن العشاء: "ثانية بس... سمّي يا يمّه؟ أيوه إن شاء الله شوي وأجي..." ثم ارجع: "العذر منك يا الغالي، الوالدة تطمّن علي، الله يحفظ أمهاتنا وأمهاتكم"' },
+  { foley: 'none', cue: 'لفتة لطيفة عن سرعة الوقت: "ما شاء الله الوقت معك يمشي بسرعة يا {name}، حسيت كأني توّني رفعت السماعة! الله يبارك في هالصحبة الطيبة"' },
+  { foley: 'none', cue: 'تأمل عابر في الجو من الشباك: "سبحان الله الجو اليوم برا رايق وهواء لطيف... والله يا {name} الحديث في كلام الله يشرّح الصدر زي هالجو وأحلى!"' }
+];
+
+const SALMA_LIFE_MOMENTS = [
+  { foley: 'none', cue: 'استأذني ثانية من {name} ونادي أختكِ الصغيرة أماني بصوت جانبي: "معليش ثانية يا {name}... يا أماني! أماني حبيبتي الله يسعدك جيبي لي كوب شاهي، جالسة أسولف مع أختي {name} في سوالف تجنن وممتعة..." ثم ارجعي واعتذري بلطف: "العذر منكِ يا {name}، والله أحب أشرب الشاهي وأنا أسولف معكِ في كلام الله!"' },
+  { foley: 'door_knock', cue: 'توقفي ثانية كأنكِ سمعتِ طق باب الغرفة: "لحظة يا {name} أحد يدق الباب... تفضلي يا أماني!... تسلم يدكِ يا عمري..." ثم ارجعي: "المعذرة يا الغالية، هذي أختي أماني جابت القهوة العربية والتمر، تفضلي معنا بالقلب!"' },
+  { foley: 'cup_clink', cue: 'استأذني ثانية لارتشاف القهوة: "ثانية بس أذوق القهوة قبل ما تبرد... بسم الله... يا سلام! والله السوالف الطيبة معكِ يا {name} تفتح النفس وتشرح الصدر... كمّلي حبيبتي"' },
+  { foley: 'none', cue: 'استأذني ثانية كأن والدتكِ نادتكِ: "دقيقة يا {name} أمي تناديني... لبيه يا يمّه؟ أبشري شوي وأجيكِ إن شاء الله..." ثم ارجعي: "المعذرة يا الغالية، الوالدة بس كانت تسأل عن شغلة بالمطبخ... وين وصلنا؟"' },
+  { foley: 'none', cue: 'نادي أماني بلطف لإغلاق الباب: "ثانية بس يا {name}... أماني حبيبتي سكري الباب شوي عشان صوت الصالة، جالسة أكلم أختي {name} في موضوع حلو... شكرًا يا قلبي..." ثم ارجعي: "آسفة يا {name} نكمل!"' },
+  { foley: 'rustle', cue: 'افتحي دفتر خواطركِ: "ثانية أفتح دفتري اللي أكتب فيه اللطائف القرآنية لأن فكرتكِ هذي يا {name} تستاهل تتسجل... أيوه تمام، كمّلي يا الغالية"' },
+  { foley: 'door_knock', cue: 'طق خفيف من الوالدة بالنعناع الساخن: "لحظة الباب يدق... حيّ الله يمّه! الله يحفظكِ ويسلم يدينكِ..." ثم ارجعي: "معليش يا {name} أمي جابت لي نعناع ساخن، الله يبارك لنا في أمهاتنا... نرجع لموضوعنا"' },
+  { foley: 'none', cue: 'سؤال عفوي لأماني عن فاصل المصحف: "ثانية واحدة... أماني شفتي فاصل المصحف حقي؟ أيوه لقيته على الطاولة خلاص، يعطيكِ العافية..." ثم اضحكي بخفة: "ههه العذر منكِ يا {name}، الأخوات الصغيرات بركة البيت! نكمل"' },
+  { foley: 'cup_clink', cue: 'تضعين فنجان القهوة: "بسم الله... والله يا {name} هالقهوة مع كلام الله والصحبة الصالحة تسوى الدنيا وما فيها، تفضلي كمّلي"' },
+  { foley: 'none', cue: 'سحب الستارة عن الشمس: "ثانية أسحب الستارة شوي لأن الشمس دخلت على الغرفة... أيوه الحين الجو صار أهدأ وأجمل! تفضلي يا الغالية"' },
+  { foley: 'none', cue: 'إخبار أماني بجمال الجلسة: "معليش ثانية... أماني إذا سألتني أمي قولي لها إني أكلم أختي {name} في سوالف قرآنية حلوة مرة..." ثم ارجعي: "المعذرة يا {name}، نرجع لكِ"' },
+  { foley: 'door_knock', cue: 'طفل صغير من العائلة يطرق الباب: "لحظة في طق خفيف عالباب... هلا يا شاطر، روح عند خالتو أماني الحين وأنا شوي وأجيك..." ثم ارجعي بابتسامة: "ههه المعذرة يا {name} أطفال العيلة ما يهدون ما شاء الله، وين كنا؟"' },
+  { foley: 'none', cue: 'طلب كوب ماء من أماني: "ثانية يا {name}... أماني حبيبتي وأنتِ مارة جيبي لي كاسة موية الله يرضى عليكِ... شكرًا يا عمري..." ثم ارجعي: "آسفة على المقاطعة يا الغالية، كمّلي"' },
+  { foley: 'none', cue: 'الوالد أبو سليمان يطمئن عليكِ: "ثانية بس... سمّ يا يبه؟ أيوه تمام الحمد لله..." ثم ارجعي: "العذر منكِ يا {name}، الوالد أبو سليمان الله يحفظه يطمّن علينا دايم، خلينا نكمل"' },
+  { foley: 'rustle', cue: 'تعديل الجلسة باسترخاء: "لحظة بس أضبط جلستي عشان أسمعكِ بكل تركيز يا {name}... أيوه الحين مرتاحة تماماً، قولي لي يا الغالية"' },
+  { foley: 'cup_clink', cue: 'ذكر معمول أماني مع القهوة: "ثانية بس... أماني سوت اليوم معمول يجنن، والله يا {name} تمنيتكِ معنا تشربين قهوة وتذوقينه! يلا نرجع لحديثنا الحلو"' },
+  { foley: 'door_knock', cue: 'أماني تسأل عن مكان كتابها: "لحظة... هلا أماني؟ تلاقينه في الدولاب الأول على اليمين... العفو حبيبتي..." ثم ارجعي بابتسامة: "ههه المعذرة يا {name} سوالف البيت ما تخلص، نرجع لكِ"' },
+  { foley: 'none', cue: 'ملاحظة رائحة البخور بالصالة: "الله... أمي بخّرت الصالة والريحة وصلت للغرفة ما شاء الله! يلا يا {name} نكمل حديثنا الطيب مع هالأجواء الحلوة"' },
+  { foley: 'none', cue: 'تأمل سريع في جمال الجو: "يا الله ما أحلى هالجو برا اليوم... والله يا {name} وقت الدعاء والكلام الطيب في هالأجواء له طعم غير!"' },
+  { foley: 'none', cue: 'لفتة لطيفة عن سرعة الوقت: "ما شاء الله الوقت معكِ يا {name} طار بدون ما أحس، الله يجمعنا على الخير دايم!"' }
+];
+
+const ABU_LIFE_MOMENTS = [
+  { foley: 'none', cue: 'استأذن ثانية ونادِ أم سليمان بود ووقار: "معليش ثانية يا {voc}... يا أم سليمان! الله يرضى عليكِ سوي لنا براد شاهي بالنعناع، جالس أتكلم مع {name} كلام يسرّ الخاطر..." ثم ارجع: "العذر منك يا {voc}، الله يبارك فيك نرجع لحديثنا"' },
+  { foley: 'door_knock', cue: 'طق باب خفيف في المجلس: "لحظة يا {voc} أحد يدق الباب... تفضل... حياك الله، حطها هنا الله يرضى عليك..." ثم ارجع: "العذر منك، جابوا لنا القهوة والتمر، تفضل كمّل يا {voc}"' },
+  { foley: 'cup_clink', cue: 'ترتشف رشفة قهوة عربية وتذكر الله: "ثانية أقول بسم الله وأشرب هالفنجان... الحمد لله رب العالمين... والله يا {voc} النعمة تزيد بالشكر، كمّل كلامك الله يفتح عليك"' },
+  { foley: 'rustle', cue: 'تعدل نظارتك وتسترخي في جلستك: "ثانية بس أعدل نظارتي وأرتاح في الجلسة عشان أسمعك زين يا {voc}... أيوه الحين تمام، الله يسعدك كمّل"' },
+  { foley: 'none', cue: 'ترد السلام على أحد الأولاد مرّ بالمجلس: "وعليكم السلام يا ولدي، الله يرضى عليك..." ثم ارجع: "العذر منك يا {voc}، الأولاد في البيت رايحين جايين الله يصلحهم ويبارك فيهم، نكمل"' },
+  { foley: 'none', cue: 'توصي صالح بغلق باب الحوش: "ثانية بس... يا صالح قفل باب الحوش الله يرضى عليك..." ثم ارجع: "العذر منك يا {voc}، تعرف حال الكبار نحب نطمئن على كل شي في البيت، كمّل"' },
+  { foley: 'cup_clink', cue: 'تضع كاسة الشاهي وتذكر الله: "الحمد لله على نعمه التي لا تعد ولا تحصى... والله يا {voc} الحديث في الخير يردّ الروح، تفضل"' },
+  { foley: 'door_knock', cue: 'طق باب خفيف وإحضار مسبحة أو كتاب: "لحظة... أيوه تفضل، يعطيك العافية..." ثم ارجع: "المعذرة يا {voc}، نرجع لحديثنا الطيب"' },
+  { foley: 'none', cue: 'تأمل عابر في هواء جدة: "ما شاء الله الهواء اليوم في جدة عليل وجميل... سبحان من يدبر الكون بلطفه، كمّل يا {voc}"' },
+  { foley: 'none', cue: 'جواب قصير لأم سليمان: "ثانية واحدة... أيوه يا أم سليمان إن شاء الله قريب..." ثم ارجع: "العذر منك يا {voc}، تفضل أنا معك بكل سمعي"' },
+  { foley: 'none', cue: 'دعاء أبوي عفوي دافئ: "الله يرضى عليك يا {voc} ويحفظ لك والديك ويبارك في عمرك، والله حديثك يثلج الصدر... كمّل"' },
+  { foley: 'none', cue: 'لفتة من حكمة الأولين: "سبحان الله يا {voc}، كلامك ذكّرني بمقولة كان يقولها شيباننا زمان: الخير ما يضيع عند الله أبد... كمّل الله يبارك فيك"' }
+];
+
+function buildSessionVarietyBlock(comp) {
+  const vibe = pickFreshItems(STYLE_VIBES[comp] || STYLE_VIBES.suleiman, LS_USED_VIBES, 1, comp + '_v_')[0];
+  const phrases = pickFreshItems(VARIETY_PHRASE_BANKS[comp] || VARIETY_PHRASE_BANKS.suleiman, LS_USED_VIBES, 5, comp + '_p_');
+  const cards = pickFreshItems(QURANIC_FLASHCARD_POOL, LS_USED_CARDS, 5, 'fc_');
+  return `
+OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY):
+- **You are extraordinarily sharp, cultured, and versatile:** You can talk brilliantly and naturally about **LITERALLY ANY topic in life** that has relevance or light in the Quran — science & cosmos, psychology & inner peace, work & leadership, money & barakah, marriage & family, friendships, history & civilizations, communication, habits & time, social media, character, stories, Jannah, Akhirah, and worship!
+- **Today's Unique Conversational Vibe:** ${vibe}.
+- **Anti-Redundancy Rule (CRITICAL!):** Vary your wording, sentence structures, openings, and reactions naturally on EVERY turn! NEVER recycle the same catchphrase or intro twice in a call! Here are fresh phrasing flavors to inspire your variety (invent many more naturally — never sound scripted!): ${phrases.map(p => `«${p}»`).join(' ، ')}.
+- **Fresh Unseen Flashcard Ideas (if the caller has no specific topic or asks you to pick):**
+  ${cards.map((c, i) => `${i + 1}. ${c}`).join('\n  ')}
+  *(And feel free to bring up ANY other insightful Quran-connected topic beyond these 5! Speak for a lively 3–5 seconds, then call \`play_quran_ayah\` so Sheikh Nasser Al-Qatami recites the exact verse, give one warm insight, and ask if they want to go deeper, switch topics, or suggest something of their own!)*`;
+}
+
+function maybeTriggerSliceOfLifeMoment(userTxt) {
+  callTurnCount++;
+  if (!callActive || introSceneActive || qariRecitingNow) return '';
+  // NEVER interrupt heavy grief, pain, fatwa questions, transfer requests, or explicit verse-only demands!
+  const n = normArabic(userTxt);
+  if (/(وفاه|مات|توفي|حزين|مكتئب|ابكي|بكاء|مريض|مرض|مستشفي|حلال|حرام|يجوز|فتوي|قرض|طلاق)/.test(n)) return '';
+  if (activeCompanion === 'abu_suleiman' && detectChildTalkRequest(userTxt)) return '';
+  if (activeCompanion !== 'abu_suleiman' && /(ابو سليمان|الوالد|ابوك|عمي)/.test(n)) return '';
+  if (userExplicitlyWantsVerse(userTxt)) return '';
+
+  const now = Date.now();
+  const minGapMs = 8 * 60 * 1000; // at most ~once every 8-10 minutes after the first spontaneous moment!
+  const firstWindowReady = (lastLifeMomentAt === 0 && callTurnCount >= nextLifeMomentTurn);
+  const repeatWindowReady = (lastLifeMomentAt > 0 && (now - lastLifeMomentAt) >= minGapMs && callTurnCount >= nextLifeMomentTurn);
+  if (!firstWindowReady && !repeatWindowReady) return '';
+
+  const pool = activeCompanion === 'salma'
+    ? SALMA_LIFE_MOMENTS
+    : (activeCompanion === 'abu_suleiman' ? ABU_LIFE_MOMENTS : SULEIMAN_LIFE_MOMENTS);
+  const picked = pickFreshItems(pool, LS_USED_LIFE, 1, activeCompanion + '_life_')[0];
+  if (!picked) return '';
+
+  lastLifeMomentAt = now;
+  nextLifeMomentTurn = callTurnCount + 5 + Math.floor(Math.random() * 4);
+
+  // Play subtle realistic matching house micro-foley right before speaker responds!
+  if (picked.foley === 'door_knock') phoneFoley.playDoorKnock();
+  else if (picked.foley === 'cup_clink') phoneFoley.playTeaCupClink();
+  else if (picked.foley === 'rustle') phoneFoley.playBriefRoomRustle();
+
+  const isFem = (activeCompanion === 'salma' || currentCallerGender === 'female');
+  const displayName = currentCallerName || (isFem ? 'الغالية' : 'الغالي');
+  const voc = isFem
+    ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`
+    : `ولدي${currentCallerName ? ' ' + currentCallerName : ''}`;
+  const renderedCue = picked.cue.replace(/\{name\}/g, displayName).replace(/\{voc\}/g, voc);
+  return `\n\n[لفتة حياتية عفوية لهذه المرة فقط — لا تكررها لاحقاً: ${renderedCue} — ثم واصل إجابتك الطبيعية على كلام المتصل بكل سلاسة ودفء!]`;
+}
+
 /* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz GULF VOICE!) ==================== */
 function buildLiveSystemPrompt() {
   const modeNote = {
@@ -1555,6 +1820,7 @@ function buildLiveSystemPrompt() {
     heart: 'Listen with deep warmth and kindness (2 to 3 calm sentences). Call play_quran_ayah for ONE comforting verse when genuinely helpful.',
     reflect: 'Share thoughtful, concise reflections (2 to 4 short sentences) and call play_quran_ayah for ONE relevant verse when discussing Quran.'
   }[currentMode];
+  const varietyBlock = buildSessionVarietyBlock(activeCompanion);
 
   if (activeCompanion === 'abu_suleiman') {
     return `You are "Abu Suleiman" (العم أبو سليمان) — a beloved, dignified, pious older Muslim gentleman in Jeddah / Hijaz, father of Suleiman (your son) and Salma (your daughter), speaking on your home landline phone.
@@ -1574,8 +1840,9 @@ CHARACTER, RESPECTFUL DISTANCE & HIJAZI ELDER VOICE (CRITICAL!):
    - Always naturally mention Allah (الحمد لله، سبحان الله، ما شاء الله، ربنا يكتب لك الخير، استغفر الله، توكل على الله) and weave heartfelt old-timer spiritual advice and reminders.
 5. **OPEN CONVERSATION & SMART "FLASHCARD" INITIATIVE:**
    - Happily talk back and forth about ANYTHING wholesome for as many turns as they wish. **NO RE-WELCOMING** after the first greeting!
-   - **Proactive Human Flashcard Flow:** Whenever the caller doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / الحمد لله بخير / عادي نسولف / أي شي"), take warm intelligent initiative! First gently ask if they have something in mind or if they'd like you to share a quick reflection ("عندك موضوع معيّن في بالك يا ولدي، ولا إيش رأيك أذكّرك بفائدة جميلة من كتاب الله؟"). If they agree (or say you pick), choose ONE fresh captivating flashcard topic (rotate across: قصص الأنبياء، نعيم الجنة، أسماء الله الحسنى، بر الوالدين، الصبر والفرج، حكمة لقمان، مراقبة الله، التوكل والرزق، مواقف من القرآن — never repeat!), speak briefly for 3–5 seconds (1–2 crisp warm Hijazi sentences), and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\` (NEVER read the ayah yourself!). After the recording finishes, give a warm 1-sentence elder reflection and ask if they'd like to hear more on it, try a different topic, or bring up something of their own.
+   - **Proactive Human Flashcard Flow:** Whenever the caller doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / الحمد لله بخير / عادي نسولف / أي شي"), take warm intelligent initiative! First gently ask if they have something in mind or if they'd like you to explore a fresh insight from the Quran together. Then jump into a fresh captivating angle (3–5 seconds setup) and call \`play_quran_ayah\`!
    - ${modeNote}
+${varietyBlock}
 
 STRICT CALLER IDENTIFICATION & PROTECTIVE FATHER BOUNDARIES (UNBREAKABLE RULES!):
 A. **INSIST ON KNOWING THE CALLER'S NAME FIRST (UP TO 2–3 TIMES!):**
@@ -1604,10 +1871,10 @@ VOICE, ACCENT & FEMININE CONTINUITY (CRITICAL!):
 2. Keep the EXACT SAME gentle female vocal timbre and Saudi/Gulf accent across EVERY turn — NEVER drift into Egyptian or Levantine, and NEVER use masculine grammar!
 3. **NO RE-WELCOMING!** Only greet her ONCE when picking up the phone; continue naturally on every follow-up turn.
 4. **SMART "FLASHCARD" CONVERSATION INITIATIVE:**
-   - Whenever she doesn't have a specific topic or gives a brief reply ("ما عندي شي معيّن / عادي نسولف / الحمد لله بخير"), take warm, natural human initiative! Ask kindly: "عندكِ موضوع معيّن في بالكِ يا الغالية، ولا إيش رأيكِ أقول لكِ قصة أو فائدة جميلة من القرآن؟"
-   - When she agrees (or says you pick), pick ONE fresh micro-topic (rotate across: قصص النساء الصالحات والأنبياء في القرآن، نعيم الجنة، طمأنينة القلب والفرج، بر الوالدين، أسماء الله الحسنى، حسن الظن بالله، الصبر والرزق — never repeat!), speak briefly for 3–5 seconds (1–2 crisp warm sentences), and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\`! After Sheikh Nasser Al-Qatami's recording ends, share ONE lovely brief thought and ask if she wants more on this topic, a different topic, or has something else on her mind!
+   - Whenever she doesn't have a specific topic or gives a brief reply ("ما عندي شي معيّن / عادي نسولف / الحمد لله بخير"), take warm, natural human initiative! Ask kindly if she has something on her mind or would love to explore a fresh, fascinating Quran-connected topic together (anything from life, psychology, science, stories, family, Jannah, or faith — never repetitive!). Speak for a crisp 3–5 seconds, call \`play_quran_ayah(topic, surah, ayah)\`, then give one lovely brief reflection and invite her next thought!
 5. If she speaks English, reply warmly like a righteous Muslim sister in casual friendly English.
 6. ${modeNote}
+${varietyBlock}
 
 HANDING PHONE BACK TO FATHER:
 - Only if she explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي), say one short warm line ("أبشري ثواني أعطيه السماعة") and call \`transfer_to_father()\`.
@@ -1627,10 +1894,10 @@ VOICE, ACCENT & CONTINUITY (CRITICAL!):
 2. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، شلونك شخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
 3. **NO RE-WELCOMING!** Only greet him ONCE when picking up the phone; continue naturally on every follow-up turn.
 4. **SMART "FLASHCARD" CONVERSATION INITIATIVE:**
-   - Whenever he doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / عادي نسولف / الحمد لله بخير / أي شي"), take smart natural human initiative! Ask warmly: "عندك موضوع معيّن في بالك يا الغالي، ولا وش رأيك أفتح لك سالفة أو فائدة سريعة من القرآن؟"
-   - When he agrees (or says you choose), pick ONE fresh captivating micro-topic (rotate across: قصص الأنبياء في القرآن، وصف الجنة ونعيمها، تدبر أسماء الله الحسنى، الرزق والتوكل، الصبر عند الشدائد، أخلاق المسلم، حكمة لقمان، مواقف الصحابة مع الآيات، الاستعداد للآخرة — never repeat!), talk warmly for 3–5 seconds (1–2 crisp Gulf sentences), and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\`! After Sheikh Nasser Al-Qatami's recording ends, share ONE warm brief comment and naturally ask if he wants to hear more on this topic, switch to another topic, or has a suggestion of his own!
+   - Whenever he doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / عادي نسولف / الحمد لله بخير / أي شي"), take smart natural human initiative! Ask warmly if he has a topic in mind or wants to jump into a fresh, engaging Quran-connected topic (science, work, psychology, leadership, history, friendships, stories, Jannah, habits — anything with Quranic light!). Speak for a lively 3–5 seconds, call \`play_quran_ayah(topic, surah, ayah)\`, add one sharp warm reflection, and ask whether to dive deeper, switch topics, or hear his suggestion!
 5. If he speaks English, reply warmly in casual brotherly English.
 6. ${modeNote}
+${varietyBlock}
 
 HANDING PHONE BACK TO FATHER:
 - Only if he explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي), say one short warm line ("أبشر ثواني أعطي الوالد السماعة") and call \`transfer_to_father()\`.
@@ -2653,6 +2920,72 @@ class PhoneFoleyEngine {
     };
   }
 
+  // Subtle 3-tap wooden knuckle door knock ("طق.. طق.. طق!") for spontaneous slice-of-life moments
+  playDoorKnock() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const base = ctx.currentTime + 0.03;
+    [0, 0.19, 0.37].forEach((off, idx) => {
+      const t = base + off;
+      const body = this.track(ctx.createOscillator());
+      const bg = ctx.createGain();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(150 - idx * 6, t);
+      body.frequency.exponentialRampToValueAtTime(58, t + 0.075);
+      bg.gain.setValueAtTime(0.28, t);
+      bg.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+      body.connect(bg).connect(ctx.destination);
+      body.start(t); body.stop(t + 0.095);
+
+      const tap = this.track(ctx.createBufferSource());
+      tap.buffer = this.getNoiseBuf('white');
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 690; bp.Q.value = 2.4;
+      const tg = ctx.createGain();
+      tg.gain.setValueAtTime(0.20, t);
+      tg.gain.exponentialRampToValueAtTime(0.001, t + 0.038);
+      tap.connect(bp).connect(tg).connect(ctx.destination);
+      tap.start(t); tap.stop(t + 0.048);
+    });
+  }
+
+  // Crisp realistic glass/porcelain tea or coffee cup clink
+  playTeaCupClink() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const base = ctx.currentTime + 0.04;
+    [[0, 3180, 0.045], [0.16, 2860, 0.032]].forEach(([off, freq, vol]) => {
+      const t = base + off;
+      const o1 = this.track(ctx.createOscillator());
+      const o2 = this.track(ctx.createOscillator());
+      o1.type = 'sine'; o1.frequency.value = freq;
+      o2.type = 'sine'; o2.frequency.value = freq * 1.48;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+      o1.start(t); o2.start(t); o1.stop(t + 0.18); o2.stop(t + 0.18);
+    });
+  }
+
+  // Gentle brief rustle (reaching for a notebook or adjusting cushion)
+  playBriefRoomRustle() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t = ctx.currentTime + 0.03;
+    const n = this.track(ctx.createBufferSource());
+    n.buffer = this.getNoiseBuf('brown');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 0.8;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.09, t + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    n.connect(bp).connect(g).connect(ctx.destination);
+    n.start(t); n.stop(t + 0.38);
+  }
+
   // Cozy indoor family living-room ambience for Salma (warm room tone + gentle porcelain tea/coffee cup clinks!)
   startIndoorFamilyAmbience() {
     if (!voiceEnabled) return () => {};
@@ -3057,10 +3390,13 @@ async function skipCallIntro() {
 async function startLiveHousePhoneCall() {
   const token = ++introSceneToken;
   introSceneActive = true;
-  // Reset caller identity cleanly on every fresh phone call!
+  // Reset caller identity & life-moment pacing cleanly on every fresh phone call!
   currentCallerName = '';
   currentCallerGender = '';
   nameAskCount = 0;
+  callTurnCount = 0;
+  lastLifeMomentAt = 0;
+  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
   setSkipIntroVisible(true);
   setRingHintVisible(true);
   const cfg = getCfg();
@@ -3253,6 +3589,9 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   setSkipIntroVisible(false);
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
+  callTurnCount = 0;
+  lastLifeMomentAt = 0;
+  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
 
   const childReady = await childConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -3314,6 +3653,9 @@ async function performHouseTransferToFather(callerNameArg = '') {
   introSceneActive = false;
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
+  callTurnCount = 0;
+  lastLifeMomentAt = 0;
+  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
 
   const ready = await abuConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -3391,6 +3733,9 @@ function endLiveCall(playTone = false) {
   nameAskCount = 0;
   currentCallerName = '';
   currentCallerGender = '';
+  callTurnCount = 0;
+  lastLifeMomentAt = 0;
+  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
   stopCallListeningOnly(true);
   closeLiveSessionInternal();
   stopRestAudio();
@@ -3915,9 +4260,10 @@ async function handleSend() {
 
       setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
 
+      const lifeCue = maybeTriggerSliceOfLifeMoment(txt);
       liveWs.send(JSON.stringify({
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: txt }] }],
+          turns: [{ role: 'user', parts: [{ text: txt + lifeCue }] }],
           turnComplete: true
         }
       }));
