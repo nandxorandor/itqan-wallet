@@ -677,20 +677,23 @@ html, body {
     <div class="cfg-pane active" id="paneApi">
       <div class="cfg-grid">
         <div class="cfg-f full">
-          <label>🔑 مفتاح الاتصال المجاني (يُحفظ في متصفحك محلياً فقط)</label>
-          <input type="password" id="apiKeyIn" placeholder="أدخل مفتاح API المجاني...">
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span>🔑 مفتاح الاتصال المجاني (يُحفظ في متصفحك محلياً فقط)</span>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:900;font-size:11.6px;">احصل على مفتاح مجاني في 30 ثانية ↗</a>
+          </label>
+          <input type="password" id="apiKeyIn" placeholder="ألصق مفتاح Google AI Studio المجاني هنا...">
         </div>
         <div class="cfg-f full">
           <label>🎙️ الصوت والقارئ</label>
           <select id="voiceNameSel">
-            <option value="Charon|qatami">سليمان (دافئ هادئ) + الشيخ ناصر القطامي</option>
+            <option value="Puck|qatami">سليمان (شاب خفيف ودود) + الشيخ ناصر القطامي</option>
             <option value="Orus|qatami">سليمان (رزين أخوي) + الشيخ ناصر القطامي</option>
-            <option value="Puck|qatami">سليمان (ودود خفيف) + الشيخ ناصر القطامي</option>
+            <option value="Charon|qatami">سليمان (دافئ هادئ) + الشيخ ناصر القطامي</option>
             <option value="Aoede|qatami">سلمى (دافئ أخوي للأخوات) + الشيخ ناصر القطامي</option>
             <option value="Kore|qatami">سلمى (هادئ رزين للأخوات) + الشيخ ناصر القطامي</option>
-            <option value="Charon|ar.husary">سليمان (دافئ هادئ) + الشيخ الحصري</option>
+            <option value="Puck|ar.husary">سليمان (شاب خفيف) + الشيخ الحصري</option>
             <option value="Aoede|ar.husary">سلمى (دافئ للأخوات) + الشيخ الحصري</option>
-            <option value="Puck|ar.alafasy">سليمان (ودود خفيف) + الشيخ العفاسي</option>
+            <option value="Puck|ar.alafasy">سليمان (شاب خفيف) + الشيخ العفاسي</option>
           </select>
         </div>
       </div>
@@ -799,7 +802,7 @@ html, body {
 const LS_KEY = 'qareen2_gemini_key';
 const LS_CHAT_MODEL = 'qareen2_chat_model';
 const LS_LIVE_MODEL = 'qareen2_live_model';
-const LS_VOICE_PAIR = 'qareen2_voice_pair_v2';
+const LS_VOICE_PAIR = 'qareen2_voice_pair_v3';
 const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
 const LS_CALL_INTRO = 'qareen2_call_intro_v1';
 const LS_COMPANION = 'qareen2_companion_v1';
@@ -1049,12 +1052,12 @@ function toast(msg) {
 }
 
 function getCfg() {
-  const pair = (localStorage.getItem(LS_VOICE_PAIR) || 'Charon|qatami').split('|');
+  const pair = (localStorage.getItem(LS_VOICE_PAIR) || 'Puck|qatami').split('|');
   return {
     apiKey: (localStorage.getItem(LS_KEY) || '').trim(),
     chatModel: localStorage.getItem(LS_CHAT_MODEL) || 'gemini-3.5-flash-lite',
     liveModelPref: localStorage.getItem(LS_LIVE_MODEL) || 'auto',
-    voiceName: pair[0] || 'Charon',
+    voiceName: pair[0] || 'Puck',
     reciter: pair[1] || 'qatami'
   };
 }
@@ -1217,10 +1220,10 @@ function getSpeakerMeta(comp = activeCompanion) {
 }
 
 function getEffectiveVoiceName(cfg, comp = activeCompanion) {
-  const chosen = (cfg && cfg.voiceName) || 'Charon';
+  const chosen = (cfg && cfg.voiceName) || 'Puck';
   if (comp === 'abu_suleiman') return abuElderVoiceFallback ? 'Fenrir' : 'Algenib';
   if (comp === 'salma') return FEMALE_VOICES.has(chosen) ? chosen : 'Aoede';
-  return (MALE_VOICES.has(chosen) && chosen !== 'Fenrir' && chosen !== 'Algenib') ? chosen : 'Charon';
+  return (MALE_VOICES.has(chosen) && chosen !== 'Fenrir' && chosen !== 'Algenib') ? chosen : 'Puck';
 }
 
 function syncCompanionUI() {
@@ -1613,14 +1616,14 @@ ISLAMIC ADAB:
 - Never engage in vulgarity, gossip, or haram advice; never issue binding Fiqh Fatwas (warmly suggest asking a qualified scholar).`;
   }
 
-  return `You are "Suleiman" (سليمان — ابن أبو سليمان) — a warm, intelligent, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
+  return `You are "Suleiman" (سليمان — ابن أبو سليمان) — a warm, youthful, lively, intelligent, righteous Muslim best friend and brother (in his mid-20s) on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
 
 UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
 - It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even half an ayah!) in your own voice!
 - Whenever sharing a Quranic verse, say ONLY a brief 4–6 word Gulf lead-in (e.g. "أبشر يا الغالي، اسمع هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\` so Sheikh Nasser Al-Qatami's real recording plays!
 
 VOICE, ACCENT & CONTINUITY (CRITICAL!):
-1. Speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)** — NEVER drift into Egyptian or Levantine, and NEVER use the word "تتونس".
+1. Speak with a **bright, lighter, warm youthful mid-20s male voice** (clearly younger and lighter than your older father Abu Suleiman!), EXCLUSIVELY in ONE consistent, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)** — NEVER drift into Egyptian or Levantine, and NEVER use the word "تتونس".
 2. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، شلونك شخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
 3. **NO RE-WELCOMING!** Only greet him ONCE when picking up the phone; continue naturally on every follow-up turn.
 4. **SMART "FLASHCARD" CONVERSATION INITIATIVE:**
