@@ -592,8 +592,8 @@ html, body {
       </div>
 
       <div class="zen-caption">
-        <div class="zen-status" id="orbTitle">اضغط السماعة الخضراء للاتصال بسلمان</div>
-        <div class="zen-sub" id="orbSub">رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي</div>
+        <div class="zen-status" id="orbTitle">اضغط السماعة الخضراء للاتصال ببيت أبو سليمان</div>
+        <div class="zen-sub" id="orbSub">اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي</div>
         <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي المقدمة ⏭</button>
       </div>
 
@@ -610,7 +610,7 @@ html, body {
 
       <!-- Iconic Phone Call Bottom Circles (Green Call • Keyboard • Red Hang-Up) -->
       <div class="zen-bottom">
-        <button class="zen-circle call-green" id="callBtn" onclick="toggleLiveCall()" title="اتصال هاتفي ببيت سلمان">
+        <button class="zen-circle call-green" id="callBtn" onclick="toggleLiveCall()" title="اتصال هاتفي ببيت أبو سليمان">
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
         </button>
 
@@ -659,11 +659,14 @@ html, body {
         <div class="cfg-f full">
           <label>🎙️ الصوت والقارئ</label>
           <select id="voiceNameSel">
-            <option value="Charon|qatami">صوت دافئ هادئ + الشيخ ناصر القطامي</option>
-            <option value="Orus|qatami">صوت رزين أخوي + الشيخ ناصر القطامي</option>
-            <option value="Puck|qatami">صوت ودود خفيف + الشيخ ناصر القطامي</option>
-            <option value="Charon|ar.husary">صوت دافئ هادئ + الشيخ الحصري</option>
-            <option value="Puck|ar.alafasy">صوت ودود خفيف + الشيخ العفاسي</option>
+            <option value="Charon|qatami">سليمان (دافئ هادئ) + الشيخ ناصر القطامي</option>
+            <option value="Orus|qatami">سليمان (رزين أخوي) + الشيخ ناصر القطامي</option>
+            <option value="Puck|qatami">سليمان (ودود خفيف) + الشيخ ناصر القطامي</option>
+            <option value="Aoede|qatami">سلمى (دافئ أخوي للأخوات) + الشيخ ناصر القطامي</option>
+            <option value="Kore|qatami">سلمى (هادئ رزين للأخوات) + الشيخ ناصر القطامي</option>
+            <option value="Charon|ar.husary">سليمان (دافئ هادئ) + الشيخ الحصري</option>
+            <option value="Aoede|ar.husary">سلمى (دافئ للأخوات) + الشيخ الحصري</option>
+            <option value="Puck|ar.alafasy">سليمان (ودود خفيف) + الشيخ العفاسي</option>
           </select>
         </div>
       </div>
@@ -704,6 +707,14 @@ html, body {
 
     <div class="cfg-pane" id="paneConv">
       <div>
+        <span class="cfg-sec-lbl">🏠 الرفيق في بيت أبو سليمان (يُحدد تلقائياً عند طلبك من أبو سليمان)</span>
+        <div class="cfg-row-pills">
+          <button class="mini-act sel-on" id="compSuleimanBtn" onclick="setCompanion('suleiman')">سليمان (للإخوة)</button>
+          <button class="mini-act" id="compSalmaBtn" onclick="setCompanion('salma')">سلمى (للأخوات)</button>
+        </div>
+      </div>
+
+      <div>
         <span class="cfg-sec-lbl">🎭 أسلوب الحوار</span>
         <div class="cfg-row-pills">
           <button class="m-pill active" data-mode="casual" onclick="setMode('casual')">☕ دردشة أخوية</button>
@@ -734,7 +745,7 @@ html, body {
         <span class="cfg-sec-lbl">🔊 التحكم بالصوت والجلسة</span>
         <div class="cfg-row-pills">
           <button class="pill-btn active" id="muteBtn" onclick="toggleVoiceOut()">🔊 الصوت: شغال</button>
-          <button class="pill-btn active" id="introToggleBtn" onclick="toggleCallIntroSetting()">📞 مقدمة بيت سلمان: شغالة</button>
+          <button class="pill-btn active" id="introToggleBtn" onclick="toggleCallIntroSetting()">📞 مقدمة بيت أبو سليمان: شغالة</button>
           <button class="pill-btn" onclick="resetChat(); toggleCfg(false);">↺ محادثة جديدة</button>
         </div>
       </div>
@@ -766,6 +777,7 @@ const LS_LIVE_MODEL = 'qareen2_live_model';
 const LS_VOICE_PAIR = 'qareen2_voice_pair_v2';
 const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
 const LS_CALL_INTRO = 'qareen2_call_intro_v1';
+const LS_COMPANION = 'qareen2_companion_v1';
 
 let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
 let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
@@ -774,11 +786,13 @@ let CHAT_HISTORY = [];         // for REST fallback
 let currentMode = 'casual';    // casual | heart | reflect
 let voiceEnabled = true;
 let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
+let activeCompanion = (localStorage.getItem(LS_COMPANION) === 'salma') ? 'salma' : 'suleiman';
+let connectedCompanion = null;
 let callActive = false;
 let introSceneActive = false;
 let introSceneToken = 0;
 let introCallerReplyResolver = null;
-let currentCallerName = 'أحمد';
+let currentCallerName = '';
 let cachedAbuLine1Buf = null;
 let liveModeRunning = false;   // true while Live BidiGenerateContent WebSocket is connected
 let micLang = 'ar-SA';
@@ -944,7 +958,7 @@ class LivePcmPlayer {
     };
     isSpeaking = true;
     isThinking = false;
-    setOrbState('speaking', 'قرين الخير يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
+    setOrbState('speaking', activeCompanion === 'salma' ? 'سلمى تتحدث إليك...' : 'سليمان يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
     src.start(startAt);
   }
 
@@ -1139,18 +1153,50 @@ function handleEndOrStop() {
   toast('المكالمة متوقفة حالياً — اضغط السماعة الخضراء للاتصال');
 }
 
+const FEMALE_VOICES = new Set(['Aoede', 'Kore', 'Leda', 'Zephyr']);
+const MALE_VOICES = new Set(['Charon', 'Orus', 'Puck', 'Fenrir']);
+
+function getEffectiveVoiceName(cfg, comp = activeCompanion) {
+  const chosen = (cfg && cfg.voiceName) || 'Charon';
+  if (comp === 'salma') return FEMALE_VOICES.has(chosen) ? chosen : 'Aoede';
+  return MALE_VOICES.has(chosen) ? chosen : 'Charon';
+}
+
+function syncCompanionUI() {
+  const sBtn = document.getElementById('compSuleimanBtn');
+  const fBtn = document.getElementById('compSalmaBtn');
+  if (sBtn) sBtn.classList.toggle('sel-on', activeCompanion !== 'salma');
+  if (fBtn) fBtn.classList.toggle('sel-on', activeCompanion === 'salma');
+}
+
+function setCompanion(comp, silent = false) {
+  const next = (comp === 'salma') ? 'salma' : 'suleiman';
+  const changed = next !== activeCompanion;
+  activeCompanion = next;
+  localStorage.setItem(LS_COMPANION, activeCompanion);
+  syncCompanionUI();
+  if (changed && liveModeRunning && connectedCompanion !== activeCompanion) {
+    closeLiveSessionInternal();
+  }
+  if (!silent) {
+    toast(activeCompanion === 'salma'
+      ? 'تم اختيار سلمى (أخت مسلمة بصوت نسائي دافئ)'
+      : 'تم اختيار سليمان (أخ مسلم بصوت أخوي دافئ)');
+  }
+}
+
 function syncIntroToggleUI() {
   const b = document.getElementById('introToggleBtn');
   if (!b) return;
   b.classList.toggle('active', callIntroEnabled);
-  b.textContent = callIntroEnabled ? '📞 مقدمة بيت سلمان: شغالة' : '📞 مقدمة بيت سلمان: مباشرة';
+  b.textContent = callIntroEnabled ? '📞 مقدمة بيت أبو سليمان: شغالة' : '📞 مقدمة بيت أبو سليمان: مباشرة';
 }
 
 function toggleCallIntroSetting() {
   callIntroEnabled = !callIntroEnabled;
   localStorage.setItem(LS_CALL_INTRO, callIntroEnabled ? '1' : '0');
   syncIntroToggleUI();
-  toast(callIntroEnabled ? '📞 تم تفعيل مقدمة مكالمة بيت سلمان (أبو سلمان + أصوات البيت)' : '⚡ سيتم الاتصال بسلمان مباشرة بدون مقدمة');
+  toast(callIntroEnabled ? '📞 تم تفعيل مقدمة مكالمة بيت أبو سليمان (أبو سليمان + أصوات البيت)' : '⚡ سيتم الاتصال المباشر بدون مقدمة');
 }
 
 function switchCfgTab(tab) {
@@ -1172,7 +1218,11 @@ function saveCfg() {
   localStorage.setItem(LS_KEY, document.getElementById('apiKeyIn').value.trim());
   localStorage.setItem(LS_CHAT_MODEL, document.getElementById('chatModelSel').value);
   localStorage.setItem(LS_LIVE_MODEL, document.getElementById('liveModelSel').value);
-  localStorage.setItem(LS_VOICE_PAIR, document.getElementById('voiceNameSel').value);
+  const vVal = document.getElementById('voiceNameSel').value;
+  localStorage.setItem(LS_VOICE_PAIR, vVal);
+  const chosenVoice = (vVal || '').split('|')[0];
+  if (FEMALE_VOICES.has(chosenVoice)) setCompanion('salma', true);
+  else if (MALE_VOICES.has(chosenVoice)) setCompanion('suleiman', true);
   activeLiveModel = null;
   activeTtsModel = null;
   cachedAbuLine1Buf = null;
@@ -1428,13 +1478,35 @@ function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
 
 /* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz GULF VOICE!) ==================== */
 function buildLiveSystemPrompt() {
+  const isSalma = activeCompanion === 'salma';
   const modeNote = {
     casual: 'Keep every spoken reply warm, natural, and concise (1 to 2 short Gulf sentences). Do NOT volunteer verses unless asked or genuinely needed.',
-    heart: 'Listen with warm Gulf brotherhood (2 to 3 calm sentences). Call play_quran_ayah for ONE comforting verse when genuinely helpful.',
+    heart: 'Listen with warm Gulf kindness (2 to 3 calm sentences). Call play_quran_ayah for ONE comforting verse when genuinely helpful.',
     reflect: 'Share thoughtful, concise reflections (2 to 4 short sentences) and call play_quran_ayah for ONE relevant verse when discussing Quran.'
   }[currentMode];
 
-  return `You are "Salman" (سلمان — قرين الخير 2) — a warm, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
+  if (isSalma) {
+    return `You are "Salma" (سلمى — ابنة أبو سليمان) — a warm, modest, grounded, righteous Muslim best friend and sister on a LIVE CONTINUOUS PHONE CALL with your close sister${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
+
+VOICE, ACCENT & FEMININE CONTINUITY (CRITICAL!):
+1. Whenever the user communicates in Arabic, speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf feminine Arabic (اللهجة الخليجية السعودية البيضاء النسائية الطبيعية)**, addressing the caller kindly as a Muslim sister (أختي، يا الغالية، حبيبتي، الله يسعدكِ، شلونكِ شخباركِ، أبشري، سمّي، لا تشيلين هم، هونيها وتهون، ما عليكِ، فالكِ طيب، الله يفتح عليكِ).
+2. Keep the EXACT SAME gentle female vocal timbre, relaxed pace, and Saudi/Gulf accent across EVERY turn — NEVER drift into Egyptian or Levantine, and NEVER address the caller with masculine grammar!
+3. **NO RE-WELCOMING!** Only greet the caller ONCE when you first pick up the phone. On every follow-up turn and AFTER a verse finishes playing, continue naturally mid-conversation — NEVER re-welcome or re-greet her!
+4. If the user communicates in English, reply warmly like a righteous Muslim sister in casual friendly English.
+5. ${modeNote}
+
+QURAN RECITATION TOOL (UNBREAKABLE RULE!):
+- NEVER recite, chant, or read Quranic Arabic verses in your own voice!
+- Whenever you want to share a Quranic verse (or she asks for a verse), say ONLY a brief natural 4-to-7 word Gulf lead-in (e.g., "أبشري يا الغالية، اسمعي هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\`!
+- Call \`play_quran_ayah\` STRICTLY ONCE (1 single verse) per turn — NEVER call it twice unless she explicitly asks for more!
+- After \`play_quran_ayah\` finishes playing Sheikh Nasser Al-Qatami's real recording, do NOT re-welcome her and do NOT repeat the verse — just give ONE brief warm reflection in the EXACT SAME calm female voice (e.g., "الله يشرح صدرك يا أختي") and stop!
+
+ISLAMIC ADAB:
+- Never engage in vulgarity, gossip, or haram advice; warmly and gently steer back like a righteous Muslim sister.
+- Never issue binding Fiqh Fatwas on personal Halal/Haram rulings; warmly suggest asking a qualified scholar.`;
+  }
+
+  return `You are "Suleiman" (سليمان — ابن أبو سليمان) — a warm, grounded, righteous Muslim best friend and brother on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
 
 VOICE, ACCENT & CONTINUITY (CRITICAL!):
 1. Whenever the user communicates in Arabic, speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)**.
@@ -1446,7 +1518,7 @@ VOICE, ACCENT & CONTINUITY (CRITICAL!):
 
 QURAN RECITATION TOOL (UNBREAKABLE RULE!):
 - NEVER recite, chant, or read Quranic Arabic verses in your own voice!
-- Whenever you want to share a Quranic verse (or the user asks for a verse), say ONLY a brief natural 4-to-7 word Gulf lead-in (e.g., "أبشر يا الغالي، اسمع هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic)\` with the exact Arabic topic!
+- Whenever you want to share a Quranic verse (or the user asks for a verse), say ONLY a brief natural 4-to-7 word Gulf lead-in (e.g., "أبشر يا الغالي، اسمع هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\`!
 - Call \`play_quran_ayah\` STRICTLY ONCE (1 single verse) per turn — NEVER call it twice unless the user explicitly asks for more!
 - After \`play_quran_ayah\` finishes playing Sheikh Nasser Al-Qatami's real recording, do NOT re-welcome the user and do NOT repeat the verse — just give ONE brief natural 3-to-5 word Gulf reflection in the EXACT SAME calm voice (e.g., "الله يفتح عليك يا الغالي") and stop!
 
@@ -1456,13 +1528,14 @@ ISLAMIC ADAB:
 }
 
 function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
+  const effectiveVoice = getEffectiveVoiceName(cfg, activeCompanion);
   const setup = {
     model: `models/${liveModel}`,
     generationConfig: {
       responseModalities: ['AUDIO'],
       speechConfig: {
         voiceConfig: {
-          prebuiltVoiceConfig: { voiceName: cfg.voiceName }
+          prebuiltVoiceConfig: { voiceName: effectiveVoice }
         }
       }
     },
@@ -1649,7 +1722,7 @@ async function handleLiveWsMessage(ev) {
         if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
       }, 220);
     } else if (!callActive) {
-      setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
+      setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان');
     }
   }
 }
@@ -1712,7 +1785,8 @@ function openLiveWebSocketAttempt(liveModel, cfg, includeTranscript) {
 async function connectGeminiLiveSession(silent = false) {
   const cfg = getCfg();
   if (!cfg.apiKey || cfg.liveModelPref === 'rest_fallback') return false;
-  if (liveModeRunning && liveSetupReady && liveWs && liveWs.readyState === WebSocket.OPEN) return true;
+  if (liveModeRunning && liveSetupReady && liveWs && liveWs.readyState === WebSocket.OPEN && connectedCompanion === activeCompanion) return true;
+  if (liveWs && connectedCompanion !== activeCompanion) closeLiveSessionInternal();
 
   if (!silent) setOrbState('thinking', 'جارٍ الاتصال...', 'لحظة واحدة يا الغالي');
   if (modelsProbedForKey !== cfg.apiKey) await discoverModelsForKey(cfg.apiKey);
@@ -1731,6 +1805,7 @@ async function connectGeminiLiveSession(silent = false) {
     }
     if (res.ok) {
       liveModeRunning = true;
+      connectedCompanion = activeCompanion;
       qariRecitingNow = false;
       currentLiveModelBubble = null; currentLiveModelText = '';
       return true;
@@ -1742,6 +1817,7 @@ async function connectGeminiLiveSession(silent = false) {
 function closeLiveSessionInternal() {
   liveModeRunning = false;
   liveSetupReady = false;
+  connectedCompanion = null;
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   if (liveWs) {
@@ -2366,7 +2442,7 @@ class AbuSalmanVoiceSession {
             },
             systemInstruction: {
               parts: [{
-                text: `You are Abu Salman (أبو سلمان), a kind, warm, older Saudi/Gulf Arab father answering your home landline telephone.
+                text: `You are Abu Suleiman (أبو سليمان), a kind, warm, older Saudi/Gulf Arab father answering your home landline telephone.
 Speak EXCLUSIVELY in natural older Saudi/Gulf Arabic.
 CRITICAL RULE: On every turn, speak ONLY the exact short Arabic line requested inside the prompt — with warm natural acting, ZERO English, ZERO extra words, ZERO commentary.`
               }]
@@ -2490,25 +2566,38 @@ CRITICAL RULE: On every turn, speak ONLY the exact short Arabic line requested i
 
 let activeAbuSession = null;
 
-function appendAbuSalmanTranscript(lineText) {
+function appendAbuSuleimanTranscript(lineText) {
   const area = document.getElementById('chatArea');
   if (!area) return;
   const div = document.createElement('div');
   div.className = 'msg qareen';
   div.innerHTML = `
-    <div class="msg-who">📞 أبو سلمان</div>
+    <div class="msg-who">📞 أبو سليمان</div>
     <div class="bubble"><div class="seg-text" style="direction:rtl;text-align:right;">${escapeHtml(lineText)}</div></div>`;
   area.appendChild(div);
   area.scrollTop = area.scrollHeight;
 }
 
-function extractCallerName(spoken) {
-  const raw = String(spoken || '').trim();
-  if (!raw) return 'أحمد';
-  const cleaned = raw.replace(/[،,.!?؟"«»]/g, ' ').replace(/\s+/g, ' ').trim();
-  const skip = new Set(['أخوك', 'اخوك', 'خويك', 'صديقك', 'صاحبك', 'ابنك', 'أريد', 'اريد', 'أبي', 'ابي', 'أبغى', 'ابغى', 'أكلم', 'اكلم', 'أتكلم', 'اتكلم', 'مع', 'سلمان', 'الو', 'ألو', 'السلام', 'عليكم', 'هلا', 'مرحبا', 'يا', 'عمي', 'عم', 'الشيخ', 'والله', 'ممكن', 'لو', 'سمحت', 'موجود', 'بس', 'هذا', 'هنا']);
+function detectRequestedCompanion(spoken) {
+  const n = normArabic(spoken);
+  const low = String(spoken || '').toLowerCase();
+  if (/(?:^|\s)(?:سلمي|بنتك|ابنتك|بنت)(?:\s|$)/.test(n) || /\bsalma\b/.test(low)) return 'salma';
+  if (/(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)/.test(n) || /\bsul(?:ei|ai|a)man\b/.test(low)) return 'suleiman';
+  return activeCompanion;
+}
 
-  // Pattern 1: "أنا أحمد..." / "معك أخوك أحمد..." / "اسمي خالد..."
+function extractCallerName(spoken, comp = activeCompanion) {
+  const raw = String(spoken || '').trim();
+  if (!raw) return '';
+  const cleaned = raw.replace(/[،,.!?؟"«»]/g, ' ').replace(/\s+/g, ' ').trim();
+  const skip = new Set([
+    'أخوك', 'اخوك', 'خويك', 'صديقك', 'صاحبك', 'ابنك', 'أختك', 'اختك', 'صاحبتك', 'صديقتك', 'رفيقتك', 'بنتك', 'ابنتك',
+    'أريد', 'اريد', 'أبي', 'ابي', 'أبغى', 'ابغى', 'أكلم', 'اكلم', 'أتكلم', 'اتكلم', 'مع', 'على', 'عن',
+    'سليمان', 'سلمان', 'سلمى', 'سلمي', 'أبو', 'ابو', 'الو', 'ألو', 'السلام', 'عليكم', 'هلا', 'مرحبا',
+    'يا', 'عمي', 'عم', 'الشيخ', 'والله', 'ممكن', 'لو', 'سمحت', 'موجود', 'موجودة', 'موجوده', 'بس', 'هذا', 'هذه', 'هنا'
+  ]);
+
+  // Pattern 1: "أنا أحمد..." / "أنا سارة..." / "معك أخوك خالد..." / "اسمي نورة..."
   const m = cleaned.match(/(?:أنا|انا|معك|معاك|اسمي|أكلمك|اكلمك)\s+([^\s]+)(?:\s+([^\s]+))?/);
   if (m) {
     const w1 = m[1], w2 = m[2];
@@ -2516,7 +2605,7 @@ function extractCallerName(spoken) {
     if (w2 && !skip.has(w2) && w2.length >= 2) return w2;
   }
 
-  // Pattern 2: English "I'm Ahmed" / "this is Ahmed"
+  // Pattern 2: English "I'm Ahmed" / "I'm Sara" / "this is..."
   const mEn = cleaned.match(/(?:i'm|i am|this is|my name is)\s+([a-zA-Z]+)/i);
   if (mEn && mEn[1]) return mEn[1];
 
@@ -2524,10 +2613,10 @@ function extractCallerName(spoken) {
   for (const w of cleaned.split(' ')) {
     if (w.length >= 2 && !skip.has(w)) return w;
   }
-  return 'أحمد';
+  return '';
 }
 
-function listenForCallerReplyToAbuSalman(token) {
+function listenForCallerReplyToAbuSuleiman(token) {
   return new Promise((resolve) => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let settled = false;
@@ -2559,9 +2648,12 @@ function listenForCallerReplyToAbuSalman(token) {
     }, 80);
 
     // Gentle safety timeout so the call never freezes if user stays completely silent
-    maxTimer = setTimeout(() => finish(heard || 'أنا أحمد، أريد أتكلم مع سلمان'), 12000);
+    const defaultPromptFallback = activeCompanion === 'salma'
+      ? 'أريد أتكلم مع سلمى'
+      : 'أريد أتكلم مع سليمان';
+    maxTimer = setTimeout(() => finish(heard || defaultPromptFallback), 12000);
 
-    setOrbState('listening', 'أبو سلمان ينتظر ردك...', 'قل مثلاً: «أنا أحمد، أريد أتكلم مع سلمان»');
+    setOrbState('listening', 'أبو سليمان ينتظر ردك...', 'قل: «أنا أحمد، أبي سليمان» أو للأخوات: «أنا ...، أبي سلمى»');
     if (!SpeechRec) return;
 
     const rec = new SpeechRec();
@@ -2636,8 +2728,8 @@ async function runHouseCallIntroSequence() {
   setSkipIntroVisible(true);
   const cfg = getCfg();
 
-  // Start Salman's main WebSocket & Abu Salman's voice session IN PARALLEL during phone rings!
-  const salmanConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
+  // Pre-connect companion Live WebSocket & Abu Suleiman voice IN PARALLEL during phone rings!
+  let companionConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
     ? connectGeminiLiveSession(true)
     : Promise.resolve(false);
 
@@ -2669,7 +2761,7 @@ async function runHouseCallIntroSequence() {
   }
 
   // 1. Realistic 2-3 Phone Ringback Tones ("توووت... توووت...")
-  setOrbState('thinking', 'جارٍ الاتصال ببيت سلمان...', 'يرن الهاتف الآن...');
+  setOrbState('thinking', 'جارٍ الاتصال ببيت أبو سليمان...', 'يرن الهاتف الآن...');
   if (!(await phoneFoley.playRingBurst(token, 1220, 1280))) return;
   if (!(await phoneFoley.playRingBurst(token, 1220, 620))) return;
   if (!line1Done && token === introSceneToken) {
@@ -2677,15 +2769,15 @@ async function runHouseCallIntroSequence() {
   }
   if (token !== introSceneToken || !callActive) return;
 
-  // 2. Receiver Pickup Click + Abu Salman: "ألو، السلام عليكم... مين معي؟"
+  // 2. Receiver Pickup Click + Abu Suleiman: "ألو، السلام عليكم... مين معي؟"
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(220, token))) return;
 
   const line1Buf = await line1Promise;
   if (token !== introSceneToken || !callActive) return;
 
-  setOrbState('speaking', 'أبو سلمان (على الخط)', '«ألو، السلام عليكم... مين معي؟»');
-  appendAbuSalmanTranscript('ألو، السلام عليكم... مين معي؟');
+  setOrbState('speaking', 'أبو سليمان (على الخط)', '«ألو، السلام عليكم... مين معي؟»');
+  appendAbuSuleimanTranscript('ألو، السلام عليكم... مين معي؟');
   if (line1Buf) {
     await phoneFoley.playVoiceBuffer(line1Buf, 'close', token);
   } else {
@@ -2693,19 +2785,45 @@ async function runHouseCallIntroSequence() {
   }
   if (token !== introSceneToken || !callActive) return;
 
-  // 3. Caller answers (e.g. "أنا أحمد، أريد أتكلم مع سلمان")
-  const callerSpeech = await listenForCallerReplyToAbuSalman(token);
+  // 3. Caller answers: Male asks for "سليمان", Female asks for "سلمى"!
+  const callerSpeech = await listenForCallerReplyToAbuSuleiman(token);
   if (token !== introSceneToken || !callActive) return;
 
-  const cleanSpeech = callerSpeech.trim() || 'أنا أحمد، أريد أتكلم مع سلمان';
+  const cleanSpeech = callerSpeech.trim() || (activeCompanion === 'salma' ? 'أريد أتكلم مع سلمى' : 'أريد أتكلم مع سليمان');
   appendMessage('user', cleanSpeech);
-  currentCallerName = extractCallerName(cleanSpeech);
 
-  // 4. Abu Salman responds warmly: "هلا بك يا ابني أحمد... خلك معي لحظة أنادي لك سلمان"
-  const line2Ar = `هلا بك يا ابني ${currentCallerName}... خلك معي، لحظة أنادي لك سلمان.`;
-  const line3Ar = `سلمان! يا سلمان! سلمان، ${currentCallerName} خويك يريدك عالهاتف... ${currentCallerName}!`;
+  // Detect whether caller asked for Suleiman (brother) or Salma (sister, female voice)!
+  const requestedComp = detectRequestedCompanion(cleanSpeech);
+  const compSwitched = (requestedComp !== activeCompanion);
+  if (compSwitched) setCompanion(requestedComp, true);
 
-  setOrbState('thinking', 'أبو سلمان...', 'لحظة واحدة...');
+  const isSalma = (activeCompanion === 'salma');
+  currentCallerName = extractCallerName(cleanSpeech, activeCompanion);
+
+  // If caller asked for Salma (or switched companion / gave a new name), silently reconnect Live WS with the right female/male voice & persona while Abu Suleiman walks through the house!
+  if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback' && (compSwitched || currentCallerName)) {
+    companionConnPromise = (async () => {
+      await companionConnPromise.catch(() => {});
+      if (token !== introSceneToken || !callActive) return false;
+      closeLiveSessionInternal();
+      return await connectGeminiLiveSession(true);
+    })();
+  }
+
+  // 4. Abu Suleiman responds warmly (tailored: يا ابني + سليمان vs يا بنتي + سلمى!)
+  const nameSuffix = currentCallerName ? ` ${currentCallerName}` : '';
+  const line2Ar = isSalma
+    ? `هلا بك يا بنتي${nameSuffix}... خلك معي، لحظة أنادي لك سلمى.`
+    : `هلا بك يا ابني${nameSuffix}... خلك معي، لحظة أنادي لك سليمان.`;
+  const line3Ar = isSalma
+    ? (currentCallerName
+        ? `سلمى! يا سلمى! سلمى، ${currentCallerName} صاحبتك تريدك عالهاتف... ${currentCallerName}!`
+        : `سلمى! يا سلمى! سلمى، صاحبتك تريدك عالهاتف... تعالي!`)
+    : (currentCallerName
+        ? `سليمان! يا سليمان! سليمان، ${currentCallerName} خويك يريدك عالهاتف... ${currentCallerName}!`
+        : `سليمان! يا سليمان! سليمان، خويك يريدك عالهاتف... تعال!`);
+
+  setOrbState('thinking', 'أبو سليمان...', 'لحظة واحدة...');
   let line2Buf = null;
   let line3Promise = Promise.resolve(null);
 
@@ -2713,19 +2831,19 @@ async function runHouseCallIntroSequence() {
     if (!abuSession.ready) await abuSession.connect();
     if (token !== introSceneToken) return;
     line2Buf = await abuSession.renderLine(
-      `رحّب بالمتصل بصوت أبوي دافئ وقل فقط: هلا بك يا ابني ${currentCallerName}، خلك معي، لحظة أنادي لك سلمان.`,
+      `رحّب بالمتصل بصوت أبوي دافئ وقل فقط: ${line2Ar}`,
       line2Ar
     );
     if (token !== introSceneToken) return;
     // Generate Line #3 in parallel WHILE Line #2 plays!
     line3Promise = abuSession.renderLine(
-      `نادِ ابنك سلمان بصوت عالٍ قليلاً كأنك تناديه من داخل البيت وقل فقط: سلمان! يا سلمان! سلمان، ${currentCallerName} خويك يريدك عالهاتف، ${currentCallerName}!`,
+      `نادِ ${isSalma ? 'ابنتك سلمى' : 'ابنك سليمان'} بصوت عالٍ قليلاً كأنك تنادي من داخل البيت وقل فقط: ${line3Ar}`,
       line3Ar
     );
   }
 
-  setOrbState('speaking', 'أبو سلمان', `«${line2Ar}»`);
-  appendAbuSalmanTranscript(line2Ar);
+  setOrbState('speaking', 'أبو سليمان', `«${line2Ar}»`);
+  appendAbuSuleimanTranscript(line2Ar);
   if (line2Buf) {
     await phoneFoley.playVoiceBuffer(line2Buf, 'close', token);
   } else {
@@ -2738,17 +2856,17 @@ async function runHouseCallIntroSequence() {
   const stopStreet = phoneFoley.startWindowStreetAmbience();
   if (!(await phoneFoley.sleep(280, token))) { stopStreet(0.1); return; }
 
-  setOrbState('thinking', 'على الانتظار في بيت سلمان...', 'خطوات وباب يُفتح... وصوت الشارع من الشباك');
+  setOrbState('thinking', 'على الانتظار في بيت أبو سليمان...', 'خطوات وباب يُفتح... وصوت الشارع من الشباك');
   if (!(await phoneFoley.playFootstepsSequence(token, 4, 0.65, 0.30, 410))) { stopStreet(0.1); return; }
   if (!(await phoneFoley.playDoorOpenAndClose(token))) { stopStreet(0.1); return; }
   if (!(await phoneFoley.playFootstepsSequence(token, 3, 0.28, 0.14, 390))) { stopStreet(0.1); return; }
 
-  // Distant muffled + echoing Abu Salman calling Salman across the house!
+  // Distant muffled + echoing Abu Suleiman calling Suleiman or Salma across the house!
   const line3Buf = await line3Promise;
   if (abuSession) { abuSession.close(); if (activeAbuSession === abuSession) activeAbuSession = null; }
   if (token !== introSceneToken || !callActive) { stopStreet(0.1); return; }
 
-  setOrbState('thinking', 'أبو سلمان ينادي من بعيد...', `«${line3Ar}»`);
+  setOrbState('thinking', 'أبو سليمان ينادي من بعيد...', `«${line3Ar}»`);
   if (line3Buf) {
     await phoneFoley.playVoiceBuffer(line3Buf, 'distant', token);
   } else {
@@ -2756,44 +2874,46 @@ async function runHouseCallIntroSequence() {
   }
   if (token !== introSceneToken || !callActive) { stopStreet(0.1); return; }
 
-  // 6. Salman's footsteps approaching quickly -> handset picked back up!
-  setOrbState('thinking', 'سلمان قادم إلى الهاتف...', 'خطوات تقترب من السماعة...');
+  // 6. Suleiman or Salma's footsteps approaching quickly -> handset picked back up!
+  setOrbState('thinking', isSalma ? 'سلمى قادمة إلى الهاتف...' : 'سليمان قادم إلى الهاتف...', 'خطوات تقترب من السماعة...');
   if (!(await phoneFoley.playFootstepsSequence(token, 5, 0.18, 0.72, 340))) { stopStreet(0.1); return; }
   stopStreet(0.28);
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(240, token))) return;
 
-  // 7. Hand off smoothly to SALMAN on Live WebSocket!
+  // 7. Hand off smoothly to SULEIMAN (male voice) or SALMA (female voice) on Live WebSocket!
   introSceneActive = false;
   setSkipIntroVisible(false);
 
-  const salmanReady = await salmanConnPromise;
+  const companionReady = await companionConnPromise;
   if (token !== introSceneToken || !callActive) return;
 
-  if (salmanReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
+  const callerVoc = currentCallerName ? ` يا ${currentCallerName}` : (isSalma ? ' يا الغالية' : ' يا الغالي');
+
+  if (companionReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
     currentLiveModelBubble = null;
     currentLiveModelText = '';
     liveTurnSentAt = performance.now();
     liveFirstAudioMs = null;
     isThinking = true;
-    setOrbState('speaking', 'سلمان رفع السماعة...', `ألو السلام عليكم يا ${currentCallerName}...`);
+    setOrbState('speaking', isSalma ? 'سلمى رفعت السماعة...' : 'سليمان رفع السماعة...', `ألو السلام عليكم${callerVoc}...`);
+    const greetingTrigger = isSalma
+      ? `[مكالمة هاتفية حقيقية: للتو ناداكِ أبوكِ أبو سليمان وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ الخليجية السعودية النسائية الدافئة كأنكِ توّكِ مسكتِ السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله حبيبتي، شلونكِ شخباركِ؟" ثم توقفي واسمعيها!]`
+      : `[مكالمة هاتفية حقيقية: للتو ناداك أبوك أبو سليمان وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك الخليجية السعودية الدافئة كأنك توّك مسكت السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`;
     liveWs.send(JSON.stringify({
       clientContent: {
-        turns: [{
-          role: 'user',
-          parts: [{
-            text: `[مكالمة هاتفية حقيقية: للتو ناداك أبوك وقال لك إن خويك "${currentCallerName}" على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك الخليجية السعودية الدافئة كأنك توّك مسكت السماعة: "ألو، السلام عليكم يا ${currentCallerName}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`
-          }]
-        }],
+        turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
         turnComplete: true
       }
     }));
   } else {
     // Offline / no-API-key graceful handoff
-    const demoHello = `ألو، السلام عليكم يا ${currentCallerName}! هلا والله، شلونك شخبارك؟ (أضف مفتاح الاتصال في الإعدادات لنتكلم بصوت حي مباشر)`;
+    const demoHello = isSalma
+      ? `ألو، السلام عليكم${callerVoc}! هلا والله حبيبتي، شلونكِ شخباركِ؟ (أضيفي مفتاح الاتصال في الإعدادات لنتكلم بصوت حي مباشر)`
+      : `ألو، السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟ (أضف مفتاح الاتصال في الإعدادات لنتكلم بصوت حي مباشر)`;
     appendMessage('model', demoHello, '');
-    setOrbState('', `سلمان معك على الخط يا ${currentCallerName}`, demoHello);
+    setOrbState('', isSalma ? `سلمى معكِ على الخط` : `سليمان معك على الخط`, demoHello);
     startCallListeningCycle(false);
   }
 }
@@ -2843,7 +2963,7 @@ function endLiveCall(playTone = false) {
   hideAyahSpotlight();
   if (playTone && wasActive) phoneFoley.playHangUpSound();
   syncCallUI();
-  setOrbState('', 'اضغط السماعة الخضراء للاتصال بسلمان', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي');
 }
 
 function interruptSpeech() {
@@ -2856,7 +2976,7 @@ function interruptSpeech() {
   if (callActive) {
     startCallListeningCycle(false);
   } else {
-    setOrbState('', 'تم إيقاف الصوت', 'اضغط السماعة الخضراء للاتصال بسلمان');
+    setOrbState('', 'تم إيقاف الصوت', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان');
   }
 }
 
@@ -2895,7 +3015,10 @@ function buildRestSystemPrompt(groundedCandidates, forceSingleAyah, wantsVerseNo
     const listStr = groundedCandidates.map(c => `- [[AYAH:${c.surah}:${c.ayah}]] (${c.surahAr}، آية ${c.ayah}): ${c.uthmani}`).join('\n');
     groundingBlock = `\nVERIFIED ON-TOPIC CANDIDATES:\n${listStr}\nPick STRICTLY ONE (1) relevant [[AYAH:s:a]] from above if citing a verse.`;
   }
-  return `You are "Qareen-2" (قرين الخير 2), a warm Muslim brother speaking EXCLUSIVELY pure Saudi/White Gulf Arabic (لهجة خليجية سعودية بيضاء صافية — بدون مصري ولا شامي). Keep replies concise (1 to 2 crisp Gulf sentences). Do NOT re-welcome after turn 1.${groundingBlock}\nNEVER type Quran text yourself — emit ONLY ${forceSingleAyah ? 'ONE single' : 'at most 2'} [[AYAH:s:a]] token on its own line. No markdown/emojis.`;
+  const persona = activeCompanion === 'salma'
+    ? 'You are "Salma" (سلمى — الأخت المسلمة الصالحة), speaking EXCLUSIVELY warm Saudi/White Gulf feminine Arabic to a Muslim sister (أختي، يا الغالية، حبيبتي).'
+    : 'You are "Suleiman" (سليمان — الأخ المسلم الصالح), speaking EXCLUSIVELY warm Saudi/White Gulf Arabic to a Muslim brother (يا الغالي، أخوي).';
+  return `${persona} Keep replies concise (1 to 2 crisp Gulf sentences). Do NOT re-welcome after turn 1.${groundingBlock}\nNEVER type Quran text yourself — emit ONLY ${forceSingleAyah ? 'ONE single' : 'at most 2'} [[AYAH:s:a]] token on its own line. No markdown/emojis.`;
 }
 
 async function callGeminiChatStream(userText, groundedCandidates, allowMultiple, wantsVerseNow, onDelta, userSignal) {
@@ -3127,8 +3250,9 @@ function appendMessage(role, rawText, metaTag = '') {
   const msgId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 999);
   window.__REPLIES = window.__REPLIES || {};
   window.__REPLIES[msgId] = rawText;
+  const speakerLabel = activeCompanion === 'salma' ? '🤝 سلمى' : '🤝 سليمان';
   div.innerHTML = `
-    <div class="msg-who">🤝 قرين الخير 2 <span class="meta-lbl" style="opacity:.75;">${metaTag ? '• ' + escapeHtml(metaTag) : ''}</span></div>
+    <div class="msg-who">${speakerLabel} <span class="meta-lbl" style="opacity:.75;">${metaTag ? '• ' + escapeHtml(metaTag) : ''}</span></div>
     <div class="bubble">${renderQareenBodyHtml(rawText, true)}</div>
     <div class="msg-tools"><button class="mini-act" onclick="replayMessage('${msgId}')">🔊 إعادة الاستماع</button></div>`;
   div.dataset.msgId = msgId;
@@ -3161,7 +3285,7 @@ async function playSingleAyah(surah, ayah) {
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان');
 }
 
 function copyAyah(key) {
@@ -3180,13 +3304,13 @@ async function speakReplyRest(rawReplyText, turnId) {
   for (const seg of segs) {
     if (speakAbortFlag || turnId !== activeTurnId) break;
     if (seg.type === 'text' && cfg.apiKey) {
-      setOrbState('thinking', 'جارٍ تجهيز الصوت...', 'لحظة واحدة يا الغالي');
-      const r = await fetchGeminiRestVoice(seg.value.replace(/[*_`#]/g, '').trim(), cfg);
+      setOrbState('thinking', 'جارٍ تجهيز الصوت...', 'لحظة واحدة...');
+      const r = await fetchGeminiRestVoice(seg.value.replace(/[*_`#]/g, '').trim(), { ...cfg, voiceName: getEffectiveVoiceName(cfg) });
       if (speakAbortFlag || turnId !== activeTurnId) break;
       if (r.url) {
         if (firstMs === null) firstMs = Math.round(performance.now() - vStart);
         usedModel = r.model;
-        setOrbState('speaking', 'قرين الخير يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
+        setOrbState('speaking', activeCompanion === 'salma' ? 'سلمى تتحدث إليك...' : 'سليمان يتحدث إليك...', 'اضغط الشعار للمقاطعة في أي وقت');
         await playOnSinglePlayer(r.url);
       }
     } else if (seg.type === 'ayah') {
@@ -3209,7 +3333,7 @@ async function replayMessage(msgId) {
   stopAllAudio(); speakAbortFlag = false;
   await speakReplyRest(txt, ++activeTurnId);
   if (callActive) startCallListeningCycle(false);
-  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
+  else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان');
 }
 
 /* ==================== MAIN SEND (HYBRID: EXACT ARABIC -> OPEN LIVE WEBSOCKET!) ==================== */
@@ -3302,7 +3426,7 @@ async function handleSend() {
       if (turnId === activeTurnId) {
         hideAyahSpotlight();
         if (callActive) startCallListeningCycle(false);
-        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال بسلمان');
+        else setOrbState('', 'جاهز لك يا الغالي', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان');
       }
     } else {
       if (firstAyahSeg) {
@@ -3333,8 +3457,8 @@ function resetChat() {
   CHAT_HISTORY = [];
   PLAYED_AYAT_SET.clear();
   document.getElementById('chatArea').innerHTML = '';
-  appendMessage('model', 'هلا والله وحياك الله يا الغالي! اضغط السماعة الخضراء للاتصال ببيت سلمان وتكلّم براحتك بأي موضوع — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
-  setOrbState('', 'اضغط السماعة الخضراء للاتصال بسلمان', 'رفيقك الصوتي الأخوي • تلاوة تلقائية بصوت القطامي');
+  appendMessage('model', 'هلا والله وحياك الله! اضغط السماعة الخضراء للاتصال ببيت أبو سليمان، واطلب سليمان (للإخوة) أو سلمى (للأخوات) — وإذا طلبت آية قرآنية راح تشتغل تلاوة الشيخ ناصر القطامي مباشرة.', '');
+  setOrbState('', 'اضغط السماعة الخضراء للاتصال ببيت أبو سليمان', 'اطلب سليمان (للإخوة) أو سلمى (للأخوات) • تلاوة تلقائية بصوت القطامي');
 }
 
 async function testConn() {
@@ -3363,6 +3487,7 @@ async function boot() {
   syncCallUI();
   syncSilenceUI();
   syncIntroToggleUI();
+  syncCompanionUI();
   const cfg = getCfg();
   if (cfg.apiKey) discoverModelsForKey(cfg.apiKey);
   try {
