@@ -961,37 +961,44 @@ class LivePcmPlayer {
     return this.ctx;
   }
 
-  // Rich baritone chest-resonance chain ONLY for Uncle Abu Suleiman (thicker, warmer, deeper elder timbre!)
+  // Rich deep baritone chest-resonance chain ONLY for Uncle Abu Suleiman (thick, warm, 75-year-old elder timbre!)
   ensureElderChain() {
     const ctx = this.ensureCtx();
     if (this.elderInput) return this.elderInput;
     const lowShelf = ctx.createBiquadFilter();
     lowShelf.type = 'lowshelf';
-    lowShelf.frequency.value = 210;
-    lowShelf.gain.value = 6.5;
+    lowShelf.frequency.value = 185;
+    lowShelf.gain.value = 9.0;
 
     const bodyPeak = ctx.createBiquadFilter();
     bodyPeak.type = 'peaking';
-    bodyPeak.frequency.value = 410;
-    bodyPeak.Q.value = 0.9;
-    bodyPeak.gain.value = 3.2;
+    bodyPeak.frequency.value = 320;
+    bodyPeak.Q.value = 0.8;
+    bodyPeak.gain.value = 5.0;
+
+    // Gentle thinness/nasal scoop makes the voice sound much fuller & older
+    const thinScoop = ctx.createBiquadFilter();
+    thinScoop.type = 'peaking';
+    thinScoop.frequency.value = 1850;
+    thinScoop.Q.value = 1.0;
+    thinScoop.gain.value = -3.0;
 
     const warmLp = ctx.createBiquadFilter();
     warmLp.type = 'lowpass';
-    warmLp.frequency.value = 3600;
-    warmLp.Q.value = 0.65;
+    warmLp.frequency.value = 2950;
+    warmLp.Q.value = 0.7;
 
     const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.knee.value = 12;
-    comp.ratio.value = 3;
-    comp.attack.value = 0.005;
-    comp.release.value = 0.12;
+    comp.threshold.value = -15;
+    comp.knee.value = 14;
+    comp.ratio.value = 3.5;
+    comp.attack.value = 0.004;
+    comp.release.value = 0.14;
 
     const outGain = ctx.createGain();
-    outGain.gain.value = 0.94;
+    outGain.gain.value = 0.96;
 
-    lowShelf.connect(bodyPeak).connect(warmLp).connect(comp).connect(outGain).connect(ctx.destination);
+    lowShelf.connect(bodyPeak).connect(thinScoop).connect(warmLp).connect(comp).connect(outGain).connect(ctx.destination);
     this.elderInput = lowShelf;
     return this.elderInput;
   }
@@ -1018,7 +1025,7 @@ class LivePcmPlayer {
     src.buffer = buf;
 
     const isElder = (activeCompanion === 'abu_suleiman');
-    const rate = isElder ? 0.89 : 1.0;
+    const rate = isElder ? 0.83 : 1.0;
     src.playbackRate.value = rate;
     if (isElder) {
       src.connect(this.ensureElderChain());
@@ -2771,13 +2778,13 @@ class PhoneFoleyEngine {
         lp.connect(outGain).connect(ctx.destination);
         lp.connect(d1).connect(g1).connect(ctx.destination);
       } else if (mode === 'distant') {
-        // Deeper elder voice shouting down the hallway away from the phone handset!
-        src.playbackRate.value = 0.89;
+        // Deep 75-year-old elder voice shouting down the hallway away from the phone handset!
+        src.playbackRate.value = 0.83;
         const bass = ctx.createBiquadFilter();
-        bass.type = 'lowshelf'; bass.frequency.value = 220; bass.gain.value = 5.0;
-        hp.frequency.value = 280;
-        lp.frequency.value = 1280;
-        outGain.gain.value = 0.68;
+        bass.type = 'lowshelf'; bass.frequency.value = 195; bass.gain.value = 7.5;
+        hp.frequency.value = 240;
+        lp.frequency.value = 1220;
+        outGain.gain.value = 0.70;
 
         const d1 = ctx.createDelay(0.3); d1.delayTime.value = 0.068;
         const g1 = ctx.createGain(); g1.gain.value = 0.28;
