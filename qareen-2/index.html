@@ -2962,9 +2962,10 @@ function detectChildTalkRequest(txt) {
     .replace(/(?:العم\s+|عمي\s+|يا\s+)?(?:ابو|بو)\s+سليمان/g, ' ')
     .replace(/\s+/g, ' ').trim();
   const low = String(txt || '').toLowerCase().replace(/abu\s+sul(?:ei|ai|a)man/gi, ' ');
-  const hasTalkIntent = /(ابغي|ابي|اريد|ممكن|عطني|اعطني|نادي|ناد|اكلم|اتكلم|كلم|تحدث|اتحدث|موجود|موجوده|وين|فين|بكلم|ودي|احكي|call|talk|speak|get me|put me through)/.test(stripped + ' ' + low);
-  const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك)(?:\s|$)|\bsalma\b/.test(stripped + ' ' + low);
-  const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)|\bsul(?:ei|ai|a)man\b/.test(stripped + ' ' + low);
+  const hasTalkIntent = /(ابغي|ابي|اريد|ممكن|عطني|اعطني|نادي|ناد|اكلم|اتكلم|كلم|تحدث|اتحدث|موجود|موجوده|وين|فين|بكلم|ودي|احكي)/.test(stripped)
+    || /\b(call|talk|speak|get me|put me through)\b/.test(low);
+  const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك)(?:\s|$)/.test(stripped) || /\bsalma\b/.test(low);
+  const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)/.test(stripped) || /\bsul(?:ei|ai|a)man\b/.test(low);
   const wordCount = stripped ? stripped.split(' ').length : 0;
   if (mentionsSalma && (hasTalkIntent || wordCount <= 3)) return 'salma';
   if (mentionsSuleiman && (hasTalkIntent || wordCount <= 3)) return 'suleiman';
