@@ -814,17 +814,22 @@ html, body {
 .safety-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  margin: 4px 0 8px;
+  gap: 8px;
+  margin: 2px 0 6px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 56dvh;
 }
 .safety-item {
   background: #f8fbff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 9px 12px;
-  font-size: 12.8px;
-  line-height: 1.6;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--ink);
+  flex-shrink: 0;
 }
 .safety-item strong { color: #0f3d7a; }
 .safety-item.warn {
@@ -835,6 +840,7 @@ html, body {
 .safety-item.warn strong { color: #92400e; }
 .safety-ack-btn {
   width: 100%;
+  flex-shrink: 0;
   background: linear-gradient(135deg, #16a34a, #15803d);
   color: #ffffff;
   border: 0;
@@ -1147,7 +1153,7 @@ html, body {
 </div>
 
 <!-- UNICEF-Aligned AI Transparency & Child Safety Modal (First Call + Always Accessible via Top Chip!) -->
-<div class="drawer-backdrop" id="aiSafetyDrawer" onclick="if(event.target===this && !pendingCallAfterSafetyAck) toggleAiSafetyModal(false)">
+<div class="drawer-backdrop" id="aiSafetyDrawer" onclick="if(event.target===this) cancelAiSafetyModal()">
   <div class="sheet-box" style="max-width:445px;">
     <div class="cfg-head">
       <h3>🛡️ تنبيه الشفافية وأمان الأطفال</h3>
@@ -1224,6 +1230,8 @@ let speechStyle = ['dialect', 'fusha', 'english'].includes(localStorage.getItem(
 let voiceEnabled = true;
 let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
 let kidSafeMode = (localStorage.getItem(LS_KID_SAFE_MODE) !== '0'); // ON by default (UNICEF Child Safety!)
+let aiSafetyAcknowledged = false;
+try { aiSafetyAcknowledged = (localStorage.getItem(LS_AI_SAFETY_ACK) === '1'); } catch {}
 let pendingCallAfterSafetyAck = false;
 let kidSessionWrapSent = false;
 let callAbuseStrikes = 0; // 2-Strike real-household auto hang-up circuit breaker!
@@ -5772,14 +5780,20 @@ function toggleAiSafetyModal(show, forPendingCall = false) {
   el.classList.toggle('open', openNow);
 }
 
+function markAiSafetySeen() {
+  aiSafetyAcknowledged = true;
+  try { localStorage.setItem(LS_AI_SAFETY_ACK, '1'); } catch {}
+}
+
 function cancelAiSafetyModal() {
+  markAiSafetySeen();
   pendingCallAfterSafetyAck = false;
   toggleAiSafetyModal(false, false);
 }
 
 function confirmAiSafetyModal() {
   const shouldDial = pendingCallAfterSafetyAck;
-  localStorage.setItem(LS_AI_SAFETY_ACK, '1');
+  markAiSafetySeen();
   pendingCallAfterSafetyAck = false;
   toggleAiSafetyModal(false, false);
   if (shouldDial) {
@@ -5813,8 +5827,8 @@ async function toggleLiveCall() {
     toast('المكالمة شغالة الآن — اضغط السماعة الحمراء لإنهائها');
     return;
   }
-  // UNICEF First-Call Transparency Gate: ensure user/parent acknowledges AI nature & privacy ONCE before first call!
-  if (localStorage.getItem(LS_AI_SAFETY_ACK) !== '1') {
+  // UNICEF First-Call Transparency Gate: show notice ONCE before first call (either Confirm or ✕ marks it seen so dialing NEVER loops!)
+  if (!aiSafetyAcknowledged) {
     toggleAiSafetyModal(true, true);
     return;
   }

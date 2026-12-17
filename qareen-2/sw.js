@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qareen2-pwa-v7';
+const CACHE_NAME = 'qareen2-pwa-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
