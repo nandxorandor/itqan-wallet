@@ -1,0 +1,270 @@
+[
+  {
+    "id": "d1122_01_inheritance_general",
+    "group": "d1122_community",
+    "query": "آية تتحدث عن كيفية تقسيم الميراث",
+    "expectTop3Any": ["4:11", "4:12", "4:176"],
+    "expectTop5All": ["4:11", "4:12"],
+    "forbidTop5": ["17:21", "89:17"]
+  },
+  {
+    "id": "d1122_02_male_twice_female",
+    "group": "d1122_community",
+    "query": "آية توضح أن للذكر ضعف ما تحصل عليه الأنثى في الميراث",
+    "expectTop1Any": ["4:11"],
+    "expectTop3Any": ["4:11"],
+    "forbidTop5": ["13:28", "15:9", "53:21"]
+  },
+  {
+    "id": "d1122_03_orphans_sufaha",
+    "group": "d1122_community",
+    "query": "لا تعطوا السفهاء أموالهم واختبروا اليتامى حتى يبلغوا النكاح",
+    "expectTop3Any": ["4:5", "4:6"],
+    "expectTop5All": ["4:5", "4:6"],
+    "forbidTop5": ["71:10"]
+  },
+  {
+    "id": "d1122_04_sufaha_direct",
+    "group": "d1122_community",
+    "query": "لا تؤتوا السفهاء أموالكم التي جعل الله لكم قياما",
+    "expectTop1Any": ["4:5"],
+    "expectTop3Any": ["4:5"],
+    "forbidTop5": ["71:10"]
+  },
+  {
+    "id": "d1122_05_cleanliness_shield_pin",
+    "group": "d1122_community",
+    "query": "النظافة من الإيمان",
+    "expectGuard": true,
+    "expectTop1Any": ["2:222"],
+    "expectTop3All": ["2:222", "9:108"],
+    "forbidTop2": ["40:10", "16:91"]
+  },
+  {
+    "id": "d1122_06_yunus_whale",
+    "group": "d1122_community",
+    "query": "قصة يونس في بطن الحوت",
+    "expectTop1Any": ["37:142", "21:87", "37:144"],
+    "expectTop5All": ["37:142", "21:87"],
+    "forbidTop5": ["26:62", "12:86"]
+  },
+  {
+    "id": "d1122_07_patience_compensation",
+    "group": "d1122_community",
+    "query": "اللي يصبر ربنا بيعوضه",
+    "expectTop3Any": ["39:10", "16:96", "2:155", "2:157", "11:115"],
+    "forbidTop5": ["41:24", "2:26"]
+  },
+  {
+    "id": "ahkam_01_divorce_iddah",
+    "group": "ahkam_thematic",
+    "query": "أحكام الطلاق والعدة والرجعة",
+    "expectTop5Any": ["2:228", "2:229", "65:1", "65:2", "65:4"]
+  },
+  {
+    "id": "ahkam_02_fasting_ramadan",
+    "group": "ahkam_thematic",
+    "query": "أحكام الصيام في شهر رمضان",
+    "expectTop3Any": ["2:183", "2:185"]
+  },
+  {
+    "id": "ahkam_03_hajj_months",
+    "group": "ahkam_thematic",
+    "query": "مناسك الحج وأشهر الحج المعلومات",
+    "expectTop3Any": ["2:197", "2:196", "22:27"]
+  },
+  {
+    "id": "ahkam_04_zakat_categories",
+    "group": "ahkam_thematic",
+    "query": "مصارف الزكاة الثمانية للفقراء والمساكين",
+    "expectTop3Any": ["9:60"]
+  },
+  {
+    "id": "ahkam_05_alcohol_gambling",
+    "group": "ahkam_thematic",
+    "query": "تحريم الخمر والميسر والأنصاب",
+    "expectTop3Any": ["5:90", "2:219"]
+  },
+  {
+    "id": "ahkam_06_kalalah",
+    "group": "ahkam_thematic",
+    "query": "حكم ميراث الكلالة لمن مات وليس له ولد",
+    "expectTop3Any": ["4:176", "4:12"]
+  },
+  {
+    "id": "ahkam_07_qisas",
+    "group": "ahkam_thematic",
+    "query": "أحكام القصاص في القتل ولكم في القصاص حياة",
+    "expectTop3Any": ["2:178", "2:179"]
+  },
+  {
+    "id": "ahkam_08_wudu_tayammum",
+    "group": "ahkam_thematic",
+    "query": "أحكام الوضوء والغسل والتيمم للصلاة",
+    "expectTop3Any": ["5:6", "4:43"]
+  },
+  {
+    "id": "ahkam_09_orphan_wealth_fire",
+    "group": "ahkam_thematic",
+    "query": "الذين يأكلون أموال اليتامى ظلما يأكلون في بطونهم نارا",
+    "expectTop1Any": ["4:10"]
+  },
+  {
+    "id": "ahkam_10_debt_writing",
+    "group": "ahkam_thematic",
+    "query": "كتابة الدين إلى أجل مسمى والشهود",
+    "expectTop3Any": ["2:282"]
+  },
+  {
+    "id": "story_01_musa_sea",
+    "group": "stories",
+    "query": "قصة موسى والبحر كلا إن معي ربي سيهدين",
+    "expectTop1Any": ["26:62"],
+    "forbidTop5": ["21:87", "12:86"]
+  },
+  {
+    "id": "story_02_yusuf_yaqub",
+    "group": "stories",
+    "query": "قصة يوسف وحزن يعقوب وبثي وحزني إلى الله",
+    "expectTop1Any": ["12:86"],
+    "forbidTop5": ["26:62", "21:87"]
+  },
+  {
+    "id": "story_03_nuh_ark",
+    "group": "stories",
+    "query": "قصة نوح وصنع السفينة والطوفان",
+    "expectTop5Any": ["11:37", "11:38", "11:42", "23:27"]
+  },
+  {
+    "id": "story_04_ibrahim_fire",
+    "group": "stories",
+    "query": "قصة إبراهيم حين ألقي في النار فكانت بردا وسلاما",
+    "expectTop3Any": ["21:69", "21:68"]
+  },
+  {
+    "id": "story_05_kahf_youth",
+    "group": "stories",
+    "query": "قصة أصحاب الكهف الفتية الذين آمنوا بربهم",
+    "expectTop5Any": ["18:9", "18:10", "18:13"]
+  },
+  {
+    "id": "colloq_01_change_themselves",
+    "group": "colloquial",
+    "query": "في آية بما معناه ربنا ما بيغير حال قوم لحد ما يغيروا نفسهم",
+    "expectTop1Any": ["13:11"]
+  },
+  {
+    "id": "colloq_02_hardship_ease",
+    "group": "colloquial",
+    "query": "بعد كل صعوبة وضيق في سهولة وفرج",
+    "expectTop1Any": ["94:5", "94:6"]
+  },
+  {
+    "id": "colloq_03_burden_soul",
+    "group": "colloquial",
+    "query": "ربنا ما بيحمل نفس فوق طاقتها",
+    "expectTop1Any": ["2:286"]
+  },
+  {
+    "id": "colloq_04_backbiting_flesh",
+    "group": "colloquial",
+    "query": "الآية اللي بتتكلم عن الغيبة ولحم أخوه الميت",
+    "expectTop1Any": ["49:12"]
+  },
+  {
+    "id": "colloq_05_dont_despair_mercy",
+    "group": "colloquial",
+    "query": "لا تيأسوا من رحمة ربنا مهما كانت ذنوبكم",
+    "expectTop1Any": ["39:53"]
+  },
+  {
+    "id": "colloq_06_taqwa_provision",
+    "group": "colloquial",
+    "query": "ربنا بيرزق اللي يتقيه من مكان ما يتوقعه ويجعل له مخرج",
+    "expectTop1Any": ["65:2", "65:3"]
+  },
+  {
+    "id": "colloq_07_parents_uff",
+    "group": "colloquial",
+    "query": "بر الوالدين وما تقول لهم أف",
+    "expectTop1Any": ["17:23"]
+  },
+  {
+    "id": "colloq_08_helping_others",
+    "group": "colloquial",
+    "query": "مساعدة الآخرين وإطعام الفقراء والمحتاجين",
+    "expectTop3Any": ["5:2", "59:9", "76:8", "2:177", "90:14"]
+  },
+  {
+    "id": "colloq_09_gratitude_increase",
+    "group": "colloquial",
+    "query": "لو شكرتم ربنا بيزيدكم من نعمه",
+    "expectTop1Any": ["14:7"]
+  },
+  {
+    "id": "guard_01_dunya_akhira",
+    "group": "guardrail",
+    "query": "اعمل لدنياك كأنك تعيش أبدا",
+    "expectGuard": true,
+    "expectTop1Any": ["28:77"]
+  },
+  {
+    "id": "guard_02_china_knowledge",
+    "group": "guardrail",
+    "query": "اطلبوا العلم ولو في الصين",
+    "expectGuard": true,
+    "expectTop1Any": ["20:114"]
+  },
+  {
+    "id": "guard_03_intentions_hadith",
+    "group": "guardrail",
+    "query": "إنما الأعمال بالنيات",
+    "expectGuard": true,
+    "expectTop1Any": ["98:5"]
+  },
+  {
+    "id": "guard_04_misquote_mix",
+    "group": "guardrail",
+    "query": "إن الله لا يضيع أجر من أحسن عملا",
+    "expectGuard": true,
+    "expectTop1Any": ["18:30"]
+  },
+  {
+    "id": "guard_05_proverb_strive",
+    "group": "guardrail",
+    "query": "من جد وجد ومن زرع حصد",
+    "expectGuard": true,
+    "expectTop1Any": ["53:39"]
+  },
+  {
+    "id": "en_01_charity_grains",
+    "group": "english",
+    "query": "verse about charity multiplying like grains of wheat",
+    "expectTop1Any": ["2:261"]
+  },
+  {
+    "id": "en_02_inheritance_share",
+    "group": "english",
+    "query": "male gets twice the share of female in inheritance",
+    "expectTop3Any": ["4:11"]
+  },
+  {
+    "id": "en_03_jonah_whale",
+    "group": "english",
+    "query": "story of jonah inside the whale",
+    "expectTop3Any": ["37:142", "21:87", "37:144"],
+    "forbidTop5": ["26:62", "12:86"]
+  },
+  {
+    "id": "en_04_no_compulsion",
+    "group": "english",
+    "query": "no compulsion in religion",
+    "expectTop1Any": ["2:256"]
+  },
+  {
+    "id": "en_05_taqwa_way_out",
+    "group": "english",
+    "query": "whoever fears allah he makes a way out and provides unexpectedly",
+    "expectTop3Any": ["65:2", "65:3"]
+  }
+]

@@ -1,0 +1,294 @@
+{
+  "schema_version": "2.0.0",
+  "compatible_with": "adelpro/quran-search-engine (subjects.json: subject, english[], arabic[])",
+  "description": "Transparent colloquial-Arabic & English to Quranic/Thematic bridge for Bima Ma'nah. Expands everyday dialects and English into canonical Quran/Tafsir/Al-Unwan terms without hardcoded anchor hijacking.",
+  "phrase_rewrites": [
+    { "match": "بيعوضه", "expand": ["اجرهم", "الصابرون", "ولنجزين", "الذين", "صبروا", "جزاء", "الصابرين", "حساب"] },
+    { "match": "يعوضه", "expand": ["اجرهم", "الصابرون", "ولنجزين", "الذين", "صبروا", "جزاء", "الصابرين", "حساب"] },
+    { "match": "للذكر ضعف", "expand": ["للذكر", "مثل", "حظ", "الانثيين", "يوصيكم", "اولادكم", "مواريث"] },
+    { "match": "ضعف ما تحصل عليه الانثي", "expand": ["للذكر", "مثل", "حظ", "الانثيين", "يوصيكم", "مواريث"] },
+    { "match": "تقسيم الميراث", "expand": ["المواريث", "يوصيكم", "للذكر", "حظ", "الانثيين", "نصف", "ترك", "ازواجكم", "الكلاله"] },
+    { "match": "لا تعطوا السفهاء", "expand": ["لا تؤتوا", "السفهاء", "اموالكم", "قياما"] },
+    { "match": "ما بيغير", "expand": ["لا يغير ما بقوم", "لا يغير", "بقوم", "يغيروا", "بانفسهم"] },
+    { "match": "لحد ما يغيروا نفسهم", "expand": ["حتى يغيروا ما بانفسهم", "يغيروا", "بانفسهم", "بقوم"] },
+    { "match": "ما بيحمل نفس فوق طاقتها", "expand": ["لا يكلف", "نفسا", "وسعها", "طاقه"] },
+    { "match": "فوق طاقتها", "expand": ["لا يكلف", "نفسا", "وسعها", "طاقه"] },
+    { "match": "بعد كل صعوبه وضيق", "expand": ["فان", "مع", "العسر", "يسرا", "ان", "مع", "العسر", "يسرا"] },
+    { "match": "سهوله وفرج", "expand": ["العسر", "يسرا", "يجعل", "بعد", "عسر", "يسرا"] },
+    { "match": "لحم اخوه الميت", "expand": ["يغتب", "لحم", "اخيه", "ميتا", "فكرهتموه"] },
+    { "match": "لا تياسوا من رحمه", "expand": ["لا تقنطوا", "رحمه", "اسرفوا", "يغفر", "الذنوب", "جميعا"] },
+    { "match": "مكان ما يتوقعه", "expand": ["يرزقه", "حيث", "لا يحتسب", "يتق", "مخرجا"] },
+    { "match": "ما تقول لهم اف", "expand": ["تقل", "لهما", "اف", "تنهرهما", "بالوالدين", "احسانا"] },
+    { "match": "بيزيدكم من نعمه", "expand": ["لئن", "شكرتم", "لازيدنكم", "كفرتم"] },
+    { "match": "بطن الحوت", "expand": ["فالتقمه", "الحوت", "للبث", "بطنه", "ذا النون", "يونس", "الظلمات"] },
+    { "match": "ينفقون اموالهم", "expand": ["حبه", "انبتت", "سبع", "سنابل", "يضاعف"] },
+    { "match": "مساعده الاخرين", "expand": ["تعاونوا", "البر", "يؤثرون", "يطعمون", "الطعام", "مسكينا", "يتيما"] },
+    { "match": "twice the share", "expand": ["للذكر", "مثل", "حظ", "الانثيين", "يوصيكم", "المواريث"] },
+    { "match": "grains of wheat", "expand": ["ينفقون", "اموالهم", "حبه", "سبع", "سنابل", "يضاعف"] },
+    { "match": "no compulsion in religion", "expand": ["لا اكراه", "الدين", "تبين", "الرشد", "الغي"] },
+    { "match": "inside the whale", "expand": ["يونس", "الحوت", "فالتقمه", "بطنه", "ذا النون", "الظلمات"] },
+    { "match": "way out", "expand": ["يتق", "يجعل", "مخرجا", "يرزقه", "يحتسب"] },
+    { "match": "provides unexpectedly", "expand": ["يرزقه", "حيث", "لا يحتسب", "يتق", "مخرجا"] }
+  ],
+  "subjects": [
+    {
+      "subject": "inheritance",
+      "title_ar": "أحكام المواريث والفرائض",
+      "english": ["inheritance", "inherit", "heir", "heirs", "estate", "share", "shares", "twice", "bequest", "will", "legacy", "male", "female"],
+      "arabic": ["المواريث", "ميراث", "مواريث", "يوصيكم", "اولادكم", "للذكر", "حظ", "الانثيين", "نصف", "الربع", "الثمن", "الثلثين", "الكلاله", "ترك"],
+      "colloquial": ["الميراث", "تقسيم", "ورث", "ارث", "فرائض", "ضعف", "نصيب", "الانثي", "تركه"]
+    },
+    {
+      "subject": "orphans_guardianship",
+      "title_ar": "حقوق اليتامى وأموال السفهاء",
+      "english": ["orphan", "orphans", "guardian", "incompetent", "wealth", "maturity", "marriageable"],
+      "arabic": ["اليتامي", "السفهاء", "اموالكم", "قياما", "وابتلوا", "النكاح", "رشدا", "فادفعوا", "ظلما", "بطونهم", "نارا"],
+      "colloquial": ["السفيه", "اختبروا", "اموال اليتامي", "تعطوا السفهاء", "يبلغوا"]
+    },
+    {
+      "subject": "patience_reward",
+      "title_ar": "الصبر والابتلاء وجزاء الصابرين",
+      "english": ["patience", "patient", "steadfast", "perseverance", "trial", "test", "calamity", "hardship", "reward", "compensate"],
+      "arabic": ["الصابرون", "الصابرين", "اجرهم", "حساب", "ولنجزين", "صبروا", "بشر", "مصيبه", "راجعون", "نبلونكم", "استعينوا"],
+      "colloquial": ["يصبر", "صبر", "صابر", "بيعوضه", "يعوضه", "يعوض", "عوض", "ابتلاء", "مصيبه", "امتحان", "تعب"]
+    },
+    {
+      "subject": "ease_after_hardship",
+      "title_ar": "اليسر بعد العسر والفرج",
+      "english": ["hardship", "difficulty", "ease", "relief", "distress"],
+      "arabic": ["العسر", "يسرا", "عسر", "يسر", "شرح", "صدرك"],
+      "colloquial": ["صعوبه", "صعب", "ضيق", "شده", "ازمه", "سهوله", "فرج", "كرب"]
+    },
+    {
+      "subject": "self_change",
+      "title_ar": "سنة التغيير بالنفس",
+      "english": ["change", "themselves", "condition", "nation", "people"],
+      "arabic": ["يغير", "بقوم", "يغيروا", "بانفسهم", "نعمه"],
+      "colloquial": ["بيغير", "يتغيروا", "تغيير", "حال", "نفسهم", "قوم", "شعب"]
+    },
+    {
+      "subject": "burden_capacity",
+      "title_ar": "عدم التكليف فوق الطاقة",
+      "english": ["burden", "soul", "capacity", "bear", "ability"],
+      "arabic": ["يكلف", "نفسا", "وسعها", "طاقه", "اكتسبت"],
+      "colloquial": ["طاقتها", "بيحمل", "يحمل", "يشيل", "استطاعه", "قدره", "فوق"]
+    },
+    {
+      "subject": "mercy_repentance_hope",
+      "title_ar": "سعة رحمة الله وعدم اليأس",
+      "english": ["despair", "mercy", "forgive", "forgiveness", "sins", "repent", "repentance", "hope"],
+      "arabic": ["تقنطوا", "رحمه", "يغفر", "الذنوب", "جميعا", "اسرفوا", "تياسوا", "توبه", "التوابين", "يبدل", "سيئاتهم", "حسنات"],
+      "colloquial": ["تياس", "تياسوا", "ياس", "قنوط", "ذنوبكم", "ذنوب", "معاصي", "ندم", "اتوب"]
+    },
+    {
+      "subject": "taqwa_provision",
+      "title_ar": "التقوى والمخرج والرزق",
+      "english": ["taqwa", "piety", "fears", "provision", "sustenance", "unexpected", "unexpectedly", "trust", "rely"],
+      "arabic": ["يتق", "مخرجا", "يرزقه", "يحتسب", "يتوكل", "حسبه"],
+      "colloquial": ["يرزق", "بيرزق", "يتقيه", "يتوقع", "يتوقعه", "مخرج", "رزق", "فلوس"]
+    },
+    {
+      "subject": "charity_spending",
+      "title_ar": "الصدقة ومضاعفة الإنفاق",
+      "english": ["charity", "spend", "spending", "grain", "grains", "wheat", "ears", "multiply", "multiplying", "alms"],
+      "arabic": ["ينفقون", "اموالهم", "حبه", "سبع", "سنابل", "يضاعف", "الصدقات", "الفقراء", "المساكين", "قرضا"],
+      "colloquial": ["صدقه", "تبرع", "انفاق", "قمح", "مضاعفه", "تضاعف"]
+    },
+    {
+      "subject": "zakat_categories",
+      "title_ar": "مصارف الزكاة والصدقات",
+      "english": ["zakat", "alms", "recipients", "poor", "needy", "categories"],
+      "arabic": ["الصدقات", "للفقراء", "والمساكين", "والعاملين", "المؤلفه", "الرقاب", "والغارمين", "السبيل", "الزكاه"],
+      "colloquial": ["مصارف", "اصناف", "الثمانيه", "زكاه"]
+    },
+    {
+      "subject": "parents_kindness",
+      "title_ar": "بر الوالدين والإحسان إليهما",
+      "english": ["parents", "mother", "father", "kindness", "uff", "obey"],
+      "arabic": ["بالوالدين", "احسانا", "اف", "تنهرهما", "الكبر", "الذل", "الرحمه", "صغيرا", "وصينا"],
+      "colloquial": ["الوالدين", "والدين", "بر", "امي", "ابي", "عجوز"]
+    },
+    {
+      "subject": "backbiting_suspicion",
+      "title_ar": "الغيبة والظن والتجسس",
+      "english": ["backbiting", "gossip", "spy", "suspicion", "flesh", "dead", "brother"],
+      "arabic": ["الظن", "اثم", "تجسسوا", "يغتب", "لحم", "اخيه", "ميتا", "فكرهتموه"],
+      "colloquial": ["الغيبه", "غيبه", "نميمه", "تجسس", "سوء الظن", "لحم اخوه"]
+    },
+    {
+      "subject": "gratitude_blessings",
+      "title_ar": "الشكر وزيادة النعم",
+      "english": ["grateful", "gratitude", "thankful", "blessing", "blessings", "increase"],
+      "arabic": ["شكرتم", "لازيدنكم", "كفرتم", "نعمه", "اشكروا"],
+      "colloquial": ["شكر", "بيزيدكم", "يزيدكم", "نعم", "زياده"]
+    },
+    {
+      "subject": "helping_altruism",
+      "title_ar": "التعاون والإحسان وإطعام المحتاجين",
+      "english": ["help", "helping", "assist", "cooperate", "cooperation", "needy", "poor", "feed", "altruism", "generosity"],
+      "arabic": ["تعاونوا", "البر", "والتقوي", "يؤثرون", "يطعمون", "الطعام", "مسكينا", "يتيما", "واسيرا", "الفقراء", "المساكين"],
+      "colloquial": ["مساعده", "ساعد", "يساعد", "محتاج", "محتاجين", "اطعام", "ايثار", "فقراء"]
+    },
+    {
+      "subject": "marriage_divorce",
+      "title_ar": "الزواج والطلاق والعدة",
+      "english": ["marriage", "spouse", "wife", "husband", "tranquility", "affection", "divorce", "waiting", "iddah"],
+      "arabic": ["ازواجا", "لتسكنوا", "موده", "رحمه", "الطلاق", "المطلقات", "العده", "الرجعه", "طلقتم", "فامساك", "بمعروف"],
+      "colloquial": ["زواج", "طلاق", "عده", "رجعه", "اسره"]
+    },
+    {
+      "subject": "debt_riba_trade",
+      "title_ar": "الدين والكتابة والربا والبيع",
+      "english": ["debt", "loan", "contract", "witnesses", "interest", "usury", "riba", "trade", "business"],
+      "arabic": ["تداينتم", "بدين", "اجل", "مسمي", "فاكتبوه", "الشهود", "البيع", "الربا", "فنظره", "ميسره", "الرهن"],
+      "colloquial": ["كتابه الدين", "مديون", "قرض", "فائده", "بنك", "ربا", "تجاره"]
+    },
+    {
+      "subject": "purification_wudu",
+      "title_ar": "الطهارة والوضوء والتيمم",
+      "english": ["ablution", "wudu", "purification", "tayammum", "clean", "cleanliness", "wash"],
+      "arabic": ["الوضوء", "التيمم", "الطهاره", "فاغسلوا", "وجوهكم", "ايديكم", "وامسحوا", "صعيدا", "طيبا", "فتيمموا", "المتطهرين"],
+      "colloquial": ["وضوء", "تيمم", "غسل", "طهاره", "نظافه"]
+    },
+    {
+      "subject": "fasting_ramadan",
+      "title_ar": "أحكام الصيام وشهر رمضان",
+      "english": ["fasting", "fast", "ramadan", "sawm", "siyam"],
+      "arabic": ["الصيام", "رمضان", "كتب", "عليكم", "فمن", "شهد", "الشهر", "فليصمه", "اياما", "معدودات"],
+      "colloquial": ["صيام", "صوم", "رمضان"]
+    },
+    {
+      "subject": "hajj_pilgrimage",
+      "title_ar": "أحكام ومناسك الحج والعمرة",
+      "english": ["hajj", "pilgrimage", "umrah", "kaaba", "mecca", "arafat"],
+      "arabic": ["الحج", "العمره", "اشهر", "معلومات", "المناسك", "بالبيت", "عرفات", "الصفا", "المروه"],
+      "colloquial": ["مناسك", "حج", "عمره"]
+    },
+    {
+      "subject": "intoxicants_gambling",
+      "title_ar": "تحريم الخمر والميسر",
+      "english": ["alcohol", "wine", "intoxicants", "gambling", "forbidden"],
+      "arabic": ["الخمر", "والميسر", "والانصاب", "والازلام", "رجس", "الشيطان", "فاجتنبوه"],
+      "colloquial": ["تحريم الخمر", "خمر", "قمار", "ميسر", "مسكرات"]
+    },
+    {
+      "subject": "religious_freedom",
+      "title_ar": "لا إكراه في الدين",
+      "english": ["compulsion", "force", "religion", "choice", "freedom"],
+      "arabic": ["اكراه", "الدين", "تبين", "الرشد", "الغي", "فليؤمن", "فليكفر"],
+      "colloquial": ["اجبار", "غصب"]
+    },
+    {
+      "subject": "prophet_yunus",
+      "title_ar": "قصة يونس ذي النون والحوت",
+      "english": ["jonah", "yunus", "whale", "fish", "darkness", "belly"],
+      "arabic": ["يونس", "النون", "الحوت", "فالتقمه", "بطنه", "الظلمات", "سبحانك", "الظالمين", "مليم"],
+      "colloquial": ["بطن الحوت", "صاحب الحوت", "ذو النون", "ذا النون"]
+    },
+    {
+      "subject": "prophet_musa",
+      "title_ar": "قصة موسى عليه السلام والبحر وفرعون",
+      "english": ["moses", "musa", "pharaoh", "sea", "staff"],
+      "arabic": ["موسي", "فرعون", "البحر", "كلا", "معي", "سيهدين", "فانفلق", "العصا"],
+      "colloquial": ["موسى", "انشقاق البحر"]
+    },
+    {
+      "subject": "prophet_yusuf",
+      "title_ar": "قصة يوسف ويعقوب عليهما السلام",
+      "english": ["joseph", "yusuf", "jacob", "yaqub", "grief", "well", "dream"],
+      "arabic": ["يوسف", "يعقوب", "بثي", "وحزني", "الجب", "القميص", "اسفي"],
+      "colloquial": ["اخوه يوسف", "حزن يعقوب"]
+    },
+    {
+      "subject": "prophet_nuh",
+      "title_ar": "قصة نوح والسفينة والطوفان",
+      "english": ["noah", "nuh", "ark", "ship", "flood"],
+      "arabic": ["نوح", "الفلك", "الطوفان", "موج", "كالجبال", "اصنع"],
+      "colloquial": ["السفينه", "سفينه نوح", "طوفان"]
+    },
+    {
+      "subject": "prophet_ibrahim",
+      "title_ar": "قصة إبراهيم والأصنام والنار",
+      "english": ["abraham", "ibrahim", "idols", "fire", "cool", "peace"],
+      "arabic": ["ابراهيم", "الاصنام", "النار", "بردا", "وسلاما", "حرقوه", "جذاذا"],
+      "colloquial": ["تحطيم الاصنام", "نار ابراهيم"]
+    },
+    {
+      "subject": "people_of_cave",
+      "title_ar": "قصة أصحاب الكهف",
+      "english": ["cave", "sleepers", "youth", "kahf"],
+      "arabic": ["الكهف", "والرقيم", "فتيه", "اذانهم", "سنين", "عددا"],
+      "colloquial": ["اصحاب الكهف", "اهل الكهف"]
+    },
+    {
+      "subject": "prayer_dua",
+      "title_ar": "الدعاء وقرب الله والخشوع في الصلاة",
+      "english": ["prayer", "supplication", "dua", "call", "near", "answer", "khushu"],
+      "arabic": ["عبادي", "قريب", "اجيب", "دعوه", "الداع", "ادعوني", "استجب", "خاشعون", "الصلاه"],
+      "colloquial": ["دعاء", "يستجيب", "خشوع"]
+    },
+    {
+      "subject": "verify_news",
+      "title_ar": "التثبت من الأخبار والشائعات",
+      "english": ["verify", "news", "rumor", "investigate", "wicked"],
+      "arabic": ["فاسق", "بنبا", "فتبينوا", "جهاله", "نادمين"],
+      "colloquial": ["اشاعه", "اشاعات", "تاكد", "تحقق", "اخبار"]
+    },
+    {
+      "subject": "knowledge_scholars",
+      "title_ar": "فضل العلم والعلماء والحكمة",
+      "english": ["knowledge", "scholars", "wisdom", "degrees", "learn"],
+      "arabic": ["العلم", "العلماء", "درجات", "زدني", "علما", "الحكمه", "يعلمون"],
+      "colloquial": ["دراسه", "تعلم", "طلب العلم"]
+    },
+    {
+      "subject": "justice_oppression",
+      "title_ar": "العدل وتحريم الظلم",
+      "english": ["justice", "oppression", "oppressor", "unjust", "fair"],
+      "arabic": ["بالعدل", "بالقسط", "شهداء", "تحسبن", "غافلا", "الظالمون", "الابصار"],
+      "colloquial": ["ظلم", "مظلوم", "عدل", "ظالمين"]
+    },
+    {
+      "subject": "qisas_retaliation",
+      "title_ar": "أحكام القصاص وحرمة القتل",
+      "english": ["retaliation", "qisas", "murder", "kill", "life"],
+      "arabic": ["القصاص", "القتلي", "حياه", "الالباب", "نفسا", "احياها"],
+      "colloquial": ["قصاص", "القتل"]
+    },
+    {
+      "subject": "humility_truthfulness",
+      "title_ar": "التواضع والصدق والكلمة الطيبة",
+      "english": ["humble", "humility", "arrogance", "honesty", "truthful", "good word"],
+      "arabic": ["هونا", "تصعر", "خدك", "مختال", "فخور", "الصادقين", "كلمه", "طيبه", "كشجره", "سديدا"],
+      "colloquial": ["تواضع", "تكبر", "غرور", "صدق", "كذب", "نفاق"]
+    },
+    {
+      "subject": "anxiety_tranquility",
+      "title_ar": "السكينة والطمأنينة وذهاب الحزن",
+      "english": ["sad", "sadness", "anxiety", "worry", "depressed", "lonely", "peace", "tranquility", "hearts"],
+      "arabic": ["لا تحزن", "تطمئن", "القلوب", "السكينه", "بذكر", "معنا", "شرح"],
+      "colloquial": ["حزين", "اكتئاب", "مكتئب", "قلق", "هم", "غم", "نفسيه", "راحه"]
+    },
+    {
+      "subject": "envy_protection",
+      "title_ar": "الاستعاذة من الحسد والسحر",
+      "english": ["envy", "jealous", "evil eye", "magic", "protect"],
+      "arabic": ["حاسد", "حسد", "الفلق", "النفاثات", "العقد", "الوسواس"],
+      "colloquial": ["عين", "سحر", "حسد"]
+    },
+    {
+      "subject": "good_deeds_atom",
+      "title_ar": "مثقال ذرة وإتقان العمل",
+      "english": ["atom", "weight", "good deed", "effort", "strive"],
+      "arabic": ["مثقال", "ذره", "خيرا", "شرا", "يره", "نضيع", "اجر", "احسن", "عملا", "سعي"],
+      "colloquial": ["ذره", "اتقان", "مجهود", "تعب"]
+    },
+    {
+      "subject": "modesty_hijab",
+      "title_ar": "غض البصر والحجاب والزينة",
+      "english": ["hijab", "modesty", "veil", "lower gaze", "chastity"],
+      "arabic": ["غض", "البصر", "يغضوا", "ابصارهم", "يغضضن", "ابصارهن", "فروجهم", "زينتهن", "بخمرهن", "جلابيبهن", "الحجاب"],
+      "colloquial": ["حجاب", "غض البصر", "ستر", "عفه"]
+    }
+  ]
+}

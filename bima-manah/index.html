@@ -285,6 +285,34 @@ main {
   border-color: var(--brand);
   box-shadow: 0 6px 22px rgba(12, 77, 63, 0.1);
 }
+.ayah-card.guard-pinned {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 34%);
+  box-shadow: 0 6px 20px rgba(200, 139, 34, 0.12);
+}
+.pin-chip {
+  background: var(--gold-soft); border: 1px solid var(--gold-bd); color: var(--warn-ink);
+  font-size: 11.4px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+}
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: #f6fbf9; border: 1px solid #d9ebe4; border-radius: 10px;
+  padding: 6px 11px; margin-bottom: 10px; font-size: 12.2px; color: #1d463c;
+}
+.topic-title { font-weight: 800; }
+.topic-status {
+  font-size: 11px; font-weight: 700; color: #64748b;
+  background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 1px 8px;
+}
+.topic-status.proposed { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.passage-scroll { max-height: 280px; overflow-y: auto; padding-inline-end: 6px; }
+.load-more-wrap { text-align: center; margin-top: 16px; }
+.load-more-btn {
+  background: #fff; border: 1.5px solid var(--brand); color: var(--brand);
+  border-radius: 12px; padding: 9px 22px; font-family: inherit; font-size: 13.5px; font-weight: 900;
+  cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow);
+}
+.load-more-btn:hover { background: var(--brand); color: #fff; }
 
 .card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -521,11 +549,12 @@ footer {
       <div class="demos-row">
         <span class="demos-lbl">جرّب أمثلة واقعية:</span>
         <button class="demo-chip" onclick="tryDemo('في آية بما معناه ربنا ما بيغير حال قوم لحد ما يغيروا نفسهم')">تغيير حال القوم (عامية)</button>
-        <button class="demo-chip" onclick="tryDemo('بعد كل صعوبة وضيق في سهولة وفرج')">الصعوبة والفرج (مرادفات)</button>
-        <button class="demo-chip" onclick="tryDemo('الآية اللي بتتكلم عن الغيبة ولحم أخوه الميت')">الغيبة ولحم الميت</button>
+        <button class="demo-chip" onclick="tryDemo('آية توضح أن للذكر ضعف ما تحصل عليه الأنثى في الميراث')">أحكام الميراث</button>
+        <button class="demo-chip" onclick="tryDemo('اللي يصبر ربنا بيعوضه')">الصبر والعوض (عامية)</button>
+        <button class="demo-chip" onclick="tryDemo('قصة يونس في بطن الحوت')">قصة يونس والحوت</button>
         <button class="demo-chip" onclick="tryDemo('verse about charity multiplying like grains of wheat')">English: Charity &amp; Grains</button>
+        <button class="demo-chip warn-chip" onclick="tryDemo('النظافة من الإيمان')">⚠️ النظافة من الإيمان</button>
         <button class="demo-chip warn-chip" onclick="tryDemo('إن الله لا يضيع أجر من أحسن عملا')">⚠️ خلط لفظي شائع</button>
-        <button class="demo-chip warn-chip" onclick="tryDemo('اعمل لدنياك كأنك تعيش أبدا')">⚠️ عبارة ليست آية!</button>
       </div>
     </div>
   </div>
@@ -558,20 +587,23 @@ footer {
           <p>لا يُسمح للذكاء الاصطناعي أبداً بتأليف أو كتابة نص الآية؛ بل يحدد الإحداثيات (رقم السورة:الآية) فقط، وتُجلب الآية حرفياً من مصحف عثماني موثق محلياً (6,236 آية).</p>
         </div>
         <div class="pillar">
-          <h3>🧠 معجم ذكي يربط العامية بالقرآن</h3>
-          <p>يفهرس النص القرآني والتفسير الميسر معاً، ويربط المرادفات واللهجات اليومية والإنجليزية بجذورها ومفاهيمها القرآنية في أجزاء من الثانية.</p>
+          <h3>🧠 فهرسة موضوعية + صرف عربي آمن</h3>
+          <p>يدمج النص العثماني والتفسير الميسر و<strong>1,107 مقاطع موضوعية</strong> من <a href="https://github.com/ashamsITQAN/unwan" target="_blank" rel="noopener">مشروع العنوان</a> مع جسر لهجات موثق المخطط يعمل فوراً بلا مفتاح.</p>
         </div>
         <div class="pillar">
-          <h3>⚠️ درع «هذه ليست آية!»</h3>
-          <p>ينبّهك فوراً إن كانت العبارة التي تتذكرها حديثاً أو مثلاً شائعاً أو خلطاً لفظياً بين آيتين، ويعرض لك أقرب الآيات الصحيحة في نفس المعنى.</p>
+          <h3>⚠️ درع «هذه ليست آية!» المثبّت</h3>
+          <p>ينبّهك فوراً إن كانت العبارة حديثاً أو مثلاً أو خلطاً لفظياً، ويثبّت أقرب الآيات الصحيحة في أعلى النتائج دائماً.</p>
         </div>
       </div>
     </div>
   </div>
 </main>
 
-<footer>
-  النص القرآني المرجعي: الرسم العثماني الموثق (Tanzil) + التفسير الميسر • 114 سورة • 6,236 آية • الصوت عند الطلب فقط (الشيخ الحصري / العفاسي).
+<footer id="appFooter">
+  النص القرآني المرجعي: الرسم العثماني الموثق (Tanzil) + التفسير الميسر (6,236 آية) •
+  التفصيل الموضوعي: <a href="https://github.com/ashamsITQAN/unwan" target="_blank" rel="noopener">العنوان لموضوعات القرآن</a> (<span id="unwanVerSpan">يُحدَّث تلقائياً عبر version.json</span>) •
+  مخطط المواضيع متوافق مع <a href="https://github.com/adelpro/quran-search-engine" target="_blank" rel="noopener">quran-search-engine</a> •
+  الصوت عند الطلب فقط (الحصري / العفاسي).
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -587,6 +619,8 @@ let audioChunks = [];
 let isGeminiRecording = false;
 let activeAudio = null;
 let activePlayBtn = null;
+let lastMergedResults = [];
+let visibleResultCount = 8;
 
 const LS_KEY = 'bima_manah_gemini_key';
 const LS_MODEL = 'bima_manah_gemini_model';
@@ -791,11 +825,12 @@ async function runSearch(audioPayload = null) {
   btn.disabled = true;
   document.getElementById('resultsArea').innerHTML = `<div class="loading-box">🔍 جارٍ ربط المعنى والبحث في المصحف العثماني الموثق (6,236 آية)...</div>`;
 
-  let localOut = query ? ENGINE.searchLocal(query, [], 8) : { guard: null, matchedClusters: [], results: [], elapsedMs: 0 };
+  let localOut = query ? ENGINE.searchLocal(query, [], 20) : { guard: null, matchedClusters: [], results: [], elapsedMs: 0 };
   let geminiOut = null;
   let geminiErr = null;
 
   // If Gemini API key is configured, run coordinate locator (NEVER text generation!)
+  // Pass top local Al-Unwan thematic hits as grounding context (tool-augmented pattern).
   if (cfg.apiKey) {
     try {
       geminiOut = await ENGINE.queryGeminiLocator({
@@ -803,14 +838,14 @@ async function runSearch(audioPayload = null) {
         textQuery: query,
         audioBase64: audioPayload?.audioBase64 || null,
         audioMime: audioPayload?.audioMime || null,
-        model: cfg.model
+        model: cfg.model,
+        localHints: localOut.results.slice(0, 5)
       });
-      // If Gemini transcribed audio or suggested Quranic keywords, enrich local search too!
       if (geminiOut.transcript && !query) {
         document.getElementById('queryInput').value = geminiOut.transcript;
       }
       if ((geminiOut.transcript || query) && geminiOut.expandedKeywords.length) {
-        localOut = ENGINE.searchLocal(query || geminiOut.transcript, geminiOut.expandedKeywords, 8);
+        localOut = ENGINE.searchLocal(query || geminiOut.transcript, geminiOut.expandedKeywords, 20);
       }
     } catch (err) {
       geminiErr = err.message;
@@ -818,10 +853,18 @@ async function runSearch(audioPayload = null) {
   }
 
   // Merge strictly verified canonical results:
-  // When Gemini succeeds, trust its deep semantic verified coordinates ONLY (avoids noisy literal homonym hits!).
-  // Only fall back to local lexicon when Gemini isn't configured, fails, or returns 0 valid coordinates.
+  // 1) Guardrail-pinned authentic verses ALWAYS stay at the very top.
+  // 2) If Gemini succeeded, place its verified coordinates next, followed by distinct local thematic results.
+  // 3) Otherwise show full local thematic + BM25 results (expandable up to 20).
   const merged = [];
   const seen = new Set();
+
+  for (const r of (localOut.results || [])) {
+    if (r.pinnedByGuard) {
+      const k = `${r.surah}:${r.ayah}`;
+      if (!seen.has(k)) { seen.add(k); merged.push(r); }
+    }
+  }
 
   if (geminiOut && geminiOut.verifiedResults.length) {
     for (const r of geminiOut.verifiedResults) {
@@ -829,15 +872,22 @@ async function runSearch(audioPayload = null) {
       if (!seen.has(k)) { seen.add(k); merged.push(r); }
     }
   } else {
-    for (const r of localOut.results) {
+    for (const r of (localOut.results || [])) {
       const k = `${r.surah}:${r.ayah}`;
       if (!seen.has(k)) { seen.add(k); merged.push(r); }
     }
   }
 
+  lastMergedResults = merged;
+  visibleResultCount = 8;
   renderTraceAndGuard(localOut, geminiOut, geminiErr);
-  renderResults(merged.slice(0, 8));
+  renderResults(lastMergedResults, visibleResultCount);
   btn.disabled = false;
+}
+
+function showMoreResults() {
+  visibleResultCount = Math.min(lastMergedResults.length, visibleResultCount + 12);
+  renderResults(lastMergedResults, visibleResultCount);
 }
 
 function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
@@ -856,17 +906,18 @@ function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
       pills.push(`<span class="t-pill lex">مفردات قرآنية: ${geminiOut.expandedKeywords.slice(0, 5).map(escapeHtml).join(' • ')}</span>`);
     }
   } else {
-    pills.push(`<span class="t-pill lex">🧠 المعجم الذكي المحلي (المصحف + التفسير الميسر)</span>`);
+    const unwanTag = localOut.unwanActive ? ` + مشروع العنوان v${escapeHtml(localOut.unwanVersion)}` : '';
+    pills.push(`<span class="t-pill lex">🧠 بحث محلي (المصحف + التفسير الميسر${unwanTag})</span>`);
   }
   if (geminiErr) {
-    pills.push(`<span class="t-pill" style="background:#fef2f2;border-color:#fecaca;color:#991b1b;">⚠️ تعذر اتصال Gemini (${escapeHtml(geminiErr)}) — تم الاعتماد على المعجم المحلي</span>`);
+    pills.push(`<span class="t-pill" style="background:#fef2f2;border-color:#fecaca;color:#991b1b;">⚠️ تعذر اتصال Gemini (${escapeHtml(geminiErr)}) — تم الاعتماد على المحرك المحلي</span>`);
   }
   for (const cl of (localOut.matchedClusters || [])) {
     pills.push(`<span class="t-pill">🔗 ${escapeHtml(cl.label)} ← ${cl.quranTerms.join('، ')}</span>`);
   }
 
   tPills.innerHTML = pills.join('');
-  tTime.textContent = `المعجم المحلي: ${localOut.elapsedMs} مللي ثانية • 6,236 آية`;
+  tTime.textContent = `المحرك المحلي: ${localOut.elapsedMs} مللي ثانية • 6,236 آية`;
   tBar.classList.add('show');
 
   // Guard Banner (Non-Ayah / Misquote Warning)
@@ -884,28 +935,66 @@ function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
   }
 }
 
-function renderResults(list) {
+function renderResults(fullList, limit = 8) {
   const area = document.getElementById('resultsArea');
-  if (!list.length) {
+  if (!fullList.length) {
     area.innerHTML = `
       <div class="welcome-panel">
         <h2>لم أعثر على تطابق واضح بهذه الكلمات</h2>
-        <p>جرّب كتابة كلمة أو كلمتين إضافيتين من المعنى الذي تتذكره (مثلاً: الصبر، الرزق، الوالدين، الدعاء)، أو أضف مفتاح Gemini المجاني من الإعدادات لفهم أوسع للعامية والصوت.</p>
+        <p>جرّب كتابة كلمة أو كلمتين إضافيتين من المعنى الذي تتذكره (مثلاً: الميراث، الصبر، الوالدين، قصة يونس)، أو أضف مفتاح Gemini المجاني من الإعدادات لفهم أوسع للعامية والصوت.</p>
       </div>`;
     return;
   }
 
+  const list = fullList.slice(0, limit);
   const cfg = getSettings();
   const reciterLabel = cfg.reciter === 'ar.alafasy' ? 'العفاسي' : 'الحصري';
 
-  area.innerHTML = `<div class="results-list">` + list.map((r, i) => {
+  const cardsHtml = list.map((r, i) => {
     const uid = `card_${r.surah}_${r.ayah}`;
-    const confLabel = r.confidence === 'high' ? '🎯 تطابق قوي' : (r.confidence === 'medium' ? '✓ صلة عالية بالمعنى' : '🔎 آية ذات صلة');
-    const srcChip = r.sourceTag === 'gemini_verified'
-      ? `<span class="ai-chip">✨ ترشيح Gemini + نص عثماني موثق</span>`
-      : `<span class="verified-chip">✓ نص عثماني موثق (Tanzil)</span>`;
+    const confLabel = r.pinnedByGuard
+      ? '📌 مقترح الدرع الموثّق'
+      : (r.confidence === 'high' ? '🎯 تطابق قوي' : (r.confidence === 'medium' ? '✓ صلة عالية بالمعنى' : '🔎 آية ذات صلة'));
+    const srcChip = r.pinnedByGuard
+      ? `<span class="pin-chip">📌 مثبّتة بأعلى النتائج (درع التحقق)</span>`
+      : (r.sourceTag === 'gemini_verified'
+        ? `<span class="ai-chip">✨ ترشيح Gemini + نص عثماني موثق</span>`
+        : `<span class="verified-chip">✓ نص عثماني موثق (Tanzil)</span>`);
+
+    // Al-Unwan thematic row — strictly labels `proposed` status per ashamsITQAN/unwan LICENSE.md
+    let topicHtml = '';
+    let passageBtnHtml = '';
+    let passageBoxHtml = '';
+    if (r.topic) {
+      const isProposed = r.topic.status === 'proposed';
+      const statusBadge = isProposed
+        ? `<span class="topic-status proposed" title="عنوان مقترح آلياً من مشروع العنوان ينتظر المراجعة العلمية">عنوان مقترح (بانتظار المراجعة) • مشروع العنوان</span>`
+        : `<span class="topic-status">عنوان موضوعي • مشروع العنوان</span>`;
+      const rangeLabel = r.topic.from === r.topic.to ? `الآية ${r.topic.from}` : `الآيات ${r.topic.from}–${r.topic.to}`;
+      topicHtml = `
+        <div class="topic-row">
+          <span class="topic-title">📂 ${escapeHtml(r.topic.title)} <small style="color:var(--muted);font-weight:700;">(${rangeLabel})</small></span>
+          ${statusBadge}
+        </div>`;
+
+      if (r.topic.to > r.topic.from) {
+        const passage = ENGINE.getTopicPassage(r.surah, r.ayah);
+        if (passage && passage.verses.length > 1) {
+          passageBtnHtml = `<button class="act-btn" onclick="toggleExtra('pas_${uid}')">📂 المقطع الموضوعي (${passage.verses.length} آيات)</button>`;
+          passageBoxHtml = `
+            <div class="extra-box" id="pas_${uid}">
+              <h4>📂 كامل المقطع الموضوعي: «${escapeHtml(passage.title)}» (${rangeLabel})${isProposed ? ' — عنوان مقترح بانتظار المراجعة' : ''}</h4>
+              <div class="passage-scroll">
+                ${passage.verses.map(v => `<div class="ctx-verse ${v.ayah === r.ayah ? 'curr' : ''}">(${v.ayah}) ${escapeHtml(v.uthmani)}</div>`).join('')}
+              </div>
+            </div>`;
+        }
+      }
+    }
+
+    const cardClass = r.pinnedByGuard ? 'ayah-card guard-pinned' : `ayah-card ${i === 0 ? 'top-hit' : ''}`;
     return `
-      <article class="ayah-card ${i === 0 ? 'top-hit' : ''}">
+      <article class="${cardClass}">
         <div class="card-head">
           <div class="ref-group">
             <span class="surah-badge">${escapeHtml(r.surahNameAr)} <small>(${r.surah}) • الآية ${r.ayah}</small></span>
@@ -913,6 +1002,8 @@ function renderResults(list) {
           </div>
           <span class="conf-chip">${confLabel}</span>
         </div>
+
+        ${topicHtml}
 
         <div class="ayah-text">
           <span class="ayah-ornament">﴿</span>${escapeHtml(r.uthmani)}<span class="ayah-ornament">﴾</span>
@@ -932,6 +1023,7 @@ function renderResults(list) {
             <div class="ctx-verse curr">(${r.ayah}) ${escapeHtml(r.uthmani)}</div>
             ${r.next ? `<div class="ctx-verse">(${r.next.ayah}) ${escapeHtml(r.next.uthmani)}</div>` : ''}
           </div>
+          ${passageBoxHtml}
         </div>
 
         <div class="card-actions">
@@ -940,12 +1032,20 @@ function renderResults(list) {
             <button class="act-btn" onclick="copyAyah(${r.surah}, ${r.ayah})">📋 نسخ الآية موثقة</button>
             <button class="act-btn" onclick="toggleExtra('taf_${uid}')">📖 التفسير الميسر</button>
             <button class="act-btn" onclick="toggleExtra('ctx_${uid}')">📜 عرض السياق</button>
+            ${passageBtnHtml}
           </div>
           <a class="act-btn" href="https://quran.com/${r.surah}/${r.ayah}" target="_blank" rel="noopener">↗ Quran.com</a>
         </div>
       </article>
     `;
-  }).join('') + `</div>`;
+  }).join('');
+
+  const remaining = fullList.length - list.length;
+  const moreHtml = remaining > 0
+    ? `<div class="load-more-wrap"><button class="load-more-btn" onclick="showMoreResults()">➕ عرض المزيد من النتائج (${remaining} نتائج إضافية)</button></div>`
+    : '';
+
+  area.innerHTML = `<div class="results-list">${cardsHtml}</div>${moreHtml}`;
 }
 
 function toggleExtra(id) {
@@ -1011,10 +1111,43 @@ document.getElementById('queryInput').addEventListener('keydown', (e) => {
 async function boot() {
   updateCfgUI();
   try {
-    const res = await fetch('data/quran_canonical.json');
-    const data = await res.json();
-    ENGINE = new BimaManahEngine(data);
-    document.getElementById('canonStatus').textContent = `🛡️ مصحف عثماني موثق (${data.ayat.length.toLocaleString()} آية • 0% هلوسة)`;
+    const [canonRes, unwanRes, bridgeRes] = await Promise.all([
+      fetch('data/quran_canonical.json'),
+      fetch('data/unwan.json').catch(() => null),
+      fetch('data/colloquial_bridge.json').catch(() => null)
+    ]);
+    const data = await canonRes.json();
+    let unwanData = (unwanRes && unwanRes.ok) ? await unwanRes.json() : null;
+    const bridgeData = (bridgeRes && bridgeRes.ok) ? await bridgeRes.json() : null;
+
+    // Prefer newer cached Al-Unwan version if previously auto-synced from ashamsITQAN/unwan
+    try {
+      const cachedUnwan = localStorage.getItem('bima_manah_unwan_data');
+      if (cachedUnwan) {
+        const parsedCache = JSON.parse(cachedUnwan);
+        if (parsedCache && Array.isArray(parsedCache.topics) && (!unwanData || parsedCache.version !== unwanData.version)) {
+          unwanData = parsedCache;
+        }
+      }
+    } catch {}
+
+    ENGINE = new BimaManahEngine(data, { unwanData, bridgeData });
+    const unwanVer = ENGINE.unwanMeta?.version;
+    const unwanLabel = unwanVer ? ` + 1,107 مقطع موضوعي` : '';
+    document.getElementById('canonStatus').textContent = `🛡️ مصحف عثماني موثق (${data.ayat.length.toLocaleString()} آية${unwanLabel})`;
+    if (unwanVer) {
+      const span = document.getElementById('unwanVerSpan');
+      if (span) span.textContent = `الإصدار v${unwanVer} • تحديث تلقائي عبر version.json`;
+    }
+
+    // Background live update check against ashamsITQAN/unwan/version.json (honoring LICENSE.md)
+    BimaManahEngine.checkUnwanUpdate({ currentVersion: unwanVer || '' }).then(upd => {
+      if (upd && upd.updated && upd.data && ENGINE) {
+        ENGINE.loadUnwanData(upd.data);
+        const span = document.getElementById('unwanVerSpan');
+        if (span && upd.data.version) span.textContent = `الإصدار v${upd.data.version} (مُحدَّث تلقائياً)`;
+      }
+    });
 
     const qp = new URLSearchParams(location.search);
     if (qp.get('view') === 'mobile' || window.self !== window.top) {
