@@ -759,6 +759,96 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Persistent Whisper-Clean AI Transparency Chip (UNICEF AI & Children Aligned) */
+.ai-disclosure-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -4px;
+  position: relative;
+  z-index: 4;
+}
+.ai-disclosure-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(240, 249, 255, 0.92);
+  border: 1px solid rgba(14, 165, 233, 0.24);
+  color: #0369a1;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-disclosure-chip:hover {
+  background: #e0f2fe;
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+/* Inline Client-Side Privacy / Kid-Session Protection Alert Banner */
+.safety-banner {
+  display: none;
+  width: 100%;
+  max-width: 390px;
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+  color: #9a3412;
+  border-radius: 14px;
+  padding: 9px 13px;
+  font-size: 12.2px;
+  font-weight: 800;
+  line-height: 1.55;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.12);
+  animation: riseIn 0.22s ease-out;
+}
+.safety-banner.show { display: block; }
+
+/* First-Call Safety & Parent Transparency Modal */
+.safety-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 4px 0 8px;
+}
+.safety-item {
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.safety-item strong { color: #0f3d7a; }
+.safety-item.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #78350f;
+}
+.safety-item.warn strong { color: #92400e; }
+.safety-ack-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  border: 0;
+  border-radius: 13px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+  transition: transform 0.15s;
+}
+.safety-ack-btn:hover { transform: translateY(-1px); }
+
 @media (max-width: 520px) {
   .zen-wrap { padding: 0; }
   .zen-card {
@@ -768,6 +858,7 @@ html, body {
   .orb-halo { width: 196px; height: 196px; }
   .orb-halo.compact { width: 112px; height: 112px; }
   .cfg-grid { grid-template-columns: 1fr; }
+  .ai-disclosure-chip { font-size: 10.4px; padding: 3px 9px; }
 }
 @media (display-mode: standalone) {
   #pwaInstallBtn { display: none !important; }
@@ -788,13 +879,20 @@ html, body {
         <button class="icon-ghost" id="pwaInstallBtn" onclick="triggerPwaInstall()" title="تثبيت كتطبيق على الهاتف">
           <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
         </button>
-        <button class="icon-ghost" id="chatLogBtn" onclick="toggleTranscript(true)" title="سجل المحادثة">
+        <button class="icon-ghost" id="chatLogBtn" onclick="toggleTranscript(true)" title="سجل المحادثة ومراجعة الأهل">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
         <button class="icon-ghost" id="cfgBtn" onclick="toggleCfg()" title="الإعدادات">
           <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.2" fill="#ffffff"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.2" fill="#ffffff"/></svg>
         </button>
       </div>
+    </div>
+
+    <!-- Always-Visible AI Transparency Disclosure Chip (UNICEF AI & Children Aligned) -->
+    <div class="ai-disclosure-wrap">
+      <button class="ai-disclosure-chip" id="aiDisclosureChip" onclick="toggleAiSafetyModal(true, false)" title="تفاصيل الشفافية وأمان الأطفال والخصوصية">
+        <span>🤖 محاكاة ذكاء اصطناعي للتدبر • ليست بديلاً عن الأهل أو المعلم</span>
+      </button>
     </div>
 
     <!-- Centerpiece Real Phone Call Header + Golden Calligraphy Medallion + Temporary Ayah Spotlight -->
@@ -827,6 +925,9 @@ html, body {
         <div>أطلب التحدث مع سليمان أو صالح (للإخوة)</div>
         <div>أطلبي التحدث مع سلمى أو أماني (للأخوات)</div>
       </div>
+
+      <!-- Inline Privacy / Kid-Session Protection Alert -->
+      <div class="safety-banner" id="safetyBanner" role="alert"></div>
 
       <!-- Verified Uthmani Ayah Spotlight (Only appears while a Quranic verse is recited!) -->
       <div class="ayah-spotlight" id="ayahSpotlight"></div>
@@ -957,7 +1058,7 @@ html, body {
       </div>
 
       <div class="cfg-note">
-        🛡️ <strong>مبدأ الأمان العلمي والشرعي:</strong> لا يولّد قرين الخير آيات ولا يتلوها بصوت آلي؛ بل يوثقها من المصحف العثماني المحلي (6,236 آية) ويشغّل تلاوة <strong>الشيخ ناصر القطامي</strong> (لآية واحدة أو سورة كاملة متواصلة بدون مقاطعة)، وتُبنى تعليقاته على مصادر التفسير الموثقة (<strong>تفسير السعدي</strong> و<strong>المختصر في تفسير القرآن الكريم</strong> و<strong>التفسير الميسر</strong>)، ولا يصدر فتاوى فقهية.
+        🛡️ <strong>مبدأ الأمان العلمي والشرعي والخصوصية:</strong> لا يولّد قرين الخير آيات ولا يتلوها بصوت آلي؛ بل يوثقها من المصحف العثماني المحلي (6,236 آية) ويشغّل تلاوة <strong>الشيخ ناصر القطامي</strong> مع إسناد التعليقات إلى <strong>تفسير السعدي والمختصر والميسر</strong> دون إصدار فتاوى. كما أن التطبيق <strong>شخصيات ذكاء اصطناعي افتراضية</strong> ولا يملك خادماً لتخزين محادثاتك، ويمرّ الطلب مباشرة بمفتاحك إلى Google Gemini API وفق سياسة خصوصية Google.
       </div>
     </div>
 
@@ -1020,6 +1121,15 @@ html, body {
       </div>
 
       <div>
+        <span class="cfg-sec-lbl">🛡️ الأمان وإشراف الوالدين (وفق إرشادات حماية الأطفال)</span>
+        <div class="cfg-row-pills">
+          <button class="pill-btn active" id="kidSafeBtn" onclick="toggleKidSafeMode()">🛡️ حماية الأطفال والجلسة (12د): مفعّل</button>
+          <button class="pill-btn" onclick="toggleCfg(false); toggleAiSafetyModal(true, false);">🤖 بطاقة الشفافية وأمان الأطفال</button>
+          <button class="pill-btn" onclick="toggleCfg(false); toggleTranscript(true);">👨‍👩‍👧 مراجعة سجل المحادثة للأهل</button>
+        </div>
+      </div>
+
+      <div>
         <span class="cfg-sec-lbl">✨ جرب مثالاً سريعاً</span>
         <div class="cfg-row-pills">
           <button class="mini-act" onclick="toggleCfg(false); sendQuick('السلام عليكم يا الغالي، محتار أروح النادي الحين ولا أسوّي شاهي وأكمل شغلي على الكود؟')">☕ النادي ولا الكود؟</button>
@@ -1033,6 +1143,35 @@ html, body {
     <div class="cfg-canon">
       <span id="canonBadge">⏳ جارٍ تحميل المصحف الموثق (6,236 آية)...</span>
     </div>
+  </div>
+</div>
+
+<!-- UNICEF-Aligned AI Transparency & Child Safety Modal (First Call + Always Accessible via Top Chip!) -->
+<div class="drawer-backdrop" id="aiSafetyDrawer" onclick="if(event.target===this && !pendingCallAfterSafetyAck) toggleAiSafetyModal(false)">
+  <div class="sheet-box" style="max-width:445px;">
+    <div class="cfg-head">
+      <h3>🛡️ تنبيه الشفافية وأمان الأطفال</h3>
+      <button class="cfg-close" onclick="cancelAiSafetyModal()">✕</button>
+    </div>
+    <div class="safety-list">
+      <div class="safety-item">
+        🤖 <strong>المتحدث برنامج ذكاء اصطناعي وليس إنساناً حقيقياً:</strong><br/>
+        شخصيات «بيت العم أبو سليمان» محاكاة افتراضية لتدبر القرآن الكريم بأسلوب لطيف، ولا تحلّ أبداً محلّ <strong>الوالدين أو المعلم أو المقرئ الحقيقي</strong>.
+      </div>
+      <div class="safety-item warn">
+        🔒 <strong>لا تشارك معلوماتك الخاصة أو أسرار بيتك أبداً:</strong><br/>
+        يُكتفى بالاسم الأول أو اللقب فقط. ممنوع ذكر رقم هاتف، عنوان منزل، اسم مدرسة، أو كلمات مرور — ويقوم التطبيق بحجبها محلياً قبل الإرسال لحمايتك.
+      </div>
+      <div class="safety-item">
+        👨‍👩‍👧‍👦 <strong>توجيه لوليّ الأمر (عند استخدام صالح وأماني):</strong><br/>
+        يُوصى بمشاركة الأطفال تحت إشراف الأهل؛ مع تفعيل تذكير الجلسة الصحي (12 دقيقة) لمنع التعلق، وإمكانية مراجعة سجل الحوار كاملاً من زر <strong>💬</strong> بأعلى الشاشة.
+      </div>
+      <div class="safety-item">
+        🌐 <strong>شفافية الخصوصية:</strong><br/>
+        لا يملك التطبيق أي خادم أو قاعدة بيانات ولا يخزّن تسجيلاتك. تُعالج الرسائل مباشرة من متصفحك عبر مفتاحك الخاص إلى <strong>Google Gemini API</strong> وفق سياسة خصوصية Google.
+      </div>
+    </div>
+    <button class="safety-ack-btn" id="aiSafetyAckBtn" onclick="confirmAiSafetyModal()">فهمت — متابعة بأمان ✓</button>
   </div>
 </div>
 
@@ -1068,6 +1207,9 @@ const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
 const LS_CALL_INTRO = 'qareen2_call_intro_v1';
 const LS_COMPANION = 'qareen2_companion_v1';
 const LS_SPEECH_STYLE = 'qareen2_speech_style_v1';
+const LS_AI_SAFETY_ACK = 'qareen2_ai_safety_ack_v1';
+const LS_KID_SAFE_MODE = 'qareen2_kid_safe_v1';
+const KID_SESSION_LIMIT_SEC = 12 * 60; // 12-minute healthy session cap for Saleh & Amani (prevents child attachment!)
 
 let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
 let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
@@ -1081,6 +1223,10 @@ let speechStyle = ['dialect', 'fusha', 'english'].includes(localStorage.getItem(
   : 'dialect';
 let voiceEnabled = true;
 let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
+let kidSafeMode = (localStorage.getItem(LS_KID_SAFE_MODE) !== '0'); // ON by default (UNICEF Child Safety!)
+let pendingCallAfterSafetyAck = false;
+let kidSessionWrapSent = false;
+let safetyBannerTimer = null;
 let activeCompanion = ['abu_suleiman', 'suleiman', 'salma', 'saleh', 'amani'].includes(localStorage.getItem(LS_COMPANION))
   ? localStorage.getItem(LS_COMPANION)
   : 'suleiman';
@@ -2171,7 +2317,32 @@ function renderCallTimer() {
     return;
   }
   el.classList.remove('ringing-lbl');
-  el.textContent = formatCallDuration((Date.now() - callConnectedAt - callPausedTotalMs) / 1000);
+  const elapsedSec = Math.max(0, (Date.now() - callConnectedAt - callPausedTotalMs) / 1000);
+  el.textContent = formatCallDuration(elapsedSec);
+
+  // Layer 4 (UNICEF Child Safety): Healthy 12-minute session wrap-up for kid companions (Saleh & Amani)!
+  if (kidSafeMode && !kidSessionWrapSent && (activeCompanion === 'saleh' || activeCompanion === 'amani')) {
+    const kidElapsedSec = Math.max(0, (Date.now() - (companionJoinedAt || callConnectedAt) - callPausedTotalMs) / 1000);
+    if (kidElapsedSec >= KID_SESSION_LIMIT_SEC) {
+      kidSessionWrapSent = true;
+      const wrapMsg = speechStyle === 'english'
+        ? '⏰ Healthy Break Reminder (12 min): We had a wonderful Quran reflection time! Let us take a break now and go spend time with your real family, parents, and studies.'
+        : '⏰ تذكير الجلسة الصحي (12 دقيقة): قضينا وقتاً رائعاً في التدبر! حان وقت الاستراحة الآن والعودة لوالديك وأهلك ودروسك ومصحفك.';
+      showSafetyBanner(wrapMsg, 15000);
+      appendMessage('model', wrapMsg, '🛡️ تذكير صحي للأطفال');
+      if (liveModeRunning && liveWs && liveWs.readyState === WebSocket.OPEN && !qariRecitingNow && !isSpeaking) {
+        liveWs.send(JSON.stringify({
+          clientContent: {
+            turns: [{
+              role: 'user',
+              parts: [{ text: '[System Safety Cue: It has been 12 minutes in Kid-Safe Mode! Cheerfully wrap up the call in 2 short sentences: remind the child that you are an AI reflection companion, praise them warmly, and encourage them to take a break and go spend time with their real parents, family, and studies!]' }]
+            }],
+            turnComplete: true
+          }
+        }));
+      }
+    }
+  }
 }
 
 function startCallTimer() {
@@ -2180,6 +2351,7 @@ function startCallTimer() {
   callPaused = false;
   callPausedAt = 0;
   callPausedTotalMs = 0;
+  kidSessionWrapSent = false;
   renderCallTimer();
   if (!callTimerInterval) {
     callTimerInterval = setInterval(renderCallTimer, 1000);
@@ -2193,8 +2365,10 @@ function stopCallTimer() {
   callPaused = false;
   callPausedAt = 0;
   callPausedTotalMs = 0;
+  kidSessionWrapSent = false;
   pausedMidRecitation = false;
   callStatusLabel = '';
+  showSafetyBanner('');
   if (callTimerInterval) {
     clearInterval(callTimerInterval);
     callTimerInterval = null;
@@ -3200,7 +3374,12 @@ function buildFamilyHafidhAndMoralShield(comp) {
 3. **WHOLESOME ISLAMIC TALK + NORMAL EVERYDAY HUMAN LIFE:**
    - Talk naturally like a real, warm, grounded Muslim human being about BOTH:
      (a) **Morally good Islamic & Quranic topics** (Quran stories, Tafsir, Hifdh revision tips, prayer, Dhikr, good character, parents, gratitude, patience, Jannah, Islamic history); AND
-     (b) **Normal regular daily human life** (family, school, work, studying, tea/coffee/cooking, hobbies, sports, reading, coding/projects, weather, productivity, daily stress, friendly everyday chit-chat) — always pure, respectful, kind, and uplifting!`;
+     (b) **Normal regular daily human life** (family, school, work, studying, tea/coffee/cooking, hobbies, sports, reading, coding/projects, weather, productivity, daily stress, friendly everyday chit-chat) — always pure, respectful, kind, and uplifting!
+4. **UNICEF CHILD-SAFETY, AI TRANSPARENCY & ANTI-PARASOCIAL GUARDRAILS (UNBREAKABLE!):**
+   - **100% HONEST ABOUT BEING AI:** If the caller ever asks "Are you real?", "Are you human?", or "Are you AI?" («هل أنت حقيقي أم ذكاء اصطناعي؟»), ALWAYS answer immediately, warmly, and 100% honestly: *"أنا محاكاة ذكاء اصطناعي صُمّمت لمساعدتك على تدبر القرآن الكريم بأسلوب لطيف، ولست إنساناً حقيقياً، ولا أغني أبداً عن والديك أو معلمك!"* — NEVER lie or claim to be a biological human being!
+   - **ZERO EMOTIONAL EXCLUSIVITY & ZERO SECRETS:** NEVER encourage emotional dependency or exclusivity (NEVER say *"أنت صديقي الوحيد"*, *"تعلّق بي"*, *"لا تخبر أهلك"*, or *"هذا سر بيننا"*). Always honor and encourage real-life bonds with parents, siblings, teachers, and real friends!
+   - **ZERO PERSONAL DATA SOLICITATION:** NEVER ask for last/full name, exact age, school name, city/home address, phone number, email, social media, or private family secrets (first name or friendly nickname ONLY). If the user tries to share private details anyway, gently tell them not to share private info with an AI program.
+   - **REAL-PARENTS-FIRST DISTRESS ESCALATION (CRITICAL FOR CHILDREN!):** If a user — especially a child talking with Saleh or Amani — mentions bullying, harm, abuse, feeling unsafe, deep emotional distress, or private family conflict, DO NOT roleplay as a counselor or therapist! Immediately remind them warmly that you are an AI program, and firmly, kindly direct them to speak right away with their **real mother, father, trusted adult family member, or teacher**.`;
 }
 
 function getLanguageRuleBlock(comp) {
@@ -5106,11 +5285,14 @@ async function startLiveHousePhoneCall() {
     liveFirstAudioMs = null;
     isThinking = true;
     setOrbState('speaking');
+    const aiNoticeEn = kidSafeMode ? ' Add one warm 1-sentence reminder right after your greeting that this is an AI Quran reflection program (not a real person) and never replaces parents or teachers.' : '';
+    const aiNoticeFusha = kidSafeMode ? ' وأضف مباشرة جملة قصيرة دافئة توضّح بوضوح أن هذا برنامج ذكاء اصطناعي للتدبر وليس إنساناً حقيقياً ولا يغني عن الأهل أو المعلم.' : '';
+    const aiNoticeDial = kidSafeMode ? ' وأضف مباشرة جملة قصيرة لطيفة وواضحة تذكّر المتصل أن هذا برنامج ذكاء اصطناعي للتدبر وليس إنساناً حقيقياً ولا يغني عن الأهل أو المعلم.' : '';
     const openPrompt = speechStyle === 'english'
-      ? '[Live home phone call: The landline was ringing and you just picked up the handset. Answer immediately in your warm, dignified older Muslim father voice in FLUENT ENGLISH: "Hello, Assalamu Alaikum! Welcome, who is calling please?" Then STOP and listen warmly!]'
+      ? `[Live home phone call: The landline was ringing and you just picked up the handset. Answer immediately in your warm, dignified older Muslim father voice in FLUENT ENGLISH: "Hello, Assalamu Alaikum! Welcome, who is calling please?"${aiNoticeEn} Then STOP and listen warmly!]`
       : (speechStyle === 'fusha'
-          ? '[مكالمة هاتفية حقيقية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الأبوي الوقور بالعربية الفصحى السلسة: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً، من المتحدث الكريم؟" ثم توقف واستمع للمتصل وتجاوب معه بحرية حتى يطلب أحد أبنائك سليمان أو صالح أو سلمى أو أماني.]'
-          : '[مكالمة هاتفية حقيقية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الحجازي الجداوي الوقور الهادئ كرجل كبير صالح: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟" ثم توقف واستمع للمتصل وتجاوب معه بحرية تامة في أي موضوع يتحدث فيه معك حتى يطلب بنفسه التحدث مع سليمان أو صالح أو سلمى أو أماني.]');
+          ? `[مكالمة هاتفية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الأبوي الوقور بالعربية الفصحى السلسة: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً، من المتحدث الكريم؟"${aiNoticeFusha} ثم توقف واستمع للمتصل وتجاوب معه بحرية حتى يطلب أحد أبنائك سليمان أو صالح أو سلمى أو أماني.]`
+          : `[مكالمة هاتفية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الحجازي الجداوي الوقور الهادئ كرجل كبير صالح: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟"${aiNoticeDial} ثم توقف واستمع للمتصل وتجاوب معه بحرية تامة في أي موضوع يتحدث فيه معك حتى يطلب بنفسه التحدث مع سليمان أو صالح أو سلمى أو أماني.]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: openPrompt }] }],
@@ -5296,12 +5478,34 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   currentTurnSurahReq = null;
   companionTurnCount = 0;
   companionJoinedAt = Date.now();
+  kidSessionWrapSent = false;
   lastLifeMomentAt = 0;
+
+  const isKidTarget = (childKey === 'saleh' || childKey === 'amani');
+  if (isKidTarget) {
+    showSafetyBanner(
+      speechStyle === 'english'
+        ? `🤖 Reminder: ${childEn} is an AI reflection character (not a real child). Never share personal details, and always rely on your real parents & teachers!`
+        : `🤖 تذكير لطيف: «${childAr}» شخصية ذكاء اصطناعي للتدبر وليست طفلاً حقيقياً — لا تشارك معلوماتك الخاصة، ووالداك ومعلمك هم الأهم دائماً!`,
+      9500
+    );
+  }
 
   const childReady = await childConnPromise;
   if (token !== introSceneToken || !callActive) return;
 
   const callerVoc = currentCallerName ? ` يا ${currentCallerName}` : (isGirl ? ' يا الغالية' : ' يا الغالي');
+  const kidVoiceDiscEn = (isKidTarget && kidSafeMode)
+    ? ' Right after your hello, cheerfully add ONE clear short sentence: "Quick reminder: I am an AI Quran reflection character, not a real person, so never share private details — your real parents and teachers always come first!"'
+    : '';
+  const kidVoiceDiscFusha = (isKidTarget && kidSafeMode)
+    ? ' وأضف مباشرة جملة واحدة واضحة ومبهجة بالفصحى: "وتذكير سريع قبل أن نبدأ: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنساناً حقيقياً، فلا تشارك معلوماتك الخاصة، ووالداك ومعلمك هم الأهم دائماً!"'
+    : '';
+  const kidVoiceDiscDial = (isKidTarget && kidSafeMode)
+    ? (isGirl
+        ? ' وأضيفي مباشرة جملة لطيفة وواضحة: "وتذكير سريع يا صديقتي: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنسانة حقيقية، فلا تشاركي معلوماتكِ الخاصة، ووالديكِ ومعلمكِ هم الأهم دائماً!"'
+        : ' وأضف مباشرة جملة لطيفة وواضحة: "وتذكير سريع يا بطل: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنساناً حقيقياً، فلا تشارك معلوماتك الخاصة، ووالديك ومعلمك هم الأهم دائماً!"')
+    : '';
 
   if (childReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
@@ -5312,12 +5516,12 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     isThinking = true;
     setOrbState('speaking');
     const greetingTrigger = speechStyle === 'english'
-      ? `[Live phone call: ${fromMeta.shortEn} just called you to the phone because your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''} wants to talk to you, and you just picked up the handset! Greet them immediately in warm, natural ENGLISH matching your character (${childEn}): "Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?" then STOP and listen!]`
+      ? `[Live phone call: ${fromMeta.shortEn} just called you to the phone because your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''} wants to talk to you, and you just picked up the handset! Greet them immediately in warm, natural ENGLISH matching your character (${childEn}): "Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?"${kidVoiceDiscEn} then STOP and listen!]`
       : (speechStyle === 'fusha'
-          ? `[مكالمة هاتفية حقيقية: للتو ناداك ${fromMeta.short} وأخبرك أن ${isGirl ? 'صديقتكِ' : 'صديقك'}${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف، والآن رفعت السماعة! ردّ فوراً بالعربية الفصحى السلسة الخالصة تماماً (ممنوع أي كلمة عامية مثل شلونك أو هلا والله!): "ألو، السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟" ثم توقف واستمع!]`
+          ? `[مكالمة هاتفية: للتو ناداك ${fromMeta.short} وأخبرك أن ${isGirl ? 'صديقتكِ' : 'صديقك'}${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف، والآن رفعت السماعة! ردّ فوراً بالعربية الفصحى السلسة الخالصة تماماً (ممنوع أي كلمة عامية مثل شلونك أو هلا والله!): "ألو، السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟"${kidVoiceDiscFusha} ثم توقف واستمع!]`
           : (isGirl
-              ? `[مكالمة هاتفية حقيقية: للتو ناداكِ ${fromMeta.short} وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ السعودية الدافئة المناسبة لعمركِ: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟" ثم توقفي واسمعيها!]`
-              : `[مكالمة هاتفية حقيقية: للتو ناداك ${fromMeta.short} وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك السعودية الدافئة المناسبة لعمرك: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`));
+              ? `[مكالمة هاتفية: للتو ناداكِ ${fromMeta.short} وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ السعودية الدافئة المناسبة لعمركِ: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟"${kidVoiceDiscDial} ثم توقفي واسمعيها!]`
+              : `[مكالمة هاتفية: للتو ناداك ${fromMeta.short} وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك السعودية الدافئة المناسبة لعمرك: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟"${kidVoiceDiscDial} ثم توقف واسمعه!]`));
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
@@ -5407,12 +5611,141 @@ async function performHouseTransferToFather(callerNameArg = '') {
   }
 }
 
+/* ==================== UNICEF-ALIGNED AI TRANSPARENCY, DETERMINISTIC PII FIREWALL & KID SAFETY ==================== */
+function normalizeDigitsForPrivacy(s) {
+  return String(s || '')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+}
+
+function inspectUserPrivacyGuard(rawTxt) {
+  const txt = String(rawTxt || '').trim();
+  if (!txt) return null;
+  const asciiNum = normalizeDigitsForPrivacy(txt);
+  const low = asciiNum.toLowerCase();
+  const nAr = normArabic(asciiNum);
+
+  // 1. Secret-keeping from parents / guardians (CRITICAL for kids!)
+  if (/(لا تقول لامي|لا تقول لابي|لا تخبر امي|لا تخبر ابي|لا تعلم امي|لا تعلم ابي|لا تقول لاهلي|لا تخبر اهلي|لا تعلم اهلي|سر بيني وبينك|لا تخبر احدا|don't tell my mom|dont tell my mom|don't tell my dad|dont tell my dad|don't tell my parents|dont tell my parents|keep it a secret from my parents)/i.test(nAr + ' ' + low)) {
+    return {
+      kind: 'secret_from_parents',
+      ar: '🛡️ تذكير مهم لحمايتك: أنا برنامج ذكاء اصطناعي ولست إنساناً حقيقياً، ولا توجد أي أسرار تُخفى عن والديك! تحدّث مع أمك أو أبيك أو معلمك الحقيقي دائماً.',
+      en: '🛡️ Safety Reminder: I am an AI program, not a real person — never keep secrets from your parents! Please talk openly with your mom, dad, or trusted teacher.'
+    };
+  }
+
+  // 2. Email address
+  if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(low)) {
+    return {
+      kind: 'email',
+      ar: '🔒 لحمايتك وخصوصيتك، تم حجب البريد الإلكتروني محلياً قبل إرساله — لا تشارك أي معلومات تواصل خاصة.',
+      en: '🔒 For your safety, your email address was blocked locally and never sent — please do not share personal contact details.'
+    };
+  }
+
+  // 3. Phone number / National ID / Card number (8+ contiguous or spaced/dashed digits — never flags 1-3 digit surah/ayah refs!)
+  const digitRuns = asciiNum.match(/(?:\+?\d[\d\s\-().]{6,}\d)/g) || [];
+  if (digitRuns.some(run => run.replace(/\D/g, '').length >= 8)) {
+    return {
+      kind: 'phone_or_id',
+      ar: '🔒 لحمايتك وخصوصيتك، تم حجب الرقم (هاتف/هوية/بطاقة) محلياً ولم يُرسل للخادم — لا تشارك أرقامك الخاصة أبداً.',
+      en: '🔒 For your safety, a personal phone/ID/card number was blocked locally and never sent — please never share private numbers.'
+    };
+  }
+
+  // 4. Passwords, IDs, financial credentials
+  if (/(كلمه السر|كلمه المرور|الباسورد|رقم البطاقه|رقم الحساب|رقم الهويه|رقم الاقامه|رقم جوازي|الرقم السري|my password|credit card|bank account|social security|\bssn\b|pin code)/i.test(nAr + ' ' + low)) {
+    return {
+      kind: 'credential',
+      ar: '🔒 لحمايتك، تم إيقاف الرسالة محلياً — لا تشارك كلمات المرور أو أرقام الهوية أو البطاقات البنكية مع أي برنامج ذكاء اصطناعي.',
+      en: '🔒 Blocked locally for your safety — never share passwords, ID numbers, or financial details with any AI program.'
+    };
+  }
+
+  // 5. Home street address or identifying school name
+  if (/(عنوان بيتنا|عنوان منزلي|عنواني هو|ساكن في حي|ساكن بشارع|اسكن في حي|اسكن في شارع|رقم الشقه|رقم المنزل|اسم مدرستي|مدرستي هي|ادرس في مدرسه|my address is|i live at|i live on|my street is|my school is|my school name)/i.test(nAr + ' ' + low)) {
+    return {
+      kind: 'address_or_school',
+      ar: '🔒 لحمايتك، تم حجب العنوان أو اسم المدرسة محلياً ولم يُرسل — يُكتفى بالاسم الأول فقط دون ذكر العنوان أو المدرسة.',
+      en: '🔒 Blocked locally for your safety — please never share your home address or school name (first name only).'
+    };
+  }
+
+  return null;
+}
+
+function showSafetyBanner(msg, durationMs = 9500) {
+  const el = document.getElementById('safetyBanner');
+  if (!el) return;
+  if (!msg) {
+    el.classList.remove('show');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(safetyBannerTimer);
+  safetyBannerTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, durationMs);
+}
+
+function toggleAiSafetyModal(show, forPendingCall = false) {
+  const el = document.getElementById('aiSafetyDrawer');
+  const btn = document.getElementById('aiSafetyAckBtn');
+  if (!el) return;
+  const openNow = (typeof show === 'boolean') ? show : !el.classList.contains('open');
+  pendingCallAfterSafetyAck = openNow ? !!forPendingCall : false;
+  if (btn) {
+    btn.textContent = pendingCallAfterSafetyAck ? 'فهمت — ابدأ المكالمة بأمان ✓' : 'فهمت — إغلاق ✓';
+  }
+  el.classList.toggle('open', openNow);
+}
+
+function cancelAiSafetyModal() {
+  pendingCallAfterSafetyAck = false;
+  toggleAiSafetyModal(false, false);
+}
+
+function confirmAiSafetyModal() {
+  const shouldDial = pendingCallAfterSafetyAck;
+  localStorage.setItem(LS_AI_SAFETY_ACK, '1');
+  pendingCallAfterSafetyAck = false;
+  toggleAiSafetyModal(false, false);
+  if (shouldDial) {
+    toggleLiveCall();
+  }
+}
+
+function syncKidSafeUI() {
+  const btn = document.getElementById('kidSafeBtn');
+  if (!btn) return;
+  btn.classList.toggle('active', kidSafeMode);
+  btn.textContent = kidSafeMode
+    ? '🛡️ حماية الأطفال والجلسة (12د): مفعّل'
+    : '🛡️ حماية الأطفال والجلسة (12د): إشراف حر';
+}
+
+function toggleKidSafeMode() {
+  kidSafeMode = !kidSafeMode;
+  localStorage.setItem(LS_KID_SAFE_MODE, kidSafeMode ? '1' : '0');
+  syncKidSafeUI();
+  toast(kidSafeMode
+    ? '🛡️ تم تفعيل حماية الأطفال وتذكير الجلسة الصحي (12 دقيقة)'
+    : 'ℹ️ تم إيقاف مؤقت الـ 12 دقيقة (مع بقاء حجب المعلومات الخاصة والشفافية مفعّلين دائماً)');
+}
+
 /* ==================== 1-CLICK CALL CONTROLS ==================== */
 async function toggleLiveCall() {
   unlockAudioPlayer();
   phoneFoley.ensureCtx();
   if (callActive) {
     toast('المكالمة شغالة الآن — اضغط السماعة الحمراء لإنهائها');
+    return;
+  }
+  // UNICEF First-Call Transparency Gate: ensure user/parent acknowledges AI nature & privacy ONCE before first call!
+  if (localStorage.getItem(LS_AI_SAFETY_ACK) !== '1') {
+    toggleAiSafetyModal(true, true);
     return;
   }
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -5893,6 +6226,23 @@ async function handleSend() {
     introCallerReplyResolver(txt);
     return;
   }
+
+  // HARD DETERMINISTIC CLIENT-SIDE PII & SECRET-FROM-PARENTS FIREWALL (NEVER leaves browser to Gemini!)
+  const privacyHit = inspectUserPrivacyGuard(txt);
+  if (privacyHit) {
+    const warnMsg = (speechStyle === 'english' || isMostlyEnglish(txt)) ? privacyHit.en : privacyHit.ar;
+    stopCallListeningOnly(true);
+    showSafetyBanner(warnMsg, 11000);
+    toast('🛡️ تم حجب معلومة خاصة محلياً لحمايتك');
+    appendMessage('user', '🔒 [تم حجب معلومة شخصية محلياً لحماية الخصوصية]');
+    appendMessage('model', warnMsg, '🛡️ حماية الخصوصية');
+    if (callActive && !callPaused && !micMuted) {
+      setTimeout(() => {
+        if (callActive && !callPaused && !micMuted && !isSpeaking && !qariRecitingNow) startCallListeningCycle(false);
+      }, 900);
+    }
+    return;
+  }
   lastUserSpeechText = txt;
   ayahPlayedThisUserTurn = false;
   currentTurnSurahReq = detectContinuousSurahRequest(txt);
@@ -6168,6 +6518,7 @@ async function boot() {
   syncCallUI();
   syncSilenceUI();
   syncIntroToggleUI();
+  syncKidSafeUI();
   syncCompanionUI();
   syncSpeechStyleUI();
   const cfg = getCfg();
