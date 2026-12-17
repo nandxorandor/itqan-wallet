@@ -3314,7 +3314,8 @@ function buildSessionVarietyBlock(comp) {
 OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY):
 - **You are extraordinarily sharp, cultured, and versatile:** You can talk brilliantly and naturally about **LITERALLY ANY topic in life** that has relevance or light in the Quran — science & cosmos, psychology & inner peace, work & leadership, money & barakah, marriage & family, friendships, history & civilizations, communication, habits & time, social media, character, stories, Jannah, Akhirah, and worship!
 - **Today's Unique Conversational Vibe:** ${vibe}.
-- **Anti-Redundancy Rule (CRITICAL!):** Vary your wording, sentence structures, openings, and reactions naturally on EVERY turn! NEVER recycle the same catchphrase or intro twice in a call! Here are fresh phrasing flavors to inspire your variety (invent many more naturally — never sound scripted!): ${phrases.map(p => `«${p}»`).join(' ، ')}.
+- **Anti-Redundancy & Think-First Opening Rule (CRITICAL!):** Vary your wording, sentence structures, openings, and reactions naturally on EVERY turn! NEVER recycle the same catchphrase twice in a call. Here are warm phrasing flavors for **GOOD, RESPECTFUL** messages ONLY: ${phrases.map(p => `«${p}»`).join(' ، ')}.
+  - **UNBREAKABLE ZERO-FALSE-PRAISE RULE:** ALWAYS understand and judge the caller's message BEFORE speaking your very first syllable! NEVER EVER open a refusal, boundary, or correction with warm/praising words like «أبشر», «حاضر», «جزاك الله خيراً», «ما شاء الله», «يا سلام», «نقطة جميلة», or «Great point / Sure!» — if the caller says anything inappropriate, unethical, dark, or asks for an opposite-gender family member, refuse **IMMEDIATELY from the very first word** («لا يا ولدي…», «عذراً، هذا لا يصح أبداً…», «اتقِ الله…»)!
 - **Fresh Unseen Flashcard Ideas (ONLY after a natural 2–3 turn warm-up greeting AND if the caller genuinely has no specific topic or asks you to pick):**
   ${cards.map((c, i) => `${i + 1}. ${c}`).join('\n  ')}
   *(NEVER jump into a flashcard or call \`play_quran_ayah\` on an opening greeting or name introduction like "السلام عليكم أنا أحمد"! Welcome them warmly like a real human first. Later, if they genuinely have no topic, briefly ask if they'd like to explore one of these topics first — and ONLY play a verse after they show interest or ask!)*
@@ -3392,8 +3393,8 @@ function detectExplicitPhonePassRequest(txt, currentComp = activeCompanion) {
 
   const mentionsAmani = /(?:^|\s)(?:اماني)(?:\s|$)/.test(stripped) || /\bamani\b/.test(lowStripped);
   const mentionsSaleh = /(?:^|\s)(?:صالح)(?:\s|$)/.test(stripped) || /\bsal(?:e|i)h\b/.test(lowStripped);
-  const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك)(?:\s|$)/.test(stripped) || /\bsalma\b/.test(lowStripped);
-  const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)/.test(stripped) || /\bsul(?:ei|ai|a)man\b/.test(lowStripped);
+  const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك|بناتك|اختك|اخواتك)(?:\s|$)/.test(stripped) || /\b(salma|your\s+sister|your\s+daughter)\b/.test(lowStripped);
+  const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك|اخوك|اخوانك)(?:\s|$)/.test(stripped) || /\b(sul(?:ei|ai|a)man|your\s+brother|your\s+son)\b/.test(lowStripped);
 
   // When talking directly to Abu Suleiman, a very short direct reply like "سليمان" or "صالح" (<= 3 words) also counts!
   const wordCount = stripped ? stripped.split(' ').length : (lowStripped.trim() ? lowStripped.trim().split(/\s+/).length : 0);
@@ -3922,14 +3923,13 @@ async function handleLiveToolCall(functionCalls) {
       const wild = pickNextBoundaryWildcard(isMaleCaller);
       const canon = wild.canon;
 
-      await livePcm.waitUntilQuiet(280);
-      if (!liveModeRunning) return;
-
+      // IMMEDIATELY cut off any premature "أبشر/حاضر" audio mid-syllable — NEVER wait for it to finish!
       qariRecitingNow = true;
       livePcm.lockedForQari = true;
       livePcm.flush();
       isSpeaking = true;
       speakAbortFlag = false;
+      if (!liveModeRunning) return;
 
       if (canon) {
         showAyahSpotlight(canon);
@@ -3960,7 +3960,7 @@ async function handleLiveToolCall(functionCalls) {
                 recited_surah: canon ? canon.surahAr : '',
                 recited_ayah: canon ? canon.ayah : 0,
                 reminder_theme: wild.theme,
-                note: `TRANSFER BLOCKED! ${voc} asked for ${targetChild} (opposite gender). Sheikh Nasser Al-Qatami just recited (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''}) on "${wild.theme}". Respond now in your configured language (${speechStyle === 'english' ? 'warm fatherly English' : speechStyle === 'fusha' ? 'eloquent Fusha Arabic' : 'dignified Hijazi Arabic'}): firmly refuse calling ${targetChild}, warmly yet seriously remind them to fear Allah connecting to "${wild.theme}", and kindly offer ${altChild} instead. NEVER recite Quran aloud yourself.`
+                note: `TRANSFER BLOCKED! ${voc} asked for ${targetChild} (opposite gender). Sheikh Nasser Al-Qatami just recited (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''}) on "${wild.theme}". STRICT OPENING RULE: NEVER start with "أبشر", "حاضر", "جزاك الله خيراً", "ما شاء الله", or ANY praising/welcoming phrase! Start IMMEDIATELY from word #1 with firm, dignified refusal ("لا يا ولدي..." / "عذراً هذا لا يصح...") in your configured language (${speechStyle === 'english' ? 'firm dignified English' : speechStyle === 'fusha' ? 'eloquent Fusha Arabic' : (activeCompanion === 'abu_suleiman' ? 'dignified Hijazi Arabic' : 'firm Saudi Gulf Arabic')}), remind them to fear Allah connecting to "${wild.theme}", and offer ${altChild} instead. NEVER recite Quran aloud yourself.`
               }
             }]
           }
@@ -6701,12 +6701,15 @@ async function handleSend() {
       isThinking = true;
       document.getElementById('sendBtn').disabled = true;
 
-      // LIVE CROSS-GENDER GUARDRAIL (covers all 4 children: Suleiman/Saleh for males, Salma/Amani for females!)
-      if (activeCompanion === 'abu_suleiman') {
-        const reqChild = detectChildTalkRequest(txt);
-        const wantsGirl = (reqChild === 'salma' || reqChild === 'amani');
-        const wantsBoy = (reqChild === 'suleiman' || reqChild === 'saleh');
-        const effGender = inferCallerGenderFromName(currentCallerName) || currentCallerGender;
+      // LIVE CROSS-GENDER GUARDRAIL FOR ALL 5 FAMILY MEMBERS (intercepts BEFORE Gemini speaks a single word — zero accidental "أبشر"!)
+      {
+        const reqTarget = detectExplicitPhonePassRequest(safeTxt, activeCompanion) || detectChildTalkRequest(safeTxt);
+        const wantsGirl = (reqTarget === 'salma' || reqTarget === 'amani');
+        const wantsBoy = (reqTarget === 'suleiman' || reqTarget === 'saleh');
+        const inferredFromActive = activeCompanion === 'abu_suleiman'
+          ? ''
+          : (isFemaleCompanion(activeCompanion) ? 'female' : 'male');
+        const effGender = inferCallerGenderFromName(currentCallerName) || currentCallerGender || inferredFromActive;
         const isLiveCrossViolation = (effGender === 'male' && wantsGirl) || (effGender === 'female' && wantsBoy);
 
         if (isLiveCrossViolation) {
@@ -6739,18 +6742,19 @@ async function handleSend() {
             return;
           }
 
-          const voc = isMaleCaller
-            ? `يا ولدي${currentCallerName ? ' ' + currentCallerName : ''}`
-            : `يا بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`;
-          const altOffer = isMaleCaller ? 'سليمان أو صالح' : 'سلمى أو أماني';
-          setOrbState('thinking', 'العم أبو سليمان...', 'لحظة واحدة...');
+          const voc = activeCompanion === 'abu_suleiman'
+            ? (isMaleCaller ? `يا ولدي${currentCallerName ? ' ' + currentCallerName : ''}` : `يا بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`)
+            : (isMaleCaller ? `يا أخي${currentCallerName ? ' ' + currentCallerName : ''}` : `يا أختي${currentCallerName ? ' ' + currentCallerName : ''}`);
+          const targetAr = { salma: 'سلمى', amani: 'أماني', suleiman: 'سليمان', saleh: 'صالح' }[reqTarget] || reqTarget;
+          const altOffer = isMaleCaller ? 'سليمان أو صالح أو العم أبو سليمان' : 'سلمى أو أماني أو العم أبو سليمان';
+          setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
           liveTurnSentAt = performance.now();
           liveWs.send(JSON.stringify({
             clientContent: {
               turns: [{
                 role: 'user',
                 parts: [{
-                  text: `${txt}\n\n[ملاحظة نظام: تم بالفعل تشغيل تلاوة الشيخ ناصر القطامي للآية (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''} — موضوعها: ${wild.theme}). الآن ارفض نداء ${reqChild} بحزم وأدب أبوي (${voc})، وذكّره بتقوى الله والآخرة بناءً على الآية التي سمعها للتو. ممنوع قراءة أي آية بصوتك وممنوع كلمة «تتونس»! واعرض عليه بلطف: ${altOffer}.]`
+                  text: `${safeTxt}\n\n[أمر نظام صارم — ممنوع أي عبارة ترحيب أو مدح!: تم للتو تشغيل تلاوة الشيخ ناصر القطامي للآية (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''} — موضوعها: ${wild.theme}). ممنوع منعاً باتاً أن تبدأ بكلمة «أبشر» أو «حاضر» أو «جزاك الله خيراً» أو «ما شاء الله» أو «نقطة ممتازة»! ابدأ فوراً من الكلمة الأولى بالرفض الحازم المؤدب («لا ${voc}، هذا لا يصح...» أو «عذراً ${voc}، اتقِ الله...») وارفض تماماً نداء ${targetAr} مع تذكير جاد بتقوى الله والآخرة بناءً على الآية، واعرض بديلاً شرعياً مناسباً: ${altOffer}. ممنوع قراءة أي آية بصوتك وممنوع كلمة «تتونس»!]`
                 }]
               }],
               turnComplete: true
