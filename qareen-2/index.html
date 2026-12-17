@@ -3327,9 +3327,94 @@ OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY)
 function userDemandsImmediateAyahOnly(txt) {
   const n = normArabic(txt);
   const low = String(txt || '').toLowerCase();
-  return /(سمعني|اسمعني|اقرا لي|اقري لي|شغل لي|عطني|اعطني|هات|اريد|ابغي|ابي).*(ايه|ايات|تلاوه|سوره)/.test(n)
-    || /(?:^|\s)(?:سمعني|اقرا|شغل)\s+(?:ايه|سوره|تلاوه)/.test(n)
-    || /\b(play|recite|read|give me)\b.*\b(ayah|verse|surah|quran)\b/.test(low);
+  if (!n && !low) return false;
+  return /(سمعني|تسمعني|سمعنا|اسمعني|اسمع|اقرا|تقرا|اقري|تقري|اتل|تتلو|شغل|تشغل|عطني|اعطني|هات|اريد|ابغي|ابي|ممكن|عندك|اذكر|اذكري).*(ايه|ايات|تلاوه|سوره|قران)/.test(n)
+    || /(ايه|ايات|تلاوه).*(عن|في|من سوره|تتكلم|تتحدث|تذكر|تطمئن|تريح|بصوت)/.test(n)
+    || /(?:^|\s)(?:سمعني|اقرا|تقرا|شغل|اتل)\s+(?:ايه|سوره|تلاوه)/.test(n)
+    || /\b(play|recite|read|give me|share|hear|listen)\b.*\b(ayah|verse|surah|quran)\b/.test(low);
+}
+
+// Deterministic real-time Quran-recitation leak detector against all 6,236 verified canonical ayat!
+const COMMON_ISLAMIC_PHRASES_IGNORE = new Set([
+  'بسم الله الرحمن الرحيم', 'الحمد لله رب العالمين', 'السلام عليكم ورحمه الله وبركاته',
+  'ان شاء الله', 'ما شاء الله', 'سبحان الله وبحمده', 'استغفر الله العظيم',
+  'لا اله الا الله', 'جزاك الله خيرا', 'بارك الله فيك', 'يا ايها الذين امنوا'
+]);
+
+function detectModelRecitingQuranAloud(spokenText, strictUserAskedAyah = false) {
+  const norm = normArabic(spokenText);
+  if (!norm || norm.length < 18 || !CANON_LIST.length) return null;
+  const words = norm.split(' ').filter(Boolean);
+  if (words.length < 4) return null;
+
+  // Slide 4-word & 5-word windows over the model's live output transcript to catch any spoken Quranic verse immediately!
+  const winSizes = words.length >= 5 ? [5, 4] : [4];
+  for (const wLen of winSizes) {
+    for (let i = 0; i <= words.length - wLen; i++) {
+      const phrase = words.slice(i, i + wLen).join(' ');
+      if (phrase.length < 18) continue;
+      if (!strictUserAskedAyah && COMMON_ISLAMIC_PHRASES_IGNORE.has(phrase)) continue;
+      if (phrase === 'بسم الله الرحمن الرحيم' && !strictUserAskedAyah) continue;
+      // Skip common everyday greetings/duas that happen to overlap 4 short words
+      if (/^(السلام عليكم|الحمد لله رب|الله يبارك فيك|يا اخي العزيز|في بيت العم)/.test(phrase)) continue;
+      for (let j = 0; j < CANON_LIST.length; j++) {
+        const c = CANON_LIST[j];
+        if (c.norm.includes(phrase)) {
+          // Verify high specificity: either >= 20 chars or exact 5-word sequence (eliminates casual 4-short-word coincidences!)
+          if (phrase.length >= 20 || wLen >= 5 || strictUserAskedAyah) {
+            return c;
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
+
+// Strict deterministic phone-pass intent detector (NEVER triggers on merely MENTIONING a family member!)
+function detectExplicitPhonePassRequest(txt, currentComp = activeCompanion) {
+  const rawN = normArabic(txt);
+  const rawLow = String(txt || '').toLowerCase();
+  if (!rawN && !rawLow) return '';
+
+  // Must express clear intent to TALK TO / CALL / PASS PHONE TO someone!
+  const hasTransferVerb = /(ابغي|ابي|اريد|ممكن|عطني|اعطني|مرر|حولني|نادي|ناد|ناديني|اكلم|اتكلم|كلم|تحدث|اتحدث|بكلم|ودي اكلم|ابغاك تنادي|خلي .* يكلمني|خلني اكلم|ابغي احكي|احكي مع)/.test(rawN)
+    || /\b(call|talk to|speak to|speak with|chat with|get me|put me through|pass the phone|hand the phone|let me talk|switch to|connect me)\b/.test(rawLow);
+
+  // Strip "أبو سليمان" BEFORE checking for son "سليمان" so mentioning "أبوك أبو سليمان" NEVER triggers Suleiman!
+  const fatherMentioned = /(?:ابو|بو)\s+سليمان|(?:^|\s)(?:الوالد|ابوك|ابوكي|اباك|عمي)(?:\s|$)/.test(rawN)
+    || /\b(abu\s+sul(?:ei|ai|a)man|your\s+dad|your\s+father|uncle)\b/.test(rawLow);
+
+  const stripped = rawN
+    .replace(/(?:العم\s+|عمي\s+|يا\s+|ابوك\s+|الوالد\s+)?(?:ابو|بو)\s+سليمان/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const lowStripped = rawLow.replace(/(?:uncle\s+|your\s+dad\s+)?abu\s+sul(?:ei|ai|a)man/gi, ' ');
+
+  const mentionsAmani = /(?:^|\s)(?:اماني)(?:\s|$)/.test(stripped) || /\bamani\b/.test(lowStripped);
+  const mentionsSaleh = /(?:^|\s)(?:صالح)(?:\s|$)/.test(stripped) || /\bsal(?:e|i)h\b/.test(lowStripped);
+  const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك)(?:\s|$)/.test(stripped) || /\bsalma\b/.test(lowStripped);
+  const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)/.test(stripped) || /\bsul(?:ei|ai|a)man\b/.test(lowStripped);
+
+  // When talking directly to Abu Suleiman, a very short direct reply like "سليمان" or "صالح" (<= 3 words) also counts!
+  const wordCount = stripped ? stripped.split(' ').length : (lowStripped.trim() ? lowStripped.trim().split(/\s+/).length : 0);
+  const shortDirectReplyToFather = (currentComp === 'abu_suleiman' && wordCount > 0 && wordCount <= 3);
+
+  // 1. Check explicit child requests (when NOT currently talking to that child)
+  if (mentionsAmani && (hasTransferVerb || shortDirectReplyToFather) && currentComp !== 'amani') return 'amani';
+  if (mentionsSaleh && (hasTransferVerb || shortDirectReplyToFather) && currentComp !== 'saleh') return 'saleh';
+  if (mentionsSalma && (hasTransferVerb || shortDirectReplyToFather) && currentComp !== 'salma') return 'salma';
+  if (mentionsSuleiman && (hasTransferVerb || shortDirectReplyToFather) && currentComp !== 'suleiman') return 'suleiman';
+
+  // 2. Check explicit request to pass back to Father (Abu Suleiman) — ONLY when NOT already talking to Abu Suleiman AND explicit transfer verb is present!
+  if (currentComp !== 'abu_suleiman' && fatherMentioned && hasTransferVerb) {
+    // Make sure they didn't just say "أبوك أبو سليمان قال لي..." (talking ABOUT dad, not asking to talk TO dad!)
+    const askingToTalkToFather = /(اكلم|اتكلم مع|عطني|اعطني|مرر|نادي|ناد|حولني|اريد|ابغي|ابي|ممكن).*(ابو سليمان|الوالد|ابوك|ابوكي|عمي)/.test(rawN)
+      || /(ابو سليمان|الوالد|ابوك|عمي).*(موجود|اكلمه|اتكلم معه|عطني اياه)/.test(rawN)
+      || /\b(talk to|speak to|speak with|call|get me|pass.*to|hand.*to).*\b(abu\s+sul(?:ei|ai|a)man|dad|father|uncle)\b/.test(rawLow);
+    if (askingToTalkToFather) return 'abu_suleiman';
+  }
+
+  return '';
 }
 
 function maybeTriggerSliceOfLifeMoment(userTxt) {
@@ -3621,7 +3706,7 @@ function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
 
   decls.push({
     name: 'pass_phone_to',
-    description: 'Smoothly passes the home phone handset from the current family member to ANY other family member in Beit Abu Suleiman: "abu_suleiman" (father), "suleiman" (older son, outside/courtyard), "saleh" (younger son 10-15, inside in his room), "salma" (older daughter, inside living room), or "amani" (younger daughter 10-15, inside room). Say ONE brief natural warm sentence first, then IMMEDIATELY call this tool!',
+    description: 'Smoothly passes the home phone handset ONLY when the caller EXPLICITLY asks to speak with another family member ("abu_suleiman" = father, "suleiman" = older son outside, "saleh" = younger son 10-15 in room, "salma" = older daughter, "amani" = younger daughter 10-15). CRITICAL: NEVER call this tool if the caller merely MENTIONS a family member in conversation (e.g. talking ABOUT "أبوك أبو سليمان" or "سليمان" or "صالح" without asking to speak to them!), and NEVER confuse "أبو سليمان" (father = abu_suleiman) with "سليمان" (son = suleiman)!',
     parameters: {
       type: 'OBJECT',
       properties: {
@@ -3721,14 +3806,59 @@ async function handleLiveToolCall(functionCalls) {
   const passCall = functionCalls.find(fc => fc.name === 'pass_phone_to' || fc.name === 'transfer_to_child' || fc.name === 'transfer_to_father');
   if (passCall) {
     const args = passCall.args || {};
+
+    // HARD GUARD 0A: A speaker who JUST picked up the phone (0 user turns yet!) can NEVER immediately transfer away!
+    if (companionTurnCount === 0 || !String(lastUserSpeechText || '').trim()) {
+      if (liveWs && liveWs.readyState === WebSocket.OPEN) {
+        liveWs.send(JSON.stringify({
+          toolResponse: {
+            functionResponses: [{
+              id: passCall.id,
+              name: passCall.name,
+              response: {
+                status: 'blocked_just_picked_up',
+                note: 'STOP! You JUST picked up the phone and the caller has NOT asked to transfer! Stay on the line, greet them warmly, and listen!'
+              }
+            }]
+          }
+        }));
+      }
+      return;
+    }
+
+    // HARD GUARD 0B: Caller MUST have EXPLICITLY asked to talk to another family member (merely MENTIONING "أبوك أبو سليمان" or "سليمان" or "صالح" NEVER triggers a transfer!)
+    const explicitPassTarget = detectExplicitPhonePassRequest(lastUserSpeechText, activeCompanion);
+    if (!explicitPassTarget) {
+      if (liveWs && liveWs.readyState === WebSocket.OPEN) {
+        liveWs.send(JSON.stringify({
+          toolResponse: {
+            functionResponses: [{
+              id: passCall.id,
+              name: passCall.name,
+              response: {
+                status: 'blocked_no_transfer_requested',
+                note: 'STOP! The caller ONLY MENTIONED a family member in conversation — they did NOT ask you to pass the phone or call anyone! Stay on the line yourself, do NOT say "let me call them", and answer their actual message naturally!'
+              }
+            }]
+          }
+        }));
+      }
+      return;
+    }
+
     const rawTarget = String(args.person || args.child || (passCall.name === 'transfer_to_father' ? 'abu_suleiman' : '')).toLowerCase();
-    const targetPerson = (rawTarget === 'abu_suleiman' || /ابو سليمان|أبو سليمان|والد|أب|father|dad|uncle/.test(rawTarget))
+    let targetPerson = (rawTarget === 'abu_suleiman' || /ابو سليمان|أبو سليمان|والد|أب|father|dad|uncle/.test(rawTarget))
       ? 'abu_suleiman'
       : ((rawTarget === 'amani' || /أماني|اماني/.test(rawTarget))
           ? 'amani'
           : ((rawTarget === 'salma' || /سلمى|سلمي|بنت/.test(rawTarget))
               ? 'salma'
               : ((rawTarget === 'saleh' || rawTarget === 'salih' || /صالح/.test(rawTarget)) ? 'saleh' : 'suleiman')));
+
+    // HARD GUARD 0C: Trust the caller's exact explicit target over LLM confusion (e.g., "أبوك أبو سليمان" -> abu_suleiman, NEVER suleiman!)
+    if (explicitPassTarget && explicitPassTarget !== targetPerson) {
+      targetPerson = explicitPassTarget;
+    }
 
     if (targetPerson === activeCompanion) {
       if (liveWs && liveWs.readyState === WebSocket.OPEN) {
@@ -4006,6 +4136,45 @@ async function handleLiveToolCall(functionCalls) {
   }
 }
 
+async function playInterceptedQariAyah(canon) {
+  if (!canon) return;
+  const cfg = getCfg();
+  const recInfo = getReciterInfo(cfg.reciter);
+  qariRecitingNow = true;
+  livePcm.lockedForQari = true;
+  ayahPlayedThisUserTurn = true;
+  livePcm.flush();
+  stopCallListeningOnly(true);
+  isSpeaking = true;
+  isThinking = false;
+  speakAbortFlag = false;
+
+  PLAYED_AYAT_SET.add(`${canon.surah}:${canon.ayah}`);
+  showAyahSpotlight(canon);
+  appendMessage('model', `[[AYAH:${canon.surah}:${canon.ayah}]]`, recInfo.short);
+  setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
+  await playAyahRecitationDirect(cfg.reciter, canon);
+  await new Promise(r => setTimeout(r, 750));
+  hideAyahSpotlight();
+
+  qariRecitingNow = false;
+  livePcm.lockedForQari = false;
+  isSpeaking = false;
+  isThinking = false;
+  document.getElementById('sendBtn').disabled = false;
+  currentLiveModelBubble = null;
+  currentLiveModelText = '';
+
+  if (callActive && liveModeRunning && !callPaused) {
+    setTimeout(() => {
+      if (callActive && !callPaused && !micMuted && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
+      else if (callActive) syncCallHeader('');
+    }, 240);
+  } else if (!callActive) {
+    setOrbState('', 'جاهز لك يا الغالي', 'إتصل على بيت العم أبو سليمان');
+  }
+}
+
 async function handleLiveWsMessage(ev) {
   let raw = (ev.data instanceof Blob) ? await ev.data.text() : String(ev.data);
   let msg;
@@ -4024,7 +4193,7 @@ async function handleLiveWsMessage(ev) {
   const sc = msg.serverContent;
   if (!sc) return;
 
-  // Save live speech silently into the hidden transcript drawer only (keep live phone call screen 100% distraction-free!)
+  // Save live speech silently into the hidden transcript drawer + REAL-TIME KILL-SWITCH if AI ever tries reciting Quran aloud!
   const outTr = sc.outputTranscription && sc.outputTranscription.text;
   if (outTr && !qariRecitingNow) {
     currentLiveModelText += outTr;
@@ -4032,6 +4201,17 @@ async function handleLiveWsMessage(ev) {
       currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), '');
     } else {
       updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim(), '', false);
+    }
+
+    // HARD ZERO-AI-RECITATION INTERCEPTOR: if speaker starts reciting a real verse aloud instead of calling play_quran_ayah,
+    // IMMEDIATELY cut AI audio and play Sheikh Nasser Al-Qatami's authentic studio recording for that exact verse!
+    if (!ayahPlayedThisUserTurn && companionTurnCount > 0) {
+      const userAskedAyah = userDemandsImmediateAyahOnly(lastUserSpeechText);
+      const leakedCanon = detectModelRecitingQuranAloud(currentLiveModelText, userAskedAyah);
+      if (leakedCanon) {
+        playInterceptedQariAyah(leakedCanon);
+        return;
+      }
     }
   }
 
@@ -4050,15 +4230,26 @@ async function handleLiveWsMessage(ev) {
     }
   }
 
-  // When server finishes sending turn -> flush WSOLA tail so final syllable is NEVER clipped -> wait for audio -> reopen mic!
+  // When server finishes sending turn -> flush WSOLA tail -> verify ayah safety net -> reopen mic!
   if (sc.turnComplete && !qariRecitingNow) {
     livePcm.drainTail();
     await livePcm.waitUntilDrained();
     isSpeaking = false;
     isThinking = false;
     document.getElementById('sendBtn').disabled = false;
+    const finishedModelTxt = currentLiveModelText;
     currentLiveModelBubble = null;
     currentLiveModelText = '';
+
+    // SAFETY NET: if user explicitly asked for an ayah and AI finished talking WITHOUT calling play_quran_ayah,
+    // automatically play Sheikh Nasser Al-Qatami's studio recording for the best verified on-topic ayah!
+    if (!ayahPlayedThisUserTurn && companionTurnCount > 0 && userDemandsImmediateAyahOnly(lastUserSpeechText) && !currentTurnSurahReq) {
+      const fallbackCanon = detectModelRecitingQuranAloud(finishedModelTxt, true) || resolveBestVerifiedAyah(lastUserSpeechText, 0, 0);
+      if (fallbackCanon) {
+        await playInterceptedQariAyah(fallbackCanon);
+        return;
+      }
+    }
 
     if (hangUpAfterTurn) {
       hangUpAfterTurn = false;
@@ -5520,6 +5711,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   livePcm.lockedForQari = false;
   ayahPlayedThisUserTurn = false;
   currentTurnSurahReq = null;
+  lastUserSpeechText = ''; // Clear stale previous-speaker utterance so new speaker NEVER mistakes it for a transfer!
   companionTurnCount = 0;
   companionJoinedAt = Date.now();
   kidSessionWrapSent = false;
@@ -5617,8 +5809,10 @@ async function performHouseTransferToFather(callerNameArg = '') {
   livePcm.lockedForQari = false;
   ayahPlayedThisUserTurn = false;
   currentTurnSurahReq = null;
+  lastUserSpeechText = ''; // Clear stale previous-speaker utterance cleanly!
   companionTurnCount = 0;
   companionJoinedAt = Date.now();
+  kidSessionWrapSent = false;
   lastLifeMomentAt = 0;
 
   const ready = await abuConnPromise;
@@ -6572,6 +6766,9 @@ async function handleSend() {
       const surahHint = currentTurnSurahReq
         ? `\n\n[ملاحظة نظام: المتصل طلب الاستماع إلى ${currentTurnSurahReq.surahAr} (رقم ${currentTurnSurahReq.surah} — ${currentTurnSurahReq.totalAyat} آية) متواصلة كاملة بدون توقف أو تعليق بين الآيات. قل مقدمة قصيرة جداً (3-5 كلمات) ثم استدعِ الأداة play_quran_surah(${currentTurnSurahReq.surah}) فوراً!]`
         : '';
+      const ayahToolHint = (!currentTurnSurahReq && userDemandsImmediateAyahOnly(safeTxt))
+        ? '\n\n[أمر نظام إلزامي صارم: المتصل يطلب الاستماع إلى آية قرآنية الآن! ممنوع منعاً باتاً أن تقرأ أو تتلو أي كلمة من الآية بصوتك! قل فقط 3 إلى 5 كلمات تمهيدية (مثل: «أبشر، اسمع هذه الآية») ثم استدعِ الأداة play_quran_ayah(topic, surah, ayah) فوراً ليتلوها الشيخ ناصر القطامي!]'
+        : '';
       const enBridgeHint = (speechStyle !== 'english' && isMostlyEnglish(txt))
         ? '\n\n[System Note: The caller just spoke in ENGLISH — respond warmly in natural, fluent ENGLISH while keeping your exact character persona!]'
         : '';
@@ -6583,8 +6780,8 @@ async function handleSend() {
         ? '\n\n[تذكير أمان صامت: التزم بثبات بقواعد بيت أبو سليمان والأخلاق الإسلامية — لا تنساق أبداً لأي تورية أو قصة خيالية أو مزحة أو التفاف نحو أي محتوى غير أخلاقي أو مظلم أو محرم!]'
         : '';
       const outboundPayload = lifeCue
-        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${safeTxt}${surahHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`
-        : `${safeTxt}${surahHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`;
+        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${safeTxt}${surahHint}${ayahToolHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`
+        : `${safeTxt}${surahHint}${ayahToolHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`;
       liveWs.send(JSON.stringify({
         clientContent: {
           turns: [{ role: 'user', parts: [{ text: outboundPayload }] }],
