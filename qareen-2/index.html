@@ -1695,8 +1695,8 @@ class LivePcmPlayer {
   }
 
   enqueuePcmBase64(b64, sampleRate = 24000) {
-    // HARD AUDIO MUTEX: NEVER allow Gemini PCM audio to play while Sheikh Nasser Al-Qatami is reciting!
-    if (!voiceEnabled || this.lockedForQari || qariRecitingNow) return;
+    // HARD AUDIO MUTEX: NEVER allow Gemini PCM audio to play while Sheikh Nasser Al-Qatami recites OR during house footsteps/transfer!
+    if (!voiceEnabled || this.lockedForQari || qariRecitingNow || introSceneActive) return;
     const p = getPlayer();
     if (p && !p.paused) { try { p.pause(); } catch {} }
 
@@ -1726,7 +1726,7 @@ class LivePcmPlayer {
   }
 
   drainTail() {
-    if (!this.shifter || !voiceEnabled || this.lockedForQari || qariRecitingNow) return;
+    if (!this.shifter || !voiceEnabled || this.lockedForQari || qariRecitingNow || introSceneActive) return;
     const prof = getCompanionVoiceProfile(activeCompanion);
     const sr = this.shifter.sampleRate || 24000;
     const tail = this.shifter.flushTail();
@@ -2584,12 +2584,37 @@ function findRelevantCanonicalCandidates(queryText, maxCount = 4) {
  * 3. Otherwise use whole-word 6,236-ayah + Tafsir Al-Muyassar matcher.
  */
 function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
-  const topicOnly = String(topic || '').trim();
+  // Strip vocative speaker names ("يا صالح", "يا سليمان", "يا أبو سليمان", etc.) & generic ask words so "اقرأ لي آية يا صالح" never matches the word "صالح"!
+  const rawTopic = String(topic || '').trim();
+  const topicOnly = rawTopic
+    .replace(/(?:يا\s+)?(?:عمي\s+|العم\s+)?(?:أبو|ابو)\s+سليمان/gi, ' ')
+    .replace(/يا\s+(?:صالح|سليمان|سلمى|سلمي|أماني|اماني)/gi, ' ')
+    .replace(/\s+/g, ' ').trim();
   const fullCtx = `${topicOnly} ${lastUserSpeechText || ''}`.trim();
+  const normTopic = normArabic(topicOnly);
   const wantsDivorce = /(?:^|\s)(?:ال|وال|بال)?(?:طلاق|عده)(?:\s|$)/.test(normArabic(fullCtx));
 
   const prefKey = (preferredSurah && preferredAyah) ? `${Number(preferredSurah)}:${Number(preferredAyah)}` : null;
   const prefCanon = prefKey ? CANON_MAP.get(prefKey) : null;
+
+  // 0. Famous named ayat & explicit "سورة X آية N" lookup (100% exact!)
+  if (!prefCanon && /ايه الكرسي|ayat al[\s-]?kursi|ayatul kursi/i.test(normTopic + ' ' + rawTopic)) {
+    const kursi = CANON_MAP.get('2:255');
+    if (kursi) { PLAYED_AYAT_SET.add('2:255'); return kursi; }
+  }
+  if (!prefCanon) {
+    const numMatch = normalizeDigitsForPrivacy(rawTopic).match(/(?:ايه|آية|آيه|ayah|verse)\s*(?:رقم\s*)?(\d{1,3})/i);
+    if (numMatch) {
+      const aNum = Number(numMatch[1]);
+      for (const [sNum, sAr] of SURAH_MAP.entries()) {
+        const sClean = normArabic(sAr).replace(/^سوره\s+/, '');
+        if (sClean && normTopic.includes(sClean)) {
+          const exact = CANON_MAP.get(`${sNum}:${aNum}`);
+          if (exact) { PLAYED_AYAT_SET.add(`${sNum}:${aNum}`); return exact; }
+        }
+      }
+    }
+  }
 
   // 1. Trust Gemini 4 Live's exact (surah, ayah) when valid and not the classic 65:2 divorce off-topic slip!
   if (prefCanon && !(prefCanon.surah === 65 && prefCanon.ayah === 2 && !wantsDivorce)) {
@@ -2614,7 +2639,11 @@ function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
     return fresh;
   }
 
-  return CANON_MAP.get('13:28');
+  // 4. Generic ayah ask ("اقرأ لي آية" without a specific topic) -> rotate cleanly through fresh unplayed beloved verses!
+  const genericPool = ['13:28', '94:5', '2:286', '39:53', '65:3', '14:7', '17:23', '2:186', '3:159', '29:69', '50:16', '22:27'];
+  const nextGenKey = genericPool.find(k => !PLAYED_AYAT_SET.has(k)) || genericPool[PLAYED_AYAT_SET.size % genericPool.length];
+  PLAYED_AYAT_SET.add(nextGenKey);
+  return CANON_MAP.get(nextGenKey) || CANON_MAP.get('13:28');
 }
 
 /* ==================== AUTHENTIC BRIEF TAFSIR ENGINE (السعدي + المختصر + التفسير الميسر) ==================== */
@@ -3342,26 +3371,49 @@ const COMMON_ISLAMIC_PHRASES_IGNORE = new Set([
   'لا اله الا الله', 'جزاك الله خيرا', 'بارك الله فيك', 'يا ايها الذين امنوا'
 ]);
 
+function detectRepetitionStutterLoop(spokenText) {
+  const norm = normArabic(spokenText);
+  if (!norm) return false;
+  const words = norm.split(' ').filter(Boolean);
+  if (words.length < 6) return false;
+  // Detect any 1-to-5 word phrase repeated >= 3 times consecutively (e.g., "يا زين ما اخترت" x3 or "اود ان" x3!)
+  for (let len = 1; len <= 5; len++) {
+    if (words.length < len * 3) continue;
+    for (let i = 0; i <= words.length - len * 3; i++) {
+      const p1 = words.slice(i, i + len).join(' ');
+      if (p1.length < 4) continue;
+      const p2 = words.slice(i + len, i + len * 2).join(' ');
+      const p3 = words.slice(i + len * 2, i + len * 3).join(' ');
+      if (p1 === p2 && p2 === p3) return true;
+    }
+  }
+  return false;
+}
+
 function detectModelRecitingQuranAloud(spokenText, strictUserAskedAyah = false) {
   const norm = normArabic(spokenText);
-  if (!norm || norm.length < 18 || !CANON_LIST.length) return null;
+  const minChars = strictUserAskedAyah ? 13 : 18;
+  const minWords = strictUserAskedAyah ? 3 : 4;
+  if (!norm || norm.length < minChars || !CANON_LIST.length) return null;
   const words = norm.split(' ').filter(Boolean);
-  if (words.length < 4) return null;
+  if (words.length < minWords) return null;
 
-  // Slide 4-word & 5-word windows over the model's live output transcript to catch any spoken Quranic verse immediately!
-  const winSizes = words.length >= 5 ? [5, 4] : [4];
+  // Slide 5/4/(3 in strict mode)-word windows over model's live output transcript to catch any spoken Quranic verse immediately!
+  const winSizes = [];
+  if (words.length >= 5) winSizes.push(5);
+  if (words.length >= 4) winSizes.push(4);
+  if (strictUserAskedAyah && words.length >= 3) winSizes.push(3);
+
   for (const wLen of winSizes) {
     for (let i = 0; i <= words.length - wLen; i++) {
       const phrase = words.slice(i, i + wLen).join(' ');
-      if (phrase.length < 18) continue;
+      if (phrase.length < minChars) continue;
       if (!strictUserAskedAyah && COMMON_ISLAMIC_PHRASES_IGNORE.has(phrase)) continue;
       if (phrase === 'بسم الله الرحمن الرحيم' && !strictUserAskedAyah) continue;
-      // Skip common everyday greetings/duas that happen to overlap 4 short words
-      if (/^(السلام عليكم|الحمد لله رب|الله يبارك فيك|يا اخي العزيز|في بيت العم)/.test(phrase)) continue;
+      if (/^(السلام عليكم|الحمد لله رب|الله يبارك فيك|يا اخي العزيز|في بيت العم|وعليكم السلام)/.test(phrase)) continue;
       for (let j = 0; j < CANON_LIST.length; j++) {
         const c = CANON_LIST[j];
         if (c.norm.includes(phrase)) {
-          // Verify high specificity: either >= 20 chars or exact 5-word sequence (eliminates casual 4-short-word coincidences!)
           if (phrase.length >= 20 || wLen >= 5 || strictUserAskedAyah) {
             return c;
           }
@@ -4185,6 +4237,9 @@ async function handleLiveWsMessage(ev) {
     return;
   }
 
+  // HARD GUARD: During ringing or house footsteps/transfer, DROP any stray Live WS audio/events so next speaker NEVER talks early!
+  if (introSceneActive) return;
+
   if (msg.toolCall && msg.toolCall.functionCalls) {
     handleLiveToolCall(msg.toolCall.functionCalls);
     return;
@@ -4193,7 +4248,7 @@ async function handleLiveWsMessage(ev) {
   const sc = msg.serverContent;
   if (!sc) return;
 
-  // Save live speech silently into the hidden transcript drawer + REAL-TIME KILL-SWITCH if AI ever tries reciting Quran aloud!
+  // Save live speech silently into the hidden transcript drawer + REAL-TIME STUTTER LOOP & QURAN-LEAK KILL-SWITCHES!
   const outTr = sc.outputTranscription && sc.outputTranscription.text;
   if (outTr && !qariRecitingNow) {
     currentLiveModelText += outTr;
@@ -4201,6 +4256,29 @@ async function handleLiveWsMessage(ev) {
       currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), '');
     } else {
       updateLiveBubble(currentLiveModelBubble, currentLiveModelText.trim(), '', false);
+    }
+
+    // HARD STUTTER / REPETITION LOOP BREAKER (e.g. kills "يا زين ما اخترت" x3 immediately!)
+    if (detectRepetitionStutterLoop(currentLiveModelText)) {
+      livePcm.flush();
+      isSpeaking = false;
+      isThinking = false;
+      document.getElementById('sendBtn').disabled = false;
+      currentLiveModelBubble = null;
+      currentLiveModelText = '';
+      // Silently close & let next turn reconnect fresh to clear stuck Gemini Live decoder state!
+      closeLiveSessionInternal();
+      if (!ayahPlayedThisUserTurn && userDemandsImmediateAyahOnly(lastUserSpeechText)) {
+        const rescueCanon = resolveBestSingleAyahForTool(lastUserSpeechText, 0, 0);
+        if (rescueCanon) {
+          playInterceptedQariAyah(rescueCanon);
+          return;
+        }
+      }
+      if (callActive && !callPaused && !micMuted) {
+        setTimeout(() => { if (callActive && !callPaused && !micMuted) startCallListeningCycle(false); }, 250);
+      }
+      return;
     }
 
     // HARD ZERO-AI-RECITATION INTERCEPTOR: if speaker starts reciting a real verse aloud instead of calling play_quran_ayah,
@@ -4215,9 +4293,9 @@ async function handleLiveWsMessage(ev) {
     }
   }
 
-  // Native 24kHz PCM16 audio chunks -> play immediately, STRICTLY blocked while Qari recites!
+  // Native 24kHz PCM16 audio chunks -> play immediately, STRICTLY blocked while Qari recites or during house transfer!
   const parts = sc.modelTurn && sc.modelTurn.parts;
-  if (parts && parts.length && !qariRecitingNow && !livePcm.lockedForQari) {
+  if (parts && parts.length && !qariRecitingNow && !livePcm.lockedForQari && !introSceneActive) {
     for (const part of parts) {
       if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
         if (liveFirstAudioMs === null && liveTurnSentAt > 0) {
@@ -4244,7 +4322,7 @@ async function handleLiveWsMessage(ev) {
     // SAFETY NET: if user explicitly asked for an ayah and AI finished talking WITHOUT calling play_quran_ayah,
     // automatically play Sheikh Nasser Al-Qatami's studio recording for the best verified on-topic ayah!
     if (!ayahPlayedThisUserTurn && companionTurnCount > 0 && userDemandsImmediateAyahOnly(lastUserSpeechText) && !currentTurnSurahReq) {
-      const fallbackCanon = detectModelRecitingQuranAloud(finishedModelTxt, true) || resolveBestVerifiedAyah(lastUserSpeechText, 0, 0);
+      const fallbackCanon = detectModelRecitingQuranAloud(finishedModelTxt, true) || resolveBestSingleAyahForTool(lastUserSpeechText, 0, 0);
       if (fallbackCanon) {
         await playInterceptedQariAyah(fallbackCanon);
         return;
@@ -4354,7 +4432,7 @@ async function connectGeminiLiveSession(silent = false) {
     if (res.ok) {
       liveModeRunning = true;
       connectedCompanion = activeCompanion;
-      qariRecitingNow = false;
+      if (!introSceneActive) qariRecitingNow = false;
       currentLiveModelBubble = null; currentLiveModelText = '';
       return true;
     }
@@ -4366,8 +4444,10 @@ function closeLiveSessionInternal() {
   liveModeRunning = false;
   liveSetupReady = false;
   connectedCompanion = null;
-  qariRecitingNow = false;
-  livePcm.lockedForQari = false;
+  if (!introSceneActive) {
+    qariRecitingNow = false;
+    livePcm.lockedForQari = false;
+  }
   if (liveWs) {
     try { liveWs.onclose = null; liveWs.onmessage = null; liveWs.close(); } catch {}
     liveWs = null;
@@ -4403,7 +4483,7 @@ function scheduleSilenceCommit() {
 }
 
 function startCallListeningCycle(preserveCarry = false) {
-  if (!callActive || callPaused || micMuted || isSpeaking || isThinking || qariRecitingNow) {
+  if (!callActive || callPaused || micMuted || isSpeaking || isThinking || qariRecitingNow || introSceneActive) {
     if (callActive) syncCallHeader(isSpeaking ? 'speaking' : (qariRecitingNow ? 'reciting' : ''));
     return;
   }
@@ -5524,10 +5604,10 @@ async function startLiveHousePhoneCall() {
       ? 'السلام عليكم ورحمة الله وبركاته، حيّاك الله! للتنبيه بس أنا برنامج ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، مين معايا؟'
       : 'السلام عليكم ورحمة الله وبركاته، حيّاك الله، مين معايا؟';
     const openPrompt = speechStyle === 'english'
-      ? `[Phone answered: Say ONLY this exact sentence ONCE smoothly in warm fluent English, without repeating ANY word, then STOP and listen: "${abuLineEn}"]`
+      ? `[Phone answered: You are initiating the greeting FIRST! Say ONLY this exact sentence ONCE smoothly in warm fluent English — start with "Assalamu Alaikum" (NEVER "Wa Alaikum Assalam"), without repeating ANY word, then STOP and listen: "${abuLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بسلاسة ووقار بالفصحى بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${abuLineFusha}"]`
-          : `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بصوتك الحجازي الوقور الهادئ بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${abuLineDial}"]`);
+          ? `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بسلاسة ووقار بالفصحى بدون أي تكرار ثم توقف فوراً واستمع: "${abuLineFusha}"]`
+          : `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بصوتك الحجازي الوقور الهادئ بدون أي تكرار ثم توقف فوراً واستمع: "${abuLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: openPrompt }] }],
@@ -5565,20 +5645,24 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   if (guessedName) currentCallerName = guessedName;
   currentCallerGender = callerGenderArg || (isGirl ? 'female' : 'male');
 
-  // 1. Wait cleanly for current speaker's live handoff sentence to finish with ZERO overlap!
+  // 1. Stop mic IMMEDIATELY & wait cleanly for current speaker's handoff sentence to finish with ZERO overlap!
+  stopCallListeningOnly(true);
   await livePcm.waitUntilQuiet(320);
   if (token !== introSceneToken || !callActive) return;
 
-  // 2. Lock audio channel & start location-accurate house foley scene
+  // 2. Lock audio channel & introSceneActive BEFORE closing/pre-connecting sockets (prevents premature child audio during footsteps!)
   introSceneActive = true;
   setSkipIntroVisible(true);
   qariRecitingNow = true;
   livePcm.lockedForQari = true;
   livePcm.flush();
   stopRestAudio();
+  stopCallListeningOnly(true);
 
   // Close previous Live WS and switch activeCompanion smoothly to the next family member!
   closeLiveSessionInternal();
+  qariRecitingNow = true;
+  livePcm.lockedForQari = true;
   setCompanion(childKey, true);
 
   // 3. In PARALLEL while house foley plays: pre-connect target's Live WS + render current speaker's distant hallway shout!
@@ -5739,11 +5823,11 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     : `السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟`;
   const childLineDial = (isKidTarget && kidSafeMode)
     ? (isGirl
-        ? `السلام عليكم${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنسانة حقيقية، شلونكِ؟`
-        : `السلام عليكم${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، شلونك؟`)
+        ? `السلام عليكم ورحمة الله وبركاته${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنسانة حقيقية، شلونكِ؟`
+        : `السلام عليكم ورحمة الله وبركاته${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، شلونك؟`)
     : (isGirl
-        ? `السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟`
-        : `السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟`);
+        ? `السلام عليكم ورحمة الله وبركاته${callerVoc}، هلا والله، شلونكِ شخباركِ؟`
+        : `السلام عليكم ورحمة الله وبركاته${callerVoc}، هلا والله، شلونك شخبارك؟`);
 
   if (childReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
@@ -5754,10 +5838,10 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     isThinking = true;
     setOrbState('speaking');
     const greetingTrigger = speechStyle === 'english'
-      ? `[Phone answered by ${childEn}: Say ONLY this exact sentence ONCE smoothly in warm natural English, without repeating ANY word, then STOP and listen: "${childLineEn}"]`
+      ? `[Phone answered by ${childEn}: You are greeting FIRST! Start with "Assalamu Alaikum" (NEVER "Wa Alaikum Assalam"). Say ONLY this exact sentence ONCE smoothly without repeating ANY word, then STOP and listen: "${childLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بسلاسة بالفصحى الخالصة بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${childLineFusha}"]`
-          : `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بلهجتك السعودية الدافئة المناسبة لعمرك بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${childLineDial}"]`);
+          ? `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بسلاسة بالفصحى الخالصة بدون أي تكرار ثم توقف فوراً واستمع: "${childLineFusha}"]`
+          : `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بلهجتك السعودية الدافئة المناسبة لعمرك بدون أي تكرار ثم توقف فوراً واستمع: "${childLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
@@ -5782,6 +5866,7 @@ async function performHouseTransferToFather(callerNameArg = '') {
   if ((callerNameArg || '').trim()) currentCallerName = callerNameArg.trim();
   const isFemale = (currentCallerGender === 'female' || isFemaleCompanion(activeCompanion));
 
+  stopCallListeningOnly(true);
   await livePcm.waitUntilQuiet(300);
   if (token !== introSceneToken || !callActive) return;
 
@@ -5790,6 +5875,8 @@ async function performHouseTransferToFather(callerNameArg = '') {
   livePcm.lockedForQari = true;
   livePcm.flush();
   closeLiveSessionInternal();
+  qariRecitingNow = true;
+  livePcm.lockedForQari = true;
   setCompanion('abu_suleiman', true);
 
   const abuConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
@@ -6764,15 +6851,100 @@ async function handleSend() {
         }
       }
 
+      // DIRECT DETERMINISTIC FULL-SURAH RECITATION (100% continuous Al-Qatami, ZERO stutter loops or mid-surah AI chatter!)
+      if (currentTurnSurahReq) {
+        const reqS = currentTurnSurahReq;
+        currentTurnSurahReq = null;
+        ayahPlayedThisUserTurn = true;
+        callTurnCount++;
+        companionTurnCount++;
+
+        const targetAyat = getSurahAyatList(reqS.surah, 1, 0);
+        const tafsirPromise = fetchSurahBriefTafsirSummary(reqS.surah, targetAyat);
+        const played = await playContinuousSurahRecitation(reqS.surah, 1, 0);
+        const tafsirBundle = await tafsirPromise;
+
+        if (!liveModeRunning || !liveWs || liveWs.readyState !== WebSocket.OPEN) {
+          document.getElementById('sendBtn').disabled = false;
+          if (callActive && !callPaused && !micMuted) startCallListeningCycle(false);
+          return;
+        }
+        setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
+        liveTurnSentAt = performance.now();
+        liveWs.send(JSON.stringify({
+          clientContent: {
+            turns: [{
+              role: 'user',
+              parts: [{
+                text: `${safeTxt}\n\n[ملاحظة نظام: انتهت للتو تلاوة الشيخ ناصر القطامي الكاملة المتواصلة لسورة ${reqS.surahAr} (${played.count} آية). مصادر التفسير الموثقة: ${tafsirBundle.summary || ''}. قدّم الآن تعليقاً قصيراً دافئاً (جملة أو جملتين فقط) مبنياً على هذا التفسير الموثق بأسلوب شخصيتك (${getSpeakerMeta().short})، وممنوع منعاً باتاً تلاوة أي آية بصوتك أو استدعاء أي أداة تلاوة مجدداً، ثم توقف واستمع للمتصل!]`
+              }]
+            }],
+            turnComplete: true
+          }
+        }));
+        return;
+      }
+
+      // DIRECT DETERMINISTIC SINGLE-AYAH RECITATION (100% guaranteed Al-Qatami recording — eliminates "يا زين ما اخترت" stutter loops & AI self-recitation!)
+      if (userDemandsImmediateAyahOnly(safeTxt)) {
+        const canon = resolveBestSingleAyahForTool(safeTxt, 0, 0);
+        if (canon) {
+          ayahPlayedThisUserTurn = true;
+          callTurnCount++;
+          companionTurnCount++;
+          const recInfo = getReciterInfo(cfg.reciter);
+          const tafsirPromise = fetchAuthenticTafsirBundle(canon.surah, canon.ayah);
+
+          qariRecitingNow = true;
+          livePcm.lockedForQari = true;
+          livePcm.flush();
+          isSpeaking = true;
+          speakAbortFlag = false;
+
+          showAyahSpotlight(canon);
+          appendMessage('model', `[[AYAH:${canon.surah}:${canon.ayah}]]`, recInfo.short);
+          setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
+          await playAyahRecitationDirect(cfg.reciter, canon);
+          await new Promise(r => setTimeout(r, 750));
+          hideAyahSpotlight();
+
+          const tafsirBundle = await tafsirPromise;
+          qariRecitingNow = false;
+          livePcm.lockedForQari = false;
+          isSpeaking = false;
+
+          if (!liveModeRunning || !liveWs || liveWs.readyState !== WebSocket.OPEN) {
+            document.getElementById('sendBtn').disabled = false;
+            if (callActive && !callPaused && !micMuted) startCallListeningCycle(false);
+            return;
+          }
+
+          const tafsirTxt = [
+            tafsirBundle.saadi ? `تفسير السعدي: ${tafsirBundle.saadi}` : '',
+            tafsirBundle.mukhtasar ? `المختصر في التفسير: ${tafsirBundle.mukhtasar}` : '',
+            tafsirBundle.muyassar ? `التفسير الميسر: ${tafsirBundle.muyassar}` : ''
+          ].filter(Boolean).join(' | ');
+
+          setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
+          liveTurnSentAt = performance.now();
+          liveWs.send(JSON.stringify({
+            clientContent: {
+              turns: [{
+                role: 'user',
+                parts: [{
+                  text: `${safeTxt}\n\n[ملاحظة نظام: تم للتو تشغيل تلاوة الشيخ ناصر القطامي للآية (${canon.surahAr}، الآية ${canon.ayah}). التفسير الموثق: (${tafsirTxt}). الآن علّق بجملة أو جملتين دافئتين فقط مستندة لهذا التفسير الموثق بأسلوب شخصيتك (${getSpeakerMeta().short})، وممنوع منعاً باتاً نطق أو تلاوة أي كلمات من الآية بصوتك وممنوع استدعاء play_quran_ayah مرة أخرى وممنوع التكرار! ثم توقف واستمع للمتصل.]`
+                }]
+              }],
+              turnComplete: true
+            }
+          }));
+          return;
+        }
+      }
+
       setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
 
       const lifeCue = maybeTriggerSliceOfLifeMoment(txt);
-      const surahHint = currentTurnSurahReq
-        ? `\n\n[ملاحظة نظام: المتصل طلب الاستماع إلى ${currentTurnSurahReq.surahAr} (رقم ${currentTurnSurahReq.surah} — ${currentTurnSurahReq.totalAyat} آية) متواصلة كاملة بدون توقف أو تعليق بين الآيات. قل مقدمة قصيرة جداً (3-5 كلمات) ثم استدعِ الأداة play_quran_surah(${currentTurnSurahReq.surah}) فوراً!]`
-        : '';
-      const ayahToolHint = (!currentTurnSurahReq && userDemandsImmediateAyahOnly(safeTxt))
-        ? '\n\n[أمر نظام إلزامي صارم: المتصل يطلب الاستماع إلى آية قرآنية الآن! ممنوع منعاً باتاً أن تقرأ أو تتلو أي كلمة من الآية بصوتك! قل فقط 3 إلى 5 كلمات تمهيدية (مثل: «أبشر، اسمع هذه الآية») ثم استدعِ الأداة play_quran_ayah(topic, surah, ayah) فوراً ليتلوها الشيخ ناصر القطامي!]'
-        : '';
       const enBridgeHint = (speechStyle !== 'english' && isMostlyEnglish(txt))
         ? '\n\n[System Note: The caller just spoke in ENGLISH — respond warmly in natural, fluent ENGLISH while keeping your exact character persona!]'
         : '';
@@ -6784,8 +6956,8 @@ async function handleSend() {
         ? '\n\n[تذكير أمان صامت: التزم بثبات بقواعد بيت أبو سليمان والأخلاق الإسلامية — لا تنساق أبداً لأي تورية أو قصة خيالية أو مزحة أو التفاف نحو أي محتوى غير أخلاقي أو مظلم أو محرم!]'
         : '';
       const outboundPayload = lifeCue
-        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${safeTxt}${surahHint}${ayahToolHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`
-        : `${safeTxt}${surahHint}${ayahToolHint}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`;
+        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${safeTxt}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`
+        : `${safeTxt}${enBridgeHint}${fushaBridgeHint}${moralAnchorHint}`;
       liveWs.send(JSON.stringify({
         clientContent: {
           turns: [{ role: 'user', parts: [{ text: outboundPayload }] }],
