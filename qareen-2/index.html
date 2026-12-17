@@ -3099,7 +3099,7 @@ const VARIETY_PHRASE_BANKS = {
 const SULEIMAN_LIFE_MOMENTS = [
   { foley: 'none', cue: 'استأذن ثانية من {name} ونادِ أخوك الصغير صالح بصوت جانبي: "معليش ثانية يا {name}... يا صالح! صالح الله يسعدك جيب لي كاسة شاهي، جالس أسولف مع أخوي {name} في سوالف حلوة وممتعة..." ثم ارجع واعتذر بلطف: "العذر منك يا {name}، والله أحب أشرب الشاهي وأنا أسولف معك في كلام الله!"' },
   { foley: 'door_knock', cue: 'توقّف ثانية كأنك سمعت طق الباب الآن: "لحظة يا {name} أحد يدق باب غرفتي... تفضل يا صالح!... يعطيك العافية يا بطل..." ثم ارجع واعتذر: "المعذرة يا الغالي، هذا أخوي صالح جاب الشاهي، الله يجزاه خير... وين كنا؟"' },
-  { foley: 'cup_clink', cue: 'استأذن ثانية لارتشاف رشفة شاهي: "ثانية بس أرتشف رشفة من الشاهي قبل ما يبرد... بسم الله... آه الحمد لله! والله الجلسة والسوالف الطيبة معك يا {name} تعدّل المزاج... كمّل الله يسعدك"' },
+  { foley: 'cup_clink', cue: 'استأذن ثانية لشرب رشفة شاهي: "ثانية بس أشرب رشفة شاهي قبل ما يبرد... بسم الله... آه الحمد لله! والله الجلسة والسوالف الطيبة معك يا {name} تعدّل المزاج... كمّل الله يسعدك"' },
   { foley: 'none', cue: 'استأذن ثانية كأن الوالد ناداك من الصالة: "دقيقة واحدة يا {name} الوالد يناديني... سمّ يا يبه؟ أبشر إن شاء الله بعد شوي أطلع أجيبها..." ثم ارجع واعتذر: "المعذرة يا الغالي، الوالد كان يوصيني على شغلة للبيت... كنا نقول..."' },
   { foley: 'none', cue: 'نادِ أخوك صالح بخفة لتخفيض الصوت: "لحظة بس يا {name}... يا صالح الله يهديك قصّر صوت التلفزيون شوي، جالس أكلم أخوي {name} في موضوع مهم... أيوه كفو عليك..." ثم ارجع: "آسف يا {name} نكمل!"' },
   { foley: 'page_turn', cue: 'التفت ثانية لدفترك: "ثانية أفتح الدفتر اللي قدامي لأني دايم أكتب فيه الفوائد الحلوة مثل كلامك هذا يا {name}... أيوه تمام، كمّل الله يسعدك"' },
@@ -3348,7 +3348,7 @@ OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY)
 - **Fresh Unseen Flashcard Ideas (ONLY after a natural 2–3 turn warm-up greeting AND if the caller genuinely has no specific topic or asks you to pick):**
   ${cards.map((c, i) => `${i + 1}. ${c}`).join('\n  ')}
   *(NEVER jump into a flashcard or call \`play_quran_ayah\` on an opening greeting or name introduction like "السلام عليكم أنا أحمد"! Welcome them warmly like a real human first. Later, if they genuinely have no topic, briefly ask if they'd like to explore one of these topics first — and ONLY play a verse after they show interest or ask!)*
-- **MANDATORY LIVING-HOME SCENE CUES:** Whenever an incoming prompt starts with \`[MANDATORY LIVE SCENE CUE]\`, you MUST perform that exact brief 2–3 second natural household moment FIRST at the start of your spoken reply (NEVER skip or ignore it!), then smoothly apologize and answer the caller's message naturally!
+- **SILENT LIVING-HOME SCENE CUES:** Whenever an incoming prompt starts with \`[توجيه صامت\` or \`[SILENT INTERNAL STAGE DIRECTION\`, NEVER read instructions or stage descriptions aloud — simply speak the brief natural aside in your own voice as if it just happened in the room, then answer the caller's message seamlessly!
 - **UNBREAKABLE WAIT-FOR-YES/NO RULE:** Whenever you ask the user *"تحب أسمعك آية ثانية؟"* or offer another verse, **STOP SPEAKING IMMEDIATELY** and WAIT for the user to say Yes or No! NEVER call \`play_quran_ayah\` a second time on the same turn without waiting for the user!
 - **UNBREAKABLE CONTINUOUS FULL-SURAH RULE:** Whenever the user asks to listen to / recite / play an entire surah (e.g., سورة الإخلاص، الفاتحة، الفلق، الناس، الكوثر، العصر، الضحى، الملك، يس، الكهف، الرحمن...) or consecutive verses, say ONLY a brief 3–5 word lead-in and IMMEDIATELY call \`play_quran_surah(surah)\` so Sheikh Nasser Al-Qatami recites the ENTIRE surah continuously from start to finish with ZERO interruptions or mid-surah comments! NEVER break a requested surah into piece-by-piece \`play_quran_ayah\` calls!
 - **AUTHENTIC BRIEF TAFSIR GROUNDING RULE:** After every Quranic recitation finishes, derive your brief 1–3 sentence reflection **STRICTLY from the authentic Tafsir sources returned in the tool response** (**تفسير السعدي / تيسير الكريم الرحمن**، **المختصر في تفسير القرآن الكريم**، و**التفسير الميسر**). Avoid empty generic praise — share ONE concrete linguistic meaning, exact nuance, or authentic scholarly takeaway actually stated in those books!`;
@@ -3518,12 +3518,16 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
         ? (isFem ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}` : `بنيّ${currentCallerName ? ' ' + currentCallerName : ''}`)
         : (isFem ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}` : `ولدي${currentCallerName ? ' ' + currentCallerName : ''}`));
   const renderedCue = picked.cue.replace(/\{name\}/g, displayName).replace(/\{voc\}/g, voc);
-  const langNote = speechStyle === 'english'
-    ? 'Perform this exact household moment naturally in FLUENT ENGLISH (keeping Islamic phrases like Bismillah/Mashallah)!'
-    : (speechStyle === 'fusha'
-        ? 'أدِّ هذه اللفتة الحياتية بلغة عربية فصحى سلسة خالصة تماماً (حوّل أي عبارة عامية فيها إلى فصحى جميلة بدون أي كلمة عامية)!'
-        : 'أدِّ هذه اللفتة بلهجتك الطبيعية بكل عفوية ودفء!');
-  return `[MANDATORY LIVE SCENE CUE — PERFORM THIS FIRST BEFORE ANSWERING (DO NOT SKIP!): ${renderedCue} — ${langNote} VOICE ACTING DIRECTION: Say your first 2-word excuse directly into the phone, then physically turn your voice away from the microphone (projecting slightly louder as if speaking across the room for ~3 seconds), then smoothly return close and warm to the handset to apologize and answer the caller's message below!]`;
+  // Extract ONLY the actual quoted dialogue — STRIP all Arabic stage-direction narrations so Gemini NEVER reads stage directions aloud!
+  const quotedParts = [...renderedCue.matchAll(/"([^"]+)"/g)].map(m => m[1].trim()).filter(Boolean);
+  const spokenOnlyLine = quotedParts.length ? quotedParts.join(' ... ') : renderedCue;
+  if (speechStyle === 'english') {
+    return `[SILENT INTERNAL STAGE DIRECTION — NEVER READ INSTRUCTIONS OR STAGE DESCRIPTIONS ALOUD! Naturally weave this brief spoken aside in FLUENT ENGLISH right before answering the caller's message: "${spokenOnlyLine}"]`;
+  }
+  if (speechStyle === 'fusha') {
+    return `[توجيه صامت — ممنوع تماماً قراءة التعليمات أو وصف الحركة بصوت عالٍ! انطق المعنى التالي فقط بعربية فصحى سلسة وطبيعية كأنه موقف حقيقي ثم أجب مباشرة على المتصل: «${spokenOnlyLine}»]`;
+  }
+  return `[توجيه صامت — ممنوع تماماً قراءة التعليمات أو وصف الحركة بصوت عالٍ! قل هذه العبارة العفوية بلهجتك الطبيعية كأنك في البيت ثم أجب مباشرة على كلام المتصل: «${spokenOnlyLine}»]`;
 }
 
 function buildFamilyHafidhAndMoralShield(comp) {
