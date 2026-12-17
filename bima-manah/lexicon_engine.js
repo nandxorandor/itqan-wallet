@@ -782,7 +782,7 @@
       }
 
       // 2. Schema-validated Subject Bridge (expands ONLY when >= 2 hits OR strong unambiguous single trigger!)
-      const subjectExpanded = new Set();
+      const subjectExpanded = new Map(); // term -> subject title_ar for honest per-result attribution
       const AMBIGUOUS_SINGLE_TRIGGERS = new Set([
         'ذكر', 'الذكر', 'اموال', 'مال', 'دين', 'الدين', 'صلاه', 'الصلاه', 'اجل', 'اخوه', 'اخيه',
         'خير', 'شر', 'عمل', 'حق', 'عين', 'فقراء', 'مساكين', 'نفس', 'قوم', 'حال', 'صبر', 'كبر',
@@ -837,10 +837,10 @@
             hits: hitSet.size,
             quranTerms: (subj.arabic || []).slice(0, 6)
           });
-          // Expand into canonical Arabic terms (split any multi-word entries cleanly)
+          // Expand into canonical Arabic terms (split any multi-word entries cleanly) with label provenance
           for (const arTerm of (subj.arabic || [])) {
             for (const an of tokenize(arTerm, false)) {
-              subjectExpanded.add(an);
+              if (!subjectExpanded.has(an)) subjectExpanded.set(an, subj.title_ar || subj.subject);
             }
           }
         }
@@ -875,6 +875,7 @@
       const scores = new Map(); // idx -> score
       const matchedConceptsByDoc = new Map(); // idx -> Set(conceptId)
       const topicHitByDoc = new Map(); // idx -> topicScore
+      const subjectLabelByDoc = new Map(); // idx -> Map(label -> score)
       const N = this.ayat.length;
       const k1 = 1.2;
 
@@ -886,7 +887,7 @@
         for (const c of cids) s.add(c);
       };
 
-      const scoreField = (term, weight, inv, docLens, avgLen, bParam, trackTopic = false) => {
+      const scoreField = (term, weight, inv, docLens, avgLen, bParam, trackTopic = false, subjectLabel = null) => {
         const postings = inv.get(term);
         if (!postings) return;
         const df = postings.size;
@@ -900,6 +901,11 @@
           recordConcept(idx, term);
           if (trackTopic) {
             topicHitByDoc.set(idx, (topicHitByDoc.get(idx) || 0) + add);
+          }
+          if (subjectLabel) {
+            let sm = subjectLabelByDoc.get(idx);
+            if (!sm) { sm = new Map(); subjectLabelByDoc.set(idx, sm); }
+            sm.set(subjectLabel, (sm.get(subjectLabel) || 0) + add);
           }
         }
       };
@@ -953,18 +959,17 @@
 
       // C) Subject-Bridge Expanded Terms (modest weight — reinforces thematic recall without hijacking!)
       const subjDone = new Set();
-      for (const term of subjectExpanded) {
+      for (const [term, subjLabel] of subjectExpanded.entries()) {
         if (directExactDone.has(term) || phraseDone.has(term) || subjDone.has(term)) continue;
         subjDone.add(term);
         const st = safeStem(term, false, this.baseVocab);
-        // Stronger weight when query is purely English (no Arabic direct tokens)
         const enBoost = totalDirectConcepts.size === 0 ? 1.85 : 0.85;
-        scoreField(term, 1.15 * enBoost, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false);
-        scoreField(term, 0.75 * enBoost, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false);
-        scoreField(term, 1.05 * enBoost, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true);
+        scoreField(term, 1.15 * enBoost, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false, subjLabel);
+        scoreField(term, 0.75 * enBoost, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false, subjLabel);
+        scoreField(term, 1.05 * enBoost, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true, subjLabel);
         if (st && st !== term && !directStemDone.has(st)) {
-          scoreField(st, 0.65 * enBoost, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false);
-          scoreField(st, 0.45 * enBoost, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false);
+          scoreField(st, 0.65 * enBoost, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false, subjLabel);
+          scoreField(st, 0.45 * enBoost, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false, subjLabel);
         }
       }
 
@@ -1026,15 +1031,16 @@
         if (ctx.isInheritanceOrGender) {
           const isDhikrQuran = /بذكر الله|نزلنا الذكر|القران|تطمئن القلوب/.test(cNorm);
           if (isDhikrQuran) sc *= 0.12;
-          const hasExplicitInheritance = /ميراث|مواريث|ورث|فرائض|كلاله|تقسيم/.test(qNorm);
+          const hasExplicitInheritance =
+            stems.includes('ورث') || /ميراث|مواريث|ورث|ترث|يرث|فرائض|كلاله|تقسيم/.test(qNorm);
           const isInheritanceVerse =
             topicNorm.includes('المواريث') || topicNorm.includes('الكلاله') ||
             /حظ الانثيين|ميراث|ترث|مما ترك|فلهن ثلثا|فلها النصف|يورث كلاله/.test(`${cNorm} ${tNorm}`);
           if (isInheritanceVerse) {
             sc *= 1.50;
           } else if (hasExplicitInheritance) {
-            // Downrank non-inheritance gender verses (e.g. 53:21 ألكم الذكر وله الأنثى) when query asks about الميراث
-            sc *= 0.30;
+            // Downrank non-inheritance verses (e.g. 53:21, 42:49, 6:143, 30:54) when query asks about inheritance
+            sc *= 0.22;
           }
         }
 
@@ -1109,23 +1115,23 @@
 
       const maxSecondaryScore = secondaryRanked.length ? secondaryRanked[0][1] : 12;
 
-      const combined = [];
-      // Pinned guardrail verses ALWAYS appear first in their exact canonical order
-      pinnedIdxs.forEach((idx, p_i) => {
-        combined.push({ idx, score: Math.max(maxSecondaryScore * 1.35, 60) - p_i * 2, pinnedByGuard: true });
-      });
-      for (const [idx, sc] of secondaryRanked) {
-        if (combined.length >= maxResults) break;
-        combined.push({ idx, score: sc, pinnedByGuard: false });
-      }
-
-      const topScore = combined.length ? combined[0].score : 1;
-      const results = combined.slice(0, maxResults).map(({ idx, score, pinnedByGuard }) => {
+      const formatItem = ({ idx, score, pinnedByGuard, topRefScore }) => {
         const r = this.ayat[idx];
         const can = this.resolveCanonical(r[0], r[1]);
         const relPct = pinnedByGuard
-          ? Math.max(92, 99 - pinnedIdxs.indexOf(idx) * 2)
-          : Math.min(99, Math.max(42, Math.round((score / Math.max(topScore, 12)) * 96)));
+          ? Math.max(94, 99 - pinnedIdxs.indexOf(idx) * 2)
+          : Math.min(99, Math.max(35, Math.round((score / Math.max(topRefScore, 12)) * 96)));
+
+        // Honest per-result attribution: ONLY cite a subject if THIS verse actually scored on it
+        let topSubjLabel = '';
+        const sm = subjectLabelByDoc.get(idx);
+        if (sm && sm.size) {
+          let bestVal = 0;
+          for (const [lbl, val] of sm.entries()) {
+            if (val > bestVal) { bestVal = val; topSubjLabel = lbl; }
+          }
+          if (bestVal < 3.0) topSubjLabel = '';
+        }
 
         let reason = '';
         if (pinnedByGuard) {
@@ -1133,8 +1139,8 @@
         } else if (can.topic && (topicHitByDoc.get(idx) || 0) > 2.5) {
           const statusNote = can.topic.status === 'proposed' ? ' (عنوان موضوعي مقترح)' : '';
           reason = `ربط موضوعي عبر مشروع العنوان: «${can.topic.title}»${statusNote} + النص العثماني والتفسير الميسر`;
-        } else if (matchedSubjects.length) {
-          reason = `ربط دلالي وموضوعي (${matchedSubjects[0].label}) مع النص العثماني والتفسير الميسر`;
+        } else if (topSubjLabel) {
+          reason = `ربط دلالي وموضوعي (${topSubjLabel}) مع النص العثماني والتفسير الميسر`;
         } else {
           reason = 'تطابق معنوي ولفظي مع النص العثماني والتفسير الميسر';
         }
@@ -1143,12 +1149,57 @@
           ...can,
           score,
           pinnedByGuard,
-          confidence: (pinnedByGuard || relPct >= 80) ? 'high' : (relPct >= 58 ? 'medium' : 'related'),
+          confidence: (pinnedByGuard || relPct >= 78) ? 'high' : (relPct >= 52 ? 'medium' : 'related'),
           matchPct: relPct,
           reason,
           sourceTag: pinnedByGuard ? 'guard_pinned' : 'lexicon'
         };
-      });
+      };
+
+      // 7. Adaptive Precision Cutoff (eliminates low-relevance tail noise like 18–25% single-word collisions!)
+      //    - If NON_AYAH_GUARD matched: primary results = STRICTLY the pinned authentic verses ONLY.
+      //    - Otherwise: keep primary results above the 36% relative score floor AND before any steep >=2.55x cliff drop.
+      //    - Remaining broader hits are placed cleanly in `broaderResults` (hidden by default unless user clicks to expand).
+      const primaryRaw = [];
+      const broaderRaw = [];
+
+      if (pinnedIdxs.length > 0) {
+        pinnedIdxs.forEach((idx, p_i) => {
+          primaryRaw.push({ idx, score: Math.max(maxSecondaryScore * 1.35, 60) - p_i * 2, pinnedByGuard: true });
+        });
+        for (const [idx, sc] of secondaryRanked) {
+          if (broaderRaw.length >= 10) break;
+          broaderRaw.push({ idx, score: sc, pinnedByGuard: false });
+        }
+      } else if (secondaryRanked.length > 0) {
+        const topRawScore = secondaryRanked[0][1];
+        const minPrimaryScore = Math.max(12, topRawScore * 0.36);
+        let cliffHit = false;
+        let prevScore = topRawScore;
+
+        for (let k = 0; k < secondaryRanked.length && (primaryRaw.length + broaderRaw.length) < maxResults; k++) {
+          const [idx, sc] = secondaryRanked[k];
+          if (k === 0) {
+            primaryRaw.push({ idx, score: sc, pinnedByGuard: false });
+            prevScore = sc;
+            continue;
+          }
+          const dropRatio = prevScore / Math.max(sc, 0.01);
+          if (!cliffHit && sc >= minPrimaryScore && !(dropRatio >= 2.55 && sc < topRawScore * 0.50) && primaryRaw.length < 8) {
+            primaryRaw.push({ idx, score: sc, pinnedByGuard: false });
+            prevScore = sc;
+          } else {
+            cliffHit = true;
+            if (sc >= topRawScore * 0.18 && broaderRaw.length < 10) {
+              broaderRaw.push({ idx, score: sc, pinnedByGuard: false });
+            }
+          }
+        }
+      }
+
+      const topRefScore = primaryRaw.length ? primaryRaw[0].score : 1;
+      const results = primaryRaw.map(item => formatItem({ ...item, topRefScore }));
+      const broaderResults = broaderRaw.map(item => formatItem({ ...item, topRefScore }));
 
       const ms = Math.round(performance.now() - t0);
       return {
@@ -1160,7 +1211,8 @@
         unwanActive: Boolean(this.unwanMeta),
         unwanVersion: this.unwanMeta?.version || null,
         results,
-        totalCandidates: pinnedIdxs.length + secondaryRanked.length,
+        broaderResults,
+        totalCandidates: primaryRaw.length + broaderRaw.length,
         elapsedMs: ms
       };
     }

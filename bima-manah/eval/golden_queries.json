@@ -13,7 +13,15 @@
     "query": "آية توضح أن للذكر ضعف ما تحصل عليه الأنثى في الميراث",
     "expectTop1Any": ["4:11"],
     "expectTop3Any": ["4:11"],
-    "forbidTop5": ["13:28", "15:9", "53:21"]
+    "forbidAllPrimary": ["13:28", "15:9", "53:21", "42:49", "6:143", "2:261", "30:54"]
+  },
+  {
+    "id": "d1122_02b_male_twice_tarith_precision",
+    "group": "d1122_community",
+    "query": "آية توضح أن للذكر ضعف ما ترث الأنثى",
+    "expectTop1Any": ["4:11"],
+    "expectTop3All": ["4:11", "4:176", "4:12"],
+    "forbidAllPrimary": ["53:21", "42:49", "6:143", "2:261", "30:54"]
   },
   {
     "id": "d1122_03_orphans_sufaha",

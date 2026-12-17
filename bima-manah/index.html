@@ -619,8 +619,9 @@ let audioChunks = [];
 let isGeminiRecording = false;
 let activeAudio = null;
 let activePlayBtn = null;
-let lastMergedResults = [];
-let visibleResultCount = 8;
+let lastPrimaryResults = [];
+let lastBroaderResults = [];
+let showingBroader = false;
 
 const LS_KEY = 'bima_manah_gemini_key';
 const LS_MODEL = 'bima_manah_gemini_model';
@@ -853,41 +854,48 @@ async function runSearch(audioPayload = null) {
   }
 
   // Merge strictly verified canonical results:
-  // 1) Guardrail-pinned authentic verses ALWAYS stay at the very top.
-  // 2) If Gemini succeeded, place its verified coordinates next, followed by distinct local thematic results.
-  // 3) Otherwise show full local thematic + BM25 results (expandable up to 20).
-  const merged = [];
+  // 1) Guardrail-pinned authentic verses ALWAYS stay at the very top (clean, zero BM25 noise).
+  // 2) If Gemini succeeded, show its verified coordinates ONLY.
+  // 3) Otherwise show ONLY the high-precision local `results` (adaptive score-cliff cutoff),
+  //    keeping lower-relevance `broaderResults` collapsed unless the user explicitly clicks to expand.
+  const mergedPrimary = [];
+  const mergedBroader = [];
   const seen = new Set();
 
   for (const r of (localOut.results || [])) {
     if (r.pinnedByGuard) {
       const k = `${r.surah}:${r.ayah}`;
-      if (!seen.has(k)) { seen.add(k); merged.push(r); }
+      if (!seen.has(k)) { seen.add(k); mergedPrimary.push(r); }
     }
   }
 
   if (geminiOut && geminiOut.verifiedResults.length) {
     for (const r of geminiOut.verifiedResults) {
       const k = `${r.surah}:${r.ayah}`;
-      if (!seen.has(k)) { seen.add(k); merged.push(r); }
+      if (!seen.has(k)) { seen.add(k); mergedPrimary.push(r); }
     }
   } else {
     for (const r of (localOut.results || [])) {
       const k = `${r.surah}:${r.ayah}`;
-      if (!seen.has(k)) { seen.add(k); merged.push(r); }
+      if (!seen.has(k)) { seen.add(k); mergedPrimary.push(r); }
+    }
+    for (const r of (localOut.broaderResults || [])) {
+      const k = `${r.surah}:${r.ayah}`;
+      if (!seen.has(k)) { seen.add(k); mergedBroader.push(r); }
     }
   }
 
-  lastMergedResults = merged;
-  visibleResultCount = 8;
+  lastPrimaryResults = mergedPrimary;
+  lastBroaderResults = mergedBroader;
+  showingBroader = false;
   renderTraceAndGuard(localOut, geminiOut, geminiErr);
-  renderResults(lastMergedResults, visibleResultCount);
+  renderResults(lastPrimaryResults, lastBroaderResults, false);
   btn.disabled = false;
 }
 
-function showMoreResults() {
-  visibleResultCount = Math.min(lastMergedResults.length, visibleResultCount + 12);
-  renderResults(lastMergedResults, visibleResultCount);
+function toggleBroaderResults() {
+  showingBroader = !showingBroader;
+  renderResults(lastPrimaryResults, lastBroaderResults, showingBroader);
 }
 
 function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
@@ -935,9 +943,9 @@ function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
   }
 }
 
-function renderResults(fullList, limit = 8) {
+function renderResults(primaryList, broaderList = [], includeBroader = false) {
   const area = document.getElementById('resultsArea');
-  if (!fullList.length) {
+  if (!primaryList.length) {
     area.innerHTML = `
       <div class="welcome-panel">
         <h2>لم أعثر على تطابق واضح بهذه الكلمات</h2>
@@ -946,15 +954,16 @@ function renderResults(fullList, limit = 8) {
     return;
   }
 
-  const list = fullList.slice(0, limit);
   const cfg = getSettings();
   const reciterLabel = cfg.reciter === 'ar.alafasy' ? 'العفاسي' : 'الحصري';
 
-  const cardsHtml = list.map((r, i) => {
+  const renderCard = (r, i, isBroader = false) => {
     const uid = `card_${r.surah}_${r.ayah}`;
     const confLabel = r.pinnedByGuard
       ? '📌 مقترح الدرع الموثّق'
-      : (r.confidence === 'high' ? '🎯 تطابق قوي' : (r.confidence === 'medium' ? '✓ صلة عالية بالمعنى' : '🔎 آية ذات صلة'));
+      : (isBroader
+        ? '🔎 نتيجة أوسع (صلة ثانوية)'
+        : (r.confidence === 'high' ? '🎯 تطابق قوي' : (r.confidence === 'medium' ? '✓ صلة عالية بالمعنى' : '🔎 آية ذات صلة')));
     const srcChip = r.pinnedByGuard
       ? `<span class="pin-chip">📌 مثبّتة بأعلى النتائج (درع التحقق)</span>`
       : (r.sourceTag === 'gemini_verified'
@@ -992,9 +1001,11 @@ function renderResults(fullList, limit = 8) {
       }
     }
 
-    const cardClass = r.pinnedByGuard ? 'ayah-card guard-pinned' : `ayah-card ${i === 0 ? 'top-hit' : ''}`;
+    const cardClass = r.pinnedByGuard
+      ? 'ayah-card guard-pinned'
+      : `ayah-card ${(!isBroader && i === 0) ? 'top-hit' : ''}`;
     return `
-      <article class="${cardClass}">
+      <article class="${cardClass}" ${isBroader ? 'style="opacity:0.92;"' : ''}>
         <div class="card-head">
           <div class="ref-group">
             <span class="surah-badge">${escapeHtml(r.surahNameAr)} <small>(${r.surah}) • الآية ${r.ayah}</small></span>
@@ -1038,14 +1049,26 @@ function renderResults(fullList, limit = 8) {
         </div>
       </article>
     `;
-  }).join('');
+  };
 
-  const remaining = fullList.length - list.length;
-  const moreHtml = remaining > 0
-    ? `<div class="load-more-wrap"><button class="load-more-btn" onclick="showMoreResults()">➕ عرض المزيد من النتائج (${remaining} نتائج إضافية)</button></div>`
-    : '';
+  const primaryHtml = primaryList.map((r, i) => renderCard(r, i, false)).join('');
+  let broaderSection = '';
+  if (broaderList.length > 0) {
+    if (includeBroader) {
+      broaderSection = `
+        <div class="load-more-wrap" style="margin-bottom:14px;">
+          <button class="load-more-btn" onclick="toggleBroaderResults()">⬆️ إخفاء النتائج الأوسع (الأقل صلة)</button>
+        </div>
+        <div class="results-list">${broaderList.map((r, i) => renderCard(r, i, true)).join('')}</div>`;
+    } else {
+      broaderSection = `
+        <div class="load-more-wrap">
+          <button class="load-more-btn" onclick="toggleBroaderResults()">🔍 عرض نتائج إضافية أوسع (${broaderList.length} — قد تكون أقل صلة)</button>
+        </div>`;
+    }
+  }
 
-  area.innerHTML = `<div class="results-list">${cardsHtml}</div>${moreHtml}`;
+  area.innerHTML = `<div class="results-list">${primaryHtml}</div>${broaderSection}`;
 }
 
 function toggleExtra(id) {

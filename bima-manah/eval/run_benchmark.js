@@ -95,6 +95,10 @@ for (const tc of queries) {
     const bad = tc.forbidTop5.filter(k => top5.includes(k));
     if (bad.length) errs.push(`forbidden hit in top5: [${bad.join(', ')}]`);
   }
+  if (tc.forbidAllPrimary) {
+    const bad = tc.forbidAllPrimary.filter(k => keys.includes(k));
+    if (bad.length) errs.push(`forbidden noise leaked into primary results: [${bad.join(', ')}]`);
+  }
 
   // Verify 100% canonical integrity on every result
   for (const r of out.results) {
