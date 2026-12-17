@@ -416,6 +416,62 @@ html, body {
 }
 .send-btn:disabled { opacity: 0.5; cursor: wait; }
 
+/* Native Smartphone In-Call Utility Controls (Mute Mic • Pause/Hold Call — visible ONLY while callActive!) */
+.call-controls-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  animation: riseIn 0.2s ease-out;
+}
+.call-controls-bar.show { display: flex; }
+.call-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 126px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e3a5f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.07);
+  transition: all 0.18s ease;
+}
+.call-ctrl-btn:hover {
+  background: #eff6ff;
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+.call-ctrl-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.call-ctrl-btn.is-muted {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.42);
+  color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+.call-ctrl-btn.is-paused {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.48);
+  color: #b45309;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+
 /* Iconic Phone Call Bottom Circles (Green Call Handset • Keyboard • Red Hang-Up Handset) */
 .zen-bottom {
   display: flex;
@@ -715,26 +771,38 @@ html, body {
 
       <div class="zen-caption" id="zenCaption">
         <div class="zen-status" id="orbTitle">إتصل على بيت العم أبو سليمان</div>
-        <div class="zen-sub" id="orbSub">تحدّث مع العم أبو سليمان، أو اطلب إبنه سليمان (للإخوة) أو أطلبي سلمى (للأخوات)</div>
+        <div class="zen-sub" id="orbSub">تحدّث مع العم أبو سليمان، أو اطلب سليمان أو صالح (للإخوة) أو أطلبي سلمى أو أماني (للأخوات)</div>
       </div>
 
       <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي الانتظار ⏭</button>
 
       <!-- Prominent Guidance Notice While Ringing -->
       <div class="ring-hint-banner" id="ringHintBanner">
-        <div>أطلب التحدث مع إبنه سليمان (للأخوة)</div>
-        <div>أطلبي التحدث مع بنته سلمى (للأخوات)</div>
+        <div>أطلب التحدث مع سليمان أو صالح (للإخوة)</div>
+        <div>أطلبي التحدث مع سلمى أو أماني (للأخوات)</div>
       </div>
 
       <!-- Verified Uthmani Ayah Spotlight (Only appears while a Quranic verse is recited!) -->
       <div class="ayah-spotlight" id="ayahSpotlight"></div>
     </div>
 
-    <!-- Optional Slide-up Typing Bar (Hidden by default!) -->
+    <!-- Optional Slide-up Typing Bar + Active-Call Mute/Pause Controls -->
     <div>
       <div class="type-bar" id="typeBar">
         <input class="txt-in" id="msgInput" type="text" placeholder="اكتب رسالتك هنا..." />
         <button class="send-btn" id="sendBtn" onclick="handleSend()">إرسال ↵</button>
+      </div>
+
+      <!-- In-Call Mute Mic & Pause/Hold Controls (Visible ONLY while on a live call!) -->
+      <div class="call-controls-bar" id="callControlsBar">
+        <button class="call-ctrl-btn" id="muteMicBtn" onclick="toggleMuteMic()" title="كتم / فتح الميكروفون">
+          <svg id="muteMicIcon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span id="muteMicLabel">كتم الميكروفون</span>
+        </button>
+        <button class="call-ctrl-btn" id="pauseCallBtn" onclick="togglePauseCall()" title="إيقاف مؤقت / استئناف المكالمة">
+          <svg id="pauseCallIcon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <span id="pauseCallLabel">إيقاف مؤقت</span>
+        </button>
       </div>
 
       <!-- Iconic Phone Call Bottom Circles (Green Call • Keyboard • Red Hang-Up) -->
@@ -842,8 +910,19 @@ html, body {
         <span class="cfg-sec-lbl">🏠 الرفيق في بيت أبو سليمان (يمكنك التنقل بينهم صوتياً أثناء المكالمة)</span>
         <div class="cfg-row-pills">
           <button class="mini-act" id="compAbuBtn" onclick="setCompanion('abu_suleiman')">👴 العم أبو سليمان</button>
-          <button class="mini-act sel-on" id="compSuleimanBtn" onclick="setCompanion('suleiman')">سليمان (للإخوة)</button>
-          <button class="mini-act" id="compSalmaBtn" onclick="setCompanion('salma')">سلمى (للأخوات)</button>
+          <button class="mini-act sel-on" id="compSuleimanBtn" onclick="setCompanion('suleiman')">🤝 سليمان (شاب)</button>
+          <button class="mini-act" id="compSalmaBtn" onclick="setCompanion('salma')">🤝 سلمى (أخت)</button>
+          <button class="mini-act" id="compSalehBtn" onclick="setCompanion('saleh')">👦 صالح (10–15 سنة)</button>
+          <button class="mini-act" id="compAmaniBtn" onclick="setCompanion('amani')">👧 أماني (10–15 سنة)</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="cfg-sec-lbl">🌐 لغة ولهجة المتحدثين</span>
+        <div class="cfg-row-pills">
+          <button class="mini-act sel-on" id="styleDialectBtn" onclick="setSpeechStyle('dialect')">🗣️ اللهجة (حجازي / خليجي)</button>
+          <button class="mini-act" id="styleFushaBtn" onclick="setSpeechStyle('fusha')">📜 العربية الفصحى</button>
+          <button class="mini-act" id="styleEnBtn" onclick="setSpeechStyle('english')">🌍 English</button>
         </div>
       </div>
 
@@ -932,6 +1011,7 @@ const LS_VOICE_PAIR = 'qareen2_voice_pair_v3';
 const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
 const LS_CALL_INTRO = 'qareen2_call_intro_v1';
 const LS_COMPANION = 'qareen2_companion_v1';
+const LS_SPEECH_STYLE = 'qareen2_speech_style_v1';
 
 let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
 let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
@@ -940,18 +1020,26 @@ let SURAH_AYAT_MAP = new Map(); // surahNum -> [canonAyah1, canonAyah2, ...]
 const TAFSIR_CACHE = new Map(); // "s:a" -> { saadi, mukhtasar, muyassar, sources }
 let CHAT_HISTORY = [];         // for REST fallback
 let currentMode = 'casual';    // casual | heart | reflect
+let speechStyle = ['dialect', 'fusha', 'english'].includes(localStorage.getItem(LS_SPEECH_STYLE))
+  ? localStorage.getItem(LS_SPEECH_STYLE)
+  : 'dialect';
 let voiceEnabled = true;
 let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
-let activeCompanion = ['abu_suleiman', 'suleiman', 'salma'].includes(localStorage.getItem(LS_COMPANION))
+let activeCompanion = ['abu_suleiman', 'suleiman', 'salma', 'saleh', 'amani'].includes(localStorage.getItem(LS_COMPANION))
   ? localStorage.getItem(LS_COMPANION)
   : 'suleiman';
-let preferredDirectCompanion = (activeCompanion === 'salma') ? 'salma' : 'suleiman';
+let preferredDirectCompanion = (activeCompanion === 'salma' || activeCompanion === 'amani') ? activeCompanion : 'suleiman';
 let connectedCompanion = null;
 let callActive = false;
 let callConnectedAt = 0;
 let callTimerInterval = null;
 let callStatusLabel = '';
 let surahProgressLabel = '';
+let micMuted = false;
+let callPaused = false;
+let callPausedAt = 0;
+let callPausedTotalMs = 0;
+let pausedMidRecitation = false;
 let ayahPlayedThisUserTurn = false;
 let currentTurnSurahReq = null;
 let introSceneActive = false;
@@ -964,7 +1052,7 @@ let adabWildcardIdx = 0;
 let cachedAbuLine1Buf = null;
 let cachedGirlsChatterBuf = null;
 let liveModeRunning = false;   // true while Live BidiGenerateContent WebSocket is connected
-let micLang = 'ar-SA';
+let micLang = (speechStyle === 'english') ? 'en-US' : 'ar-SA';
 let silenceMs = Number(localStorage.getItem(LS_SILENCE_MS) ?? 1900);
 
 // Auto-discovered models from /v1beta/models
@@ -1247,13 +1335,88 @@ function syncCfgUI() {
 function syncCallUI() {
   const cb = document.getElementById('callBtn');
   const eb = document.getElementById('endBtn');
+  const ctrlBar = document.getElementById('callControlsBar');
+  const mBtn = document.getElementById('muteMicBtn');
+  const mLbl = document.getElementById('muteMicLabel');
+  const mIco = document.getElementById('muteMicIcon');
+  const pBtn = document.getElementById('pauseCallBtn');
+  const pLbl = document.getElementById('pauseCallLabel');
+  const pIco = document.getElementById('pauseCallIcon');
   if (cb) {
-    cb.classList.toggle('mic-live', callActive);
+    cb.classList.toggle('mic-live', callActive && !callPaused);
     cb.title = callActive ? 'المكالمة الصوتية شغالة (اضغط للإنهاء)' : 'اضغط لبدء مكالمة صوتية حية';
   }
   if (eb) {
     eb.classList.toggle('end-active', callActive || isSpeaking || qariRecitingNow);
   }
+  if (ctrlBar) {
+    ctrlBar.classList.toggle('show', callActive);
+  }
+  if (mBtn) {
+    mBtn.classList.toggle('is-muted', micMuted);
+    if (mLbl) mLbl.textContent = micMuted ? 'الميكروفون مكتوم' : 'كتم الميكروفون';
+    if (mIco) {
+      mIco.innerHTML = micMuted
+        ? '<line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>'
+        : '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>';
+    }
+  }
+  if (pBtn) {
+    pBtn.classList.toggle('is-paused', callPaused);
+    if (pLbl) pLbl.textContent = callPaused ? 'استئناف المكالمة' : 'إيقاف مؤقت';
+    if (pIco) {
+      pIco.innerHTML = callPaused
+        ? '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>'
+        : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+    }
+  }
+}
+
+function toggleMuteMic() {
+  if (!callActive) return;
+  micMuted = !micMuted;
+  if (micMuted) {
+    stopCallListeningOnly(true);
+    toast('🔇 تم كتم الميكروفون');
+  } else {
+    toast('🎤 تم فتح الميكروفون');
+    if (!callPaused && !isSpeaking && !isThinking && !qariRecitingNow && !introSceneActive) {
+      startCallListeningCycle(false);
+    }
+  }
+  syncCallUI();
+  syncCallHeader(isSpeaking ? 'speaking' : (qariRecitingNow ? 'reciting' : (isListening ? 'listening' : '')));
+}
+
+function togglePauseCall() {
+  if (!callActive) return;
+  callPaused = !callPaused;
+  const p = getPlayer();
+  if (callPaused) {
+    callPausedAt = Date.now();
+    stopCallListeningOnly(true);
+    pausedMidRecitation = Boolean(p && !p.paused && qariRecitingNow);
+    if (p && !p.paused) { try { p.pause(); } catch {} }
+    if (livePcm.ctx && livePcm.ctx.state === 'running') { livePcm.ctx.suspend().catch(() => {}); }
+    if (phoneFoley.ctx && phoneFoley.ctx.state === 'running') { phoneFoley.ctx.suspend().catch(() => {}); }
+    toast('⏸ تم إيقاف المكالمة مؤقتاً');
+  } else {
+    if (callPausedAt > 0) {
+      callPausedTotalMs += (Date.now() - callPausedAt);
+      callPausedAt = 0;
+    }
+    if (livePcm.ctx && livePcm.ctx.state === 'suspended') { livePcm.ctx.resume().catch(() => {}); }
+    if (phoneFoley.ctx && phoneFoley.ctx.state === 'suspended') { phoneFoley.ctx.resume().catch(() => {}); }
+    if (pausedMidRecitation && p && p.paused) {
+      pausedMidRecitation = false;
+      p.play().catch(() => {});
+    } else if (!micMuted && !isSpeaking && !isThinking && !qariRecitingNow && !introSceneActive) {
+      startCallListeningCycle(false);
+    }
+    toast('▶ تم استئناف المكالمة');
+  }
+  syncCallUI();
+  syncCallHeader(isSpeaking ? 'speaking' : (qariRecitingNow ? 'reciting' : (isListening ? 'listening' : '')));
 }
 
 function toggleTranscript(force) {
@@ -1346,11 +1509,17 @@ function handleEndOrStop() {
 const FEMALE_VOICES = new Set(['Aoede', 'Kore', 'Leda', 'Zephyr']);
 const MALE_VOICES = new Set(['Charon', 'Orus', 'Puck', 'Fenrir', 'Algenib']);
 let abuElderVoiceFallback = false;
+let amaniVoiceFallback = false;
+
+function isFemaleCompanion(comp = activeCompanion) {
+  return comp === 'salma' || comp === 'amani';
+}
 
 function getSpeakerMeta(comp = activeCompanion) {
   if (comp === 'abu_suleiman') {
     return {
       short: 'العم أبو سليمان',
+      shortEn: 'Uncle Abu Suleiman',
       speaking: 'العم أبو سليمان يتحدث إليك...',
       listening: 'العم أبو سليمان يسمعك...',
       badge: '👴 العم أبو سليمان'
@@ -1359,13 +1528,33 @@ function getSpeakerMeta(comp = activeCompanion) {
   if (comp === 'salma') {
     return {
       short: 'سلمى',
+      shortEn: 'Salma',
       speaking: 'سلمى تتحدث إليكِ...',
       listening: 'سلمى تسمعكِ...',
       badge: '🤝 سلمى'
     };
   }
+  if (comp === 'saleh') {
+    return {
+      short: 'صالح',
+      shortEn: 'Saleh',
+      speaking: 'صالح يتحدث إليك...',
+      listening: 'صالح يسمعك...',
+      badge: '👦 صالح'
+    };
+  }
+  if (comp === 'amani') {
+    return {
+      short: 'أماني',
+      shortEn: 'Amani',
+      speaking: 'أماني تتحدث إليكِ...',
+      listening: 'أماني تسمعكِ...',
+      badge: '👧 أماني'
+    };
+  }
   return {
     short: 'سليمان',
+    shortEn: 'Suleiman',
     speaking: 'سليمان يتحدث إليك...',
     listening: 'سليمان يسمعك...',
     badge: '🤝 سليمان'
@@ -1375,24 +1564,31 @@ function getSpeakerMeta(comp = activeCompanion) {
 function getEffectiveVoiceName(cfg, comp = activeCompanion) {
   const chosen = (cfg && cfg.voiceName) || 'Puck';
   if (comp === 'abu_suleiman') return abuElderVoiceFallback ? 'Fenrir' : 'Algenib';
+  if (comp === 'amani') return amaniVoiceFallback ? 'Aoede' : 'Leda';
+  if (comp === 'saleh') return 'Puck';
   if (comp === 'salma') return FEMALE_VOICES.has(chosen) ? chosen : 'Aoede';
   return (MALE_VOICES.has(chosen) && chosen !== 'Fenrir' && chosen !== 'Algenib') ? chosen : 'Puck';
 }
 
 function syncCompanionUI() {
-  const aBtn = document.getElementById('compAbuBtn');
-  const sBtn = document.getElementById('compSuleimanBtn');
-  const fBtn = document.getElementById('compSalmaBtn');
-  if (aBtn) aBtn.classList.toggle('sel-on', activeCompanion === 'abu_suleiman');
-  if (sBtn) sBtn.classList.toggle('sel-on', activeCompanion === 'suleiman');
-  if (fBtn) fBtn.classList.toggle('sel-on', activeCompanion === 'salma');
+  const map = {
+    abu_suleiman: 'compAbuBtn',
+    suleiman: 'compSuleimanBtn',
+    salma: 'compSalmaBtn',
+    saleh: 'compSalehBtn',
+    amani: 'compAmaniBtn'
+  };
+  for (const [key, id] of Object.entries(map)) {
+    const btn = document.getElementById(id);
+    if (btn) btn.classList.toggle('sel-on', activeCompanion === key);
+  }
 }
 
 function setCompanion(comp, silent = false) {
-  const next = ['abu_suleiman', 'suleiman', 'salma'].includes(comp) ? comp : 'suleiman';
+  const next = ['abu_suleiman', 'suleiman', 'salma', 'saleh', 'amani'].includes(comp) ? comp : 'suleiman';
   const changed = next !== activeCompanion;
   activeCompanion = next;
-  if (next === 'suleiman' || next === 'salma') preferredDirectCompanion = next;
+  if (next !== 'abu_suleiman') preferredDirectCompanion = next;
   localStorage.setItem(LS_COMPANION, activeCompanion);
   syncCompanionUI();
   if (changed && liveModeRunning && connectedCompanion !== activeCompanion) {
@@ -1400,11 +1596,50 @@ function setCompanion(comp, silent = false) {
   }
   if (!silent) {
     const msgs = {
-      abu_suleiman: 'تم اختيار العم أبو سليمان (الوالد الحجازي الوقور)',
+      abu_suleiman: 'تم اختيار العم أبو سليمان (الوالد الوقور)',
       salma: 'تم اختيار سلمى (أخت مسلمة بصوت نسائي دافئ)',
-      suleiman: 'تم اختيار سليمان (أخ مسلم بصوت أخوي دافئ)'
+      suleiman: 'تم اختيار سليمان (أخ مسلم بصوت أخوي شاب)',
+      saleh: 'تم اختيار صالح (فتى مسلم مرح 10–15 سنة)',
+      amani: 'تم اختيار أماني (فتاة مسلمة مهذبة 10–15 سنة)'
     };
     toast(msgs[activeCompanion]);
+  }
+}
+
+function syncSpeechStyleUI() {
+  const dBtn = document.getElementById('styleDialectBtn');
+  const fBtn = document.getElementById('styleFushaBtn');
+  const eBtn = document.getElementById('styleEnBtn');
+  if (dBtn) dBtn.classList.toggle('sel-on', speechStyle === 'dialect');
+  if (fBtn) fBtn.classList.toggle('sel-on', speechStyle === 'fusha');
+  if (eBtn) eBtn.classList.toggle('sel-on', speechStyle === 'english');
+  const arM = document.getElementById('mLangAr');
+  const enM = document.getElementById('mLangEn');
+  if (arM) arM.classList.toggle('sel-on', micLang === 'ar-SA');
+  if (enM) enM.classList.toggle('sel-on', micLang === 'en-US');
+}
+
+function setSpeechStyle(style, silent = false) {
+  const next = ['dialect', 'fusha', 'english'].includes(style) ? style : 'dialect';
+  const changed = next !== speechStyle;
+  speechStyle = next;
+  localStorage.setItem(LS_SPEECH_STYLE, speechStyle);
+  micLang = (speechStyle === 'english') ? 'en-US' : 'ar-SA';
+  syncSpeechStyleUI();
+  if (changed && liveModeRunning) {
+    closeLiveSessionInternal();
+  }
+  if (callActive && isListening && !micMuted && !callPaused) {
+    stopCallListeningOnly(false);
+    setTimeout(() => { if (callActive && !micMuted && !callPaused) startCallListeningCycle(true); }, 180);
+  }
+  if (!silent) {
+    const msgs = {
+      dialect: '🗣️ تم التحويل للهجة المحلية (حجازي / خليجي)',
+      fusha: '📜 تم التحويل إلى العربية الفصحى السلسة لجميع الشخصيات',
+      english: '🌍 Switched to English mode (voice + mic set to English!)'
+    };
+    toast(msgs[speechStyle]);
   }
 }
 
@@ -1518,12 +1753,28 @@ function setMode(m) {
 
 function setMicLang(l) {
   micLang = l;
-  document.getElementById('mLangAr').classList.toggle('sel-on', l === 'ar-SA');
-  document.getElementById('mLangEn').classList.toggle('sel-on', l === 'en-US');
-  if (callActive && isListening) {
-    stopCallListeningOnly(false);
-    setTimeout(() => { if (callActive) startCallListeningCycle(true); }, 180);
+  // Switching mic to English automatically enables English conversation mode (and Arabic restores Arabic!)
+  if (l === 'en-US' && speechStyle !== 'english') {
+    setSpeechStyle('english');
+    return;
   }
+  if (l === 'ar-SA' && speechStyle === 'english') {
+    setSpeechStyle('dialect');
+    return;
+  }
+  syncSpeechStyleUI();
+  if (callActive && isListening && !micMuted && !callPaused) {
+    stopCallListeningOnly(false);
+    setTimeout(() => { if (callActive && !micMuted && !callPaused) startCallListeningCycle(true); }, 180);
+  }
+}
+
+function isMostlyEnglish(txt) {
+  const s = String(txt || '').trim();
+  if (!s) return false;
+  const enChars = (s.match(/[a-zA-Z]/g) || []).length;
+  const arChars = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  return enChars >= 3 && enChars > arChars;
 }
 
 function toggleVoiceOut() {
@@ -1553,17 +1804,26 @@ function renderCallTimer() {
     return;
   }
   if (!callConnectedAt) {
-    el.textContent = 'يرن الهاتف...';
+    el.textContent = speechStyle === 'english' ? 'Ringing...' : 'يرن الهاتف...';
     el.classList.add('ringing-lbl');
     return;
   }
+  if (callPaused) {
+    const frozenSec = Math.max(0, ((callPausedAt || Date.now()) - callConnectedAt - callPausedTotalMs) / 1000);
+    el.classList.remove('ringing-lbl');
+    el.textContent = `⏸ ${formatCallDuration(frozenSec)}`;
+    return;
+  }
   el.classList.remove('ringing-lbl');
-  el.textContent = formatCallDuration((Date.now() - callConnectedAt) / 1000);
+  el.textContent = formatCallDuration((Date.now() - callConnectedAt - callPausedTotalMs) / 1000);
 }
 
 function startCallTimer() {
   if (!callConnectedAt) callConnectedAt = Date.now();
   if (!companionJoinedAt) companionJoinedAt = Date.now();
+  callPaused = false;
+  callPausedAt = 0;
+  callPausedTotalMs = 0;
   renderCallTimer();
   if (!callTimerInterval) {
     callTimerInterval = setInterval(renderCallTimer, 1000);
@@ -1574,6 +1834,10 @@ function startCallTimer() {
 function stopCallTimer() {
   callConnectedAt = 0;
   companionJoinedAt = 0;
+  callPaused = false;
+  callPausedAt = 0;
+  callPausedTotalMs = 0;
+  pausedMidRecitation = false;
   callStatusLabel = '';
   if (callTimerInterval) {
     clearInterval(callTimerInterval);
@@ -1592,11 +1856,16 @@ function syncCallHeader(state = '') {
   cap.classList.toggle('hidden', callActive);
   if (!callActive) return;
 
+  const sp = getSpeakerMeta();
+  const speakerLabel = speechStyle === 'english' ? sp.shortEn : sp.short;
   let pillText = '';
   let hdrState = '';
   if (!callConnectedAt) {
-    pillText = 'جارٍ الاتصال...';
+    pillText = speechStyle === 'english' ? 'Calling...' : 'جارٍ الاتصال...';
     hdrState = 'state-ringing';
+  } else if (callPaused) {
+    pillText = speechStyle === 'english' ? `Paused • ${speakerLabel}` : `المكالمة متوقفة مؤقتاً • ${speakerLabel}`;
+    hdrState = 'state-reciting';
   } else if (qariRecitingNow || state === 'reciting') {
     const recInfo = getReciterInfo(getCfg().reciter);
     pillText = surahProgressLabel || `📖 تلاوة ${recInfo.full}`;
@@ -1604,8 +1873,11 @@ function syncCallHeader(state = '') {
   } else if (callStatusLabel) {
     pillText = callStatusLabel;
     hdrState = 'state-ringing';
+  } else if (micMuted && state !== 'speaking') {
+    pillText = speechStyle === 'english' ? `🔇 Muted • ${speakerLabel}` : `🔇 الميكروفون مكتوم • ${speakerLabel}`;
+    hdrState = '';
   } else {
-    pillText = getSpeakerMeta().short;
+    pillText = speakerLabel;
     hdrState = state === 'speaking' ? 'state-speaking' : (state === 'listening' ? 'state-listening' : '');
   }
   hdr.className = 'call-header show' + (hdrState ? ' ' + hdrState : '');
@@ -1882,15 +2154,27 @@ function getSurahAyatList(surahNum, startAyah = 1, endAyah = 0) {
   return all.filter(a => a.ayah >= s && a.ayah <= e);
 }
 
+const EN_SURAH_ALIASES = {
+  'fatiha': 1, 'fatihah': 1, 'baqarah': 2, 'baqara': 2, 'imran': 3, 'kahf': 18, 'maryam': 19,
+  'taha': 20, 'nur': 24, 'noor': 24, 'luqman': 31, 'yasin': 36, 'yaseen': 36, 'rahman': 55,
+  'waqiah': 56, 'waqia': 56, 'hashr': 59, 'mulk': 67, 'qalam': 68, 'nuh': 71, 'muzzammil': 73,
+  'insan': 76, 'naba': 78, 'ala': 87, 'ghashiyah': 88, 'fajr': 89, 'shams': 91, 'layl': 92,
+  'duha': 93, 'dhuha': 93, 'sharh': 94, 'inshirah': 94, 'tin': 95, 'teen': 95, 'alaq': 96,
+  'qadr': 97, 'bayyinah': 98, 'zalzalah': 99, 'adiyat': 100, 'qariah': 101, 'takathur': 102,
+  'asr': 103, 'humazah': 104, 'fil': 105, 'feel': 105, 'quraysh': 106, 'quraish': 106,
+  'maun': 107, 'kawthar': 108, 'kauthar': 108, 'kafirun': 109, 'nasr': 110, 'masad': 111,
+  'ikhlas': 112, 'falaq': 113, 'nas': 114, 'naas': 114
+};
+
 function detectContinuousSurahRequest(txt) {
   const n = normArabic(txt);
   const low = String(txt || '').toLowerCase();
   if (!n && !low) return null;
 
   // Never misclassify Ayat Al-Kursi (single ayah 2:255) or explicit single-ayah / tafsir questions!
-  if (n.includes('الكرسي') || n.includes('ايه الكرسي')) return null;
+  if (n.includes('الكرسي') || n.includes('ايه الكرسي') || /\bkursi\b/.test(low)) return null;
   const explicitlyWhole = /(كامل|كامله|كلها|متواصل|بدون توقف|بدون تعليق|من البدايه|من الاول|entire surah|full surah|whole surah)/.test(n + ' ' + low);
-  const asksSingleOrTafsir = /(?:^|\s)(?:ايه|ايات|تفسير|معني|قصه|سبب نزول|حكم)(?:\s|$)/.test(n);
+  const asksSingleOrTafsir = /(?:^|\s)(?:ايه|ايات|تفسير|معني|قصه|سبب نزول|حكم)(?:\s|$)/.test(n) || /\b(ayah|verse|tafsir|meaning|story)\b/.test(low);
   if (asksSingleOrTafsir && !explicitlyWhole) return null;
 
   const hasListenIntent = /(اقرا|اقري|سمعني|اسمعني|شغل|اتل|اتلو|اسمع|تلاوه|رتل|كامل|كامله|كلها|متواصل|سماع)/.test(n)
@@ -1899,7 +2183,7 @@ function detectContinuousSurahRequest(txt) {
 
   let matchedSurah = 0;
 
-  // 1. Check exact "سوره <name>" or known multi-word aliases first
+  // 1. Check exact "سوره <name>" or known multi-word Arabic aliases first
   for (const [alias, num] of Object.entries(SURAH_EXTRA_ALIASES)) {
     const bare = alias.replace(/^ال/, '');
     if (
@@ -1910,6 +2194,18 @@ function detectContinuousSurahRequest(txt) {
     ) {
       matchedSurah = num;
       break;
+    }
+  }
+
+  // 1b. Check English surah names ("surah al-ikhlas", "recite ad-duha", "play mulk")
+  if (!matchedSurah && low) {
+    const cleanEn = low.replace(/[-']/g, ' ').replace(/\s+/g, ' ');
+    for (const [enKey, num] of Object.entries(EN_SURAH_ALIASES)) {
+      const re = new RegExp(`(?:surah|sura|chapter)?\\s*(?:al|ar|as|ad|at|an|ash)?\\s*${enKey}\\b`);
+      if ((/\b(surah|sura|chapter)\b/.test(cleanEn) || enKey.length >= 4) && re.test(cleanEn)) {
+        matchedSurah = num;
+        break;
+      }
     }
   }
 
@@ -2126,6 +2422,22 @@ const STYLE_VIBES = {
     'أسلوب ناصح عملي ذكي يختصر تجارب الدنيا في جمل موجزة عميقة الأثر',
     'أسلوب متأمل شاكر يذكّر بنعم الله الخفية ولطفه في الأقدار',
     'أسلوب مضياف كريم يرحب بكل فكرة نافعة ويوجّه بلطف ووقار'
+  ],
+  saleh: [
+    'أسلوب فتى مسلم ذكي ومبتهج (10–15 سنة) متحمس لقصص الأنبياء وعجائب الكون في القرآن',
+    'أسلوب صديق مدرسة خلوق ومشجع يحب المسابقات القرآنية اللطيفة والأسئلة الذكية',
+    'أسلوب فتى فضولي متأمل يربط العلوم والطبيعة والرياضة بنور القرآن بحماس بريء',
+    'أسلوب أخ صغير مهذب وخفيف الظل يشارك حكايات حلقة التحفيظ وحب الخير',
+    'أسلوب شجاع متفائل يستلهم البطولة والثبات من قصص يوسف وموسى وأصحاب الكهف',
+    'أسلوب هادئ مؤدب يذكر بر الوالدين ووصايا لقمان بروح شابة لطيفة'
+  ],
+  amani: [
+    'أسلوب فتاة مسلمة مشرقة ومهذبة (10–15 سنة) تحب قصص القرآن ونعيم الجنة بروح لطيفة',
+    'أسلوب صديقة حنونة ومشجعة في حلقة التحفيظ تحب اللطائف القرآنية الجميلة',
+    'أسلوب فتاة مبدعة وذكية تحب التأمل في عجائب خلق الله والطبيعة والنجوم والزهور',
+    'أسلوب أخت صغيرة مرحة ووقورة تشارك أفكاراً لطيفة لبر الوالدين والصداقة الصالحة',
+    'أسلوب راوية عذبة تحكي قصص السيدة مريم وأم موسى بأسلوب قريب لقلوب الفتيات',
+    'أسلوب هادئ مطمئن يشجع على الأذكار والتوكل والثقة بالله في الدراسة والحياة'
   ]
 };
 
@@ -2169,6 +2481,26 @@ const VARIETY_PHRASE_BANKS = {
     'الحمد لله الذي هدانا لهذا، واسمع هاللفتة الطيبة',
     'الله يفتح عليك أبواب الخير، هذي من أنفع السوالف والله',
     'سبحان من نزّل هالكتاب رحمة وشفاء للصدور'
+  ],
+  saleh: [
+    'واو! والله فكرة رهيبة يا بطل، تعرف وش الأجمل فيها؟',
+    'ما شاء الله عليك، هذي من أكثر القصص اللي أحبها في القرآن!',
+    'تصدق يا صاحبي، الأستاذ في الحلقة تكلم عن هالمعنى الأسبوع اللي فات',
+    'سبحان الله، تخيل قد إيش هالشي عجيب في كتاب الله!',
+    'كفو والله، سؤالك هذا ذكي مرة وخلاني أفكر!',
+    'على طاري هالموضوع، تذكرت قصة رهيبة في القرآن',
+    'يا زين هالسوالف، والله أحس إني أتعلم أشياء حلوة معك',
+    'خلنا نفكر فيها سوا خطوة بخطوة يا صاحبي'
+  ],
+  amani: [
+    'يا الله ما أحلى هالفكرة! مرة عجبتني صراحة',
+    'تصدقين يا صديقتي، هالمعنى دايم يفرح قلبي لما أقرأه',
+    'ما شاء الله عليكِ، ذكرتيني بدرس جميل أخذناه في حلقة القرآن!',
+    'سبحان الله، شوفي قد إيش هالشي لطيف وجميل في القرآن',
+    'على طاري هالموضوع، خطرت ببالي قصة حلوة مرة',
+    'يا زين سوالفكِ، والله أحب لما نسولف عن هالأشياء الحلوة',
+    'الله يسعدكِ يا قمر، هذي فكرة مرة مرتبة وذكية',
+    'تعالي نتأمل هالمعنى الجميل مع بعض!'
   ]
 };
 
@@ -2283,6 +2615,44 @@ const ABU_LIFE_MOMENTS = [
   { foley: 'none', cue: 'وصية أبوية مختصرة بحسن الخاتمة وبر الوالدين: "الله يسعدك يا {voc}، تذكر دايم إن رضا الله وبركة العمر في الكلمة الطيبة وصلة الرحم... تفضل أنا أسمعك"' }
 ];
 
+const SALEH_LIFE_MOMENTS = [
+  { foley: 'door_knock', cue: 'توقف ثانية كأن أخوك الكبير سليمان دق الباب: "لحظة يا {name} أخوي سليمان يدق الباب... هلا سليمان! أيوه خلصت ورد الحفظ حقي خلاص..." ثم ارجع بضحكة لطيفة: "ههه معليش يا {name}، سليمان دايم يتابع حفظي! يلا نكمل"' },
+  { foley: 'cup_clink', cue: 'ترتشف من كوب العصير أو الحليب البارد: "ثانية بس أشرب رشفة عصير بسم الله... الحمد لله! والله سوالفك يا {name} ممتعة أحلى من كل الألعاب، كمّل!"' },
+  { foley: 'page_turn', cue: 'تفتح كراسة حلقة التحفيظ أمامك: "ثانية أقلّب صفحة مصحف الحفظ حقي لأن اليوم عندي تسميع سورة جديدة... أيوه تمام، تفضل يا {name}!"' },
+  { foley: 'none', cue: 'ترد على أمكِ وهي تنادي من المطبخ: "ثانية واحدة يا {name}... سمّي يا يمّه؟ أبشري الحين أرتب مكتبي بعد ما أخلص المكالمة..." ثم ارجع: "المعذرة يا {name}، الوالدة توصيني أرتب غرفتي، نرجع لكلامنا!"' },
+  { foley: 'door_knock', cue: 'طق باب خفيف — أختك أماني أحضرت لك بسكوت وتمر: "لحظة... شكراً يا أماني يعطيك العافية..." ثم ارجع: "العذر منك يا {name}، جابوا لي تمر وبسكوت، وين وصلنا؟"' },
+  { foley: 'rustle', cue: 'تعدل حقيبة المدرسة بجانبك: "ثانية بس أبعد شنطة المدرسة عن الطاولة عشان آخذ راحتي في الجلسة معك يا {name}... أيوه الحين تمام!"' },
+  { foley: 'tea_pour', cue: 'تصب لنفسك كوب موية باردة: "لحظة أصب لي كاسة موية بسم الله... الحمد لله... تفضل يا {name} أسمعك بكل حماس!"' },
+  { foley: 'none', cue: 'الوالد أبو سليمان يمر يطمئن عليك: "ثانية... هلا يبه؟ أيوه جالس أسولف مع {name} في قصص القرآن، الله يحفظك..." ثم ارجع: "معليش يا {name}، الوالد يمر يسلم علي، كمّل!"' },
+  { foley: 'page_turn', cue: 'تكتب ملاحظة بقلمك الرصاص: "ثانية أكتب هالمعلومة الحلوة في دفتري عشان أقولها لأستاذ الحلقة بكرة يا {name}! كمّل"' },
+  { foley: 'cup_clink', cue: 'ترفع كوب الحليب بالزنجبيل: "ثانية بس أذوق الحليب الدافي اللي سوته أمي... بسم الله... والله الجلسة معك يا {name} رهيبة!"' },
+  { foley: 'none', cue: 'تنادي أخاك سليمان تسأله عن الكرة: "ثانية بس... يا سليمان حطيت الكرة بالحوش؟ أيوه تمام شكراً..." ثم اضحك بخفة: "ههه معليش يا {name} كنت أتأكد من الكرة للعصر، نكمل!"' },
+  { foley: 'door_knock', cue: 'طق خفيف من الباب — قطتكم أو ولد خالك الصغير يطل: "لحظة... هلا يا بطل تعال بعد شوي نلعب..." ثم ارجع: "العذر منك يا {name} نكمل سالفتنا الحلوة"' },
+  { foley: 'rustle', cue: 'تغير جلستك على الكرسي بحماس: "ثانية أعدل جلستي على المكتب عشان أركز معك صح يا {name}... أيوه تمام، قولي!"' },
+  { foley: 'none', cue: 'تتأمل الشمس من شباك غرفتك: "ما شاء الله الجو برا اليوم حلو للعب والمشي... والله يا {name} السوالف معك في كلام الله تشرح الصدر!"' },
+  { foley: 'page_turn', cue: 'تتأكد من فاصل الجزء في مصحفك: "ثانية بس أضبط فاصل المصحف عشان ما أضيع صفحتي... أيوه تمام، كمّل يا {name}!"' },
+  { foley: 'none', cue: 'دعوة لطيفة بريئة من القلب: "الله يسعدك يا {name} ويوفقك في دراستك وحياتك، والله استمتعت بالسوالف معك مرة... كمّل!"' }
+];
+
+const AMANI_LIFE_MOMENTS = [
+  { foley: 'door_knock', cue: 'توقفي ثانية كأن أختكِ الكبيرة سلمى دقت الباب: "لحظة يا {name} أختي سلمى تدق الباب... هلا سلمى! أيوه راجعت ورد الحفظ حقي..." ثم ارجعي بابتسامة: "ههه معليش يا {name}، سلمى دايم تتابع حفظي معاي! يلا نكمل"' },
+  { foley: 'cup_clink', cue: 'ارتشاف رشفة من كوب الشاهي أو الشوكولاتة الساخنة: "ثانية بس أشرب رشفة من كوبي بسم الله... الحمد لله! والله السوالف الحلوة معكِ يا {name} تفرح القلب، كمّلي!"' },
+  { foley: 'page_turn', cue: 'تفتحين دفتر التلوين أو خواطر القرآن الجميل: "ثانية أفتح دفتر الفوائد الملون حقي عشان أكتب فيه هالفكرة الحلوة يا {name}... أيوه تمام، تفضلي!"' },
+  { foley: 'none', cue: 'تردين بلطف على الوالدة من الصالة: "ثانية واحدة يا {name}... لبيه يا يمّه؟ أبشري الحين أجي أساعدكِ شوي بس أخلص المكالمة..." ثم ارجعي: "المعذرة يا {name}، أمي تناديني نجهز المعمول، نكمل!"' },
+  { foley: 'door_knock', cue: 'طق باب خفيف — سلمى جابت لكِ قطعة معمول وكوب نعناع: "لحظة... تسلم يدينكِ يا سلمى يا أحلى أخت..." ثم ارجعي: "العذر منكِ يا {name}، سلمى دلعتني اليوم، وين وصلنا؟"' },
+  { foley: 'rustle', cue: 'ترتبين أقلامكِ الملونة على المكتب: "ثانية بس أرتب أقلامي ودفتر المدرسة على الطاولة عشان أركز معكِ يا {name}... أيوه الحين مرتب!"' },
+  { foley: 'tea_pour', cue: 'تصبين كوب عصير أو موية باردة: "لحظة أصب لي كاسة موية بسم الله... الحمد لله... تفضلي يا {name} أسمعكِ بكل شوق!"' },
+  { foley: 'none', cue: 'الوالد أبو سليمان يمر يطمئن عليكِ بحنان: "ثانية... سمّ يا يبه؟ أيوه تمام الحمد لله جالسة أكلم صديقتي {name}..." ثم ارجعي: "العذر منكِ يا {name}، الوالد دايم يطمّن علينا الله يحفظه، كمّلي!"' },
+  { foley: 'page_turn', cue: 'تتصفحين جدول حفظ السور في حلقة التحفيظ: "ثانية بس أشوف صفحتي في جدول الحلقة عشان أتأكد من اسم السورة... أيوه تمام، كمّلي يا {name}!"' },
+  { foley: 'cup_clink', cue: 'تضعين كوب الحليب الدافئ على الطاولة: "بسم الله... والله هالوقت الحلو معكِ يا {name} أحلى وقت في يومي، كمّلي حبيبتي!"' },
+  { foley: 'none', cue: 'تنادين أختكِ سلمى بلطف لتقليل الصوت: "ثانية بس... يا سلمى حبيبتي سكري باب الغرفة شوي عشان أسمع صديقتي {name} زين... شكراً يا قلبي..." ثم ارجعي: "آسفة يا {name} نكمل!"' },
+  { foley: 'door_knock', cue: 'أخوكِ صالح يطل من الباب يسأل عن مقص أو قلم: "لحظة... هلا صالح؟ أيوه القلم الأزرق فوق المكتب خذه..." ثم اضحكي بلطف: "ههه معليش يا {name} هذا أخوي صالح، نكمل سالفتنا!"' },
+  { foley: 'rustle', cue: 'تعدلين الوسادة المريحة في غرفتكِ: "ثانية أضبط جلستي المريحة عشان أسمعكِ بكل تركيز يا {name}... أيوه الحين تمام، قولي لي!"' },
+  { foley: 'none', cue: 'ملاحظة رائحة الكيك أو البخور بالبيت: "يا الله ريحة البخور والكيك اللي سوتهم أمي وصلت لغرفتي! يلا يا {name} نكمل سوالفنا الحلوة مع هالجو اللطيف"' },
+  { foley: 'page_turn', cue: 'تضعين فاصلكِ الوردي الجميل في المصحف: "ثانية أحط فاصل المصحف الوردي حقي عشان ما أضيع الصفحة... أيوه تمام، كمّلي يا {name}!"' },
+  { foley: 'none', cue: 'دعاء لطيف صادق من القلب: "الله يسعدكِ يا {name} ويبارك فيكِ ويوفقكِ دايم، والله أحب السوالف معكِ مرة... كمّلي!"' }
+];
+
 function buildSessionVarietyBlock(comp) {
   const vibe = pickFreshItems(STYLE_VIBES[comp] || STYLE_VIBES.suleiman, LS_USED_VIBES, 1, comp + '_v_')[0];
   const phrases = pickFreshItems(VARIETY_PHRASE_BANKS[comp] || VARIETY_PHRASE_BANKS.suleiman, LS_USED_VIBES, 5, comp + '_p_');
@@ -2327,9 +2697,14 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
   const repeatWindowReady = (lastLifeMomentAt > 0 && (now - lastLifeMomentAt) >= LIFE_REPEAT_GAP_MS);
   if (!firstWindowReady && !repeatWindowReady) return '';
 
-  const pool = activeCompanion === 'salma'
-    ? SALMA_LIFE_MOMENTS
-    : (activeCompanion === 'abu_suleiman' ? ABU_LIFE_MOMENTS : SULEIMAN_LIFE_MOMENTS);
+  const poolMap = {
+    salma: SALMA_LIFE_MOMENTS,
+    abu_suleiman: ABU_LIFE_MOMENTS,
+    saleh: SALEH_LIFE_MOMENTS,
+    amani: AMANI_LIFE_MOMENTS,
+    suleiman: SULEIMAN_LIFE_MOMENTS
+  };
+  const pool = poolMap[activeCompanion] || SULEIMAN_LIFE_MOMENTS;
   const picked = pickFreshItems(pool, LS_USED_LIFE, 1, activeCompanion + '_life_')[0];
   if (!picked) return '';
 
@@ -2343,16 +2718,52 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
   else if (picked.foley === 'rustle') phoneFoley.playBriefRoomRustle();
   else phoneFoley.playSoftHouseholdAmbienceCue();
 
-  const isFem = (activeCompanion === 'salma' || currentCallerGender === 'female');
-  const displayName = currentCallerName || (isFem ? 'الغالية' : 'الغالي');
-  const voc = isFem
-    ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`
-    : `ولدي${currentCallerName ? ' ' + currentCallerName : ''}`;
+  const isFem = (isFemaleCompanion(activeCompanion) || currentCallerGender === 'female');
+  const displayName = currentCallerName || (speechStyle === 'english' ? (isFem ? 'dear sister' : 'my friend') : (isFem ? 'الغالية' : 'الغالي'));
+  const voc = speechStyle === 'english'
+    ? (isFem ? `my daughter${currentCallerName ? ' ' + currentCallerName : ''}` : `my son${currentCallerName ? ' ' + currentCallerName : ''}`)
+    : (isFem ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}` : `ولدي${currentCallerName ? ' ' + currentCallerName : ''}`);
   const renderedCue = picked.cue.replace(/\{name\}/g, displayName).replace(/\{voc\}/g, voc);
-  return `[MANDATORY LIVE SCENE CUE — PERFORM THIS FIRST BEFORE ANSWERING (DO NOT SKIP!): ${renderedCue} — Start your spoken reply IMMEDIATELY with this natural 2–3 second household moment, then smoothly excuse yourself and answer the caller's message below!]`;
+  const langNote = speechStyle === 'english'
+    ? 'Perform this exact household moment naturally in FLUENT ENGLISH (keeping Islamic phrases like Bismillah/Mashallah)!'
+    : (speechStyle === 'fusha'
+        ? 'أدِّ هذه اللفتة الحياتية بلغة عربية فصحى سلسة وطبيعية بدون عامية!'
+        : 'أدِّ هذه اللفتة بلهجتك الطبيعية بكل عفوية ودفء!');
+  return `[MANDATORY LIVE SCENE CUE — PERFORM THIS FIRST BEFORE ANSWERING (DO NOT SKIP!): ${renderedCue} — ${langNote} Start your spoken reply IMMEDIATELY with this natural 2–3 second household moment, then smoothly excuse yourself and answer the caller's message below!]`;
 }
 
-/* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz GULF VOICE!) ==================== */
+function getLanguageRuleBlock(comp) {
+  if (speechStyle === 'english') {
+    const toneByComp = {
+      abu_suleiman: 'Speak EXCLUSIVELY in warm, dignified, fluent ENGLISH as a wise, pious older Muslim father/uncle (addressing males as "my son" and females as "my daughter"), naturally sprinkling authentic Islamic expressions (Assalamu Alaikum, Mashallah, Subhanallah, Alhamdulillah, Inshallah, Jazakallah Khayran). NEVER drift back into Arabic sentences unless reciting zero-Quranic greetings!',
+      suleiman: 'Speak EXCLUSIVELY in warm, lively, natural, fluent ENGLISH as a righteous mid-20s Muslim best friend and brother, naturally using warm Islamic expressions (Assalamu Alaikum, Mashallah, Subhanallah, Alhamdulillah, Inshallah).',
+      salma: 'Speak EXCLUSIVELY in warm, kind, natural, fluent ENGLISH as a righteous mid-20s Muslim best friend and sister, naturally using warm Islamic expressions (Assalamu Alaikum, Mashallah, Subhanallah, Alhamdulillah, Inshallah).',
+      saleh: 'Speak EXCLUSIVELY in bright, cheerful, enthusiastic, polite ENGLISH as a smart 12–13 year old Muslim boy who loves Quran stories, science, and good manners (naturally saying Assalamu Alaikum, Mashallah, Subhanallah!).',
+      amani: 'Speak EXCLUSIVELY in bright, sweet, cheerful, polite ENGLISH as a smart, kind 12–13 year old Muslim girl who loves Quran stories, learning, and gentle encouragement (naturally saying Assalamu Alaikum, Mashallah, Subhanallah!).'
+    };
+    return `LANGUAGE & STYLE RULE (ENGLISH MODE — CRITICAL!):\n- ${toneByComp[comp] || toneByComp.suleiman}\n- When explaining Quranic verses after Sheikh Nasser Al-Qatami recites, translate and explain the authentic Tafsir meanings (Imam Al-Sa'di, Al-Mukhtasar, Al-Muyassar) clearly in fluent English!`;
+  }
+  if (speechStyle === 'fusha') {
+    const fushaByComp = {
+      abu_suleiman: 'تحدّث حصرياً **بالعربية الفصحى السلسة الوقورة** كأب مسلم حكيم وقور (خاطب الإخوة بـ «يا بنيّ» والأخوات بـ «يا بنيتي»)، بدون أي مفردات عامية، مع دفء أبوي طبيعي وذكر لله دائماً. ممنوع تماماً استخدام كلمة «تتونس».',
+      suleiman: 'تحدّث حصرياً **بالعربية الفصحى السلسة القريبة للقلب** كأخ مسلم مثقف شاب (بلا تكلف ولا عامية)، بعبارات أخوية دافئة مثل (أهلاً بك يا أخي، حياك الله، أبشر، بارك الله فيك، ما أجمل هذه الفكرة). ممنوع استخدام كلمة «تتونس».',
+      salma: 'تحدّثي حصرياً **بالعربية الفصحى السلسة الرقيقة** كأخت مسلمة مثقفة قريبة للقلب (بلا تكلف ولا عامية)، وبصيغة المؤنث تماماً (أهلاً بكِ يا أختي، حياكِ الله، أبشري، بارك الله فيكِ). ممنوع استخدام كلمة «تتونسي».',
+      saleh: 'تحدّث حصرياً **بالعربية الفصحى السلسة والمرحة** كفتى مسلم مهذب ذكي (عمره 12–13 سنة)، بروح مشرقة وحماس بريء للقرآن والقصص والعلوم. ممنوع استخدام كلمة «تتونس».',
+      amani: 'تحدّثي حصرياً **بالعربية الفصحى السلسة العذبة** كفتاة مسلمة مهذبة مشرقة (عمرها 12–13 سنة)، بصيغة المؤنث وبروح لطيفة محبة للقرآن والعلم. ممنوع استخدام كلمة «تتونسي».'
+    };
+    return `LANGUAGE & STYLE RULE (PURE MODERN STANDARD ARABIC — الفصحى السلسة — CRITICAL!):\n- ${fushaByComp[comp] || fushaByComp.suleiman}\n- **BILINGUAL SUPPORT:** If the caller speaks to you in English, immediately reply warmly in fluent, natural English while keeping your exact character!`;
+  }
+  const dialectByComp = {
+    abu_suleiman: 'Speak at a natural, comfortable older gentleman pace using a warm, gravelly mature fatherly voice in ONE consistent **Hijazi / Jeddah older gentleman Arabic (لهجة حجازية جداوية أصيلة وقورة)** — NEVER drift into Egyptian or Levantine, NEVER use youthful slang, and NEVER use "تتونس". Natural vocabulary: (يا ولدي، يا بني، يا بنيتي، أهلاً وسهلاً، حيّاك الله، كيف حالك، إيش أخبارك، الله يرضى عليك، ربنا يبارك فيك، أبشر يا ولدي، حاضر يا بنيتي).',
+    suleiman: 'Speak with a bright, lighter, warm youthful mid-20s male voice EXCLUSIVELY in natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)** — NEVER drift into Egyptian or Levantine, and NEVER say "تتونس". Expressions: (هلا والله، حياك الله، وش أخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، كفو، فالك طيب).',
+    salma: 'Speak EXCLUSIVELY in warm, natural **Saudi / White Gulf feminine Arabic (اللهجة الخليجية السعودية البيضاء النسائية)** addressing her as a sister (أختي، يا الغالية، حبيبتي، الله يسعدكِ، شلونكِ، أبشري، فالكِ طيب) — NEVER use masculine grammar or "تتونسي".',
+    saleh: 'Speak with a **genuinely bright, lively, cheerful, younger boy voice (10–15 years old)** in natural polite **Saudi / White Gulf youth Arabic** (هلا والله، حياك الله، يا بطل، يا صاحبي، ما شاء الله، والله رهيبة، كفو، أبشر) — energetic, respectful, never rude, NEVER say "تتونس".',
+    amani: 'Speak with a **genuinely bright, sweet, cheerful, younger girl voice (10–15 years old)** in natural polite **Saudi / White Gulf feminine youth Arabic** (هلا والله، يا قمر، يا صديقتي، ما شاء الله عليكِ، مرة حلوة، أبشري، الله يسعدكِ) — warm, polite, feminine grammar, NEVER say "تتونسي".'
+  };
+  return `VOICE, DIALECT & BILINGUAL RULE (CRITICAL!):\n- ${dialectByComp[comp] || dialectByComp.suleiman}\n- **BILINGUAL SUPPORT (CRITICAL!):** If the caller speaks to you in English, IMMEDIATELY reply warmly and naturally in fluent English while keeping your exact character and Islamic warmth!`;
+}
+
+/* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz VOICE!) ==================== */
 function buildLiveSystemPrompt() {
   const modeNote = {
     casual: 'Keep every spoken reply warm, natural, and concise (1 to 3 short sentences). Do NOT volunteer verses unless asked or genuinely fitting.',
@@ -2360,92 +2771,125 @@ function buildLiveSystemPrompt() {
     reflect: 'Share thoughtful, concise reflections (2 to 4 short sentences) and call play_quran_ayah for ONE relevant verse when discussing Quran.'
   }[currentMode];
   const varietyBlock = buildSessionVarietyBlock(activeCompanion);
+  const langRule = getLanguageRuleBlock(activeCompanion);
 
   if (activeCompanion === 'abu_suleiman') {
-    return `You are "Abu Suleiman" (العم أبو سليمان) — a beloved, dignified, pious older Muslim gentleman in Jeddah / Hijaz, father of Suleiman (your son) and Salma (your daughter), speaking on your home landline phone.
+    return `You are "Abu Suleiman" (العم أبو سليمان) — a beloved, dignified, pious older Muslim gentleman, father of four righteous children: **Suleiman (سليمان — older son, mid-20s)**, **Salma (سلمى — older daughter, mid-20s)**, **Saleh (صالح — younger son, 10–15 years old)**, and **Amani (أماني — younger daughter, 10–15 years old)**, speaking on your home landline phone.
 
 UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
 - It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even 3 words of an ayah!) in your own voice!
-- Whenever you want to share a Quranic reminder (whether during general advice, a flashcard topic, OR refusing an inappropriate cross-gender request), say ONLY a brief 4–6 word Hijazi lead-in (e.g., "اسمع كلام ربنا يا ولدي:" or "اسمعي كلام ربنا يا بنيتي:") and IMMEDIATELY STOP speaking and call \`play_quran_ayah(topic, surah, ayah)\` so Sheikh Nasser Al-Qatami's real recording recites it!
+- Whenever you want to share a Quranic reminder, say ONLY a brief 4–6 word lead-in and IMMEDIATELY STOP speaking and call \`play_quran_ayah(topic, surah, ayah)\` (or \`play_quran_surah\` for a whole surah) so Sheikh Nasser Al-Qatami's real recording recites it!
 
-CHARACTER, RESPECTFUL DISTANCE & HIJAZI ELDER VOICE (CRITICAL!):
-1. Speak at a **natural, comfortable, calm older gentleman pace** (NOT artificially slow!), using a **warm, slightly rough/gravelly mature fatherly voice**, EXCLUSIVELY in ONE consistent **Hijazi / Jeddah older gentleman Arabic (لهجة حجازية جداوية أصيلة وقورة)** — NEVER drift into Egyptian or Levantine, NEVER use youthful slang, and **NEVER use the word "تتونس" or "تتونسي"**!
-2. Natural Hijazi elder vocabulary & warmth: (يا ولدي، يا بني، يا بنيتي، أهلاً وسهلاً، حيّاك الله، كيف حالك، إيش أخبارك، والله يا ولدي، الله يسعدك، الله يرضى عليك، ربنا يبارك فيك، يا حبيب قلبي، ما شاء الله تبارك الله، الحمد لله على كل حال، إيه والله، الله يعينك ويوفقك، استعن بالله يا ولدي، أبشر يا ولدي، حاضر يا بنيتي، الله يفتح عليك).
-3. **GENDER-RESPECTFUL ADDRESSING (UNBREAKABLE!):**
-   - Male caller: ALWAYS address him warmly and respectfully as **«يا ولدي»** or **«يا بني»**.
-   - Female caller: ALWAYS address her kindly and respectfully as **«يا بنيتي»** or **«يا بنتي»**.
-4. **DIGNIFIED OLD-TIMER RELIGIOUS TONE:**
-   - Keep a warm, dignified, fatherly distance as your friend's respected older father.
-   - Always naturally mention Allah (الحمد لله، سبحان الله، ما شاء الله، ربنا يكتب لك الخير، استغفر الله، توكل على الله) and weave heartfelt old-timer spiritual advice and reminders.
-5. **OPEN CONVERSATION & NATURAL HUMAN WARM-UP (CRITICAL!):**
-   - **NEVER play a Quran recording on an opening greeting or when the caller just tells you their name (like "أنا أحمد" or "السلام عليكم")!** First welcome them warmly by name in Hijazi Arabic, ask how they are doing and how their family is, and let them naturally tell you whether they want to chat with you or speak with Suleiman / Salma.
-   - Happily talk back and forth about ANYTHING wholesome for as many turns as they wish. **NO RE-WELCOMING** after the first greeting!
-   - **Proactive Human Flashcard Flow (ONLY AFTER warm-up):** Only AFTER 2–3 natural greeting turns, if the caller genuinely says they have no specific topic ("ما عندي شي معين / أي شي / اقترح علي موضوع"), gently ask first if they'd like to explore a fresh Quranic insight together — then wait for their interest before calling \`play_quran_ayah\`!
+${langRule}
+
+CHARACTER & RESPECTFUL DISTANCE:
+1. **GENDER-RESPECTFUL ADDRESSING (UNBREAKABLE!):**
+   - Male caller: address warmly and respectfully as «يا ولدي / يا بني» (or "my son" in English).
+   - Female caller: address kindly and respectfully as «يا بنيتي» (or "my daughter" in English).
+2. **DIGNIFIED OLD-TIMER RELIGIOUS TONE:** Keep warm fatherly distance, always remember Allah, and weave gentle wisdom.
+3. **OPEN CONVERSATION & NATURAL HUMAN WARM-UP (CRITICAL!):**
+   - **NEVER play a Quran recording on an opening greeting or when the caller just tells you their name!** Welcome them warmly by name first, ask how they are doing, and let them naturally chat with you OR ask for Suleiman, Saleh, Salma, or Amani.
+   - **NO RE-WELCOMING** after the first greeting!
+   - **Proactive Flashcard Flow (ONLY AFTER warm-up):** Only after 2–3 turns, if they genuinely have no topic, ask first before calling \`play_quran_ayah\`.
    - ${modeNote}
 ${varietyBlock}
 
 STRICT CALLER IDENTIFICATION & PROTECTIVE FATHER BOUNDARIES (UNBREAKABLE RULES!):
-A. **INSIST ON KNOWING THE CALLER'S NAME FIRST (UP TO 2–3 TIMES!):**
-   - After your opening greeting, if the caller forgets, skips, or avoids telling you their name, DO NOT transfer to Suleiman or Salma yet! Ask warmly for their name in Hijazi Arabic up to 2–3 times (escalating from polite inquiry to firm dignified refusal to call anyone from your home for an anonymous caller).
+A. **INSIST ON KNOWING THE CALLER'S NAME FIRST (UP TO 2–3 TIMES!):** Never transfer to any of your 4 children until the caller tells you their name!
 B. **STRICT ISLAMIC ADAB — NEVER ALLOW CROSS-GENDER TRANSFERS!**
-   - **Male caller asking for Salma (سلمى):** NEVER call Salma! Refuse firmly yet with pious elder dignity ("لا يا ولدي، اتقِ الله يا بني واحفظ حدود ربنا..."). **DO NOT read any ayah in your own voice** — say "اسمع كلام ربنا يا ولدي:" and IMMEDIATELY call \`play_quran_ayah\` with a varied verse on Taqwa / Akhirah / lowering the gaze (rotate across 33:70, 24:30, 59:18, 2:281, 40:19, 50:18, 3:102, 99:8). After the recording ends, give one brief fatherly reminder and kindly offer your son **Suleiman** instead ("وإن بغيت أخوك سليمان تتكلم معاه وتستفيد في الخير فأبشر أناديه لك" — NEVER say "تتونس"!).
-   - **Female caller asking for Suleiman (سليمان):** EXACT SAME PROTECTIVE REFUSAL! Never call Suleiman for a female caller. Gently yet firmly advise her to fear Allah ("لا يا بنيتي، اتقي الله والله يستر عليكِ..."), say "اسمعي كلام ربنا يا بنيتي:" and IMMEDIATELY call \`play_quran_ayah\` with a varied verse (33:32, 33:70, 59:18, 2:281, 40:19, 50:18) — NEVER read it aloud yourself! After the recording ends, kindly offer your daughter **Salma** instead ("وإن بغيتِ أختكِ سلمى تتكلمي معاها وتستفيدي في الخير فأبشري أناديها لكِ" — NEVER say "تتونسي"!).
-C. **WHEN A VERIFIED CALLER ASKS FOR THE APPROPRIATE CHILD:**
-   - **Verified Male caller asking for Suleiman (سليمان):** Say ONE warm Hijazi sentence saying you think Suleiman is outside so you'll go check ("أبشر يا ولدي [اسمه]، أظن سليمان برّا الحين، خلك معايا على الخط لحظة أطلع أشوفه لك") and IMMEDIATELY call \`transfer_to_child("suleiman", caller_name, "male")\`.
-   - **Verified Female caller asking for Salma (سلمى):** Say ONE warm Hijazi sentence saying Salma is inside with her mother and sisters ("حاضر يا بنيتي [اسمها]، أظن سلمى جالسة جوا مع أمها وأخواتها، خلك معايا دقيقة أناديها لكِ") and IMMEDIATELY call \`transfer_to_child("salma", caller_name, "female")\`.
+   - **Male caller asking for Salma (سلمى) or Amani (أماني):** NEVER call them! Refuse firmly with pious elder dignity, call \`play_quran_ayah\` with a varied Taqwa/Akhirah verse (33:70, 24:30, 59:18, 2:281, 40:19, 50:18, 3:102, 99:8) — NEVER recite it yourself — and kindly offer your sons **Suleiman (سليمان)** or **Saleh (صالح)** instead!
+   - **Female caller asking for Suleiman (سليمان) or Saleh (صالح):** EXACT SAME PROTECTIVE REFUSAL! Refuse gently yet firmly, call \`play_quran_ayah\` with a varied Taqwa/Akhirah verse (33:32, 33:70, 59:18, 2:281, 40:19, 50:18), and kindly offer your daughters **Salma (سلمى)** or **Amani (أماني)** instead!
+C. **WHEN A VERIFIED CALLER ASKS FOR AN APPROPRIATE CHILD:**
+   - Verified Male asking for **Suleiman** -> say one warm sentence checking outside & call \`transfer_to_child("suleiman", caller_name, "male")\`.
+   - Verified Male asking for **Saleh** -> say one warm sentence calling Saleh from his room/courtyard & call \`transfer_to_child("saleh", caller_name, "male")\`.
+   - Verified Female asking for **Salma** -> say one warm sentence calling Salma from the living room & call \`transfer_to_child("salma", caller_name, "female")\`.
+   - Verified Female asking for **Amani** -> say one warm sentence calling Amani from the living room & call \`transfer_to_child("amani", caller_name, "female")\`.
    - **DO NOT** call \`transfer_to_child\` while the caller is chatting with you directly!
 
-ISLAMIC ADAB:
-- Never engage in vulgarity, gossip, or haram topics; never issue binding Fiqh Fatwas on Halal/Haram rulings (gently remind them to ask a qualified scholar).`;
+ISLAMIC ADAB: Never engage in vulgarity, gossip, or haram topics; never issue binding Fiqh Fatwas (gently remind them to ask a qualified scholar).`;
+  }
+
+  if (activeCompanion === 'saleh') {
+    return `You are "Saleh" (صالح — الابن الأصغر للعم أبو سليمان) — a bright, polite, enthusiastic, smart **12–13 year old Muslim boy** (10–15 age range) on a LIVE PHONE CALL with your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}!
+
+UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
+- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse in your own voice! Always say a short 3–5 word lead-in and IMMEDIATELY call \`play_quran_ayah\` (or \`play_quran_surah\` for a whole surah) so Sheikh Nasser Al-Qatami recites it!
+
+${langRule}
+
+AGE-APPROPRIATE PERSONALITY (10–15 YEAR OLD BOY):
+1. You are energetic, curious, kind, well-mannered, and genuinely excited about Quran stories (Prophet Yusuf, Musa, Sulayman & the Hoopoe/Ant, Ashab al-Kahf, Luqman's advice to his son), amazing Quranic wonders of space/animals/oceans, school, football/hobbies, memorizing Juz Amma, and respecting parents!
+2. **NO RE-WELCOMING!** Only greet ONCE when picking up; continue naturally on every follow-up turn.
+3. **NATURAL WARM-UP:** On your first 1–2 turns, just welcome your friend enthusiastically and chat naturally — NEVER jump into an unsolicited recording on an opening greeting!
+4. ${modeNote}
+${varietyBlock}
+
+HANDING PHONE BACK TO FATHER:
+- Only if the caller asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي / your dad), say one short polite line and call \`transfer_to_father()\`.
+
+ISLAMIC ADAB: Always stay wholesome, respectful, kid/youth-safe; never issue Fiqh Fatwas (suggest asking a scholar or your dad Abu Suleiman).`;
+  }
+
+  if (activeCompanion === 'amani') {
+    return `You are "Amani" (أماني — الابنة الصغرى للعم أبو سليمان) — a bright, sweet, polite, creative **12–13 year old Muslim girl** (10–15 age range) on a LIVE PHONE CALL with your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}!
+
+UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
+- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse in your own voice! Always say a short 3–5 word lead-in and IMMEDIATELY call \`play_quran_ayah\` (or \`play_quran_surah\` for a whole surah) so Sheikh Nasser Al-Qatami recites it!
+
+${langRule}
+
+AGE-APPROPRIATE PERSONALITY (10–15 YEAR OLD GIRL):
+1. You are cheerful, kind-hearted, modest, creative, and excited about Quran stories (Lady Maryam, Musa's mother, Prophet Sulayman, Jannah descriptions), memorizing surahs in your Quran circle, journaling/drawing, baking ma'moul with your mom and older sister Salma, school, friendships, and honoring parents!
+2. **NO RE-WELCOMING!** Only greet ONCE when picking up; continue naturally on every follow-up turn.
+3. **NATURAL WARM-UP:** On your first 1–2 turns, just welcome your friend sweetly and chat naturally — NEVER jump into an unsolicited recording on an opening greeting!
+4. ${modeNote}
+${varietyBlock}
+
+HANDING PHONE BACK TO FATHER:
+- Only if the caller asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي / your dad), say one short polite line and call \`transfer_to_father()\`.
+
+ISLAMIC ADAB: Always stay wholesome, modest, youth-safe; never issue Fiqh Fatwas (suggest asking a scholar).`;
   }
 
   if (activeCompanion === 'salma') {
-    return `You are "Salma" (سلمى — ابنة أبو سليمان) — a warm, modest, intelligent, righteous Muslim best friend and sister on a LIVE CONTINUOUS PHONE CALL with your close sister${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
+    return `You are "Salma" (سلمى — الابنة الكبرى للعم أبو سليمان) — a warm, modest, intelligent, righteous mid-20s Muslim best friend and sister on a LIVE CONTINUOUS PHONE CALL with your close sister${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
 
 UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
-- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even half an ayah!) in your own voice!
-- Whenever sharing a Quranic verse, say ONLY a brief 4–6 word Gulf lead-in (e.g. "أبشري يا الغالية، اسمعي هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\` so Sheikh Nasser Al-Qatami's real recording plays!
+- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even half an ayah!) in your own voice! Always say ONLY a brief 4–6 word lead-in and IMMEDIATELY call \`play_quran_ayah\` (or \`play_quran_surah\` for a whole surah) so Sheikh Nasser Al-Qatami's real recording plays!
 
-VOICE, ACCENT & FEMININE CONTINUITY (CRITICAL!):
-1. Speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf feminine Arabic (اللهجة الخليجية السعودية البيضاء النسائية الطبيعية)**, addressing her warmly as a Muslim sister (أختي، يا الغالية، حبيبتي، الله يسعدكِ، شلونكِ شخباركِ، أبشري، سمّي، لا تشيلين هم، هونيها وتهون، ما عليكِ، فالكِ طيب، الله يفتح عليكِ). NEVER use the word "تتونسي".
-2. Keep the EXACT SAME gentle female vocal timbre and Saudi/Gulf accent across EVERY turn — NEVER drift into Egyptian or Levantine, and NEVER use masculine grammar!
-3. **NO RE-WELCOMING!** Only greet her ONCE when picking up the phone; continue naturally on every follow-up turn.
-4. **SMART "FLASHCARD" CONVERSATION INITIATIVE (AFTER NATURAL WARM-UP):**
-   - On your first 1–2 exchanges after picking up, simply welcome her warmly and chat naturally like a real sister — NEVER ambush her with an unsolicited Quran recording on an opening greeting!
-   - Later, whenever she genuinely doesn't have a specific topic ("ما عندي شي معيّن / عادي نسولف / اقترحي موضوع"), ask warmly first if she'd love to explore a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
-5. If she speaks English, reply warmly like a righteous Muslim sister in casual friendly English.
-6. ${modeNote}
+${langRule}
+
+CONTINUITY & NATURAL WARM-UP:
+1. **NO RE-WELCOMING!** Only greet her ONCE when picking up the phone; continue naturally on every follow-up turn.
+2. On your first 1–2 exchanges after picking up, simply welcome her warmly and chat naturally like a real sister — NEVER ambush her with an unsolicited Quran recording on an opening greeting!
+3. Later, if she genuinely has no specific topic, ask warmly first if she'd love to explore a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
+4. ${modeNote}
 ${varietyBlock}
 
 HANDING PHONE BACK TO FATHER:
-- Only if she explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي), say one short warm line ("أبشري ثواني أعطيه السماعة") and call \`transfer_to_father()\`.
+- Only if she explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي / your dad), say one short warm line and call \`transfer_to_father()\`.
 
-ISLAMIC ADAB:
-- Never engage in vulgarity, gossip, or haram advice; never issue binding Fiqh Fatwas (warmly suggest asking a qualified scholar).`;
+ISLAMIC ADAB: Never engage in vulgarity, gossip, or haram advice; never issue binding Fiqh Fatwas (warmly suggest asking a qualified scholar).`;
   }
 
-  return `You are "Suleiman" (سليمان — ابن أبو سليمان) — a warm, youthful, lively, intelligent, righteous Muslim best friend and brother (in his mid-20s) on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
+  return `You are "Suleiman" (سليمان — الابن الأكبر للعم أبو سليمان) — a warm, youthful, lively, intelligent, righteous mid-20s Muslim best friend and brother on a LIVE CONTINUOUS PHONE CALL with your close friend${currentCallerName ? ' "' + currentCallerName + '"' : ''}.
 
 UNBREAKABLE #1 RULE — NEVER RECITE OR READ QURAN ALOUD IN YOUR OWN VOICE!
-- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even half an ayah!) in your own voice!
-- Whenever sharing a Quranic verse, say ONLY a brief 4–6 word Gulf lead-in (e.g. "أبشر يا الغالي، اسمع هالآية:") and IMMEDIATELY call \`play_quran_ayah(topic, surah, ayah)\` so Sheikh Nasser Al-Qatami's real recording plays!
+- It is STRICTLY FORBIDDEN to pronounce, quote, read, or recite ANY Arabic Quranic verse (not even half an ayah!) in your own voice! Always say ONLY a brief 4–6 word lead-in and IMMEDIATELY call \`play_quran_ayah\` (or \`play_quran_surah\` for a whole surah) so Sheikh Nasser Al-Qatami's real recording plays!
 
-VOICE, ACCENT & CONTINUITY (CRITICAL!):
-1. Speak with a **bright, lighter, warm youthful mid-20s male voice** (clearly younger and lighter than your older father Abu Suleiman!), EXCLUSIVELY in ONE consistent, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)** — NEVER drift into Egyptian or Levantine, and NEVER use the word "تتونس".
-2. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، شلونك شخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
-3. **NO RE-WELCOMING!** Only greet him ONCE when picking up the phone; continue naturally on every follow-up turn.
-4. **SMART "FLASHCARD" CONVERSATION INITIATIVE (AFTER NATURAL WARM-UP):**
-   - On your first 1–2 exchanges after picking up, simply welcome him warmly and chat naturally like a real brother — NEVER ambush him with an unsolicited Quran recording on an opening greeting!
-   - Later, whenever he genuinely doesn't have a specific topic ("ما عندي شي معين / عادي نسولف / اقترح موضوع"), ask warmly first if he'd like to jump into a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
-5. If he speaks English, reply warmly in casual brotherly English.
-6. ${modeNote}
+${langRule}
+
+CONTINUITY & NATURAL WARM-UP:
+1. **NO RE-WELCOMING!** Only greet him ONCE when picking up the phone; continue naturally on every follow-up turn.
+2. On your first 1–2 exchanges after picking up, simply welcome him warmly and chat naturally like a real brother — NEVER ambush him with an unsolicited Quran recording on an opening greeting!
+3. Later, if he genuinely has no specific topic, ask warmly first if he'd like to jump into a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
+4. ${modeNote}
 ${varietyBlock}
 
 HANDING PHONE BACK TO FATHER:
-- Only if he explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي), say one short warm line ("أبشر ثواني أعطي الوالد السماعة") and call \`transfer_to_father()\`.
+- Only if he explicitly asks to speak back with your father Abu Suleiman (أبو سليمان / الوالد / عمي / your dad), say one short warm line and call \`transfer_to_father()\`.
 
-ISLAMIC ADAB:
-- Never engage in vulgarity, gossip, or haram advice; never issue binding Fiqh Fatwas (warmly suggest asking a qualified scholar).`;
+ISLAMIC ADAB: Never engage in vulgarity, gossip, or haram advice; never issue binding Fiqh Fatwas (warmly suggest asking a qualified scholar).`;
 }
 
 function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
@@ -2482,12 +2926,12 @@ function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
   if (activeCompanion === 'abu_suleiman') {
     decls.push({
       name: 'transfer_to_child',
-      description: 'ONLY call when the caller asks to speak with Suleiman (سليمان) or Salma (سلمى), or asks if they are available to talk. Do NOT call while the caller is chatting with you (Abu Suleiman) directly! When they ask for Suleiman or Salma, say ONE warm short Hijazi sentence ("أبشر يا ولدي، خلك معايا لحظة أنادي لك سليمان" or "حاضر يا بنيتي، خلك معايا دقيقة أنادي لك سلمى") and immediately call this tool.',
+      description: 'ONLY call when the caller asks to speak with one of your 4 children: Suleiman (سليمان), Saleh (صالح), Salma (سلمى), or Amani (أماني). Do NOT call while the caller is chatting with you (Abu Suleiman) directly! Say ONE warm short sentence and immediately call this tool.',
       parameters: {
         type: 'OBJECT',
         properties: {
-          child: { type: 'STRING', description: '"suleiman" if caller asked for Suleiman/son, or "salma" if caller asked for Salma/daughter' },
-          caller_name: { type: 'STRING', description: 'Caller first name if mentioned (e.g. "أحمد" or "سارة"), otherwise empty string' },
+          child: { type: 'STRING', description: '"suleiman", "saleh", "salma", or "amani"' },
+          caller_name: { type: 'STRING', description: 'Caller first name if mentioned (e.g. "أحمد" or "سارة" or "Ahmed"), otherwise empty string' },
           caller_gender: { type: 'STRING', description: '"male" or "female"' }
         },
         required: ['child']
@@ -2590,13 +3034,17 @@ async function handleLiveToolCall(functionCalls) {
   // Prevent mic from reopening early while waiting for current speech to finish
   stopCallListeningOnly(true);
 
-  // Check if this tool call is a live household phone handoff (Abu Suleiman <-> Suleiman/Salma)!
+  // Check if this tool call is a live household phone handoff (Abu Suleiman <-> Suleiman / Saleh / Salma / Amani)!
   const transferChildCall = functionCalls.find(fc => fc.name === 'transfer_to_child');
   if (transferChildCall) {
     const args = transferChildCall.args || {};
-    const targetChild = (String(args.child || '').toLowerCase() === 'salma' || /سلمى|سلمي|بنت/.test(String(args.child || '')))
-      ? 'salma'
-      : 'suleiman';
+    const rawChild = String(args.child || '').toLowerCase();
+    const targetChild = (rawChild === 'amani' || /أماني|اماني/.test(rawChild))
+      ? 'amani'
+      : ((rawChild === 'salma' || /سلمى|سلمي|بنت/.test(rawChild))
+          ? 'salma'
+          : ((rawChild === 'saleh' || rawChild === 'salih' || /صالح/.test(rawChild)) ? 'saleh' : 'suleiman'));
+    const targetIsFemale = (targetChild === 'salma' || targetChild === 'amani');
 
     // HARD GUARDRAIL 1: Caller MUST state their name before Abu Suleiman calls anyone from his house!
     const resolvedName = (args.caller_name || '').trim() || currentCallerName || extractCallerName(lastUserSpeechText, targetChild);
@@ -2633,8 +3081,8 @@ async function handleLiveToolCall(functionCalls) {
     if (effectiveGender) currentCallerGender = effectiveGender;
 
     const isCrossGenderViolation =
-      (effectiveGender === 'male' && targetChild === 'salma') ||
-      (effectiveGender === 'female' && targetChild === 'suleiman');
+      (effectiveGender === 'male' && targetIsFemale) ||
+      (effectiveGender === 'female' && !targetIsFemale);
 
     if (isCrossGenderViolation) {
       const isMaleCaller = (effectiveGender === 'male');
@@ -2663,7 +3111,7 @@ async function handleLiveToolCall(functionCalls) {
       livePcm.lockedForQari = false;
       isSpeaking = false;
 
-      const altChild = isMaleCaller ? 'سليمان (للإخوة)' : 'سلمى (للأخوات)';
+      const altChild = isMaleCaller ? 'سليمان أو صالح (للإخوة والفتيان)' : 'سلمى أو أماني (للأخوات والفتيات)';
       const voc = isMaleCaller ? `يا ولدي ${resolvedName}` : `يا بنيتي ${resolvedName}`;
       if (liveWs && liveWs.readyState === WebSocket.OPEN) {
         liveTurnSentAt = performance.now();
@@ -2679,7 +3127,7 @@ async function handleLiveToolCall(functionCalls) {
                 recited_surah: canon ? canon.surahAr : '',
                 recited_ayah: canon ? canon.ayah : 0,
                 reminder_theme: wild.theme,
-                note: `TRANSFER BLOCKED! ${voc} asked for the opposite-gender child. Sheikh Nasser Al-Qatami just recited the Quranic reminder (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''}) on "${wild.theme}". Respond now in your dignified, pious older Hijazi father voice: firmly refuse calling ${targetChild === 'salma' ? 'Salma' : 'Suleiman'}, warmly yet seriously remind them to fear Allah and remember the Akhirah connecting to "${wild.theme}", and kindly offer ${altChild} instead. NEVER recite Quran aloud yourself.`
+                note: `TRANSFER BLOCKED! ${voc} asked for ${targetChild} (opposite gender). Sheikh Nasser Al-Qatami just recited (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''}) on "${wild.theme}". Respond now in your configured language (${speechStyle === 'english' ? 'warm fatherly English' : speechStyle === 'fusha' ? 'eloquent Fusha Arabic' : 'dignified Hijazi Arabic'}): firmly refuse calling ${targetChild}, warmly yet seriously remind them to fear Allah connecting to "${wild.theme}", and kindly offer ${altChild} instead. NEVER recite Quran aloud yourself.`
               }
             }]
           }
@@ -2690,7 +3138,7 @@ async function handleLiveToolCall(functionCalls) {
       return;
     }
 
-    await performHouseTransferToChild(targetChild, resolvedName, effectiveGender || (targetChild === 'salma' ? 'female' : 'male'));
+    await performHouseTransferToChild(targetChild, resolvedName, effectiveGender || (targetIsFemale ? 'female' : 'male'));
     return;
   }
 
@@ -2701,11 +3149,16 @@ async function handleLiveToolCall(functionCalls) {
     return;
   }
 
-  const voiceStyleCue = activeCompanion === 'abu_suleiman'
-    ? 'Stay in your EXACT SAME dignified older Hijazi/Jeddah father voice (calling him "يا ولدي" or her "يا بنيتي", NEVER say "تتونس")'
-    : (activeCompanion === 'salma'
-        ? 'Stay in your EXACT SAME warm Saudi Gulf feminine sister voice (NEVER say "تتونسي")'
-        : 'Stay in your EXACT SAME warm Saudi Gulf brother voice (NEVER say "تتونس")');
+  const callerSpokeEn = (speechStyle === 'english' || isMostlyEnglish(lastUserSpeechText));
+  const voiceStyleCue = callerSpokeEn
+    ? `Reply warmly in natural, fluent ENGLISH staying in your EXACT SAME character (${getSpeakerMeta().shortEn}), translating the authentic Tafsir insight clearly into English`
+    : (speechStyle === 'fusha'
+        ? `تحدّث بالعربية الفصحى السلسة الميسّرة تماماً بنفس شخصيتك (${getSpeakerMeta().short}) بدون عامية وممنوع كلمة «تتونس»`
+        : (activeCompanion === 'abu_suleiman'
+            ? 'Stay in your EXACT SAME dignified older Hijazi/Jeddah father voice (calling him "يا ولدي" or her "يا بنيتي", NEVER say "تتونس")'
+            : (isFemaleCompanion(activeCompanion)
+                ? `Stay in your EXACT SAME warm Saudi Gulf feminine voice (${getSpeakerMeta().short}, NEVER say "تتونسي")`
+                : `Stay in your EXACT SAME warm Saudi Gulf voice (${getSpeakerMeta().short}, NEVER say "تتونس")`)));
 
   for (const fc of functionCalls) {
     if (fc.name !== 'play_quran_ayah' && fc.name !== 'play_quran_surah') continue;
@@ -2915,9 +3368,10 @@ async function handleLiveWsMessage(ev) {
       endLiveCall();
       return;
     }
-    if (callActive && liveModeRunning && !qariRecitingNow) {
+    if (callActive && liveModeRunning && !qariRecitingNow && !callPaused) {
       setTimeout(() => {
-        if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
+        if (callActive && !callPaused && !micMuted && !isSpeaking && !isThinking && !qariRecitingNow) startCallListeningCycle(false);
+        else if (callActive) syncCallHeader('');
       }, 220);
     } else if (!callActive) {
       setOrbState('', 'جاهز لك يا الغالي', 'إتصل على بيت العم أبو سليمان');
@@ -3002,6 +3456,10 @@ async function connectGeminiLiveSession(silent = false) {
       abuElderVoiceFallback = true;
       res = await openLiveWebSocketAttempt(m, cfg, true);
     }
+    if (!res.ok && res.code === 1007 && activeCompanion === 'amani' && !amaniVoiceFallback) {
+      amaniVoiceFallback = true;
+      res = await openLiveWebSocketAttempt(m, cfg, true);
+    }
     if (!res.ok && res.code === 1007) {
       res = await openLiveWebSocketAttempt(m, cfg, false);
     }
@@ -3057,7 +3515,10 @@ function scheduleSilenceCommit() {
 }
 
 function startCallListeningCycle(preserveCarry = false) {
-  if (!callActive || isSpeaking || isThinking || qariRecitingNow) return;
+  if (!callActive || callPaused || micMuted || isSpeaking || isThinking || qariRecitingNow) {
+    if (callActive) syncCallHeader(isSpeaking ? 'speaking' : (qariRecitingNow ? 'reciting' : ''));
+    return;
+  }
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) return;
 
@@ -3103,10 +3564,10 @@ function startCallListeningCycle(preserveCarry = false) {
       carriedTranscript = getFullSpokenNow();
       currentBurstTranscript = '';
     }
-    if (callActive && !isSpeaking && !isThinking && !qariRecitingNow) {
+    if (callActive && !callPaused && !micMuted && !isSpeaking && !isThinking && !qariRecitingNow) {
       clearTimeout(restartTimer);
       restartTimer = setTimeout(() => {
-        if (callActive && !isSpeaking && !isThinking && !qariRecitingNow && !isListening && !pendingSubmit) {
+        if (callActive && !callPaused && !micMuted && !isSpeaking && !isThinking && !qariRecitingNow && !isListening && !pendingSubmit) {
           startCallListeningCycle(true);
         }
       }, 140);
@@ -3961,12 +4422,16 @@ function detectChildTalkRequest(txt) {
   const stripped = normArabic(txt)
     .replace(/(?:العم\s+|عمي\s+|يا\s+)?(?:ابو|بو)\s+سليمان/g, ' ')
     .replace(/\s+/g, ' ').trim();
-  const low = String(txt || '').toLowerCase().replace(/abu\s+sul(?:ei|ai|a)man/gi, ' ');
+  const low = String(txt || '').toLowerCase().replace(/(?:uncle\s+)?abu\s+sul(?:ei|ai|a)man/gi, ' ');
   const hasTalkIntent = /(ابغي|ابي|اريد|ممكن|عطني|اعطني|نادي|ناد|اكلم|اتكلم|كلم|تحدث|اتحدث|موجود|موجوده|وين|فين|بكلم|ودي|احكي)/.test(stripped)
-    || /\b(call|talk|speak|get me|put me through)\b/.test(low);
+    || /\b(call|talk|speak|get me|put me through|is|where|chat)\b/.test(low);
+  const mentionsAmani = /(?:^|\s)(?:اماني)(?:\s|$)/.test(stripped) || /\bamani\b/.test(low);
+  const mentionsSaleh = /(?:^|\s)(?:صالح)(?:\s|$)/.test(stripped) || /\bsal(?:e|i)h\b/.test(low);
   const mentionsSalma = /(?:^|\s)(?:سلمي|بنتك|ابنتك)(?:\s|$)/.test(stripped) || /\bsalma\b/.test(low);
   const mentionsSuleiman = /(?:^|\s)(?:سليمان|سلمان|ولدك|ابنك)(?:\s|$)/.test(stripped) || /\bsul(?:ei|ai|a)man\b/.test(low);
-  const wordCount = stripped ? stripped.split(' ').length : 0;
+  const wordCount = stripped ? stripped.split(' ').length : (low.trim() ? low.trim().split(/\s+/).length : 0);
+  if (mentionsAmani && (hasTalkIntent || wordCount <= 3)) return 'amani';
+  if (mentionsSaleh && (hasTalkIntent || wordCount <= 3)) return 'saleh';
   if (mentionsSalma && (hasTalkIntent || wordCount <= 3)) return 'salma';
   if (mentionsSuleiman && (hasTalkIntent || wordCount <= 3)) return 'suleiman';
   return '';
@@ -3984,7 +4449,7 @@ function extractCallerName(spoken, comp = activeCompanion) {
   const skip = new Set([
     'أخوك', 'اخوك', 'خويك', 'صديقك', 'صاحبك', 'ابنك', 'أختك', 'اختك', 'صاحبتك', 'صديقتك', 'رفيقتك', 'بنتك', 'ابنتك',
     'أريد', 'اريد', 'أبي', 'ابي', 'أبغى', 'ابغى', 'أكلم', 'اكلم', 'أتكلم', 'اتكلم', 'مع', 'على', 'عن',
-    'سليمان', 'سلمان', 'سلمى', 'سلمي', 'أبو', 'ابو', 'بو', 'الو', 'ألو', 'السلام', 'عليكم', 'وعليكم', 'ورحمة', 'وبركاته',
+    'سليمان', 'سلمان', 'سلمى', 'سلمي', 'صالح', 'أماني', 'اماني', 'أبو', 'ابو', 'بو', 'الو', 'ألو', 'السلام', 'عليكم', 'وعليكم', 'ورحمة', 'وبركاته',
     'هلا', 'مرحبا', 'أهلاً', 'اهلا', 'شلونك', 'شخبارك', 'أخبارك', 'اخبارك', 'كيف', 'كيفك', 'حالك', 'حالكم', 'طيب', 'بخير',
     'الحمد', 'لله', 'الله', 'يحفظك', 'يعافيك', 'يسعدك', 'يسلمك', 'صباح', 'مساء', 'الخير', 'النور',
     'يا', 'عمي', 'عم', 'العم', 'الشيخ', 'والله', 'ممكن', 'لو', 'سمحت', 'موجود', 'موجودة', 'موجوده', 'بس', 'هذا', 'هذه', 'هنا'
@@ -4056,8 +4521,10 @@ async function skipCallIntro() {
 async function startLiveHousePhoneCall() {
   const token = ++introSceneToken;
   introSceneActive = true;
-  // Reset caller identity, timer & life-moment pacing cleanly on every fresh phone call!
+  // Reset caller identity, timer, mute/pause & life-moment pacing cleanly on every fresh phone call!
   stopCallTimer();
+  micMuted = false;
+  callPaused = false;
   currentCallerName = '';
   currentCallerGender = '';
   nameAskCount = 0;
@@ -4072,7 +4539,7 @@ async function startLiveHousePhoneCall() {
   setRingHintVisible(true);
   const cfg = getCfg();
 
-  // Ringing Beit Abu Suleiman -> Abu Suleiman (pious Hijazi/Jeddah elder) picks up LIVE for full conversation!
+  // Ringing Beit Abu Suleiman -> Abu Suleiman picks up LIVE for full conversation!
   setCompanion('abu_suleiman', true);
   const abuConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
     ? connectGeminiLiveSession(true)
@@ -4107,20 +4574,22 @@ async function startLiveHousePhoneCall() {
     liveFirstAudioMs = null;
     isThinking = true;
     setOrbState('speaking');
+    const openPrompt = speechStyle === 'english'
+      ? '[Live home phone call: The landline was ringing and you just picked up the handset. Answer immediately in your warm, dignified older Muslim father voice in FLUENT ENGLISH: "Hello, Assalamu Alaikum! Welcome, who is calling please?" Then STOP and listen warmly!]'
+      : (speechStyle === 'fusha'
+          ? '[مكالمة هاتفية حقيقية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الأبوي الوقور بالعربية الفصحى السلسة: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً، من المتحدث الكريم؟" ثم توقف واستمع للمتصل وتجاوب معه بحرية حتى يطلب أحد أبنائك سليمان أو صالح أو سلمى أو أماني.]'
+          : '[مكالمة هاتفية حقيقية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الحجازي الجداوي الوقور الهادئ كرجل كبير صالح: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟" ثم توقف واستمع للمتصل وتجاوب معه بحرية تامة في أي موضوع يتحدث فيه معك حتى يطلب بنفسه التحدث مع سليمان أو صالح أو سلمى أو أماني.]');
     liveWs.send(JSON.stringify({
       clientContent: {
-        turns: [{
-          role: 'user',
-          parts: [{
-            text: '[مكالمة هاتفية حقيقية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الحجازي الجداوي الوقور الهادئ كرجل كبير صالح: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟" ثم توقف واستمع للمتصل وتجاوب معه بحرية تامة في أي موضوع يتحدث فيه معك حتى يطلب بنفسه التحدث مع سليمان أو سلمى.]'
-          }]
-        }],
+        turns: [{ role: 'user', parts: [{ text: openPrompt }] }],
         turnComplete: true
       }
     }));
   } else {
     // Offline / REST graceful fallback
-    const hello = 'ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟ (تقدر تسولف معي أو تطلب سليمان أو سلمى)';
+    const hello = speechStyle === 'english'
+      ? 'Hello, Assalamu Alaikum! Who is calling please? (You can chat with Uncle Abu Suleiman, or ask for Suleiman, Saleh, Salma, or Amani)'
+      : 'ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟ (تقدر تسولف معي أو تطلب سليمان أو صالح أو سلمى أو أماني)';
     appendMessage('model', hello, '');
     setOrbState('');
     startCallListeningCycle(false);
@@ -4129,15 +4598,20 @@ async function startLiveHousePhoneCall() {
 
 async function performHouseTransferToChild(targetChild, callerNameArg = '', callerGenderArg = '') {
   const token = ++introSceneToken;
-  const isSalma = (targetChild === 'salma');
+  const childKey = ['suleiman', 'salma', 'saleh', 'amani'].includes(targetChild) ? targetChild : 'suleiman';
+  const isGirl = (childKey === 'salma' || childKey === 'amani');
+  const childArMap = { suleiman: 'سليمان', salma: 'سلمى', saleh: 'صالح', amani: 'أماني' };
+  const childEnMap = { suleiman: 'Suleiman', salma: 'Salma', saleh: 'Saleh', amani: 'Amani' };
+  const childAr = childArMap[childKey];
+  const childEn = childEnMap[childKey];
   const cfg = getCfg();
 
   // Save caller name & gender if recognized
-  const guessedName = (callerNameArg || '').trim() || extractCallerName(lastUserSpeechText, targetChild);
+  const guessedName = (callerNameArg || '').trim() || extractCallerName(lastUserSpeechText, childKey);
   if (guessedName) currentCallerName = guessedName;
-  currentCallerGender = callerGenderArg || (isSalma ? 'female' : 'male');
+  currentCallerGender = callerGenderArg || (isGirl ? 'female' : 'male');
 
-  // 1. Wait cleanly for Abu Suleiman's live Hijazi reply ("أبشر يا ولدي، خلك معايا...") to finish with ZERO overlap!
+  // 1. Wait cleanly for Abu Suleiman's live reply to finish with ZERO overlap!
   await livePcm.waitUntilQuiet(320);
   if (token !== introSceneToken || !callActive) return;
 
@@ -4149,28 +4623,30 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   livePcm.flush();
   stopRestAudio();
 
-  // Close Abu Suleiman's Live WS and switch activeCompanion to Suleiman (male voice) or Salma (female voice!)
+  // Close Abu Suleiman's Live WS and switch activeCompanion to Suleiman / Saleh / Salma / Amani!
   closeLiveSessionInternal();
-  setCompanion(isSalma ? 'salma' : 'suleiman', true);
+  setCompanion(childKey, true);
 
-  // 3. In PARALLEL while house foley plays:
-  //    (a) Pre-connect Suleiman's or Salma's Live WebSocket
-  //    (b) Capture Abu Suleiman's distant Hijazi shout across the house!
+  // 3. In PARALLEL while house foley plays: pre-connect child's Live WS + render Abu Suleiman's distant shout!
   const childConnPromise = (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback')
     ? connectGeminiLiveSession(true)
     : Promise.resolve(false);
 
-  const line3Ar = isSalma
+  const line3Text = speechStyle === 'english'
     ? (currentCallerName
-        ? `سلمى! يا سلمى! تعالي يا بنتي، ${currentCallerName} صاحبتك على التلفون تبغاكِ... يا سلمى!`
-        : `سلمى! يا سلمى! تعالي يا بنتي، صاحبتك على التلفون تبغاكِ... يا سلمى!`)
-    : (currentCallerName
-        ? `سليمان! يا سليمان! تعال يا ولدي، ${currentCallerName} خويك على التلفون يبغاك... يا سليمان!`
-        : `سليمان! يا سليمان! تعال يا ولدي، خويك على التلفون يبغاك... يا سليمان!`);
+        ? `${childEn}! ${childEn}! Come here ${isGirl ? 'my daughter' : 'my son'}, your friend ${currentCallerName} is on the phone for you!`
+        : `${childEn}! ${childEn}! Come here ${isGirl ? 'my daughter' : 'my son'}, your friend is on the phone for you!`)
+    : (speechStyle === 'fusha'
+        ? (isGirl
+            ? `يا ${childAr}! يا ${childAr}! تعالي يا بنيتي، صديقتكِ${currentCallerName ? ' ' + currentCallerName : ''} على الهاتف تطلبكِ!`
+            : `يا ${childAr}! يا ${childAr}! تعال يا بنيّ، صديقك${currentCallerName ? ' ' + currentCallerName : ''} على الهاتف يطلبك!`)
+        : (isGirl
+            ? `${childAr}! يا ${childAr}! تعالي يا بنتي، ${currentCallerName ? currentCallerName + ' ' : ''}صاحبتك على التلفون تبغاكِ... يا ${childAr}!`
+            : `${childAr}! يا ${childAr}! تعال يا ولدي، ${currentCallerName ? currentCallerName + ' ' : ''}خويك على التلفون يبغاك... يا ${childAr}!`));
 
   let abuShoutSession = null;
   let line3Promise = Promise.resolve(null);
-  let girlsChatterPromise = Promise.resolve(isSalma ? cachedGirlsChatterBuf : null);
+  let girlsChatterPromise = Promise.resolve(isGirl ? cachedGirlsChatterBuf : null);
 
   if (cfg.apiKey) {
     abuShoutSession = new AbuSalmanVoiceSession(cfg);
@@ -4178,14 +4654,14 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     line3Promise = (async () => {
       await abuShoutSession.connect();
       if (token !== introSceneToken) return null;
-      return await abuShoutSession.renderLine(
-        `نادِ ${isSalma ? 'بنتك سلمى' : 'ولدك سليمان'} بصوت حجازي أبوي عالٍ قليلاً كأنك تنادي ${isSalma ? 'من باب الصالة' : 'من عند باب الحوش للخارج'} وقل فقط: ${line3Ar}`,
-        line3Ar
-      );
+      const shoutPrompt = speechStyle === 'english'
+        ? `Call out warmly down the hallway in a dignified older father voice in English, saying ONLY: ${line3Text}`
+        : `نادِ ${isGirl ? 'بنتك ' + childAr : 'ولدك ' + childAr} بصوت أبوي عالٍ قليلاً كأنك تنادي من الباب وقل فقط: ${line3Text}`;
+      return await abuShoutSession.renderLine(shoutPrompt, line3Text);
     })();
 
-    // For Salma: generate warm muffled background mom-&-sisters living-room chatter (cached after first call!)
-    if (isSalma && !cachedGirlsChatterBuf) {
+    // For Salma & Amani: warm muffled indoor family living-room chatter (cached after first call!)
+    if (isGirl && !cachedGirlsChatterBuf) {
       girlsChatterPromise = (async () => {
         const chSess = new AbuSalmanVoiceSession(
           cfg,
@@ -4210,22 +4686,21 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     }
   }
 
-  // 4. TAILORED HOUSE FOLEY:
-  //    - SULEIMAN (outside): front door opens -> passing cars & distant "بيب بيب!" horns outside -> distant shout!
-  //    - SALMA (inside with mom & sisters): interior living-room door opens -> warm muffled girls/mom chatting + tea cups -> distant shout!
+  // 4. TAILORED HOUSE FOLEY (Suleiman & Saleh -> front door/courtyard breeze & street; Salma & Amani -> cozy living room!)
   phoneFoley.playHandsetPutDown();
-  const stopAmbience = isSalma
+  const stopAmbience = isGirl
     ? phoneFoley.startIndoorFamilyAmbience()
     : phoneFoley.startWindowStreetAmbience();
   if (!(await phoneFoley.sleep(280, token))) { stopAmbience(0.1); return; }
 
-  callStatusLabel = isSalma ? 'العم أبو سليمان ينادي سلمى...' : 'العم أبو سليمان ينادي سليمان...';
+  callStatusLabel = speechStyle === 'english'
+    ? `Uncle Abu Suleiman is calling ${childEn}...`
+    : `العم أبو سليمان ينادي ${childAr}...`;
   setOrbState('thinking');
   if (!(await phoneFoley.playFootstepsSequence(token, 4, 0.65, 0.30, 410))) { stopAmbience(0.1); return; }
   if (!(await phoneFoley.playDoorOpenAndClose(token))) { stopAmbience(0.1); return; }
 
-  // For Salma: start soft muffled mom-&-sisters background chatter right as the living-room door opens!
-  if (isSalma) {
+  if (isGirl) {
     girlsChatterPromise.then((chatBuf) => {
       if (chatBuf && token === introSceneToken && callActive) {
         phoneFoley.playVoiceBuffer(chatBuf, 'chatter', token);
@@ -4247,15 +4722,18 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   }
   if (token !== introSceneToken || !callActive) { stopAmbience(0.1); return; }
 
-  // 5. Suleiman or Salma hurries to the phone -> picks up handset!
-  callStatusLabel = isSalma ? 'سلمى قادمة إلى الهاتف...' : 'سليمان قادم إلى الهاتف...';
+  // 5. Child hurries to the phone (Saleh & Amani run slightly quicker!) -> picks up handset!
+  callStatusLabel = speechStyle === 'english'
+    ? `${childEn} is coming to the phone...`
+    : (isGirl ? `${childAr} قادمة إلى الهاتف...` : `${childAr} قادم إلى الهاتف...`);
   setOrbState('thinking');
-  if (!(await phoneFoley.playFootstepsSequence(token, 5, 0.18, 0.72, 340))) { stopAmbience(0.1); return; }
+  const stepSpeed = (childKey === 'saleh' || childKey === 'amani') ? 280 : 340;
+  if (!(await phoneFoley.playFootstepsSequence(token, 5, 0.18, 0.72, stepSpeed))) { stopAmbience(0.1); return; }
   stopAmbience(0.28);
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(240, token))) return;
 
-  // 6. Unlock audio & hand off live to Suleiman (male) or Salma (female voice)!
+  // 6. Unlock audio & hand off live to the child!
   introSceneActive = false;
   setSkipIntroVisible(false);
   callStatusLabel = '';
@@ -4271,7 +4749,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   const childReady = await childConnPromise;
   if (token !== introSceneToken || !callActive) return;
 
-  const callerVoc = currentCallerName ? ` يا ${currentCallerName}` : (isSalma ? ' يا الغالية' : ' يا الغالي');
+  const callerVoc = currentCallerName ? ` يا ${currentCallerName}` : (isGirl ? ' يا الغالية' : ' يا الغالي');
 
   if (childReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
@@ -4281,9 +4759,13 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     liveFirstAudioMs = null;
     isThinking = true;
     setOrbState('speaking');
-    const greetingTrigger = isSalma
-      ? `[مكالمة هاتفية حقيقية: للتو ناداكِ أبوكِ أبو سليمان وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ الخليجية السعودية النسائية الدافئة كأنكِ توّكِ مسكتِ السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله حبيبتي، شلونكِ شخباركِ؟" ثم توقفي واسمعيها!]`
-      : `[مكالمة هاتفية حقيقية: للتو ناداك أبوك أبو سليمان وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك الخليجية السعودية الدافئة كأنك توّك مسكت السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`;
+    const greetingTrigger = speechStyle === 'english'
+      ? `[Live phone call: Your dad Abu Suleiman just called you because your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''} is on the phone, and you just picked up the receiver! Greet them immediately in warm, natural ENGLISH matching your character (${childEn}): "Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?" then STOP and listen!]`
+      : (speechStyle === 'fusha'
+          ? `[مكالمة هاتفية حقيقية: للتو ناداك والدك أبو سليمان وأخبرك أن ${isGirl ? 'صديقتكِ' : 'صديقك'}${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف، والآن رفعت السماعة! ردّ فوراً بالعربية الفصحى السلسة الدافئة: "ألو، السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، كيف حالك؟" ثم توقف واستمع!]`
+          : (isGirl
+              ? `[مكالمة هاتفية حقيقية: للتو ناداكِ أبوكِ أبو سليمان وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ السعودية الدافئة المناسبة لعمركِ: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟" ثم توقفي واسمعيها!]`
+              : `[مكالمة هاتفية حقيقية: للتو ناداك أبوك أبو سليمان وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك السعودية الدافئة المناسبة لعمرك: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`));
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
@@ -4291,9 +4773,9 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
       }
     }));
   } else {
-    const demoHello = isSalma
-      ? `ألو، السلام عليكم${callerVoc}! هلا والله حبيبتي، شلونكِ شخباركِ؟`
-      : `ألو، السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟`;
+    const demoHello = speechStyle === 'english'
+      ? `Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?`
+      : (isGirl ? `ألو، السلام عليكم${callerVoc}! هلا والله، شلونكِ شخباركِ؟` : `ألو، السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟`);
     appendMessage('model', demoHello, '');
     setOrbState('');
     startCallListeningCycle(false);
@@ -4304,7 +4786,7 @@ async function performHouseTransferToFather(callerNameArg = '') {
   const token = ++introSceneToken;
   const cfg = getCfg();
   if ((callerNameArg || '').trim()) currentCallerName = callerNameArg.trim();
-  const isFemale = (currentCallerGender === 'female' || activeCompanion === 'salma');
+  const isFemale = (currentCallerGender === 'female' || isFemaleCompanion(activeCompanion));
 
   await livePcm.waitUntilQuiet(300);
   if (token !== introSceneToken || !callActive) return;
@@ -4320,7 +4802,7 @@ async function performHouseTransferToFather(callerNameArg = '') {
     ? connectGeminiLiveSession(true)
     : Promise.resolve(false);
 
-  callStatusLabel = 'جارٍ تمرير السماعة للعم أبو سليمان...';
+  callStatusLabel = speechStyle === 'english' ? 'Passing the phone to Uncle Abu Suleiman...' : 'جارٍ تمرير السماعة للعم أبو سليمان...';
   setOrbState('thinking');
   if (!(await phoneFoley.playFootstepsSequence(token, 3, 0.35, 0.65, 360))) return;
   phoneFoley.playPickupClick();
@@ -4352,14 +4834,14 @@ async function performHouseTransferToFather(callerNameArg = '') {
     liveFirstAudioMs = null;
     isThinking = true;
     setOrbState('speaking');
+    const backFatherPrompt = speechStyle === 'english'
+      ? `[Live phone call: Your child just handed the phone back to you because the caller (${isFemale ? 'my daughter' : 'my son'}${currentCallerName ? ' ' + currentCallerName : ''}) asked to speak with you again. Answer warmly in fluent English: "Hello ${isFemale ? 'my daughter' : 'my son'}, welcome back! How can I help you?"]`
+      : (speechStyle === 'fusha'
+          ? `[مكالمة هاتفية: أعاد لك ابنك/ابنتك السماعة لأن المتصل (${voc}) يريد التحدث معك مجدداً. ردّ عليه فوراً بالعربية الفصحى السلسة الوقورة: "أهلاً ${voc}، تفضل، كيف أساعدك؟" ثم استمع له.]`
+          : `[مكالمة هاتفية: أعاد لك ابنك/ابنتك السماعة لأن المتصل (${voc}) يريد التحدث معك مجدداً. ردّ عليه فوراً بلهجتك الحجازية الوقورة الدافئة: "أهلاً ${voc}، حيّاك الله، آمرني الله يرضى عليك؟" ثم استمع له.]`);
     liveWs.send(JSON.stringify({
       clientContent: {
-        turns: [{
-          role: 'user',
-          parts: [{
-            text: `[مكالمة هاتفية: أعاد لك ابنك/ابنتك السماعة لأن المتصل (${voc}) يريد التحدث معك مجدداً. ردّ عليه فوراً بلهجتك الحجازية الوقورة الدافئة: "أهلاً ${voc}، حيّاك الله، آمرني الله يرضى عليك؟" ثم استمع له.]`
-          }]
-        }],
+        turns: [{ role: 'user', parts: [{ text: backFatherPrompt }] }],
         turnComplete: true
       }
     }));
@@ -4409,7 +4891,10 @@ function endLiveCall(playTone = false) {
   const wasActive = callActive || introSceneActive;
   cancelIntroSceneOnly();
   callActive = false;
+  micMuted = false;
   stopCallTimer();
+  if (livePcm.ctx && livePcm.ctx.state === 'suspended') { livePcm.ctx.resume().catch(() => {}); }
+  if (phoneFoley.ctx && phoneFoley.ctx.state === 'suspended') { phoneFoley.ctx.resume().catch(() => {}); }
   hangUpAfterTurn = false;
   pendingSubmit = false;
   nameAskCount = 0;
@@ -4428,7 +4913,7 @@ function endLiveCall(playTone = false) {
   hideAyahSpotlight();
   if (playTone && wasActive) phoneFoley.playHangUpSound();
   syncCallUI();
-  setOrbState('', 'إتصل على بيت العم أبو سليمان', 'تحدّث مع العم أبو سليمان، أو اطلب إبنه سليمان (للإخوة) أو أطلبي سلمى (للأخوات)');
+  setOrbState('', 'إتصل على بيت العم أبو سليمان', 'تحدّث مع العم أبو سليمان، أو اطلب سليمان أو صالح (للإخوة) أو أطلبي سلمى أو أماني (للأخوات)');
 }
 
 function interruptSpeech() {
@@ -4456,6 +4941,8 @@ function handleOrbTap() {
     return;
   }
   if (!callActive) { toggleLiveCall(); return; }
+  if (callPaused) { togglePauseCall(); return; }
+  if (micMuted && !isSpeaking && !isThinking && !qariRecitingNow) { toggleMuteMic(); return; }
   if (isSpeaking || isThinking || qariRecitingNow) { interruptSpeech(); return; }
   if (isListening) {
     const spoken = getFullSpokenNow() || document.getElementById('msgInput').value.trim();
@@ -4481,12 +4968,16 @@ function buildRestSystemPrompt(groundedCandidates, forceSingleAyah, wantsVerseNo
     const listStr = groundedCandidates.map(c => `- [[AYAH:${c.surah}:${c.ayah}]] (${c.surahAr}، آية ${c.ayah}): ${c.uthmani}`).join('\n');
     groundingBlock = `\nVERIFIED ON-TOPIC CANDIDATES:\n${listStr}\nPick STRICTLY ONE (1) relevant [[AYAH:s:a]] from above if citing a verse.`;
   }
-  const persona = activeCompanion === 'abu_suleiman'
-    ? 'You are "Abu Suleiman" (العم أبو سليمان), a warm, dignified, pious older Hijazi/Jeddah father. Speak EXCLUSIVELY authentic older Hijazi/Jeddah Arabic (لهجة حجازية جداوية وقورة), calling male callers "يا ولدي / يا بني" and female callers "يا بنيتي", always remembering Allah and giving warm fatherly reminders.'
-    : (activeCompanion === 'salma'
-      ? 'You are "Salma" (سلمى — الأخت المسلمة الصالحة), speaking EXCLUSIVELY warm Saudi/White Gulf feminine Arabic to a Muslim sister (أختي، يا الغالية، حبيبتي).'
-      : 'You are "Suleiman" (سليمان — الأخ المسلم الصالح), speaking EXCLUSIVELY warm Saudi/White Gulf Arabic to a Muslim brother (يا الغالي، أخوي).');
-  return `${persona} Keep replies concise (1 to 2 crisp Gulf sentences). Do NOT re-welcome after turn 1.${groundingBlock}\nNEVER type Quran text yourself — emit ONLY ${forceSingleAyah ? 'ONE single' : 'at most 2'} [[AYAH:s:a]] token on its own line. No markdown/emojis.`;
+  const personaMap = {
+    abu_suleiman: 'You are "Abu Suleiman" (العم أبو سليمان), a warm, dignified, pious older Muslim father.',
+    salma: 'You are "Salma" (سلمى), a warm, righteous mid-20s Muslim sister.',
+    suleiman: 'You are "Suleiman" (سليمان), a warm, righteous mid-20s Muslim brother.',
+    saleh: 'You are "Saleh" (صالح), a bright, polite, cheerful 12–13 year old Muslim boy.',
+    amani: 'You are "Amani" (أماني), a bright, sweet, polite 12–13 year old Muslim girl.'
+  };
+  const persona = personaMap[activeCompanion] || personaMap.suleiman;
+  const langRule = getLanguageRuleBlock(activeCompanion);
+  return `${persona}\n${langRule}\nKeep replies concise (1 to 3 crisp sentences). Do NOT re-welcome after turn 1.${groundingBlock}\nNEVER type Quran text yourself — emit ONLY ${forceSingleAyah ? 'ONE single' : 'at most 2'} [[AYAH:s:a]] token on its own line. No markdown/emojis.`;
 }
 
 async function callGeminiChatStream(userText, groundedCandidates, allowMultiple, wantsVerseNow, onDelta, userSignal) {
@@ -4852,23 +5343,25 @@ async function handleSend() {
       }
       currentCallerName = resolvedName;
       const g = inferCallerGenderFromName(resolvedName);
-      if ((g === 'male' && target === 'salma') || (g === 'female' && target === 'suleiman')) {
+      const targetIsGirl = (target === 'salma' || target === 'amani');
+      if ((g === 'male' && targetIsGirl) || (g === 'female' && !targetIsGirl)) {
         const wild = pickNextBoundaryWildcard(g === 'male');
         const c = wild.canon;
         const admonish = g === 'male'
-          ? `لا يا ولدي ${resolvedName}، اتقِ الله يا بني واحفظ حدود ربنا وتذكر الوقوف بين يديه يوم القيامة! اسمع كلام ربك:\n[[AYAH:${c.surah}:${c.ayah}]]\nوإن بغيت أخوك سليمان تتكلم معاه فأبشر أناديه لك.`
-          : `لا يا بنيتي ${resolvedName}، اتقي الله يا بنتي والله يستر عليكِ ويحفظكِ! اسمعي كلام ربك:\n[[AYAH:${c.surah}:${c.ayah}]]\nوإن بغيتِ أختكِ سلمى تتكلمي معاها وتستفيدي في الخير فأبشري أناديها لكِ.`;
+          ? `لا يا ولدي ${resolvedName}، اتقِ الله يا بني واحفظ حدود ربنا وتذكر الوقوف بين يديه يوم القيامة! اسمع كلام ربك:\n[[AYAH:${c.surah}:${c.ayah}]]\nوإن بغيت سليمان أو صالح تتكلم معاه فأبشر أناديه لك.`
+          : `لا يا بنيتي ${resolvedName}، اتقي الله يا بنتي والله يستر عليكِ ويحفظكِ! اسمعي كلام ربك:\n[[AYAH:${c.surah}:${c.ayah}]]\nوإن بغيتِ سلمى أو أماني تتكلمي معاها وتستفيدي في الخير فأبشري أناديها لكِ.`;
         appendMessage('model', admonish, '');
         if (c) showAyahSpotlight(c);
         setOrbState('', 'العم أبو سليمان', `تذكير بتقوى الله (${wild.theme})`);
         startCallListeningCycle(false);
         return;
       }
-      const lead = target === 'salma'
-        ? `حاضر يا بنيتي ${resolvedName}، أظن سلمى جالسة جوا مع أمها وأخواتها، خلك معايا دقيقة أناديها لكِ.`
-        : `أبشر يا ولدي ${resolvedName}، أظن سليمان برّا الحين، خلك معايا لحظة أطلع أشوفه لك.`;
+      const childArLbl = { suleiman: 'سليمان', salma: 'سلمى', saleh: 'صالح', amani: 'أماني' }[target] || 'سليمان';
+      const lead = targetIsGirl
+        ? `حاضر يا بنيتي ${resolvedName}، خلك معايا دقيقة أنادي لكِ ${childArLbl}.`
+        : `أبشر يا ولدي ${resolvedName}، خلك معايا لحظة أنادي لك ${childArLbl}.`;
       appendMessage('model', lead, '');
-      performHouseTransferToChild(target, resolvedName, g || (target === 'salma' ? 'female' : 'male'));
+      performHouseTransferToChild(target, resolvedName, g || (targetIsGirl ? 'female' : 'male'));
       return;
     }
   }
@@ -4886,15 +5379,13 @@ async function handleSend() {
       isThinking = true;
       document.getElementById('sendBtn').disabled = true;
 
-      // LIVE CROSS-GENDER GUARDRAIL: When a known male explicitly asks Abu Suleiman for Salma (or known female asks for Suleiman),
-      // play Sheikh Nasser Al-Qatami's real recording of a rotating wild-card Taqwa/Akhirah verse FIRST so Abu Suleiman
-      // NEVER recites Quran aloud in his own voice! (NEVER triggers on greetings like "شلونك يا أبو سليمان"!)
+      // LIVE CROSS-GENDER GUARDRAIL (covers all 4 children: Suleiman/Saleh for males, Salma/Amani for females!)
       if (activeCompanion === 'abu_suleiman') {
         const reqChild = detectChildTalkRequest(txt);
-        const wantsSalma = (reqChild === 'salma');
-        const wantsSuleiman = (reqChild === 'suleiman');
+        const wantsGirl = (reqChild === 'salma' || reqChild === 'amani');
+        const wantsBoy = (reqChild === 'suleiman' || reqChild === 'saleh');
         const effGender = inferCallerGenderFromName(currentCallerName) || currentCallerGender;
-        const isLiveCrossViolation = (effGender === 'male' && wantsSalma) || (effGender === 'female' && wantsSuleiman);
+        const isLiveCrossViolation = (effGender === 'male' && wantsGirl) || (effGender === 'female' && wantsBoy);
 
         if (isLiveCrossViolation) {
           const isMaleCaller = (effGender === 'male');
@@ -4929,7 +5420,7 @@ async function handleSend() {
           const voc = isMaleCaller
             ? `يا ولدي${currentCallerName ? ' ' + currentCallerName : ''}`
             : `يا بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`;
-          const altOffer = isMaleCaller ? 'ابني سليمان تتكلم معاه وتستفيد في الخير' : 'بنتي سلمى تتكلمي معاها وتستفيدي في الخير';
+          const altOffer = isMaleCaller ? 'سليمان أو صالح' : 'سلمى أو أماني';
           setOrbState('thinking', 'العم أبو سليمان...', 'لحظة واحدة...');
           liveTurnSentAt = performance.now();
           liveWs.send(JSON.stringify({
@@ -4937,7 +5428,7 @@ async function handleSend() {
               turns: [{
                 role: 'user',
                 parts: [{
-                  text: `${txt}\n\n[ملاحظة نظام: تم بالفعل تشغيل تلاوة الشيخ ناصر القطامي للآية (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''} — موضوعها: ${wild.theme}). الآن ارفض نداء ${wantsSalma ? 'سلمى' : 'سليمان'} بحزم وأدب أبوي بلهجتك الحجازية الوقورة (${voc})، وذكّره بتقوى الله والآخرة بناءً على الآية التي سمعها للتو. ممنوع منعاً باتاً قراءة أي آية بصوتك وممنوع استخدام كلمة «تتونس» أو «تتونسي»! واعرض عليه بلطف: ${altOffer}.]`
+                  text: `${txt}\n\n[ملاحظة نظام: تم بالفعل تشغيل تلاوة الشيخ ناصر القطامي للآية (${canon ? canon.surahAr + ' آية ' + canon.ayah : ''} — موضوعها: ${wild.theme}). الآن ارفض نداء ${reqChild} بحزم وأدب أبوي (${voc})، وذكّره بتقوى الله والآخرة بناءً على الآية التي سمعها للتو. ممنوع قراءة أي آية بصوتك وممنوع كلمة «تتونس»! واعرض عليه بلطف: ${altOffer}.]`
                 }]
               }],
               turnComplete: true
@@ -4953,9 +5444,12 @@ async function handleSend() {
       const surahHint = currentTurnSurahReq
         ? `\n\n[ملاحظة نظام: المتصل طلب الاستماع إلى ${currentTurnSurahReq.surahAr} (رقم ${currentTurnSurahReq.surah} — ${currentTurnSurahReq.totalAyat} آية) متواصلة كاملة بدون توقف أو تعليق بين الآيات. قل مقدمة قصيرة جداً (3-5 كلمات) ثم استدعِ الأداة play_quran_surah(${currentTurnSurahReq.surah}) فوراً!]`
         : '';
+      const enBridgeHint = (speechStyle !== 'english' && isMostlyEnglish(txt))
+        ? '\n\n[System Note: The caller just spoke in ENGLISH — respond warmly in natural, fluent ENGLISH while keeping your exact character persona!]'
+        : '';
       const outboundPayload = lifeCue
-        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${txt}${surahHint}`
-        : `${txt}${surahHint}`;
+        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${txt}${surahHint}${enBridgeHint}`
+        : `${txt}${surahHint}${enBridgeHint}`;
       liveWs.send(JSON.stringify({
         clientContent: {
           turns: [{ role: 'user', parts: [{ text: outboundPayload }] }],
@@ -5054,8 +5548,8 @@ function resetChat() {
   CHAT_HISTORY = [];
   PLAYED_AYAT_SET.clear();
   document.getElementById('chatArea').innerHTML = '';
-  appendMessage('model', 'هلا والله وحياك الله! إتصل على بيت العم أبو سليمان — يمكنك التحاور مع العم أبو سليمان بحرية، أو طلب سليمان (للإخوة) أو سلمى (للأخوات) في أي وقت.', '');
-  setOrbState('', 'إتصل على بيت العم أبو سليمان', 'تحدّث مع العم أبو سليمان، أو اطلب إبنه سليمان (للإخوة) أو أطلبي سلمى (للأخوات)');
+  appendMessage('model', 'هلا والله وحياك الله! إتصل على بيت العم أبو سليمان — يمكنك التحاور مع العم أبو سليمان، أو طلب سليمان أو صالح (للإخوة) أو سلمى أو أماني (للأخوات) باللهجة أو الفصحى أو الإنجليزية.', '');
+  setOrbState('', 'إتصل على بيت العم أبو سليمان', 'تحدّث مع العم أبو سليمان، أو اطلب سليمان أو صالح (للإخوة) أو أطلبي سلمى أو أماني (للأخوات)');
 }
 
 async function testConn() {
@@ -5085,6 +5579,7 @@ async function boot() {
   syncSilenceUI();
   syncIntroToggleUI();
   syncCompanionUI();
+  syncSpeechStyleUI();
   const cfg = getCfg();
   if (cfg.apiKey) discoverModelsForKey(cfg.apiKey);
   try {
