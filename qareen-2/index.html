@@ -838,6 +838,25 @@ html, body {
   color: #78350f;
 }
 .safety-item.warn strong { color: #92400e; }
+.safety-opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px 2px;
+  font-size: 12.6px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+}
+.safety-opt-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #16a34a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
 .safety-ack-btn {
   width: 100%;
   flex-shrink: 0;
@@ -1129,6 +1148,7 @@ html, body {
       <div>
         <span class="cfg-sec-lbl">🛡️ الأمان وإشراف الوالدين (وفق إرشادات حماية الأطفال)</span>
         <div class="cfg-row-pills">
+          <button class="pill-btn active" id="safetyStartupBtn" onclick="toggleSafetyOnStartup()">🔔 تنبيه الشفافية عند الفتح: شغال</button>
           <button class="pill-btn active" id="kidSafeBtn" onclick="toggleKidSafeMode()">🛡️ حماية الأطفال والجلسة (12د): مفعّل</button>
           <button class="pill-btn" onclick="toggleCfg(false); toggleAiSafetyModal(true, false);">🤖 بطاقة الشفافية وأمان الأطفال</button>
           <button class="pill-btn" onclick="toggleCfg(false); toggleTranscript(true);">👨‍👩‍👧 مراجعة سجل المحادثة للأهل</button>
@@ -1177,6 +1197,10 @@ html, body {
         لا يملك التطبيق أي خادم أو قاعدة بيانات ولا يخزّن تسجيلاتك. تُعالج الرسائل مباشرة من متصفحك عبر مفتاحك الخاص إلى <strong>Google Gemini API</strong> وفق سياسة خصوصية Google.
       </div>
     </div>
+    <label class="safety-opt-row">
+      <input type="checkbox" id="safetyDontShowAgainChk" onchange="onSafetyStartupChkChange()" />
+      <span>عدم إظهار هذا التنبيه تلقائياً عند فتح التطبيق مرة أخرى</span>
+    </label>
     <button class="safety-ack-btn" id="aiSafetyAckBtn" onclick="confirmAiSafetyModal()">فهمت — متابعة بأمان ✓</button>
   </div>
 </div>
@@ -1213,7 +1237,7 @@ const LS_SILENCE_MS = 'qareen2_silence_ms_v3';
 const LS_CALL_INTRO = 'qareen2_call_intro_v1';
 const LS_COMPANION = 'qareen2_companion_v1';
 const LS_SPEECH_STYLE = 'qareen2_speech_style_v1';
-const LS_AI_SAFETY_ACK = 'qareen2_ai_safety_ack_v1';
+const LS_AI_SAFETY_STARTUP = 'qareen2_ai_safety_startup_v1';
 const LS_KID_SAFE_MODE = 'qareen2_kid_safe_v1';
 const KID_SESSION_LIMIT_SEC = 12 * 60; // 12-minute healthy session cap for Saleh & Amani (prevents child attachment!)
 
@@ -1230,8 +1254,8 @@ let speechStyle = ['dialect', 'fusha', 'english'].includes(localStorage.getItem(
 let voiceEnabled = true;
 let callIntroEnabled = (localStorage.getItem(LS_CALL_INTRO) !== '0');
 let kidSafeMode = (localStorage.getItem(LS_KID_SAFE_MODE) !== '0'); // ON by default (UNICEF Child Safety!)
-let aiSafetyAcknowledged = false;
-try { aiSafetyAcknowledged = (localStorage.getItem(LS_AI_SAFETY_ACK) === '1'); } catch {}
+let showSafetyOnStart = true; // Shows every time app opens unless user checks "Don't show again" or disables in Settings!
+try { showSafetyOnStart = (localStorage.getItem(LS_AI_SAFETY_STARTUP) !== '0'); } catch {}
 let pendingCallAfterSafetyAck = false;
 let kidSessionWrapSent = false;
 let callAbuseStrikes = 0; // 2-Strike real-household auto hang-up circuit breaker!
@@ -5777,29 +5801,49 @@ function showSafetyBanner(msg, durationMs = 9500) {
 function toggleAiSafetyModal(show, forPendingCall = false) {
   const el = document.getElementById('aiSafetyDrawer');
   const btn = document.getElementById('aiSafetyAckBtn');
+  const chk = document.getElementById('safetyDontShowAgainChk');
   if (!el) return;
   const openNow = (typeof show === 'boolean') ? show : !el.classList.contains('open');
   pendingCallAfterSafetyAck = openNow ? !!forPendingCall : false;
+  if (chk && openNow) {
+    chk.checked = !showSafetyOnStart;
+  }
   if (btn) {
-    btn.textContent = pendingCallAfterSafetyAck ? 'فهمت — ابدأ المكالمة بأمان ✓' : 'فهمت — إغلاق ✓';
+    btn.textContent = pendingCallAfterSafetyAck ? 'فهمت — ابدأ المكالمة بأمان ✓' : 'فهمت — متابعة بأمان ✓';
   }
   el.classList.toggle('open', openNow);
 }
 
-function markAiSafetySeen() {
-  aiSafetyAcknowledged = true;
-  try { localStorage.setItem(LS_AI_SAFETY_ACK, '1'); } catch {}
+function saveSafetyStartupPref(shouldShowOnStart) {
+  showSafetyOnStart = !!shouldShowOnStart;
+  try { localStorage.setItem(LS_AI_SAFETY_STARTUP, showSafetyOnStart ? '1' : '0'); } catch {}
+  syncKidSafeUI();
+}
+
+function onSafetyStartupChkChange() {
+  const chk = document.getElementById('safetyDontShowAgainChk');
+  if (!chk) return;
+  saveSafetyStartupPref(!chk.checked);
+}
+
+function toggleSafetyOnStartup() {
+  saveSafetyStartupPref(!showSafetyOnStart);
+  toast(showSafetyOnStart
+    ? '🔔 سيظهر تنبيه الشفافية تلقائياً عند كل فتح للتطبيق'
+    : 'ℹ️ تم إيقاف الظهور التلقائي (ويمكنك فتحه في أي وقت من الشارة العلوية)');
 }
 
 function cancelAiSafetyModal() {
-  markAiSafetySeen();
+  const chk = document.getElementById('safetyDontShowAgainChk');
+  if (chk) saveSafetyStartupPref(!chk.checked);
   pendingCallAfterSafetyAck = false;
   toggleAiSafetyModal(false, false);
 }
 
 function confirmAiSafetyModal() {
+  const chk = document.getElementById('safetyDontShowAgainChk');
+  if (chk) saveSafetyStartupPref(!chk.checked);
   const shouldDial = pendingCallAfterSafetyAck;
-  markAiSafetySeen();
   pendingCallAfterSafetyAck = false;
   toggleAiSafetyModal(false, false);
   if (shouldDial) {
@@ -5809,11 +5853,21 @@ function confirmAiSafetyModal() {
 
 function syncKidSafeUI() {
   const btn = document.getElementById('kidSafeBtn');
-  if (!btn) return;
-  btn.classList.toggle('active', kidSafeMode);
-  btn.textContent = kidSafeMode
-    ? '🛡️ حماية الأطفال والجلسة (12د): مفعّل'
-    : '🛡️ حماية الأطفال والجلسة (12د): إشراف حر';
+  if (btn) {
+    btn.classList.toggle('active', kidSafeMode);
+    btn.textContent = kidSafeMode
+      ? '🛡️ حماية الأطفال والجلسة (12د): مفعّل'
+      : '🛡️ حماية الأطفال والجلسة (12د): إشراف حر';
+  }
+  const stBtn = document.getElementById('safetyStartupBtn');
+  if (stBtn) {
+    stBtn.classList.toggle('active', showSafetyOnStart);
+    stBtn.textContent = showSafetyOnStart
+      ? '🔔 تنبيه الشفافية عند الفتح: شغال'
+      : '🔔 تنبيه الشفافية عند الفتح: متوقف';
+  }
+  const chk = document.getElementById('safetyDontShowAgainChk');
+  if (chk) chk.checked = !showSafetyOnStart;
 }
 
 function toggleKidSafeMode() {
@@ -5831,11 +5885,6 @@ async function toggleLiveCall() {
   phoneFoley.ensureCtx();
   if (callActive) {
     toast('المكالمة شغالة الآن — اضغط السماعة الحمراء لإنهائها');
-    return;
-  }
-  // UNICEF First-Call Transparency Gate: show notice ONCE before first call (either Confirm or ✕ marks it seen so dialing NEVER loops!)
-  if (!aiSafetyAcknowledged) {
-    toggleAiSafetyModal(true, true);
     return;
   }
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -6694,6 +6743,10 @@ async function boot() {
     document.getElementById('canonBadge').textContent = '⚠️ افتح الصفحة عبر HTTP لتحميل المصحف الموثق';
   }
   resetChat();
+  // Show UNICEF AI Transparency & Child Safety notice automatically on app launch unless user opted out!
+  if (showSafetyOnStart) {
+    toggleAiSafetyModal(true, false);
+  }
 }
 
 let deferredPwaPrompt = null;
