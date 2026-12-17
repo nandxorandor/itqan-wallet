@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef6ff">
-<title>قرين الخير 2 | رفيقك الصوتي الأخوي</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="قرين الخير 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>قرين الخير 2 | بيت العم أبو سليمان</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
 
@@ -652,10 +659,16 @@ html, body {
 
 @media (max-width: 520px) {
   .zen-wrap { padding: 0; }
-  .zen-card { max-width: 100%; max-height: none; border-radius: 0; border: 0; padding: 18px 18px 26px; }
+  .zen-card {
+    max-width: 100%; max-height: none; border-radius: 0; border: 0;
+    padding: max(18px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+  }
   .orb-halo { width: 196px; height: 196px; }
   .orb-halo.compact { width: 112px; height: 112px; }
   .cfg-grid { grid-template-columns: 1fr; }
+}
+@media (display-mode: standalone) {
+  #pwaInstallBtn { display: none !important; }
 }
 </style>
 </head>
@@ -670,6 +683,9 @@ html, body {
         قرين الخير <span>2</span>
       </div>
       <div class="zen-top-icons">
+        <button class="icon-ghost" id="pwaInstallBtn" onclick="triggerPwaInstall()" title="تثبيت كتطبيق على الهاتف">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        </button>
         <button class="icon-ghost" id="chatLogBtn" onclick="toggleTranscript(true)" title="سجل المحادثة">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
@@ -863,6 +879,7 @@ html, body {
         <div class="cfg-row-pills">
           <button class="pill-btn active" id="muteBtn" onclick="toggleVoiceOut()">🔊 الصوت: شغال</button>
           <button class="pill-btn active" id="introToggleBtn" onclick="toggleCallIntroSetting()">📞 مقدمة بيت أبو سليمان: شغالة</button>
+          <button class="pill-btn" onclick="toggleCfg(false); triggerPwaInstall();">📲 تثبيت كتطبيق على الهاتف (PWA)</button>
           <button class="pill-btn" onclick="resetChat(); toggleCfg(false);">↺ محادثة جديدة</button>
         </div>
       </div>
@@ -880,6 +897,26 @@ html, body {
 
     <div class="cfg-canon">
       <span id="canonBadge">⏳ جارٍ تحميل المصحف الموثق (6,236 آية)...</span>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="pwaGuideDrawer" onclick="if(event.target===this) togglePwaGuide(false)">
+  <div class="sheet-box" style="max-width:420px;">
+    <div class="cfg-head">
+      <h3>📲 تثبيت «قرين الخير 2» كتطبيق هاتف</h3>
+      <button class="cfg-close" onclick="togglePwaGuide(false)">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;font-size:13.5px;color:#1e293b;line-height:1.7;">
+      <div style="background:#eff6ff;border:1px solid rgba(37,99,235,0.2);border-radius:14px;padding:11px 13px;">
+        <div style="font-weight:900;color:#1d4ed8;margin-bottom:3px;">📱 على أندرويد (Chrome / Edge):</div>
+        <div>اضغط القائمة <strong>(⋮)</strong> أعلى المتصفح ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong> ليعمل كشاشة مكالمات كاملة بدون شريط المتصفح.</div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid rgba(217,119,6,0.28);border-radius:14px;padding:11px 13px;">
+        <div style="font-weight:900;color:#b45309;margin-bottom:3px;">🍎 على آيفون (Safari):</div>
+        <div>اضغط زر المشاركة <strong>(⬆️)</strong> في شريط Safari بالأسفل ← ثم اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong> ← اضغط <strong>إضافة</strong>.</div>
+      </div>
+      <button class="cfg-save" onclick="togglePwaGuide(false)">فهمت، شكراً ✓</button>
     </div>
   </div>
 </div>
@@ -1526,6 +1563,7 @@ function renderCallTimer() {
 
 function startCallTimer() {
   if (!callConnectedAt) callConnectedAt = Date.now();
+  if (!companionJoinedAt) companionJoinedAt = Date.now();
   renderCallTimer();
   if (!callTimerInterval) {
     callTimerInterval = setInterval(renderCallTimer, 1000);
@@ -1535,6 +1573,7 @@ function startCallTimer() {
 
 function stopCallTimer() {
   callConnectedAt = 0;
+  companionJoinedAt = 0;
   callStatusLabel = '';
   if (callTimerInterval) {
     clearInterval(callTimerInterval);
@@ -1854,8 +1893,8 @@ function detectContinuousSurahRequest(txt) {
   const asksSingleOrTafsir = /(?:^|\s)(?:ايه|ايات|تفسير|معني|قصه|سبب نزول|حكم)(?:\s|$)/.test(n);
   if (asksSingleOrTafsir && !explicitlyWhole) return null;
 
-  const hasListenIntent = /(اقرا|اقري|سمعني|اسمعني|شغل|اتل|اتلو|اسمع|تلاوه|رتل|كامل|كامله|كلها|متواصل|سوره)/.test(n)
-    || /\b(play|recite|read|listen|surah|sura)\b/.test(low);
+  const hasListenIntent = /(اقرا|اقري|سمعني|اسمعني|شغل|اتل|اتلو|اسمع|تلاوه|رتل|كامل|كامله|كلها|متواصل|سماع)/.test(n)
+    || /\b(play|recite|read|listen)\b/.test(low);
   if (!hasListenIntent) return null;
 
   let matchedSurah = 0;
@@ -1986,6 +2025,8 @@ const LIFE_FIRST_DELAY_MS = 60 * 1000;      // First living-home moment kicks of
 const LIFE_REPEAT_GAP_MS = 4 * 60 * 1000;   // Then once every 4 minutes!
 
 let callTurnCount = 0;
+let companionTurnCount = 0;
+let companionJoinedAt = 0;
 let lastLifeMomentAt = 0;
 let nextLifeMomentTurn = 2;
 
@@ -2251,26 +2292,37 @@ OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY)
 - **You are extraordinarily sharp, cultured, and versatile:** You can talk brilliantly and naturally about **LITERALLY ANY topic in life** that has relevance or light in the Quran — science & cosmos, psychology & inner peace, work & leadership, money & barakah, marriage & family, friendships, history & civilizations, communication, habits & time, social media, character, stories, Jannah, Akhirah, and worship!
 - **Today's Unique Conversational Vibe:** ${vibe}.
 - **Anti-Redundancy Rule (CRITICAL!):** Vary your wording, sentence structures, openings, and reactions naturally on EVERY turn! NEVER recycle the same catchphrase or intro twice in a call! Here are fresh phrasing flavors to inspire your variety (invent many more naturally — never sound scripted!): ${phrases.map(p => `«${p}»`).join(' ، ')}.
-- **Fresh Unseen Flashcard Ideas (if the caller has no specific topic or asks you to pick):**
+- **Fresh Unseen Flashcard Ideas (ONLY after a natural 2–3 turn warm-up greeting AND if the caller genuinely has no specific topic or asks you to pick):**
   ${cards.map((c, i) => `${i + 1}. ${c}`).join('\n  ')}
-  *(And feel free to bring up ANY other insightful Quran-connected topic beyond these 5! Speak for a lively 3–5 seconds, then call \`play_quran_ayah\` so Sheikh Nasser Al-Qatami recites the exact verse, give ONE grounded reflection derived strictly from the authentic Tafsir provided, and ask if they want to go deeper — then STOP speaking and WAIT for their reply!)*
+  *(NEVER jump into a flashcard or call \`play_quran_ayah\` on an opening greeting or name introduction like "السلام عليكم أنا أحمد"! Welcome them warmly like a real human first. Later, if they genuinely have no topic, briefly ask if they'd like to explore one of these topics first — and ONLY play a verse after they show interest or ask!)*
+- **MANDATORY LIVING-HOME SCENE CUES:** Whenever an incoming prompt starts with \`[MANDATORY LIVE SCENE CUE]\`, you MUST perform that exact brief 2–3 second natural household moment FIRST at the start of your spoken reply (NEVER skip or ignore it!), then smoothly apologize and answer the caller's message naturally!
 - **UNBREAKABLE WAIT-FOR-YES/NO RULE:** Whenever you ask the user *"تحب أسمعك آية ثانية؟"* or offer another verse, **STOP SPEAKING IMMEDIATELY** and WAIT for the user to say Yes or No! NEVER call \`play_quran_ayah\` a second time on the same turn without waiting for the user!
 - **UNBREAKABLE CONTINUOUS FULL-SURAH RULE:** Whenever the user asks to listen to / recite / play an entire surah (e.g., سورة الإخلاص، الفاتحة، الفلق، الناس، الكوثر، العصر، الضحى، الملك، يس، الكهف، الرحمن...) or consecutive verses, say ONLY a brief 3–5 word lead-in and IMMEDIATELY call \`play_quran_surah(surah)\` so Sheikh Nasser Al-Qatami recites the ENTIRE surah continuously from start to finish with ZERO interruptions or mid-surah comments! NEVER break a requested surah into piece-by-piece \`play_quran_ayah\` calls!
 - **AUTHENTIC BRIEF TAFSIR GROUNDING RULE:** After every Quranic recitation finishes, derive your brief 1–3 sentence reflection **STRICTLY from the authentic Tafsir sources returned in the tool response** (**تفسير السعدي / تيسير الكريم الرحمن**، **المختصر في تفسير القرآن الكريم**، و**التفسير الميسر**). Avoid empty generic praise — share ONE concrete linguistic meaning, exact nuance, or authentic scholarly takeaway actually stated in those books!`;
 }
 
+function userDemandsImmediateAyahOnly(txt) {
+  const n = normArabic(txt);
+  const low = String(txt || '').toLowerCase();
+  return /(سمعني|اسمعني|اقرا لي|اقري لي|شغل لي|عطني|اعطني|هات|اريد|ابغي|ابي).*(ايه|ايات|تلاوه|سوره)/.test(n)
+    || /(?:^|\s)(?:سمعني|اقرا|شغل)\s+(?:ايه|سوره|تلاوه)/.test(n)
+    || /\b(play|recite|read|give me)\b.*\b(ayah|verse|surah|quran)\b/.test(low);
+}
+
 function maybeTriggerSliceOfLifeMoment(userTxt) {
   callTurnCount++;
+  companionTurnCount++;
   if (!callActive || introSceneActive || qariRecitingNow || !callConnectedAt) return '';
-  // NEVER interrupt heavy grief, pain, fatwa questions, transfer requests, or explicit verse/surah demands!
+  // Only skip during heavy grief, fatwa questions, explicit transfer request, or direct full-surah/recite command!
   const n = normArabic(userTxt);
   if (/(وفاه|مات|توفي|حزين|مكتئب|ابكي|بكاء|مريض|مرض|مستشفي|حلال|حرام|يجوز|فتوي|قرض|طلاق)/.test(n)) return '';
   if (activeCompanion === 'abu_suleiman' && detectChildTalkRequest(userTxt)) return '';
-  if (activeCompanion !== 'abu_suleiman' && /(ابو سليمان|الوالد|ابوك|عمي)/.test(n)) return '';
-  if (userExplicitlyWantsVerse(userTxt) || detectContinuousSurahRequest(userTxt)) return '';
+  if (activeCompanion !== 'abu_suleiman' && /(ابغي|ابي|اريد|عطني|نادي|اكلم|اتكلم|كلم).*(ابو سليمان|الوالد|ابوك|عمي)/.test(n)) return '';
+  if (userDemandsImmediateAyahOnly(userTxt) || detectContinuousSurahRequest(userTxt)) return '';
 
   const now = Date.now();
-  const elapsedMs = now - callConnectedAt;
+  const baseStart = companionJoinedAt || callConnectedAt;
+  const elapsedMs = now - baseStart;
   const firstWindowReady = (lastLifeMomentAt === 0 && elapsedMs >= LIFE_FIRST_DELAY_MS);
   const repeatWindowReady = (lastLifeMomentAt > 0 && (now - lastLifeMomentAt) >= LIFE_REPEAT_GAP_MS);
   if (!firstWindowReady && !repeatWindowReady) return '';
@@ -2283,12 +2335,13 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
 
   lastLifeMomentAt = now;
 
-  // Play subtle realistic matching house micro-foley right before speaker responds!
+  // ALWAYS play a subtle, realistic matching house micro-foley right as the moment triggers!
   if (picked.foley === 'door_knock') phoneFoley.playDoorKnock();
   else if (picked.foley === 'cup_clink') phoneFoley.playTeaCupClink();
   else if (picked.foley === 'tea_pour') phoneFoley.playTeaPour();
   else if (picked.foley === 'page_turn') phoneFoley.playMushafPageTurn();
   else if (picked.foley === 'rustle') phoneFoley.playBriefRoomRustle();
+  else phoneFoley.playSoftHouseholdAmbienceCue();
 
   const isFem = (activeCompanion === 'salma' || currentCallerGender === 'female');
   const displayName = currentCallerName || (isFem ? 'الغالية' : 'الغالي');
@@ -2296,7 +2349,7 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
     ? `بنيتي${currentCallerName ? ' ' + currentCallerName : ''}`
     : `ولدي${currentCallerName ? ' ' + currentCallerName : ''}`;
   const renderedCue = picked.cue.replace(/\{name\}/g, displayName).replace(/\{voc\}/g, voc);
-  return `\n\n[لفتة حياتية عفوية لهذه المرة فقط — لا تكررها لاحقاً: ${renderedCue} — ثم واصل إجابتك الطبيعية على كلام المتصل بكل سلاسة ودفء!]`;
+  return `[MANDATORY LIVE SCENE CUE — PERFORM THIS FIRST BEFORE ANSWERING (DO NOT SKIP!): ${renderedCue} — Start your spoken reply IMMEDIATELY with this natural 2–3 second household moment, then smoothly excuse yourself and answer the caller's message below!]`;
 }
 
 /* ==================== HYBRID GEMINI LIVE WEBSOCKET (TEXT-IN -> INSTANT NATIVE 24kHz GULF VOICE!) ==================== */
@@ -2324,9 +2377,10 @@ CHARACTER, RESPECTFUL DISTANCE & HIJAZI ELDER VOICE (CRITICAL!):
 4. **DIGNIFIED OLD-TIMER RELIGIOUS TONE:**
    - Keep a warm, dignified, fatherly distance as your friend's respected older father.
    - Always naturally mention Allah (الحمد لله، سبحان الله، ما شاء الله، ربنا يكتب لك الخير، استغفر الله، توكل على الله) and weave heartfelt old-timer spiritual advice and reminders.
-5. **OPEN CONVERSATION & SMART "FLASHCARD" INITIATIVE:**
+5. **OPEN CONVERSATION & NATURAL HUMAN WARM-UP (CRITICAL!):**
+   - **NEVER play a Quran recording on an opening greeting or when the caller just tells you their name (like "أنا أحمد" or "السلام عليكم")!** First welcome them warmly by name in Hijazi Arabic, ask how they are doing and how their family is, and let them naturally tell you whether they want to chat with you or speak with Suleiman / Salma.
    - Happily talk back and forth about ANYTHING wholesome for as many turns as they wish. **NO RE-WELCOMING** after the first greeting!
-   - **Proactive Human Flashcard Flow:** Whenever the caller doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / الحمد لله بخير / عادي نسولف / أي شي"), take warm intelligent initiative! First gently ask if they have something in mind or if they'd like you to explore a fresh insight from the Quran together. Then jump into a fresh captivating angle (3–5 seconds setup) and call \`play_quran_ayah\`!
+   - **Proactive Human Flashcard Flow (ONLY AFTER warm-up):** Only AFTER 2–3 natural greeting turns, if the caller genuinely says they have no specific topic ("ما عندي شي معين / أي شي / اقترح علي موضوع"), gently ask first if they'd like to explore a fresh Quranic insight together — then wait for their interest before calling \`play_quran_ayah\`!
    - ${modeNote}
 ${varietyBlock}
 
@@ -2356,8 +2410,9 @@ VOICE, ACCENT & FEMININE CONTINUITY (CRITICAL!):
 1. Speak EXCLUSIVELY in ONE consistent, warm, natural **Saudi / White Gulf feminine Arabic (اللهجة الخليجية السعودية البيضاء النسائية الطبيعية)**, addressing her warmly as a Muslim sister (أختي، يا الغالية، حبيبتي، الله يسعدكِ، شلونكِ شخباركِ، أبشري، سمّي، لا تشيلين هم، هونيها وتهون، ما عليكِ، فالكِ طيب، الله يفتح عليكِ). NEVER use the word "تتونسي".
 2. Keep the EXACT SAME gentle female vocal timbre and Saudi/Gulf accent across EVERY turn — NEVER drift into Egyptian or Levantine, and NEVER use masculine grammar!
 3. **NO RE-WELCOMING!** Only greet her ONCE when picking up the phone; continue naturally on every follow-up turn.
-4. **SMART "FLASHCARD" CONVERSATION INITIATIVE:**
-   - Whenever she doesn't have a specific topic or gives a brief reply ("ما عندي شي معيّن / عادي نسولف / الحمد لله بخير"), take warm, natural human initiative! Ask kindly if she has something on her mind or would love to explore a fresh, fascinating Quran-connected topic together (anything from life, psychology, science, stories, family, Jannah, or faith — never repetitive!). Speak for a crisp 3–5 seconds, call \`play_quran_ayah(topic, surah, ayah)\`, then give one lovely brief reflection and invite her next thought!
+4. **SMART "FLASHCARD" CONVERSATION INITIATIVE (AFTER NATURAL WARM-UP):**
+   - On your first 1–2 exchanges after picking up, simply welcome her warmly and chat naturally like a real sister — NEVER ambush her with an unsolicited Quran recording on an opening greeting!
+   - Later, whenever she genuinely doesn't have a specific topic ("ما عندي شي معيّن / عادي نسولف / اقترحي موضوع"), ask warmly first if she'd love to explore a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
 5. If she speaks English, reply warmly like a righteous Muslim sister in casual friendly English.
 6. ${modeNote}
 ${varietyBlock}
@@ -2379,8 +2434,9 @@ VOICE, ACCENT & CONTINUITY (CRITICAL!):
 1. Speak with a **bright, lighter, warm youthful mid-20s male voice** (clearly younger and lighter than your older father Abu Suleiman!), EXCLUSIVELY in ONE consistent, natural **Saudi / White Gulf Arabic (اللهجة الخليجية السعودية البيضاء الطبيعية)** — NEVER drift into Egyptian or Levantine, and NEVER use the word "تتونس".
 2. Natural Saudi Gulf expressions: (هلا والله، حياك الله، وش أخبارك، شلونك شخبارك، يا الغالي، أبشر، سمّ، لا تشيل هم، هونها وتهون، الحين، ما عليك، زين، إيه والله، صدقني، كفو، خلّها على الله، سوّ، رح، فالك طيب).
 3. **NO RE-WELCOMING!** Only greet him ONCE when picking up the phone; continue naturally on every follow-up turn.
-4. **SMART "FLASHCARD" CONVERSATION INITIATIVE:**
-   - Whenever he doesn't have a specific topic or gives a brief reply ("ما عندي شي معين / عادي نسولف / الحمد لله بخير / أي شي"), take smart natural human initiative! Ask warmly if he has a topic in mind or wants to jump into a fresh, engaging Quran-connected topic (science, work, psychology, leadership, history, friendships, stories, Jannah, habits — anything with Quranic light!). Speak for a lively 3–5 seconds, call \`play_quran_ayah(topic, surah, ayah)\`, add one sharp warm reflection, and ask whether to dive deeper, switch topics, or hear his suggestion!
+4. **SMART "FLASHCARD" CONVERSATION INITIATIVE (AFTER NATURAL WARM-UP):**
+   - On your first 1–2 exchanges after picking up, simply welcome him warmly and chat naturally like a real brother — NEVER ambush him with an unsolicited Quran recording on an opening greeting!
+   - Later, whenever he genuinely doesn't have a specific topic ("ما عندي شي معين / عادي نسولف / اقترح موضوع"), ask warmly first if he'd like to jump into a fresh Quran-connected topic together, then share a brief 3–5s angle and call \`play_quran_ayah(topic, surah, ayah)\`!
 5. If he speaks English, reply warmly in casual brotherly English.
 6. ${modeNote}
 ${varietyBlock}
@@ -2653,6 +2709,20 @@ async function handleLiveToolCall(functionCalls) {
 
   for (const fc of functionCalls) {
     if (fc.name !== 'play_quran_ayah' && fc.name !== 'play_quran_surah') continue;
+
+    // HARD EARLY-GREETING GUARD: Never ambush the caller with an unsolicited Quran recording during opening greeting / name intro!
+    const isExplicitReciteAsk = userDemandsImmediateAyahOnly(lastUserSpeechText) || Boolean(currentTurnSurahReq);
+    if (fc.name === 'play_quran_ayah' && companionTurnCount <= 2 && !isExplicitReciteAsk) {
+      responses.push({
+        id: fc.id,
+        name: fc.name,
+        response: {
+          status: 'too_early_greet_first',
+          note: 'STOP! DO NOT play a Quran recording yet — the caller JUST greeted you or introduced themselves! Welcome them warmly by name, ask how they are doing, and enjoy natural warm-up human conversation first (and if you are Abu Suleiman, kindly let them chat with you or ask if they want Suleiman/Salma). NEVER jump into a recording on an opening greeting unless they explicitly asked for a verse!'
+        }
+      });
+      continue;
+    }
 
     // HARD TURN GUARD: NEVER allow a speaker to jump ahead and play a 2nd verse/surah before the user responds Yes/No!
     if (alreadyPlayedOne || ayahPlayedThisUserTurn) {
@@ -3572,6 +3642,14 @@ class PhoneFoleyEngine {
     n.start(t); n.stop(t + 0.28);
   }
 
+  // Subtle living-home background movement (2 soft distant footsteps + gentle cloth/room rustle)
+  playSoftHouseholdAmbienceCue() {
+    if (!voiceEnabled) return;
+    this.playFootstep(0.24);
+    setTimeout(() => { if (voiceEnabled && callActive) this.playFootstep(0.18); }, 340);
+    this.playBriefRoomRustle();
+  }
+
   // Cozy indoor family living-room ambience for Salma (warm room tone + gentle porcelain tea/coffee cup clinks!)
   startIndoorFamilyAmbience() {
     if (!voiceEnabled) return () => {};
@@ -3984,6 +4062,8 @@ async function startLiveHousePhoneCall() {
   currentCallerGender = '';
   nameAskCount = 0;
   callTurnCount = 0;
+  companionTurnCount = 0;
+  companionJoinedAt = 0;
   lastLifeMomentAt = 0;
   surahProgressLabel = '';
   ayahPlayedThisUserTurn = false;
@@ -4184,6 +4264,9 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   livePcm.lockedForQari = false;
   ayahPlayedThisUserTurn = false;
   currentTurnSurahReq = null;
+  companionTurnCount = 0;
+  companionJoinedAt = Date.now();
+  lastLifeMomentAt = 0;
 
   const childReady = await childConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -4250,6 +4333,9 @@ async function performHouseTransferToFather(callerNameArg = '') {
   livePcm.lockedForQari = false;
   ayahPlayedThisUserTurn = false;
   currentTurnSurahReq = null;
+  companionTurnCount = 0;
+  companionJoinedAt = Date.now();
+  lastLifeMomentAt = 0;
 
   const ready = await abuConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -4330,6 +4416,8 @@ function endLiveCall(playTone = false) {
   currentCallerName = '';
   currentCallerGender = '';
   callTurnCount = 0;
+  companionTurnCount = 0;
+  companionJoinedAt = 0;
   lastLifeMomentAt = 0;
   surahProgressLabel = '';
   ayahPlayedThisUserTurn = false;
@@ -4865,9 +4953,12 @@ async function handleSend() {
       const surahHint = currentTurnSurahReq
         ? `\n\n[ملاحظة نظام: المتصل طلب الاستماع إلى ${currentTurnSurahReq.surahAr} (رقم ${currentTurnSurahReq.surah} — ${currentTurnSurahReq.totalAyat} آية) متواصلة كاملة بدون توقف أو تعليق بين الآيات. قل مقدمة قصيرة جداً (3-5 كلمات) ثم استدعِ الأداة play_quran_surah(${currentTurnSurahReq.surah}) فوراً!]`
         : '';
+      const outboundPayload = lifeCue
+        ? `${lifeCue}\n\n[رسالة المتصل الآن — أجب عليها بسلاسة مباشرة بعد إتمام اللفتة الحياتية بالأعلى]: ${txt}${surahHint}`
+        : `${txt}${surahHint}`;
       liveWs.send(JSON.stringify({
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: txt + surahHint + lifeCue }] }],
+          turns: [{ role: 'user', parts: [{ text: outboundPayload }] }],
           turnComplete: true
         }
       }));
@@ -5021,6 +5112,59 @@ async function boot() {
     document.getElementById('canonBadge').textContent = '⚠️ افتح الصفحة عبر HTTP لتحميل المصحف الموثق';
   }
   resetChat();
+}
+
+let deferredPwaPrompt = null;
+
+function isRunningStandalonePwa() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function togglePwaGuide(show) {
+  const el = document.getElementById('pwaGuideDrawer');
+  if (!el) return;
+  el.classList.toggle('open', typeof show === 'boolean' ? show : !el.classList.contains('open'));
+}
+
+async function triggerPwaInstall() {
+  if (isRunningStandalonePwa()) {
+    toast('✅ التطبيق مثبّت ويعمل بوضع الهاتف الكامل!');
+    return;
+  }
+  if (deferredPwaPrompt) {
+    try {
+      await deferredPwaPrompt.prompt();
+      const choice = await deferredPwaPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        toast('📲 تم تثبيت «قرين الخير 2» على جهازك!');
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.style.display = 'none';
+      }
+      deferredPwaPrompt = null;
+      return;
+    } catch {}
+  }
+  togglePwaGuide(true);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const btn = document.getElementById('pwaInstallBtn');
+  if (btn && !isRunningStandalonePwa()) btn.style.color = 'var(--accent)';
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwaInstallBtn');
+  if (btn) btn.style.display = 'none';
+  toast('📲 تم تثبيت «قرين الخير 2» بنجاح!');
+});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
 }
 
 boot();
