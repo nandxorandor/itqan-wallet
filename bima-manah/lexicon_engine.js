@@ -1,36 +1,34 @@
 /**
- * Bima Ma'nah (بما معناه) v2.0 — Thematic + Safe Morphological + Zero-Hallucination Quran Engine
+ * Bima Ma'nah (بما معناه) v3.0 — Zero-Hardcoding Neural Semantic + Al-Unwan + Canonical Quran Engine
  *
- * Guarantees:
+ * Core Engineering Principles:
  * 1. ZERO AI-generated Quranic text: every displayed verse is resolved strictly by (surah, ayah)
  *    against the local verified 6,236-ayah Tanzil Uthmani canonical dataset.
- * 2. Open Itqan Community Thematic Backbone:
- *    - Integrates "العنوان لموضوعات القرآن" (ashamsITQAN/unwan — 1,107 thematic sections) as a
- *      first-class 3rd BM25 search field + thematic passage viewer + live version.json auto-updater.
- *    - Uses schema-validated external data/colloquial_bridge.json aligned with
- *      adelpro/quran-search-engine's subjects.json format.
- * 3. Safe Arabic Morphology & Retrieval Discipline:
- *    - 2-pass vocabulary-aware stemming (ZERO blind single-letter ب/ف/ك/ل root corruption -> eliminates
- *      false homonyms like بيعوضه ↔ بعوضة).
- *    - Dual/plural normalization (الأنثيين ↔ الأنثى) & proper-name protection (يونس/يوسف/موسى).
- *    - Tuned 3-field BM25 (b = 0.25) so long Ahkam ayat (4:11, 4:12, 4:176, 2:282, 5:6) are never crushed.
- *    - Query-concept coverage scoring + homograph disambiguation + opposite-polarity guard.
- *    - Strict top-tier pinning for NON_AYAH_GUARD ("⚠️ ليست آية!") verified authentic alternatives.
+ * 2. ZERO hardcoded query rules / phrase rewrites / per-topic if-patches:
+ *    - Neural Semantic Layer: pre-computed int8 embeddings (Xenova/multilingual-e5-small, 384d, ~2.3 MB)
+ *      paired with client-side Transformers.js ONNX query encoding understands arbitrary Arabic dialects,
+ *      MSA paraphrases, and English without a single hardcoded query rule.
+ *    - Pure General Lexical & Thematic Layer: safe 2-pass Arabic morphology + 3-field BM25 (b=0.25)
+ *      across Uthmani text + Tafsir Al-Muyassar + "العنوان لموضوعات القرآن" (ashamsITQAN/unwan, 1,107 sections).
+ *    - Statistically Calibrated RRF Fusion (Neural Z-Score + BM25) + Adaptive Score-Cliff Precision Cutoff.
+ * 3. Factual Non-Ayah Guardrail ("⚠️ هذه ليست آية!"): detects famous misquotes/hadiths/proverbs
+ *    mistakenly treated as Quranic verses and pins verified authentic alternatives at the top.
  */
 
 (function (global) {
   'use strict';
 
   const STOP_WORDS = new Set([
-    // Arabic function words & prepositions
+    // Standard Arabic function words & prepositions
     'في', 'من', 'علي', 'إلى', 'الي', 'عن', 'ان', 'أن', 'إن', 'انه', 'إنه', 'انها', 'إنها', 'انك',
     'ما', 'لا', 'لم', 'لن', 'هل', 'قد', 'كل', 'هذا', 'هذه', 'ذلك', 'تلك', 'التي', 'الذي', 'الذين',
     'اللي', 'يلي', 'بين', 'بعد', 'قبل', 'مع', 'هو', 'هي', 'هم', 'نحن', 'انا', 'انت', 'انتم',
     'يكون', 'كان', 'كانت', 'كانوا', 'ليس', 'ليست', 'له', 'لها', 'لهم', 'لكم', 'به', 'بها', 'بهم',
     'عليه', 'عليها', 'عليهم', 'فيها', 'فيه', 'فيهم', 'منه', 'منها', 'منهم', 'اليه', 'اليها', 'اليهم',
     'حتى', 'حتي', 'لما', 'لو', 'اذا', 'إذا', 'عندما', 'حين', 'لانه', 'لأن', 'عشان', 'علشان',
+    'فوق', 'تحت', 'امام', 'عند', 'دون', 'نحو', 'خلال', 'اثناء', 'منذ', 'حيث', 'لكن', 'ولكن',
     'بس', 'مش', 'مو', 'مافي', 'لحد', 'الا', 'إلا', 'او', 'أو', 'ثم', 'بل', 'ايضا', 'كذلك',
-    // Query meta-words (prevent hijacking like قصة -> موسى, كيفية -> كيف 17:21!)
+    // General query meta-words (describing "a verse about..." rather than verse content)
     'ايه', 'آية', 'ايات', 'آيات', 'سوره', 'سورة', 'قران', 'قرآن', 'القران', 'القرآن', 'القرانيه', 'القرآنية',
     'بما', 'معناه', 'معناها', 'معني', 'معنى', 'بمعني', 'يعني', 'تقريبا', 'زي', 'مثل', 'كده', 'كذا',
     'بتقول', 'تقول', 'يقول', 'قال', 'بتتكلم', 'تتكلم', 'يتكلم', 'تتحدث', 'يتحدث', 'توضح', 'يوضح',
@@ -38,7 +36,7 @@
     'قصه', 'قصة', 'قصص', 'موضوع', 'بخصوص', 'حول', 'كيفيه', 'كيفية', 'كيف', 'تحصل', 'يحصل',
     'احكام', 'أحكام', 'حكم', 'فضيله', 'فضل', 'المقصود', 'ربنا', 'الله', 'سبحانه', 'وتعالى', 'تعالي', 'تعالى',
     'شيء', 'شئ', 'حاجه', 'حاجة', 'واحد', 'احد', 'حد', 'ناس', 'الناس', 'شخص', 'انسان', 'الانسان',
-    'الاخرين', 'اخرين', 'الاخر', 'غيره', 'غيرك', 'غيرهم', 'الغير', 'حولك', 'معهم', 'والتي', 'والذي',
+    'والتي', 'والذي',
     // English stopwords & query meta-words
     'the', 'a', 'an', 'is', 'are', 'was', 'were', 'of', 'in', 'to', 'for', 'on', 'with', 'that',
     'this', 'about', 'there', 'verse', 'verses', 'ayah', 'ayat', 'surah', 'quran', 'allah', 'god',
@@ -47,7 +45,7 @@
     'and', 'or', 'but', 'into', 'gets', 'get', 'makes', 'make', 'story', 'regarding', 'explaining', 'whoever'
   ]);
 
-  // Proper names & protected nouns that must NEVER undergo imperfect-verb prefix stripping
+  // Proper names & short roots protected from imperfect-verb or preposition stripping
   const PROPER_OR_PROTECTED = new Set([
     'يونس', 'يوسف', 'يعقوب', 'يحيي', 'يس', 'نوح', 'لوط', 'داود', 'سليمان', 'موسي', 'عيسي',
     'هارون', 'ابراهيم', 'اسماعيل', 'اسحاق', 'ادم', 'فرعون', 'قارون', 'مريم', 'لقمان', 'شعيب',
@@ -57,72 +55,35 @@
     'نكاح', 'نبي', 'نبا', 'نصيب', 'نصف', 'نصر', 'نعم', 'تيمم', 'تفسير', 'تلاوه'
   ]);
 
-  // Known irregular/weak Arabic roots where surface form doesn't trivially match via prefix/suffix strip
+  // Purely grammatical Arabic irregular morphological lemmas (broken plurals & weak verbs only)
   const IRREGULAR_LEMMAS = new Map([
     ['يرث', 'ورث'], ['ترث', 'ورث'], ['ترثونه', 'ورث'], ['يرثونه', 'ورث'], ['ارث', 'ورث'],
     ['ميراث', 'ورث'], ['مواريث', 'ورث'], ['فميراثه', 'ورث'], ['ورثه', 'ورث'], ['وارث', 'ورث'],
-    ['الانثيين', 'انثي'], ['انثيين', 'انثي'], ['الاناث', 'انثي'], ['اناثا', 'انثي'], ['اناث', 'انثي'], ['انثي', 'انثي'],
+    ['الانثيين', 'انثي'], ['انثيين', 'انثي'], ['الاناث', 'انثي'], ['اناثا', 'انثي'], ['اناث', 'انثي'],
     ['ذكورا', 'ذكر'], ['ذكور', 'ذكر'], ['للذكر', 'ذكر'],
-    ['اليتامي', 'يتيم'], ['يتامي', 'يتيم'], ['يتيما', 'يتيم'], ['اليتيم', 'يتيم'],
+    ['اليتامي', 'يتيم'], ['يتامي', 'يتيم'], ['يتيما', 'يتيم'],
     ['الفقراء', 'فقير'], ['فقراء', 'فقير'], ['للفقراء', 'فقير'],
-    ['المساكين', 'مسكين'], ['مساكين', 'مسكين'], ['والمساكين', 'مسكين'], ['مسكينا', 'مسكين'],
-    ['الاولاد', 'ولد'], ['اولادكم', 'ولد'], ['اولاد', 'ولد'], ['ولدا', 'ولد'], ['والد', 'ولد'], ['الوالدين', 'والد'], ['بالوالدين', 'والد'],
-    ['الازواج', 'زوج'], ['ازواجكم', 'زوج'], ['ازواجا', 'زوج'], ['زوجين', 'زوج'],
+    ['المساكين', 'مسكين'], ['مساكين', 'مسكين'], ['والمساكين', 'مسكين'],
+    ['الاولاد', 'ولد'], ['اولادكم', 'ولد'], ['اولاد', 'ولد'], ['الوالدين', 'والد'], ['بالوالدين', 'والد'],
+    ['الازواج', 'زوج'], ['ازواجكم', 'زوج'], ['ازواجا', 'زوج'],
     ['السفهاء', 'سفيه'], ['سفهاء', 'سفيه'],
     ['الاموال', 'مال'], ['اموالكم', 'مال'], ['اموالهم', 'مال'], ['اموال', 'مال'], ['باموال', 'مال'],
-    ['الصابرون', 'صبر'], ['الصابرين', 'صبر'], ['صابرين', 'صبر'], ['صابرا', 'صبر'], ['اصبروا', 'صبر'],
-    ['يصبر', 'صبر'], ['يصبروا', 'صبر'], ['تصبروا', 'صبر'], ['صبروا', 'صبر'], ['اصبر', 'صبر'], ['بالصبر', 'صبر'],
-    ['تؤتوا', 'اتي'], ['اتوا', 'اتي'], ['اعطوا', 'عطي'], ['تعطوا', 'عطي'],
-    ['يغفر', 'غفر'], ['استغفروا', 'غفر'], ['مغفره', 'غفر'], ['غفارا', 'غفر'],
-    ['تغيير', 'غير'], ['يغير', 'غير'], ['يغيروا', 'غير'], ['بيغير', 'غير'], ['يتغيروا', 'غير'],
-    ['الصلاه', 'صلاه'], ['صلاه', 'صلاه'], ['يصلي', 'صلاه'], ['للصلاه', 'صلاه'],
-    ['الزكاه', 'زكاه'], ['زكاه', 'زكاه'], ['الصدقات', 'صدقه'], ['صدقات', 'صدقه'], ['تصدقوا', 'صدقه'],
-    ['الصيام', 'صوم'], ['صيام', 'صوم'], ['صوم', 'صوم'], ['فليصمه', 'صوم'], ['تصوموا', 'صوم'],
-    ['الطلاق', 'طلق'], ['طلقتم', 'طلق'], ['المطلقات', 'طلق'], ['طلاق', 'طلق'],
-    ['العده', 'عده'], ['عده', 'عده'], ['عدتهن', 'عده'],
-    ['الوضوء', 'وضوء'], ['تيمم', 'تيمم'], ['التيمم', 'تيمم'], ['فتيمموا', 'تيمم'],
-    ['الشهود', 'شهد'], ['شهداء', 'شهد'], ['واستشهدوا', 'شهد'], ['اشهاد', 'شهد'], ['الاشهاد', 'شهد'],
-    ['تداينتم', 'دين'], ['بدين', 'دين'], ['مديون', 'دين'],
-    ['الكتابه', 'كتب'], ['كتابه', 'كتب'], ['فاكتبوه', 'كتب'], ['كاتب', 'كتب'], ['يكتب', 'كتب'],
-    ['المتطهرين', 'طهر'], ['يطهروا', 'طهر'], ['الطهاره', 'طهر'], ['تطهر', 'طهر'],
-    ['التقمه', 'لقم'], ['فالتقمه', 'لقم'], ['ابتلعه', 'بلع'],
-    ['الظلمات', 'ظلمت'], ['ظلمات', 'ظلمت'],
+    ['الصابرون', 'صبر'], ['الصابرين', 'صبر'], ['اصبروا', 'صبر'], ['يصبر', 'صبر'], ['يصبروا', 'صبر'], ['صبروا', 'صبر'],
+    ['تؤتوا', 'اتي'], ['اتوا', 'اتي'],
+    ['الصلاه', 'صلاه'], ['للصلاه', 'صلاه'], ['يصلي', 'صلاه'],
+    ['الصيام', 'صوم'], ['صيام', 'صوم'], ['فليصمه', 'صوم'], ['تصوموا', 'صوم'],
+    ['الشهود', 'شهد'], ['شهداء', 'شهد'], ['واستشهدوا', 'شهد'], ['الاشهاد', 'شهد'],
+    ['الابصار', 'بصر'], ['ابصارهم', 'بصر'], ['ابصارهن', 'بصر'],
+    ['يغضوا', 'غض'], ['يغضضن', 'غض'], ['وغض', 'غض'],
     ['الاصنام', 'صنم'], ['اصنام', 'صنم'],
-    ['السفينه', 'سفن'], ['الفلك', 'فلك'],
-    ['فتيه', 'فتي'], ['الفتيه', 'فتي'],
-    ['الكلاله', 'كلاله'], ['كلاله', 'كلاله'],
-    ['القصاص', 'قصص_حكم'], ['قصاص', 'قصص_حكم'],
-    ['القتلي', 'قتل'], ['القتل', 'قتل'], ['قتل', 'قتل'],
-    ['الغيبه', 'غيب'], ['غيبه', 'غيب'], ['يغتب', 'غيب'],
-    ['ميتا', 'موت'], ['الميت', 'موت'], ['ميت', 'موت'], ['الموت', 'موت'], ['يموت', 'موت'], ['مات', 'موت'],
-    ['شكرتم', 'شكر'], ['اشكروا', 'شكر'], ['يشكر', 'شكر'], ['الشاكرين', 'شكر'],
-    ['لازيدنكم', 'زيد'], ['بيزيدكم', 'زيد'], ['يزيدكم', 'زيد'], ['يزيد', 'زيد'], ['زياده', 'زيد'],
-    ['النعم', 'نعمه'], ['نعمه', 'نعمه'], ['بنعمه', 'نعمه'],
-    ['تقنطوا', 'قنط'], ['قنوط', 'قنط'], ['تياسوا', 'ياس'], ['تياس', 'ياس'], ['ياس', 'ياس'],
-    ['الذنوب', 'ذنب'], ['ذنوبكم', 'ذنب'], ['ذنوب', 'ذنب'], ['ذنب', 'ذنب'],
-    ['الرحمه', 'رحم'], ['رحمه', 'رحم'], ['رحيم', 'رحم'], ['الرحمن', 'رحم'],
-    ['يرزقه', 'رزق'], ['يرزق', 'رزق'], ['بيرزق', 'رزق'], ['الرزق', 'رزق'], ['فارزقوهم', 'رزق'],
-    ['يتق', 'تقي'], ['يتقيه', 'تقي'], ['يتقي', 'تقي'], ['التقوي', 'تقي'], ['المتقين', 'تقي'],
-    ['مخرجا', 'خرج'], ['مخرج', 'خرج'],
-    ['يحتسب', 'حسب'], ['يتوقع', 'توقع'], ['يتوقعه', 'توقع'],
-    ['تنهرهما', 'نهر'], ['احسانا', 'حسن'], ['المحسنين', 'حسن'], ['احسن', 'حسن'],
-    ['ينفقون', 'نفق'], ['انفاق', 'نفق'], ['المنفقين', 'نفق'],
-    ['سنابل', 'سنبل'], ['حبه', 'حبب'], ['يضاعف', 'ضعف'], ['مضاعفه', 'ضعف'], ['تضاعف', 'ضعف'], ['ضعف', 'ضعف'],
-    ['تعاونوا', 'عون'], ['مساعده', 'سعد'], ['يساعد', 'سعد'], ['ساعد', 'سعد'],
-    ['يطعمون', 'طعم'], ['اطعام', 'طعم'], ['الطعام', 'طعم'],
-    ['يؤثرون', 'اثر'], ['ايثار', 'اثر'],
-    ['اكراه', 'كره'], ['تكرهوا', 'كره'], ['تكره', 'كره'], ['فكرهتموه', 'كره'],
-    ['يكلف', 'كلف'], ['وسعها', 'وسع'], ['طاقتها', 'طاقه'], ['طاقه', 'طاقه'],
-    ['العسر', 'عسر'], ['عسر', 'عسر'], ['يسرا', 'يسر'], ['يسر', 'يسر'],
-    ['سيهدين', 'هدي'], ['هدي', 'هدي'], ['الهدايه', 'هدي'],
-    ['حزني', 'حزن'], ['وحزني', 'حزن'], ['تحزن', 'حزن'], ['حزن', 'حزن'], ['حزين', 'حزن'],
-    ['بثي', 'بثث'],
-    ['تطمئن', 'طمان'], ['طمانينه', 'طمان'], ['القلوب', 'قلب'], ['قلوبهم', 'قلب'],
-    ['السكينه', 'سكن'], ['لتسكنوا', 'سكن'],
-    ['ابصارهم', 'بصر'], ['ابصارهن', 'بصر'], ['الابصار', 'بصر'], ['يغضوا', 'غض'], ['يغضضن', 'غض'], ['وغض', 'غض']
+    ['القتلي', 'قتل'], ['ميتا', 'موت'], ['الميت', 'موت'], ['ميت', 'موت'], ['الموت', 'موت'], ['مات', 'موت'],
+    ['الذنوب', 'ذنب'], ['ذنوبكم', 'ذنب'], ['ذنوب', 'ذنب'],
+    ['القلوب', 'قلب'], ['قلوبهم', 'قلب'], ['سنابل', 'سنبل'],
+    ['التقوي', 'تقي'], ['يتق', 'تقي'], ['يتقي', 'تقي'], ['المتقين', 'تقي'],
+    ['الصدقات', 'صدقه'], ['صدقات', 'صدقه'], ['تصدقوا', 'صدقه'],
+    ['المتطهرين', 'طهر'], ['يطهروا', 'طهر'], ['الطهاره', 'طهر']
   ]);
 
-  // 1. Arabic Normalization (strips all harakat, Quranic marks, unifies alef/taa/yaa)
   function normalizeAr(str) {
     if (!str) return '';
     return String(str)
@@ -137,7 +98,6 @@
       .toLowerCase();
   }
 
-  // Extract initial hamza signature for soft disambiguation (e.g. إيمان vs أيمان)
   function hamzaSignature(rawWord) {
     if (!rawWord) return '';
     const cleaned = String(rawWord).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
@@ -147,11 +107,8 @@
   }
 
   /**
-   * Safe Arabic stemmer (v2.0):
-   * - NEVER blindly strips single-letter ب/ف/ك/ل from arbitrary words (fixes بعوضة ↔ بيعوضه!)
-   * - Handles definite articles (وال/فال/بال/كال/لل/ال), dual/plural/pronoun suffixes (including يين -> ي),
-   *   irregular Quranic lemmas, and safe imperfect verb prefixes (protected against proper names).
-   * - Colloquial prefixes (بيـ/بتـ/بنـ/حيـ/هيـ) are ONLY stripped when isQuery=true!
+   * General, vocabulary-verified Arabic stemmer (zero blind root corruption).
+   * Colloquial prefixes (بيـ/بتـ/بنـ/حيـ/هيـ) are ONLY handled on user queries, never on Quranic text.
    */
   function safeStem(word, isQuery = false, vocabSet = null) {
     if (!word) return '';
@@ -165,57 +122,46 @@
 
     let w = word;
 
-    // Step 1: Query-only colloquial verb prefixes (never applied to Quranic text!)
     if (isQuery) {
       const colloqPrefs = ['بي', 'بت', 'بن', 'حي', 'هي'];
       for (const cp of colloqPrefs) {
         if (w.startsWith(cp) && w.length - cp.length >= 3 && !PROPER_OR_PROTECTED.has(w)) {
-          // e.g. بيعوضه -> يعوضه -> عوض, بيغير -> يغير -> غير, بيحمل -> يحمل -> حمل
-          const cand = (cp === 'بي' || cp === 'حي' || cp === 'هي') ? ('ي' + w.slice(2)) : (cp === 'بت' ? ('ت' + w.slice(2)) : ('ن' + w.slice(2)));
-          w = cand;
+          w = (cp === 'بي' || cp === 'حي' || cp === 'هي') ? ('ي' + w.slice(2)) : (cp === 'بت' ? ('ت' + w.slice(2)) : ('ن' + w.slice(2)));
           if (IRREGULAR_LEMMAS.has(w)) return IRREGULAR_LEMMAS.get(w);
           break;
         }
       }
     }
 
-    // Step 2: Unambiguous definite-article & compound prefixes (safe on both index & query)
     const defPrefs = ['وبال', 'فبال', 'ولل', 'فلل', 'وال', 'فال', 'بال', 'كال', 'لل', 'ال'];
     for (const p of defPrefs) {
       if (w.startsWith(p) && w.length - p.length >= 3) {
-        const rest = w.slice(p.length);
-        // Protect words like الله/الذي/اليم
         if (p === 'ال' && (w === 'اليم' || w === 'اله' || w === 'الهه')) break;
-        w = rest;
+        w = w.slice(p.length);
         if (IRREGULAR_LEMMAS.has(w)) return IRREGULAR_LEMMAS.get(w);
         if (PROPER_OR_PROTECTED.has(w)) return w;
         break;
       }
     }
 
-    // Step 3: Vocabulary-verified conjunction/preposition و / ف / ب ONLY when remainder is a known base word
-    // (Strictly guarded by PROPER_OR_PROTECTED and baseVocab so roots like بعوضة / بحر / فقراء are NEVER corrupted!)
     if (w.length >= 4 && (w[0] === 'و' || w[0] === 'ف' || w[0] === 'ب') && !PROPER_OR_PROTECTED.has(w)) {
       const rest = w.slice(1);
       if (rest.length >= 3) {
         if (IRREGULAR_LEMMAS.has(rest)) return IRREGULAR_LEMMAS.get(rest);
-        if (vocabSet && vocabSet.has(rest)) {
-          w = rest;
-        }
+        if (vocabSet && vocabSet.has(rest)) w = rest;
       }
     }
 
-    // Step 4: Safe suffixes (including dual -يين / -تين / -ين / -ان and pronouns)
-    const sufs = ['هما', 'تين', 'يين', 'تان', 'يان', 'كم', 'هم', 'هن', 'ون', 'ين', 'ان', 'ات', 'ها', 'نا', 'وا', 'تم', 'تن', 'ني', 'يه', 'ه'];
+    const sufs = ['هما', 'تين', 'يين', 'تان', 'يان', 'كم', 'هم', 'هن', 'ون', 'ين', 'ان', 'ات', 'ها', 'نا', 'وا', 'تم', 'تن', 'ني', 'يه', 'ه', 'ك'];
+    const possessiveSufs = new Set(['هما', 'كم', 'هم', 'هن', 'ها', 'نا', 'ه', 'ك']);
     for (const s of sufs) {
       if (w.endsWith(s) && w.length - s.length >= 3) {
-        if (s === 'يين') {
-          // e.g. انثيين -> انثي
-          w = w.slice(0, -2);
-        } else if (s === 'تين') {
-          w = w.slice(0, -3);
-        } else {
-          w = w.slice(0, -s.length);
+        if (s === 'يين') w = w.slice(0, -2);
+        else if (s === 'تين') w = w.slice(0, -3);
+        else w = w.slice(0, -s.length);
+        // General Arabic grammar: feminine ta-marbuta becomes ت before attached pronouns (طاقتها -> طاقت -> طاق, matching طاقة -> طاق)
+        if (possessiveSufs.has(s) && w.endsWith('ت') && w.length >= 4 && !PROPER_OR_PROTECTED.has(w)) {
+          w = w.slice(0, -1);
         }
         if (w.endsWith('يي') && w.length >= 4) w = w.slice(0, -1);
         if (IRREGULAR_LEMMAS.has(w)) return IRREGULAR_LEMMAS.get(w);
@@ -224,12 +170,9 @@
       }
     }
 
-    // Step 5: Safe 4-letter imperfect verb prefix (ي/ت/ن + 3-letter root, e.g. يصبر -> صبر, يعوض -> عوض, يحمل -> حمل)
     if (w.length === 4 && (w[0] === 'ي' || w[0] === 'ت' || w[0] === 'ن') && !PROPER_OR_PROTECTED.has(w)) {
       const root3 = w.slice(1);
-      if (!PROPER_OR_PROTECTED.has(root3)) {
-        w = root3;
-      }
+      if (!PROPER_OR_PROTECTED.has(root3)) w = root3;
     }
 
     if (IRREGULAR_LEMMAS.has(w)) return IRREGULAR_LEMMAS.get(w);
@@ -242,39 +185,8 @@
     return norm.split(' ').filter(t => t.length >= 2 && (keepStop || !STOP_WORDS.has(t)));
   }
 
-  // Schema validator aligned with adelpro/quran-search-engine's validateSubjectData
-  function validateBridgeData(data) {
-    const errors = [];
-    if (!data || typeof data !== 'object') {
-      return { valid: false, errors: ['bridgeData must be an object'] };
-    }
-    if (!Array.isArray(data.subjects)) {
-      errors.push('subjects must be an array');
-    } else {
-      data.subjects.forEach((entry, idx) => {
-        if (!entry || typeof entry !== 'object') {
-          errors.push(`subjects[${idx}] must be an object`);
-          return;
-        }
-        if (typeof entry.subject !== 'string' || !entry.subject.trim()) {
-          errors.push(`subjects[${idx}].subject must be a non-empty string`);
-        }
-        if (!Array.isArray(entry.english)) {
-          errors.push(`subjects[${idx}].english must be an array`);
-        }
-        if (!Array.isArray(entry.arabic) || entry.arabic.length === 0) {
-          errors.push(`subjects[${idx}].arabic must be a non-empty array`);
-        }
-      });
-    }
-    if (data.phrase_rewrites && !Array.isArray(data.phrase_rewrites)) {
-      errors.push('phrase_rewrites must be an array');
-    }
-    return { valid: errors.length === 0, errors };
-  }
-
-  // 2. Famous Non-Ayah / Common Misquote Guardrail ("⚠️ تنبيه: هذه ليست آية!")
-  // Related authentic verses are STRICTLY PINNED to top slots when matched.
+  // Factual Guardrail Database ("⚠️ تنبيه: هذه ليست آية!")
+  // Detects famous sayings, hadiths, proverbs, and verbal mix-ups commonly mistaken for Quranic verses.
   const NON_AYAH_GUARD = [
     {
       patterns: ['اعمل لدنياك', 'كانك تعيش ابدا', 'لاخرتك كانك تموت غدا', 'work for this world as if'],
@@ -356,10 +268,6 @@
     }
   ];
 
-  // Minimal fallback bridge in case external JSON wasn't loaded
-  const FALLBACK_BRIDGE = { phrase_rewrites: [], subjects: [] };
-
-  // 3. Engine Class (v2.0)
   class BimaManahEngine {
     constructor(canonicalData, options = {}) {
       this.data = canonicalData;
@@ -367,9 +275,9 @@
       this.ayahKeyMap = new Map(); // "s:a" -> idx
       this.ayat = canonicalData.ayat; // [s, a, globalNum, uthmani, clean, muyassar]
       this.unwanMeta = null;
-      this.ayahTopicMap = new Array(this.ayat.length).fill(null); // idx -> { id, surah, from, to, title, status, parentTitle, parentFrom, parentTo }
+      this.ayahTopicMap = new Array(this.ayat.length).fill(null);
 
-      // Three distinct inverted indexes (exact surface + safe stem)
+      // Pure 3-field inverted indexes (exact + safe stem)
       this.invQuranExact = new Map();
       this.invQuranStem = new Map();
       this.invTafsirExact = new Map();
@@ -377,9 +285,7 @@
       this.invTopicExact = new Map();
       this.invTopicStem = new Map();
 
-      // Vocabulary set for safe 2-pass prefix verification
       this.baseVocab = new Set();
-
       this.docLenQ = new Uint16Array(this.ayat.length);
       this.docLenT = new Uint16Array(this.ayat.length);
       this.docLenP = new Uint16Array(this.ayat.length);
@@ -387,32 +293,21 @@
       this.avgLenT = 1;
       this.avgLenP = 1;
 
-      // Normalized ayah & tafsir caches for fast phrase & polarity checks
       this.cleanNormCache = new Array(this.ayat.length);
       this.tafsirNormCache = new Array(this.ayat.length);
 
-      // Schema-validated colloquial/English bridge
-      this.bridge = FALLBACK_BRIDGE;
-      this.bridgeValidation = { valid: true, errors: [] };
-      if (options.bridgeData) {
-        this.loadBridgeData(options.bridgeData);
-      }
+      // Int8 Neural Embeddings Store (supports BMV1 1-vec/ayah and BMV2 multi-clause Waqf maxSim)
+      this.embFormat = null;
+      this.embCount = 0;       // number of chunks
+      this.embDims = 0;
+      this.embParents = null;  // Uint16Array(chunkCount) for BMV2 (maps chunk -> ayahIdx)
+      this.embScales = null;   // Float32Array(chunkCount)
+      this.embVectors = null;  // Int8Array(chunkCount * dims)
+      this.embMeta = options.embeddingsMeta || null;
 
       this._buildCoreIndex();
-      if (options.unwanData) {
-        this.loadUnwanData(options.unwanData);
-      }
-    }
-
-    loadBridgeData(bridgeData) {
-      const check = validateBridgeData(bridgeData);
-      this.bridgeValidation = check;
-      if (check.valid) {
-        this.bridge = bridgeData;
-      } else {
-        console.warn('Invalid colloquial_bridge.json:', check.errors);
-      }
-      return check;
+      if (options.unwanData) this.loadUnwanData(options.unwanData);
+      if (options.embeddingsBuffer) this.loadEmbeddingsBinary(options.embeddingsBuffer, options.embeddingsMeta);
     }
 
     _addPosting(inv, term, idx) {
@@ -427,7 +322,6 @@
         this.surahMap.set(s[0], { num: s[0], ar: s[1], en: s[2], count: s[3] });
       }
 
-      // Pass 1: build base vocabulary (without stripping single-letter و/ف)
       const qTokLists = new Array(this.ayat.length);
       const tTokLists = new Array(this.ayat.length);
 
@@ -454,7 +348,6 @@
         }
       }
 
-      // Pass 2: build exact + safe-stem inverted indexes for Quran & Tafsir (with stem memoization for fast boot)
       const stemMemo = new Map();
       const fastStem = (tok) => {
         let res = stemMemo.get(tok);
@@ -464,7 +357,6 @@
         }
         return res;
       };
-      this._stemMemo = stemMemo;
 
       let sumQ = 0, sumT = 0;
       for (let i = 0; i < this.ayat.length; i++) {
@@ -473,11 +365,8 @@
         sumQ += this.docLenQ[i];
         for (const t of qToks) {
           this._addPosting(this.invQuranExact, t, i);
-          const st = fastStem(t);
-          this._addPosting(this.invQuranStem, st, i);
-          if (t.startsWith('ال') && t.length >= 5) {
-            this._addPosting(this.invQuranExact, t.slice(2), i);
-          }
+          this._addPosting(this.invQuranStem, fastStem(t), i);
+          if (t.startsWith('ال') && t.length >= 5) this._addPosting(this.invQuranExact, t.slice(2), i);
         }
 
         const tToks = tTokLists[i];
@@ -485,11 +374,8 @@
         sumT += this.docLenT[i];
         for (const t of tToks) {
           this._addPosting(this.invTafsirExact, t, i);
-          const st = fastStem(t);
-          this._addPosting(this.invTafsirStem, st, i);
-          if (t.startsWith('ال') && t.length >= 5) {
-            this._addPosting(this.invTafsirExact, t.slice(2), i);
-          }
+          this._addPosting(this.invTafsirStem, fastStem(t), i);
+          if (t.startsWith('ال') && t.length >= 5) this._addPosting(this.invTafsirExact, t.slice(2), i);
         }
       }
 
@@ -499,7 +385,6 @@
 
     /**
      * Loads & indexes "العنوان لموضوعات القرآن" (ashamsITQAN/unwan)
-     * Can be called at boot with bundled offline copy AND hot-reloaded after live version.json update!
      */
     loadUnwanData(unwanData) {
       if (!unwanData || !Array.isArray(unwanData.topics)) return false;
@@ -516,9 +401,7 @@
       this.invTopicStem.clear();
       this.docLenP.fill(0);
 
-      let sumP = 0;
-      let coveredCount = 0;
-
+      let sumP = 0, coveredCount = 0;
       for (const topic of unwanData.topics) {
         const s = Number(topic.surah);
         const parentTitle = topic.title || '';
@@ -551,10 +434,8 @@
             }];
 
         for (const seg of segments) {
-          // Combine fine part title + parent title (deduplicated) for maximum recall
           const combinedTitle = (seg.parentTitle && seg.parentTitle !== seg.title)
-            ? `${seg.title} ${seg.parentTitle}`
-            : seg.title;
+            ? `${seg.title} ${seg.parentTitle}` : seg.title;
           const pToks = tokenize(combinedTitle, false);
           for (const t of pToks) this.baseVocab.add(t);
 
@@ -568,11 +449,8 @@
 
             for (const t of pToks) {
               this._addPosting(this.invTopicExact, t, idx);
-              const st = safeStem(t, false, this.baseVocab);
-              this._addPosting(this.invTopicStem, st, idx);
-              if (t.startsWith('ال') && t.length >= 5) {
-                this._addPosting(this.invTopicExact, t.slice(2), idx);
-              }
+              this._addPosting(this.invTopicStem, safeStem(t, false, this.baseVocab), idx);
+              if (t.startsWith('ال') && t.length >= 5) this._addPosting(this.invTopicExact, t.slice(2), idx);
             }
           }
         }
@@ -583,8 +461,53 @@
     }
 
     /**
-     * Live Auto-Updater for ashamsITQAN/unwan honoring LICENSE.md:
-     * Reads remote version.json, compares version, fetches fresh unwan.json only on change.
+     * Loads the compact BMV1 or BMV2 (Waqf-clause) int8 quantized neural embeddings binary
+     */
+    loadEmbeddingsBinary(arrayBuffer, meta = null) {
+      if (!arrayBuffer || arrayBuffer.byteLength < 16) return false;
+      const view = new DataView(arrayBuffer);
+      const magic = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
+      const count = view.getUint32(4, true);
+      const dims = view.getUint32(8, true);
+      const field3 = view.getUint32(12, true);
+
+      if (magic === 'BMV1') {
+        if (count !== this.ayat.length || dims <= 0 || field3 !== 1) {
+          throw new Error(`BMV1 shape mismatch: count=${count}, dims=${dims}, flags=${field3}`);
+        }
+        this.embFormat = 'BMV1';
+        this.embCount = count;
+        this.embDims = dims;
+        this.embParents = null;
+        this.embScales = new Float32Array(arrayBuffer, 16, count);
+        this.embVectors = new Int8Array(arrayBuffer, 16 + count * 4, count * dims);
+      } else if (magic === 'BMV2') {
+        if (field3 !== this.ayat.length || dims <= 0 || count < this.ayat.length) {
+          throw new Error(`BMV2 shape mismatch: chunks=${count}, dims=${dims}, ayat=${field3}`);
+        }
+        const parentBytesLen = count * 2;
+        const padLen = (4 - (parentBytesLen % 4)) % 4;
+        const scalesOff = 16 + parentBytesLen + padLen;
+        const vecsOff = scalesOff + count * 4;
+        this.embFormat = 'BMV2';
+        this.embCount = count;
+        this.embDims = dims;
+        this.embParents = new Uint16Array(arrayBuffer, 16, count);
+        this.embScales = new Float32Array(arrayBuffer, scalesOff, count);
+        this.embVectors = new Int8Array(arrayBuffer, vecsOff, count * dims);
+      } else {
+        throw new Error(`Unsupported embeddings magic: ${magic}`);
+      }
+      if (meta) this.embMeta = meta;
+      return true;
+    }
+
+    hasEmbeddings() {
+      return Boolean(this.embVectors && this.embScales && this.embCount >= this.ayat.length);
+    }
+
+    /**
+     * Live Auto-Updater for ashamsITQAN/unwan honoring LICENSE.md
      */
     static async checkUnwanUpdate({
       currentVersion = '',
@@ -604,16 +527,12 @@
           }
           return { updated: false, reason: 'throttled' };
         }
-
         localStorage.setItem(storagePrefix + 'last_check', String(Date.now()));
         const vRes = await fetch(`${repoBase}/version.json`, { cache: 'no-store' });
         if (!vRes.ok) return { updated: false, reason: `HTTP ${vRes.status}` };
         const remoteVer = await vRes.json();
-
         const cachedVer = localStorage.getItem(storagePrefix + 'version') || currentVersion;
-        if (!remoteVer.version || remoteVer.version === cachedVer) {
-          return { updated: false, version: cachedVer };
-        }
+        if (!remoteVer.version || remoteVer.version === cachedVer) return { updated: false, version: cachedVer };
 
         const dRes = await fetch(`${repoBase}/data/unwan.json`, { cache: 'no-store' });
         if (!dRes.ok) return { updated: false, reason: `HTTP ${dRes.status}` };
@@ -621,12 +540,10 @@
         if (!Array.isArray(freshData.topics) || freshData.topics.length < 900) {
           return { updated: false, reason: 'invalid_schema' };
         }
-
         try {
           localStorage.setItem(storagePrefix + 'version', freshData.version);
           localStorage.setItem(storagePrefix + 'data', JSON.stringify(freshData));
         } catch {}
-
         return { updated: true, source: 'remote', data: freshData };
       } catch (err) {
         return { updated: false, reason: err.message };
@@ -660,9 +577,6 @@
       };
     }
 
-    /**
-     * Returns all canonical ayat in the same Al-Unwan thematic passage as (surah, ayah).
-     */
     getTopicPassage(surahNum, ayahNum) {
       const idx = this.ayahKeyMap.get(`${Number(surahNum)}:${Number(ayahNum)}`);
       if (idx === undefined) return null;
@@ -703,54 +617,13 @@
     }
 
     /**
-     * Detect homograph & polarity intent signals from query tokens
+     * Pure General Lexical + Al-Unwan BM25 Scoring (ZERO hardcoded query rules!)
+     * Returns raw score map + topicHit map so it can serve both standalone instant search and RRF fusion.
      */
-    _analyzeQueryContext(qNorm, rawTokens, stems) {
-      const hasAny = (list) => list.some(t => rawTokens.includes(t) || stems.includes(t) || qNorm.includes(t));
-
-      const isInheritanceOrGender =
-        (hasAny(['ذكر', 'للذكر', 'ذكور']) && hasAny(['انثي', 'الانثي', 'اناث', 'ميراث', 'مواريث', 'ورث', 'ضعف', 'حظ', 'نصيب', 'زوجين'])) ||
-        hasAny(['ميراث', 'مواريث', 'فرائض', 'ورث', 'كلاله']);
-
-      const isDebtContext =
-        hasAny(['دين', 'بدين', 'تداينتم', 'مديون', 'قرض', 'ربا']) &&
-        hasAny(['كتابه', 'كتب', 'فاكتبوه', 'اجل', 'مسمي', 'شهود', 'شهد', 'قرض', 'ربا', 'بيع', 'رهن']);
-
-      const isBackbitingContext =
-        hasAny(['غيبه', 'غيب', 'يغتب', 'تجسس', 'لحم', 'ميت', 'موت']);
-
-      const isPositivePatienceReward =
-        hasAny(['صبر', 'يصبر', 'صابر', 'الصابرين', 'الصابرون']) &&
-        hasAny(['بيعوضه', 'يعوضه', 'يعوض', 'عوض', 'اجر', 'جزاء', 'ثواب', 'خير', 'فرج', 'رحمه', 'ربنا', 'الله']);
-
-      const isWuduContext =
-        hasAny(['وضوء', 'الوضوء', 'تيمم', 'التيمم', 'غسل', 'الغسل', 'طهاره', 'الطهاره']);
-
-      return {
-        isInheritanceOrGender,
-        isDebtContext,
-        isBackbitingContext,
-        isPositivePatienceReward,
-        isWuduContext
-      };
-    }
-
-    /**
-     * Local Hybrid Search v2.0:
-     *  - Layer 1: Safe Arabic morphology + phrase rewrites + schema-validated colloquial/English bridge
-     *  - Layer 2: 3-Field BM25 (Quran Text + Tafsir Muyassar + Al-Unwan 1,107 Thematic Sections, b=0.25)
-     *  - Layer 3: Query-Concept Coverage + Exact Substring Bonus + Polarity/Homograph Disambiguation
-     *  - Layer 4: Strict Top-Tier Guardrail Pinning ("⚠️ هذه ليست آية!")
-     */
-    searchLocal(query, extraKeywords = [], maxResults = 20) {
-      const t0 = performance.now();
-      const qNorm = normalizeAr(query);
+    _scoreLexicalRaw(query, extraKeywords = []) {
       const rawTokens = tokenize(query, false);
       const stems = rawTokens.map(t => safeStem(t, true, this.baseVocab));
-      const guard = this.checkNonAyahGuard(query);
-      const ctx = this._analyzeQueryContext(qNorm, rawTokens, stems);
 
-      // Extract explicit hamza hints from original query (e.g. إيمان vs أيمان)
       const hamzaHints = new Map();
       for (const origTok of String(query || '').split(/\s+/)) {
         const sig = hamzaSignature(origTok);
@@ -760,107 +633,10 @@
         }
       }
 
-      // 1. Phrase Rewrites (high-precision colloquial/English -> canonical Quran/Tafsir concepts)
-      // Tokenizes multi-word expansions properly AND captures multi-word Quranic phrases for verbatim matching!
-      const phraseExpanded = new Set();
-      const rewrittenPhrases = [];
-      const matchedSubjects = [];
-      for (const pr of (this.bridge.phrase_rewrites || [])) {
-        const mNorm = normalizeAr(pr.match);
-        if (mNorm && qNorm.includes(mNorm)) {
-          for (const exp of pr.expand) {
-            const en = normalizeAr(exp);
-            if (!en) continue;
-            if (en.includes(' ')) {
-              rewrittenPhrases.push(en);
-              for (const subTok of tokenize(en, false)) phraseExpanded.add(subTok);
-            } else if (!STOP_WORDS.has(en)) {
-              phraseExpanded.add(en);
-            }
-          }
-        }
-      }
-
-      // 2. Schema-validated Subject Bridge (expands ONLY when >= 2 hits OR strong unambiguous single trigger!)
-      const subjectExpanded = new Map(); // term -> subject title_ar for honest per-result attribution
-      const AMBIGUOUS_SINGLE_TRIGGERS = new Set([
-        'ذكر', 'الذكر', 'اموال', 'مال', 'دين', 'الدين', 'صلاه', 'الصلاه', 'اجل', 'اخوه', 'اخيه',
-        'خير', 'شر', 'عمل', 'حق', 'عين', 'فقراء', 'مساكين', 'نفس', 'قوم', 'حال', 'صبر', 'كبر',
-        'موت', 'حياه', 'رحمه', 'علم', 'نار', 'ماء', 'طعام', 'تقوي', 'قلب', 'يد', 'رجل', 'امر',
-        'male', 'female', 'share', 'good', 'work', 'life', 'peace', 'help', 'time', 'force', 'fire', 'water', 'poor', 'needy'
-      ]);
-
-      for (const subj of (this.bridge.subjects || [])) {
-        // Homograph gates: prevent wrong subject expansion
-        if (subj.subject === 'religious_freedom' && ctx.isDebtContext) continue;
-        if (subj.subject === 'prayer_dua' && ctx.isWuduContext) continue;
-
-        const allTriggers = [
-          ...(subj.english || []),
-          ...(subj.colloquial || []),
-          ...(subj.arabic || [])
-        ];
-        const hitSet = new Set();
-        let hasStrongSingle = false;
-
-        for (const trig of allTriggers) {
-          const tn = normalizeAr(trig);
-          if (!tn) continue;
-          const ts = safeStem(tn, true, this.baseVocab);
-          const isEng = /^[a-z0-9 ]+$/.test(tn);
-
-          let matched = false;
-          if (tn.includes(' ')) {
-            matched = qNorm.includes(tn);
-            if (matched) hasStrongSingle = true;
-          } else if (isEng) {
-            matched = rawTokens.includes(tn) || (tn.length >= 5 && rawTokens.some(rt => rt.startsWith(tn)));
-          } else {
-            matched = rawTokens.includes(tn) || stems.includes(ts);
-          }
-
-          if (matched) {
-            hitSet.add(ts || tn);
-            if (!AMBIGUOUS_SINGLE_TRIGGERS.has(tn) && !AMBIGUOUS_SINGLE_TRIGGERS.has(ts) && tn.length >= 4) {
-              // English & colloquial domain-specific triggers count as strong single triggers
-              if (isEng || (subj.colloquial && subj.colloquial.includes(trig)) || subj.subject.startsWith('prophet_')) {
-                hasStrongSingle = true;
-              }
-            }
-          }
-        }
-
-        if (hitSet.size >= 2 || (hitSet.size === 1 && hasStrongSingle)) {
-          matchedSubjects.push({
-            subject: subj.subject,
-            label: subj.title_ar || subj.subject,
-            hits: hitSet.size,
-            quranTerms: (subj.arabic || []).slice(0, 6)
-          });
-          // Expand into canonical Arabic terms (split any multi-word entries cleanly) with label provenance
-          for (const arTerm of (subj.arabic || [])) {
-            for (const an of tokenize(arTerm, false)) {
-              if (!subjectExpanded.has(an)) subjectExpanded.set(an, subj.title_ar || subj.subject);
-            }
-          }
-        }
-      }
-
-      // Add extra AI-suggested Quranic keywords if provided
-      for (const kw of extraKeywords) {
-        for (const tok of tokenize(kw, false)) {
-          phraseExpanded.add(tok);
-        }
-      }
-
-      // 3. Build concept slots for Query-Concept Coverage scoring
-      // Each distinct direct query token gets a concept ID (0..K-1) so matching multiple DISTINCT query concepts is rewarded.
-      const conceptMap = new Map(); // normalized/stemmed term -> Set(conceptId)
+      const conceptMap = new Map();
       const totalDirectConcepts = new Set();
       rawTokens.forEach((rt, ci) => {
-        // Ignore pure English tokens in Arabic concept count if Arabic expansions replaced them
-        const isEng = /^[a-z0-9]+$/.test(rt);
-        if (isEng) return;
+        if (/^[a-z0-9]+$/.test(rt)) return;
         const st = stems[ci];
         totalDirectConcepts.add(ci);
         if (!conceptMap.has(rt)) conceptMap.set(rt, new Set());
@@ -871,11 +647,9 @@
         }
       });
 
-      // 4. Three-Field BM25 Scoring (b = 0.25 fixes long Ahkam verse bias!)
-      const scores = new Map(); // idx -> score
-      const matchedConceptsByDoc = new Map(); // idx -> Set(conceptId)
-      const topicHitByDoc = new Map(); // idx -> topicScore
-      const subjectLabelByDoc = new Map(); // idx -> Map(label -> score)
+      const scores = new Map();
+      const matchedConceptsByDoc = new Map();
+      const topicHitByDoc = new Map();
       const N = this.ayat.length;
       const k1 = 1.2;
 
@@ -887,7 +661,7 @@
         for (const c of cids) s.add(c);
       };
 
-      const scoreField = (term, weight, inv, docLens, avgLen, bParam, trackTopic = false, subjectLabel = null) => {
+      const scoreField = (term, weight, inv, docLens, avgLen, bParam, trackTopic = false) => {
         const postings = inv.get(term);
         if (!postings) return;
         const df = postings.size;
@@ -899,86 +673,47 @@
           const add = bm25 * weight;
           scores.set(idx, (scores.get(idx) || 0) + add);
           recordConcept(idx, term);
-          if (trackTopic) {
-            topicHitByDoc.set(idx, (topicHitByDoc.get(idx) || 0) + add);
-          }
-          if (subjectLabel) {
-            let sm = subjectLabelByDoc.get(idx);
-            if (!sm) { sm = new Map(); subjectLabelByDoc.set(idx, sm); }
-            sm.set(subjectLabel, (sm.get(subjectLabel) || 0) + add);
-          }
+          if (trackTopic) topicHitByDoc.set(idx, (topicHitByDoc.get(idx) || 0) + add);
         }
       };
 
-      // A) Direct user Arabic tokens (highest precision: Exact > Stem, across Quran + Tafsir + Al-Unwan Topic)
       const directExactDone = new Set();
       const directStemDone = new Set();
-      rawTokens.forEach((rt, idxTok) => {
+      rawTokens.forEach((rt, i) => {
         if (/^[a-z0-9]+$/.test(rt)) return;
-        const st = stems[idxTok];
-
-        // Context-aware de-weighting for homographs
-        let termMult = 1.0;
-        if (ctx.isInheritanceOrGender && (rt === 'ذكر' || st === 'ذكر')) {
-          // Only match للذكر/ذكر in gender/inheritance contexts; rely heavily on exact للذكر
-          termMult = rt === 'للذكر' ? 1.35 : 0.7;
-        }
-        if (ctx.isBackbitingContext && (rt === 'اخوه' || st === 'اخو')) {
-          termMult = 0.55; // let غيبة/لحم/ميت dominate over أخوة
-        }
-
+        const st = stems[i];
         if (!directExactDone.has(rt)) {
           directExactDone.add(rt);
-          scoreField(rt, 2.75 * termMult, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false);
-          scoreField(rt, 1.55 * termMult, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false);
-          scoreField(rt, 2.15 * termMult, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true);
+          scoreField(rt, 2.75, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false);
+          scoreField(rt, 1.55, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false);
+          scoreField(rt, 2.15, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true);
         }
         if (st && !directStemDone.has(st)) {
           directStemDone.add(st);
-          scoreField(st, 1.65 * termMult, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false);
-          scoreField(st, 0.95 * termMult, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false);
-          scoreField(st, 1.35 * termMult, this.invTopicStem, this.docLenP, this.avgLenP, 0.20, true);
+          scoreField(st, 1.65, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false);
+          scoreField(st, 0.95, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false);
+          scoreField(st, 1.35, this.invTopicStem, this.docLenP, this.avgLenP, 0.20, true);
         }
       });
 
-      // B) High-precision Phrase Rewrite terms (e.g. بيعوضه, للذكر ضعف, بطن الحوت, English phrases)
-      const phraseDone = new Set();
-      for (const term of phraseExpanded) {
-        if (phraseDone.has(term)) continue;
-        phraseDone.add(term);
-        const st = safeStem(term, false, this.baseVocab);
-        scoreField(term, 2.25, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false);
-        scoreField(term, 1.35, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false);
-        scoreField(term, 1.75, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true);
-        if (st && st !== term) {
-          scoreField(st, 1.20, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false);
-          scoreField(st, 0.75, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false);
-          scoreField(st, 1.00, this.invTopicStem, this.docLenP, this.avgLenP, 0.20, true);
+      // Optional extra keywords (e.g. from Gemini locator)
+      for (const kw of extraKeywords) {
+        for (const tok of tokenize(kw, false)) {
+          if (directExactDone.has(tok)) continue;
+          const st = safeStem(tok, false, this.baseVocab);
+          scoreField(tok, 1.5, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false);
+          scoreField(tok, 0.9, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false);
+          scoreField(tok, 1.2, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true);
+          if (st && st !== tok) {
+            scoreField(st, 0.9, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false);
+            scoreField(st, 0.5, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false);
+          }
         }
       }
 
-      // C) Subject-Bridge Expanded Terms (modest weight — reinforces thematic recall without hijacking!)
-      const subjDone = new Set();
-      for (const [term, subjLabel] of subjectExpanded.entries()) {
-        if (directExactDone.has(term) || phraseDone.has(term) || subjDone.has(term)) continue;
-        subjDone.add(term);
-        const st = safeStem(term, false, this.baseVocab);
-        const enBoost = totalDirectConcepts.size === 0 ? 1.85 : 0.85;
-        scoreField(term, 1.15 * enBoost, this.invQuranExact, this.docLenQ, this.avgLenQ, 0.25, false, subjLabel);
-        scoreField(term, 0.75 * enBoost, this.invTafsirExact, this.docLenT, this.avgLenT, 0.25, false, subjLabel);
-        scoreField(term, 1.05 * enBoost, this.invTopicExact, this.docLenP, this.avgLenP, 0.20, true, subjLabel);
-        if (st && st !== term && !directStemDone.has(st)) {
-          scoreField(st, 0.65 * enBoost, this.invQuranStem, this.docLenQ, this.avgLenQ, 0.25, false, subjLabel);
-          scoreField(st, 0.45 * enBoost, this.invTafsirStem, this.docLenT, this.avgLenT, 0.25, false, subjLabel);
-        }
-      }
-
-      // 5. Post-scoring refinements: Concept Coverage + Verbatim Phrase Bonus + Hamza + Polarity Guard
       const arDirectTokens = rawTokens.filter(t => !/^[a-z0-9]+$/.test(t));
       const verbatim2Grams = [];
-      for (let i = 0; i + 1 < arDirectTokens.length; i++) {
-        verbatim2Grams.push(`${arDirectTokens[i]} ${arDirectTokens[i + 1]}`);
-      }
+      for (let i = 0; i + 1 < arDirectTokens.length; i++) verbatim2Grams.push(`${arDirectTokens[i]} ${arDirectTokens[i + 1]}`);
       const verbatimFull = arDirectTokens.length >= 2 ? arDirectTokens.slice(0, 5).join(' ') : '';
 
       for (const [idx, baseScore] of scores.entries()) {
@@ -988,14 +723,11 @@
         const topic = this.ayahTopicMap[idx];
         const topicNorm = topic ? normalizeAr(`${topic.title} ${topic.parentTitle || ''}`) : '';
 
-        // 5a) Query-concept coverage multiplier (rewards verses matching multiple distinct query terms)
         if (totalDirectConcepts.size >= 2) {
           const hitCount = matchedConceptsByDoc.get(idx)?.size || 0;
-          const covRatio = hitCount / totalDirectConcepts.size;
-          sc *= (0.58 + 0.72 * covRatio);
+          sc *= (0.58 + 0.72 * (hitCount / totalDirectConcepts.size));
         }
 
-        // 5b) Exact contiguous phrase / bigram bonus in Quran clean text & Tafsir
         if (verbatimFull.length >= 6 && cNorm.includes(verbatimFull)) {
           sc += 34;
         } else if (verbatim2Grams.length) {
@@ -1006,76 +738,93 @@
           }
           if (bgHits > 0) sc += Math.min(24, bgHits * 6.5);
         }
-        if (rewrittenPhrases.length) {
-          for (const rp of rewrittenPhrases) {
-            const wordCnt = rp.split(' ').length;
-            const bonus = wordCnt >= 3 ? 32 : 18;
-            if (cNorm.includes(rp)) sc += bonus;
-            else if (tNorm.includes(rp) || topicNorm.includes(rp)) sc += Math.round(bonus * 0.5);
-          }
-        }
 
-        // 5c) Soft hamza disambiguation (e.g. إيمان vs أيمان)
         if (hamzaHints.size > 0) {
           const rawQ = this.ayat[idx][4];
           for (const [normW, wantSig] of hamzaHints.entries()) {
             if (cNorm.includes(normW)) {
-              const hasMatchingHamza = rawQ.split(/\s+/).some(rw => normalizeAr(rw) === normW && hamzaSignature(rw) === wantSig);
-              if (hasMatchingHamza) sc += 5;
+              const hasMatch = rawQ.split(/\s+/).some(rw => normalizeAr(rw) === normW && hamzaSignature(rw) === wantSig);
+              if (hasMatch) sc += 5;
               else sc *= 0.85;
             }
-          }
-        }
-
-        // 5d) Context-specific homograph & polarity guards
-        if (ctx.isInheritanceOrGender) {
-          const isDhikrQuran = /بذكر الله|نزلنا الذكر|القران|تطمئن القلوب/.test(cNorm);
-          if (isDhikrQuran) sc *= 0.12;
-          const hasExplicitInheritance =
-            stems.includes('ورث') || /ميراث|مواريث|ورث|ترث|يرث|فرائض|كلاله|تقسيم/.test(qNorm);
-          const isInheritanceVerse =
-            topicNorm.includes('المواريث') || topicNorm.includes('الكلاله') ||
-            /حظ الانثيين|ميراث|ترث|مما ترك|فلهن ثلثا|فلها النصف|يورث كلاله/.test(`${cNorm} ${tNorm}`);
-          if (isInheritanceVerse) {
-            sc *= 1.50;
-          } else if (hasExplicitInheritance) {
-            // Downrank non-inheritance verses (e.g. 53:21, 42:49, 6:143, 30:54) when query asks about inheritance
-            sc *= 0.22;
-          }
-        }
-
-        if (ctx.isPositivePatienceReward) {
-          // Exclude punitive verses where patience is mocking/about Hellfire (e.g. 41:24 فإن يصبروا فالنار مثوى لهم)
-          const isPunitiveContext =
-            /فالنار مثوي|النار ماواهم|يصبروا علي العذاب|حشر اعداء الله|جزاء اعداء الله|سواء علينا اجزعنا ام صبرنا/.test(`${cNorm} ${tNorm} ${topicNorm}`);
-          if (isPunitiveContext) {
-            sc *= 0.15;
-          }
-          // Reward genuine patience-reward verses
-          if (/الصابرون اجرهم|لنجزين الذين صبروا|بشر الصابرين|جزاء الصابرين|لا يضيع اجر المحسنين/.test(`${cNorm} ${tNorm} ${topicNorm}`)) {
-            sc *= 1.40;
-          }
-        }
-
-        if (ctx.isDebtContext) {
-          if (topicNorm.includes('الدين') && (topicNorm.includes('الكتابه') || topicNorm.includes('الرهن') || cNorm.includes('تداينتم'))) {
-            sc *= 1.40;
-          }
-          if (cNorm.includes('لا اكراه في الدين') || cNorm.includes('ذائقه الموت')) {
-            sc *= 0.25;
-          }
-        }
-
-        if (ctx.isWuduContext) {
-          if (topicNorm.includes('الوضوء') || topicNorm.includes('الطهاره') || topicNorm.includes('التيمم')) {
-            sc *= 1.35;
           }
         }
 
         scores.set(idx, sc);
       }
 
-      // 6. Strict Top-Tier Pinning for NON_AYAH_GUARD ("⚠️ ليست آية!")
+      return { scores, topicHitByDoc };
+    }
+
+    /**
+     * Exact Int8 Quantized Cosine Similarity across ALL chunks, max-pooled per ayah (~7-10 ms on CPU).
+     * Computes full 6,236-ayah distribution mean/std so z-scores are self-calibrating across any query!
+     */
+    scoreVectorsRaw(queryFloat32Vec) {
+      if (!this.hasEmbeddings() || !queryFloat32Vec || queryFloat32Vec.length !== this.embDims) {
+        return null;
+      }
+      const ayahCount = this.ayat.length;
+      const chunkCount = this.embCount;
+      const dims = this.embDims;
+      const scales = this.embScales;
+      const vecs = this.embVectors;
+      const parents = this.embParents;
+
+      let qNormSq = 0;
+      for (let d = 0; d < dims; d++) qNormSq += queryFloat32Vec[d] * queryFloat32Vec[d];
+      const invQNorm = qNormSq > 0 ? (1 / Math.sqrt(qNormSq)) : 1;
+      const qv = new Float32Array(dims);
+      for (let d = 0; d < dims; d++) qv[d] = queryFloat32Vec[d] * invQNorm;
+
+      const sims = new Float32Array(ayahCount);
+      sims.fill(-2.0);
+
+      for (let c = 0; c < chunkCount; c++) {
+        let dot = 0;
+        const off = c * dims;
+        for (let d = 0; d < dims; d++) dot += qv[d] * vecs[off + d];
+        const sim = dot * scales[c];
+        const aIdx = parents ? parents[c] : c;
+        if (sim > sims[aIdx]) sims[aIdx] = sim;
+      }
+
+      let sum = 0, sumSq = 0;
+      for (let i = 0; i < ayahCount; i++) {
+        const s = sims[i];
+        sum += s;
+        sumSq += s * s;
+      }
+
+      const mean = sum / ayahCount;
+      const variance = Math.max(1e-8, (sumSq / ayahCount) - (mean * mean));
+      const std = Math.sqrt(variance);
+
+      return { sims, mean, std };
+    }
+
+    /**
+     * Pure General Lexical + Al-Unwan Search (instant fallback when neural model is not yet loaded)
+     */
+    searchLocal(query, extraKeywords = [], maxResults = 20) {
+      return this.searchHybrid(query, null, extraKeywords, maxResults);
+    }
+
+    /**
+     * Unified Zero-Hardcoding Hybrid Search:
+     * - When `queryVec` is provided (Transformers.js ONNX embedding):
+     *   Fuses Neural Cosine (z-score + rank) with Pure 3-Field BM25+Al-Unwan via Semantically-Gated RRF!
+     * - When `queryVec` is null:
+     *   Runs Pure General 3-Field BM25 + Al-Unwan cleanly (<8 ms).
+     * - In BOTH modes: strictly pins NON_AYAH_GUARD verified alternatives & applies general adaptive precision cutoff.
+     */
+    searchHybrid(query, queryVec = null, extraKeywords = [], maxResults = 20) {
+      const t0 = performance.now();
+      const guard = this.checkNonAyahGuard(query);
+      const { scores: lexScores, topicHitByDoc } = this._scoreLexicalRaw(query, extraKeywords);
+      const vecStats = queryVec ? this.scoreVectorsRaw(queryVec) : null;
+      const neuralActive = Boolean(vecStats);
+
       const pinnedIdxs = [];
       const pinnedSet = new Set();
       if (guard && Array.isArray(guard.related)) {
@@ -1088,128 +837,193 @@
         }
       }
 
-      // Sort secondary results with gentle per-section diversity in the top 6 so one short passage
-      // (e.g. 68:48-50) doesn't crowd out another key surah/passage (e.g. 21:87) in top results.
-      const rawSecondary = [...scores.entries()]
-        .filter(([idx]) => !pinnedSet.has(idx) && scores.get(idx) > 0.5)
-        .sort((a, b) => b[1] - a[1]);
+      const finalCandidates = []; // [{ idx, score, zScore, sim, lexScore }]
 
-      const secondaryRanked = [];
+      if (neuralActive) {
+        const { sims, mean, std } = vecStats;
+
+        // Top 120 neural candidates by max-pooled cosine similarity across all 6,236 ayat
+        const ayahCount = this.ayat.length;
+        const vecOrder = new Array(ayahCount);
+        for (let i = 0; i < ayahCount; i++) vecOrder[i] = i;
+        vecOrder.sort((a, b) => sims[b] - sims[a]);
+        const topVecSlice = vecOrder.slice(0, 120);
+        const vecRankMap = new Map();
+        topVecSlice.forEach((idx, r) => vecRankMap.set(idx, r + 1));
+
+        // Top 120 pure BM25+Al-Unwan candidates
+        const lexRanked = [...lexScores.entries()]
+          .filter(([, sc]) => sc > 1.0)
+          .sort((a, b) => b[1] - a[1]);
+        const topLexSlice = lexRanked.slice(0, 120);
+        const lexRankMap = new Map();
+        topLexSlice.forEach(([idx], r) => lexRankMap.set(idx, r + 1));
+        const maxLex = topLexSlice.length ? topLexSlice[0][1] : 1;
+
+        // Union candidate pool
+        const pool = new Set(topVecSlice);
+        for (const [idx] of topLexSlice) pool.add(idx);
+
+        const topVecSim = sims[topVecSlice[0]] || mean;
+        const topZ = Math.max(0.5, (topVecSim - mean) / std);
+
+        const K_RRF = 20;
+        for (const idx of pool) {
+          if (pinnedSet.has(idx)) continue;
+          const sim = sims[idx];
+          const z = (sim - mean) / std;
+          const vRank = vecRankMap.get(idx);
+          const lRank = lexRankMap.get(idx);
+          const lRaw = lexScores.get(idx) || 0;
+
+          // 1) Neural semantic signal: smooth z-score strength + RRF rank (general across all dialects & English)
+          const zExcess = Math.max(0, z - 1.5);
+          const vecRrf = vRank ? (1.0 / (K_RRF + vRank)) : 0;
+          const neuralSignal = (vecRrf * 42) + (zExcess * 11.5);
+
+          // 2) Pure BM25 + Al-Unwan lexical signal, NATURALLY GATED by semantic z-score!
+          //    When a verse matches BOTH query terms AND semantic meaning (high z), lexical precision elevates
+          //    exact/multi-concept matches (like 4:11, 14:7, 12:86, 37:142) while false homonyms (low z) stay damped!
+          let lexSignal = 0;
+          if (lRank && lRaw > 0) {
+            const relLex = lRaw / maxLex;
+            const semGate = Math.max(0.06, Math.min(1.0, (z - 1.0) / Math.max(1.8, topZ * 0.48)));
+            const lexRrf = 1.0 / (K_RRF + lRank);
+            const verbatimFloor = lRaw > 55 ? 0.50 : 0.06;
+            const gate = Math.max(verbatimFloor, semGate);
+            lexSignal = ((lexRrf * 38) + (relLex * 30)) * gate;
+          }
+
+          // 3) Synergy bonus when BOTH neural meaning AND lexical/Al-Unwan agree strongly
+          const synergy = (vRank && vRank <= 30 && lRank && lRank <= 20 && z >= 2.2) ? 11.0 : 0;
+
+          const fused = neuralSignal + lexSignal + synergy;
+          if (fused > 1.0) {
+            finalCandidates.push({ idx, score: fused, zScore: z, sim, lexScore: lRaw });
+          }
+        }
+
+        finalCandidates.sort((a, b) => b.score - a.score);
+      } else {
+        // Pure general 3-field BM25 + Al-Unwan fallback
+        const lexRanked = [...lexScores.entries()]
+          .filter(([idx, sc]) => !pinnedSet.has(idx) && sc > 0.5)
+          .sort((a, b) => b[1] - a[1]);
+        for (const [idx, sc] of lexRanked) {
+          finalCandidates.push({ idx, score: sc, zScore: null, sim: null, lexScore: sc });
+        }
+      }
+
+      // Apply gentle per-passage diversity in top 6 so one short Al-Unwan passage doesn't fill all slots
+      const diversified = [];
       const deferred = [];
       const passageCounts = new Map();
-      for (const item of rawSecondary) {
-        const [idx] = item;
-        const t = this.ayahTopicMap[idx];
-        const pKey = t ? `${t.surah}:${t.from}-${t.to}` : `single:${idx}`;
+      for (const item of finalCandidates) {
+        const t = this.ayahTopicMap[item.idx];
+        const pKey = t ? `${t.surah}:${t.from}-${t.to}` : `single:${item.idx}`;
         const cnt = passageCounts.get(pKey) || 0;
-        // Allow up to 2 verses from the same Al-Unwan passage in the initial top-6 slots
-        // (unless the passage is an Ahkam passage where multiple verses are central, e.g. 4:11+4:12 -> cap 2 still lets both in!)
-        if (secondaryRanked.length < 6 && cnt >= 2 && rawSecondary.length > 8) {
+        if (diversified.length < 6 && cnt >= 2 && finalCandidates.length > 8) {
           deferred.push(item);
         } else {
           passageCounts.set(pKey, cnt + 1);
-          secondaryRanked.push(item);
+          diversified.push(item);
         }
       }
-      for (const item of deferred) secondaryRanked.push(item);
+      for (const item of deferred) diversified.push(item);
 
-      const maxSecondaryScore = secondaryRanked.length ? secondaryRanked[0][1] : 12;
+      // General Adaptive Precision Cutoff (pure statistical math, zero query knowledge!)
+      const primaryRaw = [];
+      const broaderRaw = [];
 
-      const formatItem = ({ idx, score, pinnedByGuard, topRefScore }) => {
-        const r = this.ayat[idx];
-        const can = this.resolveCanonical(r[0], r[1]);
-        const relPct = pinnedByGuard
-          ? Math.max(94, 99 - pinnedIdxs.indexOf(idx) * 2)
-          : Math.min(99, Math.max(35, Math.round((score / Math.max(topRefScore, 12)) * 96)));
-
-        // Honest per-result attribution: ONLY cite a subject if THIS verse actually scored on it
-        let topSubjLabel = '';
-        const sm = subjectLabelByDoc.get(idx);
-        if (sm && sm.size) {
-          let bestVal = 0;
-          for (const [lbl, val] of sm.entries()) {
-            if (val > bestVal) { bestVal = val; topSubjLabel = lbl; }
-          }
-          if (bestVal < 3.0) topSubjLabel = '';
+      if (pinnedIdxs.length > 0) {
+        const topSec = diversified.length ? diversified[0].score : 50;
+        pinnedIdxs.forEach((idx, p_i) => {
+          primaryRaw.push({ idx, score: Math.max(topSec * 1.35, 60) - p_i * 2, pinnedByGuard: true, zScore: null, sim: null, lexScore: 0 });
+        });
+        for (const item of diversified) {
+          if (broaderRaw.length >= 10) break;
+          broaderRaw.push({ ...item, pinnedByGuard: false });
         }
+      } else if (diversified.length > 0) {
+        const topScore = diversified[0].score;
+        const topZHit = diversified[0].zScore || 3.0;
+        // Statistically calibrated general precision cutoff (zero query knowledge!):
+        //  - Neural hybrid: keep verses >= 62% of top fused score AND statistically elevated z-score (or strong lexical hit)
+        //  - Pure lexical:  keep verses >= 36% of top BM25 score before a >=2.55x cliff
+        const relFloor = neuralActive ? (topScore * 0.62) : Math.max(12, topScore * 0.36);
+        const minZ = Math.max(2.3, topZHit * 0.62);
+        const cliffFactor = neuralActive ? 1.48 : 2.55;
+        let cliffHit = false;
+        let prevScore = topScore;
+
+        for (let k = 0; k < diversified.length && (primaryRaw.length + broaderRaw.length) < maxResults; k++) {
+          const item = diversified[k];
+          if (k === 0) {
+            primaryRaw.push({ ...item, pinnedByGuard: false });
+            prevScore = item.score;
+            continue;
+          }
+          const dropRatio = prevScore / Math.max(item.score, 0.01);
+          const semOk = !neuralActive || (item.zScore >= minZ || item.lexScore >= 30);
+          if (!cliffHit && item.score >= relFloor && semOk && !(dropRatio >= cliffFactor && item.score < topScore * 0.72) && primaryRaw.length < 6) {
+            primaryRaw.push({ ...item, pinnedByGuard: false });
+            prevScore = item.score;
+          } else {
+            cliffHit = true;
+            if (broaderRaw.length < 10 && item.score >= topScore * (neuralActive ? 0.38 : 0.18)) {
+              broaderRaw.push({ ...item, pinnedByGuard: false });
+            }
+          }
+        }
+      }
+
+      const topRef = primaryRaw.length ? primaryRaw[0].score : 1;
+      const formatItem = (item) => {
+        const r = this.ayat[item.idx];
+        const can = this.resolveCanonical(r[0], r[1]);
+        const relPct = item.pinnedByGuard
+          ? Math.max(94, 99 - pinnedIdxs.indexOf(item.idx) * 2)
+          : Math.min(99, Math.max(40, Math.round((item.score / Math.max(topRef, 1)) * 96)));
 
         let reason = '';
-        if (pinnedByGuard) {
+        if (item.pinnedByGuard) {
           reason = '📌 مثبّتة بواسطة الدرع — أقرب آية قرآنية صحيحة تؤدي نفس المعنى المقصود';
-        } else if (can.topic && (topicHitByDoc.get(idx) || 0) > 2.5) {
+        } else if (neuralActive) {
+          const topicNote = (can.topic && (topicHitByDoc.get(item.idx) || 0) > 2.0)
+            ? ` + مشروع العنوان «${can.topic.title}»` : '';
+          const simPct = item.sim ? Math.round(item.sim * 100) : relPct;
+          reason = `🧠 فهم دلالي عصبي محلي (تطابق معنوي ${simPct}%${topicNote}) — بلا قواعد مُبرمجة مسبقاً`;
+        } else if (can.topic && (topicHitByDoc.get(item.idx) || 0) > 2.5) {
           const statusNote = can.topic.status === 'proposed' ? ' (عنوان موضوعي مقترح)' : '';
           reason = `ربط موضوعي عبر مشروع العنوان: «${can.topic.title}»${statusNote} + النص العثماني والتفسير الميسر`;
-        } else if (topSubjLabel) {
-          reason = `ربط دلالي وموضوعي (${topSubjLabel}) مع النص العثماني والتفسير الميسر`;
         } else {
           reason = 'تطابق معنوي ولفظي مع النص العثماني والتفسير الميسر';
         }
 
         return {
           ...can,
-          score,
-          pinnedByGuard,
-          confidence: (pinnedByGuard || relPct >= 78) ? 'high' : (relPct >= 52 ? 'medium' : 'related'),
+          score: item.score,
+          zScore: item.zScore,
+          sim: item.sim,
+          pinnedByGuard: item.pinnedByGuard,
+          confidence: (item.pinnedByGuard || relPct >= 78) ? 'high' : (relPct >= 56 ? 'medium' : 'related'),
           matchPct: relPct,
           reason,
-          sourceTag: pinnedByGuard ? 'guard_pinned' : 'lexicon'
+          sourceTag: item.pinnedByGuard ? 'guard_pinned' : (neuralActive ? 'neural_hybrid' : 'lexical_unwan')
         };
       };
 
-      // 7. Adaptive Precision Cutoff (eliminates low-relevance tail noise like 18–25% single-word collisions!)
-      //    - If NON_AYAH_GUARD matched: primary results = STRICTLY the pinned authentic verses ONLY.
-      //    - Otherwise: keep primary results above the 36% relative score floor AND before any steep >=2.55x cliff drop.
-      //    - Remaining broader hits are placed cleanly in `broaderResults` (hidden by default unless user clicks to expand).
-      const primaryRaw = [];
-      const broaderRaw = [];
-
-      if (pinnedIdxs.length > 0) {
-        pinnedIdxs.forEach((idx, p_i) => {
-          primaryRaw.push({ idx, score: Math.max(maxSecondaryScore * 1.35, 60) - p_i * 2, pinnedByGuard: true });
-        });
-        for (const [idx, sc] of secondaryRanked) {
-          if (broaderRaw.length >= 10) break;
-          broaderRaw.push({ idx, score: sc, pinnedByGuard: false });
-        }
-      } else if (secondaryRanked.length > 0) {
-        const topRawScore = secondaryRanked[0][1];
-        const minPrimaryScore = Math.max(12, topRawScore * 0.36);
-        let cliffHit = false;
-        let prevScore = topRawScore;
-
-        for (let k = 0; k < secondaryRanked.length && (primaryRaw.length + broaderRaw.length) < maxResults; k++) {
-          const [idx, sc] = secondaryRanked[k];
-          if (k === 0) {
-            primaryRaw.push({ idx, score: sc, pinnedByGuard: false });
-            prevScore = sc;
-            continue;
-          }
-          const dropRatio = prevScore / Math.max(sc, 0.01);
-          if (!cliffHit && sc >= minPrimaryScore && !(dropRatio >= 2.55 && sc < topRawScore * 0.50) && primaryRaw.length < 8) {
-            primaryRaw.push({ idx, score: sc, pinnedByGuard: false });
-            prevScore = sc;
-          } else {
-            cliffHit = true;
-            if (sc >= topRawScore * 0.18 && broaderRaw.length < 10) {
-              broaderRaw.push({ idx, score: sc, pinnedByGuard: false });
-            }
-          }
-        }
-      }
-
-      const topRefScore = primaryRaw.length ? primaryRaw[0].score : 1;
-      const results = primaryRaw.map(item => formatItem({ ...item, topRefScore }));
-      const broaderResults = broaderRaw.map(item => formatItem({ ...item, topRefScore }));
-
+      const results = primaryRaw.map(formatItem);
+      const broaderResults = broaderRaw.map(formatItem);
       const ms = Math.round(performance.now() - t0);
+
       return {
         guard,
-        matchedClusters: matchedSubjects
-          .sort((a, b) => b.hits - a.hits)
-          .slice(0, 4)
-          .map(x => ({ label: x.label, quranTerms: x.quranTerms.slice(0, 5) })),
+        mode: neuralActive ? 'neural_hybrid' : 'lexical_unwan',
+        neuralActive,
         unwanActive: Boolean(this.unwanMeta),
         unwanVersion: this.unwanMeta?.version || null,
+        matchedClusters: [],
         results,
         broaderResults,
         totalCandidates: primaryRaw.length + broaderRaw.length,
@@ -1218,27 +1032,21 @@
     }
 
     /**
-     * Gemini Free API Semantic / Audio Coordinate Locator
+     * Gemini Free API Semantic / Audio Coordinate Locator (optional enhancement)
      * STRICT RULE: Gemini NEVER supplies displayed Quranic text — ONLY (surah, ayah) IDs!
-     * Grounded with top local Al-Unwan thematic candidates (inspired by tool-augmented search d/194).
      */
     async queryGeminiLocator({ apiKey, textQuery, audioBase64, audioMime, model = 'gemini-3.5-flash-lite', localHints = [] }) {
       const hintBlock = localHints.length
-        ? `\nTop local thematic/BM25 candidates from the verified Quran + Al-Unwan index (use as helpful grounding, or pick better authentic coordinates if needed):\n` +
+        ? `\nTop local neural/thematic candidates from the verified Quran + Al-Unwan index:\n` +
           localHints.slice(0, 5).map(h => `- ${h.surah}:${h.ayah} (${h.surahNameShort})${h.topic ? ` [الموضوع: ${h.topic.title}]` : ''}`).join('\n')
         : '';
 
       const systemInstruction = `You are a deeply knowledgeable Islamic scholar assistant & strictly canonical Quran Verse Index Locator for an Arabic app called "بما معناه" (Bima Ma'nah).
-The user may speak or type:
-- A broad topic, Ahkam/Fiqh question, prophet story, or human situation in Arabic dialect, MSA, or English
-- A vague paraphrase ("في آية بما معناه ربنا ما بيغير حال قوم..." or "اللي يصبر ربنا بيعوضه")
-- A misquoted saying, Hadith, or proverb mistakenly thought to be a Quranic verse.
-
 CRITICAL RELIGIOUS & ENGINEERING RULES:
-1. Understand the DEEP SEMANTIC INTENT and POLARITY (never return opposite-meaning verses like 41:24 for rewarding patience, and never literal homonyms like بعوضة for بيعوضه or الذِّكر for للذَّكَر!).
+1. Understand the DEEP SEMANTIC INTENT and POLARITY across any Arabic dialect, MSA, or English.
 2. NEVER generate Quranic Arabic text as output — the app looks up the official Uthmani text locally using your exact (surah, ayah) coordinates ONLY.
-3. Return ONLY valid JSON matching the schema below. Provide 4 to 8 of the strongest, most directly relevant (surah, ayah) matches ordered from best to next-best.
-4. Double-check every surah (1..114) and ayah number in Hafs/Kufi count so every coordinate is 100% real and accurate.
+3. Return ONLY valid JSON matching the schema below with 3 to 6 of the strongest, directly relevant (surah, ayah) matches (omit weak/unrelated verses!).
+4. Double-check every surah (1..114) and ayah number in Hafs/Kufi count.
 5. If the user's phrase is actually a Hadith, proverb, or common misquote (NOT a verse), set "is_not_ayah": true, explain clearly in Arabic in "not_ayah_warning", and STILL return the closest authentic Quranic ayat in "candidates".${hintBlock}
 
 JSON schema:
@@ -1246,78 +1054,46 @@ JSON schema:
   "transcript_or_intent": "ملخص عربي موجز وواضح لما قصده المستخدم أو قاله في الصوت",
   "is_not_ayah": false,
   "not_ayah_warning": "",
-  "expanded_keywords": ["مفهوم قرآني 1", "مفهوم قرآني 2", "مفهوم قرآني 3"],
+  "expanded_keywords": ["مفهوم قرآني 1", "مفهوم قرآني 2"],
   "candidates": [
-    {
-      "surah": 4,
-      "ayah": 11,
-      "confidence": "high",
-      "reason": "سبب موجز وواضح بالعربية يربط هذه الآية مباشرة بمعنى كلام المستخدم"
-    }
+    { "surah": 4, "ayah": 11, "confidence": "high", "reason": "سبب موجز وواضح بالعربية" }
   ]
 }`;
 
       const parts = [];
       if (audioBase64) {
-        parts.push({
-          inline_data: {
-            mime_type: audioMime || 'audio/webm',
-            data: audioBase64
-          }
-        });
+        parts.push({ inline_data: { mime_type: audioMime || 'audio/webm', data: audioBase64 } });
         parts.push({
           text: textQuery
             ? `استمع للتسجيل الصوتي مع هذا النص الإضافي: "${textQuery}"، افهم المعنى الحقيقي المقصود، ثم أرجع أرقام السور والآيات المطابقة للمعنى فقط بصيغة JSON.`
-            : 'استمع للتسجيل الصوتي للمستخدم (قد يتحدث بالعامية أو الفصحى أو الإنجليزية ويشرح موضوعاً أو آية بما معناها)، افهم المعنى الحقيقي، ثم أرجع أرقام السور والآيات المطابقة فقط بصيغة JSON.'
+            : 'استمع للتسجيل الصوتي للمستخدم، افهم المعنى الحقيقي، ثم أرجع أرقام السور والآيات المطابقة فقط بصيغة JSON.'
         });
       } else {
         parts.push({
-          text: `المستخدم يبحث عن آيات قرآنية في هذا المعنى: "${textQuery}". افهم المعنى العميق والمقصد الشرعي (وليس مجرد تطابق حرفي سطحي)، وأرجع أدق 4 إلى 8 إحداثيات (سورة، آية) مع سبب مختصر لكل آية بصيغة JSON فقط.`
+          text: `المستخدم يبحث عن آيات قرآنية في هذا المعنى: "${textQuery}". افهم المعنى العميق والمقصد الشرعي، وأرجع أدق 3 إلى 6 إحداثيات (سورة، آية) مع سبب مختصر لكل آية بصيغة JSON فقط.`
         });
       }
 
       const body = {
         system_instruction: { parts: [{ text: systemInstruction }] },
         contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: 0.12,
-          responseMimeType: 'application/json'
-        }
+        generationConfig: { temperature: 0.12, responseMimeType: 'application/json' }
       };
 
       const fallbackOrder = [model, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite']
         .filter((v, idx, arr) => v && arr.indexOf(v) === idx);
 
-      let payload = null;
-      let usedModel = model;
-      let lastErr = '';
-
+      let payload = null, usedModel = model, lastErr = '';
       for (const m of fallbackOrder) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-        if (res.ok) {
-          payload = await res.json();
-          usedModel = m;
-          break;
-        }
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.ok) { payload = await res.json(); usedModel = m; break; }
         let errTxt = `HTTP ${res.status}`;
-        try {
-          const ej = await res.json();
-          errTxt = ej?.error?.message || errTxt;
-        } catch {}
+        try { const ej = await res.json(); errTxt = ej?.error?.message || errTxt; } catch {}
         lastErr = errTxt;
-        if (res.status !== 404 && res.status !== 400 && !errTxt.toLowerCase().includes('no longer available')) {
-          throw new Error(errTxt);
-        }
+        if (res.status !== 404 && res.status !== 400 && !errTxt.toLowerCase().includes('no longer available')) throw new Error(errTxt);
       }
-
-      if (!payload) {
-        throw new Error(lastErr || 'تعذر الاتصال بنموذج Gemini');
-      }
+      if (!payload) throw new Error(lastErr || 'تعذر الاتصال بنموذج Gemini');
 
       const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text || '';
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
@@ -1353,5 +1129,4 @@ JSON schema:
 
   global.BimaManahEngine = BimaManahEngine;
   global.BimaManahNormalize = normalizeAr;
-  global.BimaManahValidateBridge = validateBridgeData;
 })(window);

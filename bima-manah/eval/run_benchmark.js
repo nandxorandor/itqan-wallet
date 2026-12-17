@@ -12,7 +12,6 @@ const ROOT = path.resolve(__dirname, '..');
 const ENGINE_PATH = path.join(ROOT, 'lexicon_engine.js');
 const CANON_PATH = path.join(ROOT, 'data', 'quran_canonical.json');
 const UNWAN_PATH = path.join(ROOT, 'data', 'unwan.json');
-const BRIDGE_PATH = path.join(ROOT, 'data', 'colloquial_bridge.json');
 const QUERIES_PATH = path.join(__dirname, 'golden_queries.json');
 
 global.window = {};
@@ -22,10 +21,9 @@ eval(fs.readFileSync(ENGINE_PATH, 'utf8'));
 
 const canonical = JSON.parse(fs.readFileSync(CANON_PATH, 'utf8'));
 const unwan = fs.existsSync(UNWAN_PATH) ? JSON.parse(fs.readFileSync(UNWAN_PATH, 'utf8')) : null;
-const bridge = fs.existsSync(BRIDGE_PATH) ? JSON.parse(fs.readFileSync(BRIDGE_PATH, 'utf8')) : null;
 
 const tBuild0 = performance.now();
-const engine = new window.BimaManahEngine(canonical, { unwanData: unwan, bridgeData: bridge });
+const engine = new window.BimaManahEngine(canonical, { unwanData: unwan });
 const buildMs = Math.round(performance.now() - tBuild0);
 
 const queries = JSON.parse(fs.readFileSync(QUERIES_PATH, 'utf8'));

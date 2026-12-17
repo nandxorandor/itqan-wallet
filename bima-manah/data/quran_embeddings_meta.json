@@ -1,0 +1,17 @@
+{
+  "format": "BMV2",
+  "model": "onnx-community/embeddinggemma-300m-ONNX",
+  "dtype": "q4",
+  "outputKey": "sentence_embedding",
+  "fullDims": 768,
+  "dims": 256,
+  "queryPrefix": "task: search result | query: ",
+  "ayahCount": 6236,
+  "chunkCount": 12594,
+  "waqfClauses": 6358,
+  "includesEnglishSahih": true,
+  "bytes": 3299644,
+  "maxQuantError": 0.00165,
+  "unwanVersion": "1.2.0",
+  "generatedAt": "2026-12-17T18:41:06.831Z"
+}

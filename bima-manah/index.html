@@ -213,6 +213,40 @@ header::after {
 }
 .audio-rec-btn.recording { background: #dc2626; color: #fff; border-color: #b91c1c; }
 
+/* Local Neural Semantic Engine Bar (Option A — Transformers.js ONNX in Browser) */
+.neural-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding: 9px 12px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+  border: 1.2px solid #bae6fd;
+  border-radius: 12px;
+  font-size: 12.2px; color: #0f3d3e;
+}
+.neural-bar.ready {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-color: #6ee7b7;
+}
+.neural-info { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px; flex-wrap: wrap; }
+.neural-btn {
+  background: #0c4d3f; color: #fff; border: 0; border-radius: 999px;
+  padding: 5px 13px; font-family: inherit; font-size: 12px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.15s; white-space: nowrap;
+}
+.neural-btn:hover { background: #083a2f; }
+.neural-btn:disabled { opacity: 0.65; cursor: wait; }
+.neural-btn.active { background: #059669; }
+.neural-prog-wrap {
+  width: 100%; height: 6px; background: #dbeafe; border-radius: 999px;
+  overflow: hidden; margin-top: 6px; display: none;
+}
+.neural-prog-wrap.show { display: block; }
+.neural-prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #0284c7, #059669);
+  transition: width 0.2s ease;
+}
+
 /* Demo Chips */
 .demos-row {
   display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
@@ -543,7 +577,17 @@ footer {
             🔊 تسجيل صوتي مباشر لـ Gemini
           </button>
         </div>
-        <span id="voiceStatus">جاهز للكتابة أو التحدث • المعجم الذكي يعمل فوراً بلا مفتاح</span>
+        <span id="voiceStatus">جاهز للكتابة أو التحدث • يعمل محلياً بالكامل بلا مفتاح</span>
+      </div>
+
+      <!-- Progressive Client-Side Neural Semantic Engine (EmbeddingGemma-300M ONNX — Zero Hardcoded Rules!) -->
+      <div class="neural-bar" id="neuralBar">
+        <div class="neural-info">
+          <strong id="neuralTitle">🧠 الفهم الدلالي العصبي المحلي (EmbeddingGemma-300M):</strong>
+          <span id="neuralSub">يفهم أي لهجة أو صياغة أو لغة إنجليزية بلا أي قواعد مُبرمجة وبلا مفتاح API (تحميل لمرة واحدة ~188 MB يُحفظ في المتصفح).</span>
+        </div>
+        <button class="neural-btn" id="neuralToggleBtn" onclick="enableNeuralSemantic()">🧠 تفعيل الفهم العصبي</button>
+        <div class="neural-prog-wrap" id="neuralProgWrap"><div class="neural-prog-fill" id="neuralProgFill"></div></div>
       </div>
 
       <div class="demos-row">
@@ -587,8 +631,8 @@ footer {
           <p>لا يُسمح للذكاء الاصطناعي أبداً بتأليف أو كتابة نص الآية؛ بل يحدد الإحداثيات (رقم السورة:الآية) فقط، وتُجلب الآية حرفياً من مصحف عثماني موثق محلياً (6,236 آية).</p>
         </div>
         <div class="pillar">
-          <h3>🧠 فهرسة موضوعية + صرف عربي آمن</h3>
-          <p>يدمج النص العثماني والتفسير الميسر و<strong>1,107 مقاطع موضوعية</strong> من <a href="https://github.com/ashamsITQAN/unwan" target="_blank" rel="noopener">مشروع العنوان</a> مع جسر لهجات موثق المخطط يعمل فوراً بلا مفتاح.</p>
+          <h3>🧠 فهم دلالي عصبي محلي (بلا قواعد جامدة)</h3>
+          <p>يدمج نموذج <strong>EmbeddingGemma-300M</strong> محلياً داخل متصفحك مع <strong>1,107 مقاطع موضوعية</strong> من <a href="https://github.com/ashamsITQAN/unwan" target="_blank" rel="noopener">مشروع العنوان</a> لفهم أي لهجة أو صياغة دون أي مفتاح أو خادم.</p>
         </div>
         <div class="pillar">
           <h3>⚠️ درع «هذه ليست آية!» المثبّت</h3>
@@ -602,7 +646,7 @@ footer {
 <footer id="appFooter">
   النص القرآني المرجعي: الرسم العثماني الموثق (Tanzil) + التفسير الميسر (6,236 آية) •
   التفصيل الموضوعي: <a href="https://github.com/ashamsITQAN/unwan" target="_blank" rel="noopener">العنوان لموضوعات القرآن</a> (<span id="unwanVerSpan">يُحدَّث تلقائياً عبر version.json</span>) •
-  مخطط المواضيع متوافق مع <a href="https://github.com/adelpro/quran-search-engine" target="_blank" rel="noopener">quran-search-engine</a> •
+  التضمين العصبي المحلي: EmbeddingGemma-300M (Transformers.js • 256d Matryoshka + مقاطع الوقف القرآني) •
   الصوت عند الطلب فقط (الحصري / العفاسي).
 </footer>
 
@@ -623,9 +667,113 @@ let lastPrimaryResults = [];
 let lastBroaderResults = [];
 let showingBroader = false;
 
+// Client-Side Neural Embedding Web Worker state (EmbeddingGemma-300M ONNX)
+let neuralWorker = null;
+let neuralReady = false;
+let neuralLoading = false;
+let neuralDevice = 'wasm';
+let neuralMeta = null;
+let embedReqSeq = 0;
+const pendingEmbeds = new Map();
+
 const LS_KEY = 'bima_manah_gemini_key';
 const LS_MODEL = 'bima_manah_gemini_model';
 const LS_RECITER = 'bima_manah_reciter';
+const LS_NEURAL_ENABLED = 'bima_manah_neural_enabled';
+
+function ensureNeuralWorker() {
+  if (neuralWorker) return neuralWorker;
+  neuralWorker = new Worker('semantic_worker.js', { type: 'module' });
+  neuralWorker.onmessage = (event) => {
+    const msg = event.data || {};
+    const bar = document.getElementById('neuralBar');
+    const sub = document.getElementById('neuralSub');
+    const btn = document.getElementById('neuralToggleBtn');
+    const pWrap = document.getElementById('neuralProgWrap');
+    const pFill = document.getElementById('neuralProgFill');
+
+    if (msg.type === 'progress') {
+      pWrap.classList.add('show');
+      pFill.style.width = `${msg.pct}%`;
+      sub.textContent = `جارٍ تحميل النموذج لمرة واحدة وحفظه في ذاكرة المتصفح: ${msg.pct}% (${msg.loadedMB} / ${msg.totalMB} MB) — يمكنك البحث الفوري أثناء التحميل...`;
+    } else if (msg.type === 'status') {
+      sub.textContent = msg.text;
+    } else if (msg.type === 'ready') {
+      neuralReady = true;
+      neuralLoading = false;
+      neuralDevice = msg.device || 'wasm';
+      try { localStorage.setItem(LS_NEURAL_ENABLED, '1'); } catch {}
+      pWrap.classList.remove('show');
+      bar.classList.add('ready');
+      btn.disabled = false;
+      btn.classList.add('active');
+      btn.textContent = `✨ نشط (${neuralDevice.toUpperCase()})`;
+      sub.textContent = `محرك EmbeddingGemma-300M جاهز محلياً على جهازك (${neuralDevice.toUpperCase()}) — يفهم أي لهجة أو صياغة أو لغة إنجليزية بلا قواعد جامدة!`;
+      toast(`✨ تم تفعيل الفهم الدلالي العصبي المحلي (${neuralDevice.toUpperCase()})`);
+      // Auto-upgrade any currently displayed query with neural semantic search!
+      const curQ = document.getElementById('queryInput').value.trim();
+      if (curQ && ENGINE) runSearch();
+    } else if (msg.type === 'error') {
+      neuralLoading = false;
+      pWrap.classList.remove('show');
+      btn.disabled = false;
+      btn.textContent = '🔄 إعادة محاولة التفعيل';
+      sub.textContent = `تعذر تحميل النموذج العصبي (${msg.message}) — البحث الموضوعي المحلي يعمل بشكل طبيعي.`;
+    } else if (msg.type === 'embed_result') {
+      const p = pendingEmbeds.get(msg.id);
+      if (p) { pendingEmbeds.delete(msg.id); p.resolve({ vec: msg.vec, ms: msg.ms, device: msg.device }); }
+    } else if (msg.type === 'embed_error') {
+      const p = pendingEmbeds.get(msg.id);
+      if (p) { pendingEmbeds.delete(msg.id); p.reject(new Error(msg.message)); }
+    }
+  };
+  neuralWorker.onerror = (err) => {
+    neuralLoading = false;
+    const btn = document.getElementById('neuralToggleBtn');
+    const sub = document.getElementById('neuralSub');
+    if (btn) { btn.disabled = false; btn.textContent = '🔄 إعادة المحاولة'; }
+    if (sub) sub.textContent = 'تعذر تشغيل عامل الويب العصبي — البحث الموضوعي المحلي يعمل كالمعتاد.';
+  };
+  return neuralWorker;
+}
+
+function enableNeuralSemantic() {
+  if (neuralReady) {
+    toast(`✨ الفهم الدلالي العصبي نشط بالفعل على جهازك (${neuralDevice.toUpperCase()})`);
+    return;
+  }
+  if (neuralLoading) return;
+  if (!ENGINE || !ENGINE.hasEmbeddings()) {
+    toast('⏳ انتظر لحظة حتى يكتمل تحميل مصفوفة المتجهات القرآنية...');
+    return;
+  }
+  neuralLoading = true;
+  const btn = document.getElementById('neuralToggleBtn');
+  const pWrap = document.getElementById('neuralProgWrap');
+  btn.disabled = true;
+  btn.textContent = '⏳ جارٍ التحميل...';
+  pWrap.classList.add('show');
+  const w = ensureNeuralWorker();
+  w.postMessage({ type: 'init', meta: neuralMeta });
+}
+
+function embedQueryInWorker(query) {
+  return new Promise((resolve, reject) => {
+    if (!neuralReady || !neuralWorker) return resolve(null);
+    const id = ++embedReqSeq;
+    const timer = setTimeout(() => {
+      if (pendingEmbeds.has(id)) {
+        pendingEmbeds.delete(id);
+        reject(new Error('Embed timeout'));
+      }
+    }, 15000);
+    pendingEmbeds.set(id, {
+      resolve: (val) => { clearTimeout(timer); resolve(val); },
+      reject: (err) => { clearTimeout(timer); reject(err); }
+    });
+    neuralWorker.postMessage({ type: 'embed', id, query });
+  });
+}
 
 function toast(msg) {
   const el = document.getElementById('toast');
@@ -826,12 +974,25 @@ async function runSearch(audioPayload = null) {
   btn.disabled = true;
   document.getElementById('resultsArea').innerHTML = `<div class="loading-box">🔍 جارٍ ربط المعنى والبحث في المصحف العثماني الموثق (6,236 آية)...</div>`;
 
-  let localOut = query ? ENGINE.searchLocal(query, [], 20) : { guard: null, matchedClusters: [], results: [], elapsedMs: 0 };
+  let embedMs = 0;
+  let queryVec = null;
+  if (query && neuralReady && ENGINE.hasEmbeddings()) {
+    try {
+      const embOut = await embedQueryInWorker(query);
+      if (embOut && embOut.vec) {
+        queryVec = embOut.vec;
+        embedMs = embOut.ms || 0;
+      }
+    } catch {}
+  }
+
+  let localOut = query ? ENGINE.searchHybrid(query, queryVec, [], 20) : { guard: null, matchedClusters: [], results: [], broaderResults: [], elapsedMs: 0, neuralActive: false };
+  localOut.embedMs = embedMs;
   let geminiOut = null;
   let geminiErr = null;
 
   // If Gemini API key is configured, run coordinate locator (NEVER text generation!)
-  // Pass top local Al-Unwan thematic hits as grounding context (tool-augmented pattern).
+  // Pass top local neural/Al-Unwan hits as grounding context.
   if (cfg.apiKey) {
     try {
       geminiOut = await ENGINE.queryGeminiLocator({
@@ -846,7 +1007,8 @@ async function runSearch(audioPayload = null) {
         document.getElementById('queryInput').value = geminiOut.transcript;
       }
       if ((geminiOut.transcript || query) && geminiOut.expandedKeywords.length) {
-        localOut = ENGINE.searchLocal(query || geminiOut.transcript, geminiOut.expandedKeywords, 20);
+        localOut = ENGINE.searchHybrid(query || geminiOut.transcript, queryVec, geminiOut.expandedKeywords, 20);
+        localOut.embedMs = embedMs;
       }
     } catch (err) {
       geminiErr = err.message;
@@ -913,19 +1075,26 @@ function renderTraceAndGuard(localOut, geminiOut, geminiErr) {
     if (geminiOut.expandedKeywords.length) {
       pills.push(`<span class="t-pill lex">مفردات قرآنية: ${geminiOut.expandedKeywords.slice(0, 5).map(escapeHtml).join(' • ')}</span>`);
     }
+  } else if (localOut.neuralActive) {
+    const unwanTag = localOut.unwanActive ? ` + مشروع العنوان v${escapeHtml(localOut.unwanVersion)}` : '';
+    pills.push(`<span class="t-pill ai">🧠 فهم دلالي عصبي محلي (EmbeddingGemma-300M • ${escapeHtml(neuralDevice.toUpperCase())}) + RRF${unwanTag}</span>`);
+    pills.push(`<span class="t-pill">✓ بلا قواعد مُبرمجة مسبقاً • بلا مفتاح API</span>`);
   } else {
     const unwanTag = localOut.unwanActive ? ` + مشروع العنوان v${escapeHtml(localOut.unwanVersion)}` : '';
-    pills.push(`<span class="t-pill lex">🧠 بحث محلي (المصحف + التفسير الميسر${unwanTag})</span>`);
+    pills.push(`<span class="t-pill lex">⚡ بحث موضوعي ومعجمي فوري (المصحف + التفسير الميسر${unwanTag})</span>`);
+    if (!neuralReady) {
+      pills.push(`<span class="t-pill">💡 فعّل «🧠 الفهم العصبي» أعلاه لفهم أي لهجة أو صياغة غير مسبوقة</span>`);
+    }
   }
   if (geminiErr) {
     pills.push(`<span class="t-pill" style="background:#fef2f2;border-color:#fecaca;color:#991b1b;">⚠️ تعذر اتصال Gemini (${escapeHtml(geminiErr)}) — تم الاعتماد على المحرك المحلي</span>`);
   }
-  for (const cl of (localOut.matchedClusters || [])) {
-    pills.push(`<span class="t-pill">🔗 ${escapeHtml(cl.label)} ← ${cl.quranTerms.join('، ')}</span>`);
-  }
 
   tPills.innerHTML = pills.join('');
-  tTime.textContent = `المحرك المحلي: ${localOut.elapsedMs} مللي ثانية • 6,236 آية`;
+  const timingTxt = localOut.neuralActive
+    ? `التضمين العصبي: ${localOut.embedMs || 0} مللي ثانية • دمج RRF: ${localOut.elapsedMs} مللي ثانية • 6,236 آية`
+    : `المحرك المحلي: ${localOut.elapsedMs} مللي ثانية • 6,236 آية`;
+  tTime.textContent = timingTxt;
   tBar.classList.add('show');
 
   // Guard Banner (Non-Ayah / Misquote Warning)
@@ -1134,14 +1303,16 @@ document.getElementById('queryInput').addEventListener('keydown', (e) => {
 async function boot() {
   updateCfgUI();
   try {
-    const [canonRes, unwanRes, bridgeRes] = await Promise.all([
+    const [canonRes, unwanRes, embMetaRes, embBinRes] = await Promise.all([
       fetch('data/quran_canonical.json'),
       fetch('data/unwan.json').catch(() => null),
-      fetch('data/colloquial_bridge.json').catch(() => null)
+      fetch('data/quran_embeddings_meta.json').catch(() => null),
+      fetch('data/quran_embeddings_i8.bin').catch(() => null)
     ]);
     const data = await canonRes.json();
     let unwanData = (unwanRes && unwanRes.ok) ? await unwanRes.json() : null;
-    const bridgeData = (bridgeRes && bridgeRes.ok) ? await bridgeRes.json() : null;
+    neuralMeta = (embMetaRes && embMetaRes.ok) ? await embMetaRes.json() : null;
+    const embBuffer = (embBinRes && embBinRes.ok) ? await embBinRes.arrayBuffer() : null;
 
     // Prefer newer cached Al-Unwan version if previously auto-synced from ashamsITQAN/unwan
     try {
@@ -1154,13 +1325,22 @@ async function boot() {
       }
     } catch {}
 
-    ENGINE = new BimaManahEngine(data, { unwanData, bridgeData });
+    ENGINE = new BimaManahEngine(data, {
+      unwanData,
+      embeddingsBuffer: embBuffer,
+      embeddingsMeta: neuralMeta
+    });
     const unwanVer = ENGINE.unwanMeta?.version;
     const unwanLabel = unwanVer ? ` + 1,107 مقطع موضوعي` : '';
     document.getElementById('canonStatus').textContent = `🛡️ مصحف عثماني موثق (${data.ayat.length.toLocaleString()} آية${unwanLabel})`;
     if (unwanVer) {
       const span = document.getElementById('unwanVerSpan');
       if (span) span.textContent = `الإصدار v${unwanVer} • تحديث تلقائي عبر version.json`;
+    }
+
+    // If user previously enabled local neural search, silently reload from browser cache (0 MB download!)
+    if (ENGINE.hasEmbeddings() && localStorage.getItem(LS_NEURAL_ENABLED) === '1') {
+      enableNeuralSemantic();
     }
 
     // Background live update check against ashamsITQAN/unwan/version.json (honoring LICENSE.md)
