@@ -3358,10 +3358,13 @@ function userDemandsImmediateAyahOnly(txt) {
   const n = normArabic(txt);
   const low = String(txt || '').toLowerCase();
   if (!n && !low) return false;
-  return /(سمعني|تسمعني|سمعنا|اسمعني|اسمع|اقرا|تقرا|اقري|تقري|اتل|تتلو|شغل|تشغل|عطني|اعطني|هات|اريد|ابغي|ابي|ممكن|عندك|اذكر|اذكري).*(ايه|ايات|تلاوه|سوره|قران)/.test(n)
-    || /(ايه|ايات|تلاوه).*(عن|في|من سوره|تتكلم|تتحدث|تذكر|تطمئن|تريح|بصوت)/.test(n)
-    || /(?:^|\s)(?:سمعني|اقرا|تقرا|شغل|اتل)\s+(?:ايه|سوره|تلاوه)/.test(n)
-    || /\b(play|recite|read|give me|share|hear|listen)\b.*\b(ayah|verse|surah|quran)\b/.test(low);
+  // STRICT: ONLY trigger direct recitation when the caller EXPLICITLY commands to recite/play/hear an ayah NOW!
+  // NEVER trigger when the caller is simply talking ABOUT "القرآن" or mentioning "آية" in normal conversation!
+  if (/(?:اقرا|تقرا|اقري|تقري|اتل|تتلو|سمعني|تسمعني|سمعنا|اسمعني|شغل|تشغل)\s+(?:لي\s+|لنا\s+|علينا\s+)?(?:ايه الكرسي|ايه|آيه|تلاوه)/.test(n)) return true;
+  if (/(?:ابغي|ابي|اريد|ودي|ممكن)\s+(?:اسمع|ان اسمع|تسمعني|تقرا لي|تقرالي|تشغل لي|تتلو لي)\s+(?:ايه الكرسي|ايه|تلاوه)/.test(n)) return true;
+  if (/(?:عطني|اعطني|هات)\s+(?:تلاوه|ايه الكرسي)/.test(n)) return true;
+  if (/\b(play|recite|read me|play me)\s+(?:me\s+)?(?:an?\s+)?(ayah|verse|ayat\s+al[\s-]?kursi|ayatul\s+kursi)\b/.test(low)) return true;
+  return false;
 }
 
 // Deterministic real-time Quran-recitation leak detector against all 6,236 verified canonical ayat!
