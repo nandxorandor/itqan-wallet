@@ -5608,10 +5608,10 @@ async function startLiveHousePhoneCall() {
       ? 'السلام عليكم ورحمة الله وبركاته، حيّاك الله! للتنبيه بس أنا برنامج ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، مين معايا؟'
       : 'السلام عليكم ورحمة الله وبركاته، حيّاك الله، مين معايا؟';
     const openPrompt = speechStyle === 'english'
-      ? `[Phone answered: You are initiating the greeting FIRST! Say ONLY this exact sentence ONCE smoothly in warm fluent English — start with "Assalamu Alaikum" (NEVER "Wa Alaikum Assalam"), without repeating ANY word, then STOP and listen: "${abuLineEn}"]`
+      ? `[SYSTEM EVENT: The phone handset was just lifted. The caller is completely silent and has NOT greeted yet. Initiate the greeting FIRST by speaking ONLY this exact sentence verbatim, beginning with "Assalamu Alaikum", then STOP and listen: "${abuLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بسلاسة ووقار بالفصحى بدون أي تكرار ثم توقف فوراً واستمع: "${abuLineFusha}"]`
-          : `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بصوتك الحجازي الوقور الهادئ بدون أي تكرار ثم توقف فوراً واستمع: "${abuLineDial}"]`);
+          ? `[SYSTEM EVENT: The phone handset was just lifted. The caller is completely silent and has NOT spoken or greeted yet. You MUST initiate the greeting FIRST in fluent Pure Fusha Arabic by reading ONLY this exact sentence verbatim, starting with the exact first word "السلام", without adding or repeating any word, then STOP and listen: "${abuLineFusha}"]`
+          : `[SYSTEM EVENT: The phone handset was just lifted. The caller is completely silent and has NOT spoken or greeted yet. You MUST initiate the greeting FIRST in your warm Hijazi older father voice by reading ONLY this exact sentence verbatim, starting with the exact first word "السلام", without adding or repeating any word, then STOP and listen: "${abuLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: openPrompt }] }],
@@ -5842,10 +5842,10 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     isThinking = true;
     setOrbState('speaking');
     const greetingTrigger = speechStyle === 'english'
-      ? `[Phone answered by ${childEn}: You are greeting FIRST! Start with "Assalamu Alaikum" (NEVER "Wa Alaikum Assalam"). Say ONLY this exact sentence ONCE smoothly without repeating ANY word, then STOP and listen: "${childLineEn}"]`
+      ? `[SYSTEM EVENT: ${childEn} just picked up the handset. The caller is completely silent and has NOT greeted yet. Initiate the greeting FIRST by speaking ONLY this exact sentence verbatim, beginning with "Assalamu Alaikum", then STOP and listen: "${childLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بسلاسة بالفصحى الخالصة بدون أي تكرار ثم توقف فوراً واستمع: "${childLineFusha}"]`
-          : `[رفعت السماعة الآن: أنت من يبدأ بالسلام أولاً بلفظ «السلام عليكم ورحمة الله وبركاته» (ممنوع منعاً باتاً قول «وعليكم السلام» أو «ألو»!). انطق هذه الجملة بالضبط مرة واحدة فقط بلهجتك السعودية الدافئة المناسبة لعمرك بدون أي تكرار ثم توقف فوراً واستمع: "${childLineDial}"]`);
+          ? `[SYSTEM EVENT: ${childEn} just picked up the handset. The caller is completely silent and has NOT spoken or greeted yet. You MUST initiate the greeting FIRST in fluent Pure Fusha Arabic by reading ONLY this exact sentence verbatim, starting with the exact first word "السلام", without adding or repeating any word, then STOP and listen: "${childLineFusha}"]`
+          : `[SYSTEM EVENT: ${childEn} just picked up the handset. The caller is completely silent and has NOT spoken or greeted yet. You MUST initiate the greeting FIRST in your natural Saudi voice by reading ONLY this exact sentence verbatim, starting with the exact first word "السلام", without adding or repeating any word, then STOP and listen: "${childLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
