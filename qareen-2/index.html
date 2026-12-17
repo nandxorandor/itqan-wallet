@@ -5299,14 +5299,20 @@ async function startLiveHousePhoneCall() {
     liveFirstAudioMs = null;
     isThinking = true;
     setOrbState('speaking');
-    const aiNoticeEn = kidSafeMode ? ' Add one warm 1-sentence reminder right after your greeting that this is an AI Quran reflection program (not a real person) and never replaces parents or teachers.' : '';
-    const aiNoticeFusha = kidSafeMode ? ' وأضف مباشرة جملة قصيرة دافئة توضّح بوضوح أن هذا برنامج ذكاء اصطناعي للتدبر وليس إنساناً حقيقياً ولا يغني عن الأهل أو المعلم.' : '';
-    const aiNoticeDial = kidSafeMode ? ' وأضف مباشرة جملة قصيرة لطيفة وواضحة تذكّر المتصل أن هذا برنامج ذكاء اصطناعي للتدبر وليس إنساناً حقيقياً ولا يغني عن الأهل أو المعلم.' : '';
+    const abuLineEn = kidSafeMode
+      ? 'Assalamu Alaikum! Just a quick note, I am an AI Quran reflection program, not a real person. Welcome, who is calling please?'
+      : 'Assalamu Alaikum! Welcome, who is calling please?';
+    const abuLineFusha = kidSafeMode
+      ? 'السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً! للتنبيه فقط أنا برنامج ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، من المتحدث الكريم؟'
+      : 'السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً، من المتحدث الكريم؟';
+    const abuLineDial = kidSafeMode
+      ? 'السلام عليكم ورحمة الله وبركاته، حيّاك الله! للتنبيه بس أنا برنامج ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، مين معايا؟'
+      : 'السلام عليكم ورحمة الله وبركاته، حيّاك الله، مين معايا؟';
     const openPrompt = speechStyle === 'english'
-      ? `[Live home phone call: The landline was ringing and you just picked up the handset. Answer immediately in your warm, dignified older Muslim father voice in FLUENT ENGLISH: "Hello, Assalamu Alaikum! Welcome, who is calling please?"${aiNoticeEn} Then STOP and listen warmly!]`
+      ? `[Phone answered: Say ONLY this exact sentence ONCE smoothly in warm fluent English, without repeating ANY word, then STOP and listen: "${abuLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[مكالمة هاتفية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الأبوي الوقور بالعربية الفصحى السلسة: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً وسهلاً، من المتحدث الكريم؟"${aiNoticeFusha} ثم توقف واستمع للمتصل وتجاوب معه بحرية حتى يطلب أحد أبنائك سليمان أو صالح أو سلمى أو أماني.]`
-          : `[مكالمة هاتفية في بيتك: الهاتف كان يرن والآن رفعت السماعة بيدك. ردّ فوراً بصوتك الحجازي الجداوي الوقور الهادئ كرجل كبير صالح: "ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟"${aiNoticeDial} ثم توقف واستمع للمتصل وتجاوب معه بحرية تامة في أي موضوع يتحدث فيه معك حتى يطلب بنفسه التحدث مع سليمان أو صالح أو سلمى أو أماني.]`);
+          ? `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بسلاسة ووقار بالفصحى بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${abuLineFusha}"]`
+          : `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بصوتك الحجازي الوقور الهادئ بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${abuLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: openPrompt }] }],
@@ -5316,8 +5322,8 @@ async function startLiveHousePhoneCall() {
   } else {
     // Offline / REST graceful fallback
     const hello = speechStyle === 'english'
-      ? 'Hello, Assalamu Alaikum! Who is calling please? (You can chat with Uncle Abu Suleiman, or ask for Suleiman, Saleh, Salma, or Amani)'
-      : 'ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟ (تقدر تسولف معي أو تطلب سليمان أو صالح أو سلمى أو أماني)';
+      ? 'Assalamu Alaikum! Who is calling please? (You can chat with Uncle Abu Suleiman, or ask for Suleiman, Saleh, Salma, or Amani)'
+      : 'السلام عليكم ورحمة الله وبركاته، حيّاك الله، مين معايا؟ (تقدر تسولف معي أو تطلب سليمان أو صالح أو سلمى أو أماني)';
     appendMessage('model', hello, '');
     setOrbState('');
     startCallListeningCycle(false);
@@ -5509,17 +5515,19 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   if (token !== introSceneToken || !callActive) return;
 
   const callerVoc = currentCallerName ? ` يا ${currentCallerName}` : (isGirl ? ' يا الغالية' : ' يا الغالي');
-  const kidVoiceDiscEn = (isKidTarget && kidSafeMode)
-    ? ' Right after your hello, cheerfully add ONE clear short sentence: "Quick reminder: I am an AI Quran reflection character, not a real person, so never share private details — your real parents and teachers always come first!"'
-    : '';
-  const kidVoiceDiscFusha = (isKidTarget && kidSafeMode)
-    ? ' وأضف مباشرة جملة واحدة واضحة ومبهجة بالفصحى: "وتذكير سريع قبل أن نبدأ: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنساناً حقيقياً، فلا تشارك معلوماتك الخاصة، ووالداك ومعلمك هم الأهم دائماً!"'
-    : '';
-  const kidVoiceDiscDial = (isKidTarget && kidSafeMode)
+  const childLineEn = (isKidTarget && kidSafeMode)
+    ? `Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! Quick reminder, I am an AI Quran reflection character, not a real person — how are you doing?`
+    : `Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?`;
+  const childLineFusha = (isKidTarget && kidSafeMode)
+    ? `السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}! للتنبيه فقط أنا شخصية ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، كيف حالك؟`
+    : `السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟`;
+  const childLineDial = (isKidTarget && kidSafeMode)
     ? (isGirl
-        ? ' وأضيفي مباشرة جملة لطيفة وواضحة: "وتذكير سريع يا صديقتي: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنسانة حقيقية، فلا تشاركي معلوماتكِ الخاصة، ووالديكِ ومعلمكِ هم الأهم دائماً!"'
-        : ' وأضف مباشرة جملة لطيفة وواضحة: "وتذكير سريع يا بطل: أنا شخصية ذكاء اصطناعي لتدبر القرآن ولست إنساناً حقيقياً، فلا تشارك معلوماتك الخاصة، ووالديك ومعلمك هم الأهم دائماً!"')
-    : '';
+        ? `السلام عليكم${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنسانة حقيقية، شلونكِ؟`
+        : `السلام عليكم${callerVoc}، هلا والله! للتنبيه بس أنا شخصية ذكاء اصطناعي للتدبر ولست إنساناً حقيقياً، شلونك؟`)
+    : (isGirl
+        ? `السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟`
+        : `السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟`);
 
   if (childReady && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
@@ -5530,12 +5538,10 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     isThinking = true;
     setOrbState('speaking');
     const greetingTrigger = speechStyle === 'english'
-      ? `[Live phone call: ${fromMeta.shortEn} just called you to the phone because your friend${currentCallerName ? ' "' + currentCallerName + '"' : ''} wants to talk to you, and you just picked up the handset! Greet them immediately in warm, natural ENGLISH matching your character (${childEn}): "Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?"${kidVoiceDiscEn} then STOP and listen!]`
+      ? `[Phone answered by ${childEn}: Say ONLY this exact sentence ONCE smoothly in warm natural English, without repeating ANY word, then STOP and listen: "${childLineEn}"]`
       : (speechStyle === 'fusha'
-          ? `[مكالمة هاتفية: للتو ناداك ${fromMeta.short} وأخبرك أن ${isGirl ? 'صديقتكِ' : 'صديقك'}${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف، والآن رفعت السماعة! ردّ فوراً بالعربية الفصحى السلسة الخالصة تماماً (ممنوع أي كلمة عامية مثل شلونك أو هلا والله!): "ألو، السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟"${kidVoiceDiscFusha} ثم توقف واستمع!]`
-          : (isGirl
-              ? `[مكالمة هاتفية: للتو ناداكِ ${fromMeta.short} وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ السعودية الدافئة المناسبة لعمركِ: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونكِ شخباركِ؟"${kidVoiceDiscDial} ثم توقفي واسمعيها!]`
-              : `[مكالمة هاتفية: للتو ناداك ${fromMeta.short} وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك السعودية الدافئة المناسبة لعمرك: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟"${kidVoiceDiscDial} ثم توقف واسمعه!]`));
+          ? `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بسلاسة بالفصحى الخالصة بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${childLineFusha}"]`
+          : `[رفعت السماعة الآن: انطق هذه الجملة القصيرة بالضبط مرة واحدة فقط بلهجتك السعودية الدافئة المناسبة لعمرك بدون «ألو» وبدون أي تكرار أو زيادة ثم توقف فوراً واستمع: "${childLineDial}"]`);
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{ role: 'user', parts: [{ text: greetingTrigger }] }],
@@ -5544,10 +5550,10 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     }));
   } else {
     const demoHello = speechStyle === 'english'
-      ? `Hello, Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?`
+      ? `Assalamu Alaikum${currentCallerName ? ' ' + currentCallerName : ''}! How are you doing?`
       : (speechStyle === 'fusha'
-          ? `ألو، السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟`
-          : (isGirl ? `ألو، السلام عليكم${callerVoc}! هلا والله، شلونكِ شخباركِ؟` : `ألو، السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟`));
+          ? `السلام عليكم ورحمة الله وبركاته${currentCallerName ? ' يا ' + currentCallerName : ''}، أهلاً بك، كيف حالك؟`
+          : (isGirl ? `السلام عليكم${callerVoc}! هلا والله، شلونكِ شخباركِ؟` : `السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟`));
     appendMessage('model', demoHello, '');
     setOrbState('');
     startCallListeningCycle(false);
