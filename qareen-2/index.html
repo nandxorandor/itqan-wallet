@@ -229,7 +229,85 @@ html, body {
   100% { transform: translateX(95%) rotate(12deg); }
 }
 
-/* Soft Floating Status & Live Caption Below Orb */
+/* Real Smartphone Voice Call Header (Top of call stage — Name + Active Speaker + Ticking Duration!) */
+.call-header {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  width: 100%;
+  margin-bottom: 14px;
+  animation: riseIn 0.24s ease-out;
+}
+.call-header.show { display: flex; }
+.call-household {
+  font-size: 22.5px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+.call-speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  color: #1e3a5f;
+  font-size: 13.4px;
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(30, 64, 175, 0.05);
+}
+.call-speaker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  flex: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.call-header.state-listening .call-speaker-dot {
+  background: #0ea5e9;
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.65);
+}
+.call-header.state-speaking .call-speaker-dot {
+  background: #d97706;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.65);
+  animation: dotPulse 1s ease-in-out infinite;
+}
+.call-header.state-reciting .call-speaker-dot {
+  background: #b45309;
+  box-shadow: 0 0 9px rgba(180, 83, 9, 0.72);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.call-header.state-ringing .call-speaker-dot {
+  background: #22c55e;
+  animation: dotPulse 1.1s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+.call-timer {
+  font-size: 17px;
+  font-weight: 800;
+  color: #475569;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  min-height: 24px;
+}
+.call-timer.ringing-lbl {
+  direction: rtl;
+  letter-spacing: 0;
+  font-size: 14.5px;
+  color: #0284c7;
+  font-weight: 800;
+}
+
+/* Soft Idle Title & Subtitle Below Orb (Hidden automatically during live phone calls!) */
 .zen-caption {
   text-align: center;
   max-width: 94%;
@@ -239,6 +317,7 @@ html, body {
   align-items: center;
   gap: 4px;
 }
+.zen-caption.hidden { display: none; }
 .zen-status {
   font-size: 15.6px;
   font-weight: 900;
@@ -600,8 +679,17 @@ html, body {
       </div>
     </div>
 
-    <!-- Centerpiece Golden Calligraphy Medallion + Temporary Ayah Spotlight -->
+    <!-- Centerpiece Real Phone Call Header + Golden Calligraphy Medallion + Temporary Ayah Spotlight -->
     <div class="zen-center">
+      <div class="call-header" id="callHeader">
+        <div class="call-household" id="callHouseholdName">بيت العم أبو سليمان</div>
+        <div class="call-speaker-pill" id="callSpeakerPill">
+          <span class="call-speaker-dot"></span>
+          <span id="callSpeakerText">العم أبو سليمان</span>
+        </div>
+        <div class="call-timer" id="callTimer">00:00</div>
+      </div>
+
       <div class="orb-halo" id="voiceOrb" onclick="handleOrbTap()" title="الصحبة الصالحة — اضغط للتحدث أو المقاطعة">
         <div class="orb-ring"></div>
         <div class="golden-orb">
@@ -609,11 +697,12 @@ html, body {
         </div>
       </div>
 
-      <div class="zen-caption">
+      <div class="zen-caption" id="zenCaption">
         <div class="zen-status" id="orbTitle">إتصل على بيت العم أبو سليمان</div>
         <div class="zen-sub" id="orbSub">تحدّث مع العم أبو سليمان، أو اطلب إبنه سليمان (للإخوة) أو أطلبي سلمى (للأخوات)</div>
-        <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي الانتظار ⏭</button>
       </div>
+
+      <button class="skip-intro-btn" id="skipIntroBtn" onclick="skipCallIntro()">تخطي الانتظار ⏭</button>
 
       <!-- Prominent Guidance Notice While Ringing -->
       <div class="ring-hint-banner" id="ringHintBanner">
@@ -820,6 +909,9 @@ let activeCompanion = ['abu_suleiman', 'suleiman', 'salma'].includes(localStorag
 let preferredDirectCompanion = (activeCompanion === 'salma') ? 'salma' : 'suleiman';
 let connectedCompanion = null;
 let callActive = false;
+let callConnectedAt = 0;
+let callTimerInterval = null;
+let callStatusLabel = '';
 let introSceneActive = false;
 let introSceneToken = 0;
 let introCallerReplyResolver = null;
@@ -1382,6 +1474,82 @@ function toggleVoiceOut() {
   if (!voiceEnabled) { livePcm.flush(); stopRestAudio(); }
 }
 
+function formatCallDuration(secTotal) {
+  const s = Math.max(0, Math.floor(secTotal));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+}
+
+function renderCallTimer() {
+  const el = document.getElementById('callTimer');
+  if (!el) return;
+  if (!callActive) {
+    el.textContent = '00:00';
+    el.classList.remove('ringing-lbl');
+    return;
+  }
+  if (!callConnectedAt) {
+    el.textContent = 'يرن الهاتف...';
+    el.classList.add('ringing-lbl');
+    return;
+  }
+  el.classList.remove('ringing-lbl');
+  el.textContent = formatCallDuration((Date.now() - callConnectedAt) / 1000);
+}
+
+function startCallTimer() {
+  if (!callConnectedAt) callConnectedAt = Date.now();
+  renderCallTimer();
+  if (!callTimerInterval) {
+    callTimerInterval = setInterval(renderCallTimer, 1000);
+  }
+  syncCallHeader();
+}
+
+function stopCallTimer() {
+  callConnectedAt = 0;
+  callStatusLabel = '';
+  if (callTimerInterval) {
+    clearInterval(callTimerInterval);
+    callTimerInterval = null;
+  }
+  renderCallTimer();
+}
+
+function syncCallHeader(state = '') {
+  const hdr = document.getElementById('callHeader');
+  const cap = document.getElementById('zenCaption');
+  const spEl = document.getElementById('callSpeakerText');
+  if (!hdr || !cap) return;
+
+  hdr.classList.toggle('show', callActive);
+  cap.classList.toggle('hidden', callActive);
+  if (!callActive) return;
+
+  let pillText = '';
+  let hdrState = '';
+  if (!callConnectedAt) {
+    pillText = 'جارٍ الاتصال...';
+    hdrState = 'state-ringing';
+  } else if (qariRecitingNow || state === 'reciting') {
+    const recInfo = getReciterInfo(getCfg().reciter);
+    pillText = `📖 تلاوة ${recInfo.full}`;
+    hdrState = 'state-reciting';
+  } else if (callStatusLabel) {
+    pillText = callStatusLabel;
+    hdrState = 'state-ringing';
+  } else {
+    pillText = getSpeakerMeta().short;
+    hdrState = state === 'speaking' ? 'state-speaking' : (state === 'listening' ? 'state-listening' : '');
+  }
+  hdr.className = 'call-header show' + (hdrState ? ' ' + hdrState : '');
+  if (spEl) spEl.textContent = pillText;
+  renderCallTimer();
+}
+
 function setOrbState(state, title, sub) {
   const orb = document.getElementById('voiceOrb');
   const spot = document.getElementById('ayahSpotlight');
@@ -1393,10 +1561,13 @@ function setOrbState(state, title, sub) {
   if (dot) {
     dot.className = 'zen-dot' + (state === 'listening' ? ' live' : state === 'speaking' ? ' speaking' : state === 'reciting' ? ' reciting' : '');
   }
-  const tEl = document.getElementById('orbTitle');
-  const sEl = document.getElementById('orbSub');
-  if (tEl && title !== undefined) tEl.textContent = title;
-  if (sEl && sub !== undefined) sEl.textContent = sub;
+  if (!callActive) {
+    const tEl = document.getElementById('orbTitle');
+    const sEl = document.getElementById('orbSub');
+    if (tEl && title !== undefined) tEl.textContent = title;
+    if (sEl && sub !== undefined) sEl.textContent = sub;
+  }
+  syncCallHeader(state);
   syncCallUI();
 }
 
@@ -2248,13 +2419,10 @@ async function handleLiveWsMessage(ev) {
   const sc = msg.serverContent;
   if (!sc) return;
 
-  // Model live speech caption (also floats softly beneath the emblem, ZERO technical model tags!)
+  // Save live speech silently into the hidden transcript drawer only (keep live phone call screen 100% distraction-free!)
   const outTr = sc.outputTranscription && sc.outputTranscription.text;
   if (outTr && !qariRecitingNow) {
     currentLiveModelText += outTr;
-    const cleanCap = currentLiveModelText.replace(/\[\[AYAH:\d+:\d+\]\]/g, '').trim();
-    const sEl = document.getElementById('orbSub');
-    if (sEl && cleanCap) sEl.textContent = cleanCap.length > 115 ? '…' + cleanCap.slice(-115) : cleanCap;
     if (!currentLiveModelBubble) {
       currentLiveModelBubble = appendMessage('model', currentLiveModelText.trim(), '');
     } else {
@@ -2450,16 +2618,7 @@ function startCallListeningCycle(preserveCarry = false) {
   rec.onstart = () => {
     isListening = true;
     const sp = getSpeakerMeta();
-    const waitHint = silenceMs === 0
-      ? 'تكلّم براحتك ثم اضغط الشعار للإرسال'
-      : (activeCompanion === 'abu_suleiman'
-          ? 'تحدّث مع العم أبو سليمان براحتك، أو اطلب سليمان أو سلمى'
-          : 'تكلّم براحتك — أسمعك الآن');
-    setOrbState(
-      'listening',
-      micLang === 'ar-SA' ? sp.listening : 'Listening...',
-      carriedTranscript ? '«' + carriedTranscript.slice(-68) + '»' : waitHint
-    );
+    setOrbState('listening', micLang === 'ar-SA' ? sp.listening : 'Listening...', '');
   };
 
   rec.onresult = (ev) => {
@@ -2468,8 +2627,8 @@ function startCallListeningCycle(preserveCarry = false) {
     currentBurstTranscript = burst.trim();
     const combined = getFullSpokenNow();
     if (!combined) return;
-    document.getElementById('msgInput').value = combined;
-    document.getElementById('orbSub').textContent = '«' + combined.slice(-68) + '» • اضغط الشعار للإرسال فوراً';
+    const tb = document.getElementById('typeBar');
+    if (tb && tb.classList.contains('open')) document.getElementById('msgInput').value = combined;
     scheduleSilenceCommit();
   };
 
@@ -3377,7 +3536,9 @@ async function skipCallIntro() {
   cancelIntroSceneOnly();
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
+  callStatusLabel = '';
   if (!callActive) return;
+  startCallTimer();
   const cfg = getCfg();
   if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
     await connectGeminiLiveSession();
@@ -3390,7 +3551,8 @@ async function skipCallIntro() {
 async function startLiveHousePhoneCall() {
   const token = ++introSceneToken;
   introSceneActive = true;
-  // Reset caller identity & life-moment pacing cleanly on every fresh phone call!
+  // Reset caller identity, timer & life-moment pacing cleanly on every fresh phone call!
+  stopCallTimer();
   currentCallerName = '';
   currentCallerGender = '';
   nameAskCount = 0;
@@ -3408,14 +3570,14 @@ async function startLiveHousePhoneCall() {
     : Promise.resolve(false);
 
   // 1. Realistic 6 Landline Phone Ringback Beeps while Abu Suleiman's live voice connects silently
-  setOrbState('thinking', 'جارٍ الاتصال ببيت العم أبو سليمان...', 'يرن الهاتف الآن...');
+  setOrbState('thinking');
   for (let r = 0; r < 6; r++) {
     const gap = (r === 5) ? 450 : 850;
     if (!(await phoneFoley.playRingBurst(token, 960, gap))) return;
   }
   if (token !== introSceneToken || !callActive) return;
 
-  // 2. Receiver Pickup Click -> Hide ringing guidance & Abu Suleiman answers LIVE!
+  // 2. Receiver Pickup Click -> Hide ringing guidance, start real phone duration timer & Abu Suleiman answers LIVE!
   setRingHintVisible(false);
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(220, token))) return;
@@ -3425,6 +3587,8 @@ async function startLiveHousePhoneCall() {
 
   introSceneActive = false;
   setSkipIntroVisible(false);
+  callStatusLabel = '';
+  startCallTimer();
 
   if (ready && liveWs && liveWs.readyState === WebSocket.OPEN) {
     livePcm.flush();
@@ -3433,7 +3597,7 @@ async function startLiveHousePhoneCall() {
     liveTurnSentAt = performance.now();
     liveFirstAudioMs = null;
     isThinking = true;
-    setOrbState('speaking', 'العم أبو سليمان رفع السماعة...', '«ألو، السلام عليكم ورحمة الله وبركاته... أهلاً، مين معايا؟»');
+    setOrbState('speaking');
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{
@@ -3449,7 +3613,7 @@ async function startLiveHousePhoneCall() {
     // Offline / REST graceful fallback
     const hello = 'ألو، السلام عليكم ورحمة الله وبركاته، أهلاً، مين معايا؟ (تقدر تسولف معي أو تطلب سليمان أو سلمى)';
     appendMessage('model', hello, '');
-    setOrbState('', 'العم أبو سليمان معك على الخط', hello);
+    setOrbState('');
     startCallListeningCycle(false);
   }
 }
@@ -3546,11 +3710,8 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     : phoneFoley.startWindowStreetAmbience();
   if (!(await phoneFoley.sleep(280, token))) { stopAmbience(0.1); return; }
 
-  setOrbState(
-    'thinking',
-    isSalma ? 'أبو سليمان يتجه لغرفة الجلوس...' : 'أبو سليمان يخرج للباب يشوف سليمان...',
-    isSalma ? 'خطوات وباب يُفتح... وأصوات سوالف دافئة للأم والأخوات بالصالة' : 'خطوات وباب الشارع يُفتح... وصوت سيارات وبيب بيب بالخارج'
-  );
+  callStatusLabel = isSalma ? 'العم أبو سليمان ينادي سلمى...' : 'العم أبو سليمان ينادي سليمان...';
+  setOrbState('thinking');
   if (!(await phoneFoley.playFootstepsSequence(token, 4, 0.65, 0.30, 410))) { stopAmbience(0.1); return; }
   if (!(await phoneFoley.playDoorOpenAndClose(token))) { stopAmbience(0.1); return; }
 
@@ -3569,7 +3730,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   if (abuShoutSession) { abuShoutSession.close(); if (activeAbuSession === abuShoutSession) activeAbuSession = null; }
   if (token !== introSceneToken || !callActive) { stopAmbience(0.1); return; }
 
-  setOrbState('thinking', 'العم أبو سليمان ينادي من بعيد...', `«${line3Ar}»`);
+  setOrbState('thinking');
   if (line3Buf) {
     await phoneFoley.playVoiceBuffer(line3Buf, 'distant', token);
   } else {
@@ -3578,7 +3739,8 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   if (token !== introSceneToken || !callActive) { stopAmbience(0.1); return; }
 
   // 5. Suleiman or Salma hurries to the phone -> picks up handset!
-  setOrbState('thinking', isSalma ? 'سلمى قادمة إلى الهاتف...' : 'سليمان قادم إلى الهاتف...', 'خطوات تقترب من السماعة...');
+  callStatusLabel = isSalma ? 'سلمى قادمة إلى الهاتف...' : 'سليمان قادم إلى الهاتف...';
+  setOrbState('thinking');
   if (!(await phoneFoley.playFootstepsSequence(token, 5, 0.18, 0.72, 340))) { stopAmbience(0.1); return; }
   stopAmbience(0.28);
   phoneFoley.playPickupClick();
@@ -3587,6 +3749,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   // 6. Unlock audio & hand off live to Suleiman (male) or Salma (female voice)!
   introSceneActive = false;
   setSkipIntroVisible(false);
+  callStatusLabel = '';
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   callTurnCount = 0;
@@ -3605,7 +3768,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
     liveTurnSentAt = performance.now();
     liveFirstAudioMs = null;
     isThinking = true;
-    setOrbState('speaking', isSalma ? 'سلمى رفعت السماعة...' : 'سليمان رفع السماعة...', `ألو السلام عليكم${callerVoc}...`);
+    setOrbState('speaking');
     const greetingTrigger = isSalma
       ? `[مكالمة هاتفية حقيقية: للتو ناداكِ أبوكِ أبو سليمان وقال لكِ إن صاحبتكِ${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف تريدكِ، والآن رفعتِ السماعة بيدكِ! ردّي عليها فوراً بلهجتكِ الخليجية السعودية النسائية الدافئة كأنكِ توّكِ مسكتِ السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله حبيبتي، شلونكِ شخباركِ؟" ثم توقفي واسمعيها!]`
       : `[مكالمة هاتفية حقيقية: للتو ناداك أبوك أبو سليمان وقال لك إن خويك${currentCallerName ? ' "' + currentCallerName + '"' : ''} على الهاتف يريدك، والآن رفعت السماعة بيدك! ردّ عليه فوراً بلهجتك الخليجية السعودية الدافئة كأنك توّك مسكت السماعة: "ألو، السلام عليكم${callerVoc}، هلا والله، شلونك شخبارك؟" ثم توقف واسمعه!]`;
@@ -3620,7 +3783,7 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
       ? `ألو، السلام عليكم${callerVoc}! هلا والله حبيبتي، شلونكِ شخباركِ؟`
       : `ألو، السلام عليكم${callerVoc}! هلا والله، شلونك شخبارك؟`;
     appendMessage('model', demoHello, '');
-    setOrbState('', isSalma ? 'سلمى معكِ على الخط' : 'سليمان معك على الخط', demoHello);
+    setOrbState('');
     startCallListeningCycle(false);
   }
 }
@@ -3645,12 +3808,14 @@ async function performHouseTransferToFather(callerNameArg = '') {
     ? connectGeminiLiveSession(true)
     : Promise.resolve(false);
 
-  setOrbState('thinking', 'جارٍ تمرير السماعة للعم أبو سليمان...', 'ثوانٍ قليلة...');
+  callStatusLabel = 'جارٍ تمرير السماعة للعم أبو سليمان...';
+  setOrbState('thinking');
   if (!(await phoneFoley.playFootstepsSequence(token, 3, 0.35, 0.65, 360))) return;
   phoneFoley.playPickupClick();
   if (!(await phoneFoley.sleep(220, token))) return;
 
   introSceneActive = false;
+  callStatusLabel = '';
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
   callTurnCount = 0;
@@ -3671,7 +3836,7 @@ async function performHouseTransferToFather(callerNameArg = '') {
     liveTurnSentAt = performance.now();
     liveFirstAudioMs = null;
     isThinking = true;
-    setOrbState('speaking', 'العم أبو سليمان عاد للخط...', `أهلاً ${voc}...`);
+    setOrbState('speaking');
     liveWs.send(JSON.stringify({
       clientContent: {
         turns: [{
@@ -3686,7 +3851,7 @@ async function performHouseTransferToFather(callerNameArg = '') {
   } else {
     const hi = `أهلاً ${voc}، حيّاك الله، آمرني الله يرضى عليك؟`;
     appendMessage('model', hi, '');
-    setOrbState('', 'العم أبو سليمان معك على الخط', hi);
+    setOrbState('');
     startCallListeningCycle(false);
   }
 }
@@ -3715,6 +3880,7 @@ async function toggleLiveCall() {
     return;
   }
 
+  startCallTimer();
   const cfg = getCfg();
   if (cfg.apiKey && cfg.liveModelPref !== 'rest_fallback') {
     const ok = await connectGeminiLiveSession();
@@ -3728,6 +3894,7 @@ function endLiveCall(playTone = false) {
   const wasActive = callActive || introSceneActive;
   cancelIntroSceneOnly();
   callActive = false;
+  stopCallTimer();
   hangUpAfterTurn = false;
   pendingSubmit = false;
   nameAskCount = 0;
@@ -4308,8 +4475,6 @@ async function handleSend() {
     const recInfo = getReciterInfo(cfg.reciter);
     if (!firstAyahSeg) {
       hideAyahSpotlight();
-      const sEl = document.getElementById('orbSub');
-      if (sEl) sEl.textContent = normalizedReply.slice(0, 115);
     }
     CHAT_HISTORY.push({ role: 'user', text: txt }, { role: 'model', text: normalizedReply });
     updateLiveBubble(liveDiv, normalizedReply, firstAyahSeg ? recInfo.short : '', allowMultiple);
