@@ -817,7 +817,7 @@ html, body {
       </div>
 
       <div class="cfg-note">
-        🛡️ <strong>مبدأ الأمان الشرعي:</strong> قرين الخير لا يولّد آيات من ذاكرته ولا يتلوها بصوت آلي؛ بل يعرض الآية من المصحف العثماني المحلي (6,236 آية) ويشغّل تلاوة <strong>الشيخ ناصر القطامي</strong> تلقائياً، ولا يصدر فتاوى فقهية.
+        🛡️ <strong>مبدأ الأمان العلمي والشرعي:</strong> لا يولّد قرين الخير آيات ولا يتلوها بصوت آلي؛ بل يوثقها من المصحف العثماني المحلي (6,236 آية) ويشغّل تلاوة <strong>الشيخ ناصر القطامي</strong> (لآية واحدة أو سورة كاملة متواصلة بدون مقاطعة)، وتُبنى تعليقاته على مصادر التفسير الموثقة (<strong>تفسير السعدي</strong> و<strong>المختصر في تفسير القرآن الكريم</strong> و<strong>التفسير الميسر</strong>)، ولا يصدر فتاوى فقهية.
       </div>
     </div>
 
@@ -899,6 +899,8 @@ const LS_COMPANION = 'qareen2_companion_v1';
 let CANON_MAP = new Map();     // "s:a" -> { surah, ayah, globalNum, surahAr, uthmani, norm, tafsirNorm }
 let CANON_LIST = [];           // all 6,236 verified ayat + Tafsir Al-Muyassar
 let SURAH_MAP = new Map();
+let SURAH_AYAT_MAP = new Map(); // surahNum -> [canonAyah1, canonAyah2, ...]
+const TAFSIR_CACHE = new Map(); // "s:a" -> { saadi, mukhtasar, muyassar, sources }
 let CHAT_HISTORY = [];         // for REST fallback
 let currentMode = 'casual';    // casual | heart | reflect
 let voiceEnabled = true;
@@ -912,6 +914,9 @@ let callActive = false;
 let callConnectedAt = 0;
 let callTimerInterval = null;
 let callStatusLabel = '';
+let surahProgressLabel = '';
+let ayahPlayedThisUserTurn = false;
+let currentTurnSurahReq = null;
 let introSceneActive = false;
 let introSceneToken = 0;
 let introCallerReplyResolver = null;
@@ -1235,23 +1240,42 @@ function toggleTypeBar(force) {
   if (openNow) setTimeout(() => document.getElementById('msgInput')?.focus(), 60);
 }
 
-function showAyahSpotlight(canon) {
+function stripLeadingBasmalahDisplay(canon) {
+  if (!canon) return '';
+  let t = canon.uthmani || '';
+  if (canon.surah !== 1 && canon.surah !== 9 && canon.ayah === 1) {
+    t = t.replace(/^\uFEFF?بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/, '').trim() || t;
+  }
+  return t;
+}
+
+function showAyahSpotlight(canon, opts = {}) {
   const spot = document.getElementById('ayahSpotlight');
   const orb = document.getElementById('voiceOrb');
   if (!spot || !canon) return;
   const recInfo = getReciterInfo(getCfg().reciter);
+  const displayText = opts.isBasmalah
+    ? 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'
+    : (opts.stripBasmalah ? stripLeadingBasmalahDisplay(canon) : canon.uthmani);
+  const refBadge = opts.isBasmalah
+    ? `${escapeHtml(opts.surahAr || canon.surahAr)} • البسملة`
+    : (opts.progress
+        ? `${escapeHtml(canon.surahAr)} • الآية ${opts.progress}`
+        : `${escapeHtml(canon.surahAr)} (${canon.surah}) • الآية ${canon.ayah}`);
+  const actionButtons = opts.surahContinuous
+    ? `<button class="ae-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="interruptSpeech()">⏹ إيقاف التلاوة</button>
+       <button class="ae-btn" onclick="copyAyah('${canon.surah}:${canon.ayah}')">📋 نسخ</button>`
+    : `<button class="ae-btn" onclick="playSingleAyah(${canon.surah}, ${canon.ayah})">▶ إعادة التلاوة (${recInfo.short})</button>
+       <button class="ae-btn" onclick="copyAyah('${canon.surah}:${canon.ayah}')">📋 نسخ</button>`;
   spot.innerHTML = `
     <div class="ae-top">
-      <span class="ae-ref">${escapeHtml(canon.surahAr)} (${canon.surah}) • الآية ${canon.ayah}</span>
+      <span class="ae-ref">${refBadge}</span>
       <span class="ae-ok">✓ نص عثماني موثق • ${recInfo.short}</span>
     </div>
-    <div class="ae-arabic">﴿&nbsp;${escapeHtml(canon.uthmani)}&nbsp;﴾</div>
+    <div class="ae-arabic">﴿&nbsp;${escapeHtml(displayText)}&nbsp;﴾</div>
     <div class="ae-actions">
-      <div class="ae-btn-grp">
-        <button class="ae-btn" onclick="playSingleAyah(${canon.surah}, ${canon.ayah})">▶ إعادة التلاوة (${recInfo.short})</button>
-        <button class="ae-btn" onclick="copyAyah('${canon.surah}:${canon.ayah}')">📋 نسخ</button>
-      </div>
-      <button class="ae-dismiss" onclick="hideAyahSpotlight()" title="إخفاء البطاقة">✕</button>
+      <div class="ae-btn-grp">${actionButtons}</div>
+      <button class="ae-dismiss" onclick="${opts.surahContinuous ? 'interruptSpeech()' : 'hideAyahSpotlight()'}" title="إخفاء البطاقة">✕</button>
     </div>`;
   spot.classList.add('show');
   if (orb) orb.classList.add('compact');
@@ -1536,7 +1560,7 @@ function syncCallHeader(state = '') {
     hdrState = 'state-ringing';
   } else if (qariRecitingNow || state === 'reciting') {
     const recInfo = getReciterInfo(getCfg().reciter);
-    pillText = `📖 تلاوة ${recInfo.full}`;
+    pillText = surahProgressLabel || `📖 تلاوة ${recInfo.full}`;
     hdrState = 'state-reciting';
   } else if (callStatusLabel) {
     pillText = callStatusLabel;
@@ -1719,14 +1743,251 @@ function resolveBestSingleAyahForTool(topic, preferredSurah, preferredAyah) {
   return CANON_MAP.get('13:28');
 }
 
-/* ==================== 36-DOMAIN QURANIC INTELLIGENCE, ANTI-REPETITION STYLE & 52 SLICE-OF-LIFE ENGINE ==================== */
+/* ==================== AUTHENTIC BRIEF TAFSIR ENGINE (السعدي + المختصر + التفسير الميسر) ==================== */
+async function fetchCdnTafsirSlug(slug, surah, ayah, timeoutMs = 2800) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const url = `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${slug}/${surah}/${ayah}.json`;
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return '';
+    const data = await res.json();
+    return String((data && data.text) || '').replace(/\s+/g, ' ').trim();
+  } catch {
+    clearTimeout(timer);
+    return '';
+  }
+}
+
+async function fetchAuthenticTafsirBundle(surah, ayah) {
+  const key = `${surah}:${ayah}`;
+  if (TAFSIR_CACHE.has(key)) return TAFSIR_CACHE.get(key);
+  const canon = CANON_MAP.get(key);
+  const muyassar = ((canon && canon.tafsirRaw) || '').replace(/\s+/g, ' ').trim();
+
+  const [saadiRes, mukhRes] = await Promise.allSettled([
+    fetchCdnTafsirSlug('ar-tafseer-al-saddi', surah, ayah, 2800),
+    fetchCdnTafsirSlug('ar-tafsir-al-mukhtasar', surah, ayah, 2800)
+  ]);
+
+  const saadi = (saadiRes.status === 'fulfilled' ? saadiRes.value : '').slice(0, 560);
+  const mukhtasar = (mukhRes.status === 'fulfilled' ? mukhRes.value : '').slice(0, 420);
+  const sources = [];
+  if (saadi) sources.push('تفسير السعدي (تيسير الكريم الرحمن)');
+  if (mukhtasar) sources.push('المختصر في تفسير القرآن الكريم (مركز تفسير)');
+  if (muyassar) sources.push('التفسير الميسر (مجمع الملك فهد)');
+
+  const bundle = { saadi, mukhtasar, muyassar: muyassar.slice(0, 460), sources };
+  TAFSIR_CACHE.set(key, bundle);
+  return bundle;
+}
+
+async function fetchSurahTafsirOverview(surahNum, ayatList) {
+  if (!ayatList || !ayatList.length) return { saadi: '', mukhtasar: '', muyassar: '', sources: [] };
+  const first = ayatList[0];
+  const last = ayatList[ayatList.length - 1];
+  const firstBundle = await fetchAuthenticTafsirBundle(first.surah, first.ayah);
+  let tailMuyassar = '';
+  if (last.ayah !== first.ayah) {
+    tailMuyassar = (last.tafsirRaw || '').replace(/\s+/g, ' ').trim().slice(0, 260);
+  }
+  const combinedMuyassar = tailMuyassar
+    ? `${firstBundle.muyassar} ... وخاتمة السورة: ${tailMuyassar}`
+    : firstBundle.muyassar;
+  return {
+    saadi: firstBundle.saadi,
+    mukhtasar: firstBundle.mukhtasar,
+    muyassar: combinedMuyassar.slice(0, 620),
+    sources: firstBundle.sources
+  };
+}
+
+function appendTafsirNoteInTranscript(canon, bundle) {
+  if (!canon || !bundle) return;
+  const area = document.getElementById('chatArea');
+  if (!area) return;
+  const lines = [];
+  if (bundle.saadi) lines.push(`<div><strong>📘 تفسير السعدي:</strong> ${escapeHtml(bundle.saadi)}</div>`);
+  if (bundle.mukhtasar) lines.push(`<div><strong>📗 المختصر في التفسير:</strong> ${escapeHtml(bundle.mukhtasar)}</div>`);
+  if (!bundle.saadi && !bundle.mukhtasar && bundle.muyassar) {
+    lines.push(`<div><strong>📙 التفسير الميسر:</strong> ${escapeHtml(bundle.muyassar)}</div>`);
+  }
+  if (!lines.length) return;
+  const det = document.createElement('details');
+  det.style.cssText = 'margin:-4px 0 6px;align-self:flex-end;max-width:90%;background:#fffbeb;border:1px solid rgba(217,119,6,0.28);border-radius:12px;padding:7px 11px;font-size:12.4px;color:#334155;line-height:1.65;';
+  det.innerHTML = `<summary style="cursor:pointer;font-weight:800;color:#92400e;">📖 مصدر التعليق العلمي (${escapeHtml(canon.surahAr)} • آية ${canon.ayah})</summary><div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">${lines.join('')}</div>`;
+  area.appendChild(det);
+  area.scrollTop = area.scrollHeight;
+}
+
+/* ==================== CONTINUOUS FULL-SURAH DETECTION & UNINTERRUPTED RECITATION ENGINE ==================== */
+const SURAH_EXTRA_ALIASES = {
+  'الفاتحه': 1, 'ام الكتاب': 1, 'البقره': 2, 'ال عمران': 3, 'ال عمران': 3,
+  'الكهف': 18, 'مريم': 19, 'طه': 20, 'النور': 24, 'لقمان': 31, 'يس': 36, 'ياسين': 36,
+  'الرحمن': 55, 'الواقعه': 56, 'الحشر': 59, 'الملك': 67, 'تبارك': 67, 'نوح': 71,
+  'المزمل': 73, 'الانسان': 76, 'النبا': 78, 'عم': 78, 'الاعلي': 87, 'الغاشيه': 88,
+  'الفجر': 89, 'الشمس': 91, 'الليل': 92, 'الضحي': 93, 'الشرح': 94, 'الانشراح': 94, 'الم نشرح': 94,
+  'التين': 95, 'العلق': 96, 'القدر': 97, 'البينه': 98, 'الزلزله': 99, 'العاديات': 100,
+  'القارعه': 101, 'التكاثر': 102, 'العصر': 103, 'الهمزه': 104, 'الفيل': 105, 'قريش': 106,
+  'الماعون': 107, 'الكوثر': 108, 'الكافرون': 109, 'النصر': 110, 'المسد': 111, 'تبت': 111,
+  'الاخلاص': 112, 'قل هو الله احد': 112, 'الفلق': 113, 'الناس': 114
+};
+
+function getSurahAyatList(surahNum, startAyah = 1, endAyah = 0) {
+  const num = Number(surahNum);
+  const all = SURAH_AYAT_MAP.get(num) || [];
+  if (!all.length) return [];
+  const s = Math.max(1, Number(startAyah) || 1);
+  const e = (Number(endAyah) > 0) ? Math.min(all.length, Number(endAyah)) : all.length;
+  return all.filter(a => a.ayah >= s && a.ayah <= e);
+}
+
+function detectContinuousSurahRequest(txt) {
+  const n = normArabic(txt);
+  const low = String(txt || '').toLowerCase();
+  if (!n && !low) return null;
+
+  // Never misclassify Ayat Al-Kursi (single ayah 2:255) or explicit single-ayah / tafsir questions!
+  if (n.includes('الكرسي') || n.includes('ايه الكرسي')) return null;
+  const explicitlyWhole = /(كامل|كامله|كلها|متواصل|بدون توقف|بدون تعليق|من البدايه|من الاول|entire surah|full surah|whole surah)/.test(n + ' ' + low);
+  const asksSingleOrTafsir = /(?:^|\s)(?:ايه|ايات|تفسير|معني|قصه|سبب نزول|حكم)(?:\s|$)/.test(n);
+  if (asksSingleOrTafsir && !explicitlyWhole) return null;
+
+  const hasListenIntent = /(اقرا|اقري|سمعني|اسمعني|شغل|اتل|اتلو|اسمع|تلاوه|رتل|كامل|كامله|كلها|متواصل|سوره)/.test(n)
+    || /\b(play|recite|read|listen|surah|sura)\b/.test(low);
+  if (!hasListenIntent) return null;
+
+  let matchedSurah = 0;
+
+  // 1. Check exact "سوره <name>" or known multi-word aliases first
+  for (const [alias, num] of Object.entries(SURAH_EXTRA_ALIASES)) {
+    const bare = alias.replace(/^ال/, '');
+    if (
+      n.includes('سوره ' + alias) ||
+      n.includes('سوره ' + bare) ||
+      (alias.length >= 4 && matchArabicWord(n, alias)) ||
+      (alias.includes(' ') && n.includes(alias))
+    ) {
+      matchedSurah = num;
+      break;
+    }
+  }
+
+  // 2. Fallback scan across all 114 canonical surah names in SURAH_MAP
+  if (!matchedSurah && SURAH_MAP.size) {
+    for (const [num, surAr] of SURAH_MAP.entries()) {
+      const sn = normArabic(surAr).replace(/^سوره\s+/, '').trim();
+      if (!sn) continue;
+      const bare = sn.replace(/^ال/, '');
+      if (n.includes('سوره ' + sn) || (bare.length >= 3 && n.includes('سوره ' + bare))) {
+        matchedSurah = num;
+        break;
+      }
+      if (explicitlyWhole && sn.length >= 4 && matchArabicWord(n, sn)) {
+        matchedSurah = num;
+        break;
+      }
+    }
+  }
+
+  if (!matchedSurah) return null;
+  const list = getSurahAyatList(matchedSurah);
+  if (!list.length) return null;
+  return { surah: matchedSurah, surahAr: SURAH_MAP.get(matchedSurah) || list[0].surahAr, totalAyat: list.length };
+}
+
+function preloadNextAyahAudio(reciter, canon) {
+  if (!canon) return;
+  try {
+    const urls = getReciterAudioUrls(reciter, canon);
+    if (urls && urls[0]) {
+      const a = new Audio();
+      a.preload = 'auto';
+      a.src = urls[0];
+    }
+  } catch {}
+}
+
+async function playContinuousSurahRecitation(surahNum, startAyah = 1, endAyah = 0) {
+  const cfg = getCfg();
+  const recInfo = getReciterInfo(cfg.reciter);
+  const ayatList = getSurahAyatList(surahNum, startAyah, endAyah);
+  if (!ayatList.length) return { ok: false, ayatList: [], aborted: false };
+
+  const surahAr = SURAH_MAP.get(Number(surahNum)) || ayatList[0].surahAr;
+  const sNum = Number(surahNum);
+  const totalInSurah = (SURAH_AYAT_MAP.get(sNum) || ayatList).length;
+  const needsBasmalah = (ayatList[0].ayah === 1 && sNum !== 1 && sNum !== 9);
+
+  // Build continuous queue: Basmalah (001001.mp3) + all requested ayat back-to-back with ZERO pauses or commentary!
+  const queue = [];
+  if (needsBasmalah && CANON_MAP.has('1:1')) {
+    queue.push({ isBasmalah: true, canon: CANON_MAP.get('1:1'), surahAr });
+  }
+  for (const a of ayatList) {
+    queue.push({ isBasmalah: false, canon: a, surahAr, stripBasmalah: needsBasmalah && a.ayah === 1 });
+  }
+
+  // Engage HARD AUDIO MUTEX for the ENTIRE continuous surah playback!
+  qariRecitingNow = true;
+  livePcm.lockedForQari = true;
+  livePcm.flush();
+  isSpeaking = true;
+  speakAbortFlag = false;
+
+  // Log one neat continuous recitation note in the hidden transcript drawer
+  appendMessage('model', `📖 تلاوة متواصلة: ${surahAr} (الآيات ${ayatList[0].ayah}–${ayatList[ayatList.length - 1].ayah})`, recInfo.short);
+
+  let playedCount = 0;
+  for (let i = 0; i < queue.length; i++) {
+    if (speakAbortFlag) break;
+    const item = queue[i];
+    // Pre-buffer the next ayah's MP3 while the current one plays for near-gapless transition!
+    if (i + 1 < queue.length) preloadNextAyahAudio(cfg.reciter, queue[i + 1].canon);
+
+    if (item.isBasmalah) {
+      surahProgressLabel = `📖 ${surahAr} (البسملة) • ${recInfo.short}`;
+      showAyahSpotlight(item.canon, { isBasmalah: true, surahAr, surahContinuous: true });
+    } else {
+      surahProgressLabel = `📖 ${surahAr} (${item.canon.ayah}/${totalInSurah}) • ${recInfo.short}`;
+      showAyahSpotlight(item.canon, {
+        progress: `${item.canon.ayah} من ${totalInSurah}`,
+        surahContinuous: true,
+        stripBasmalah: item.stripBasmalah
+      });
+    }
+    setOrbState('reciting');
+
+    const ok = await playAyahRecitationDirect(cfg.reciter, item.canon);
+    if (ok) playedCount++;
+    if (speakAbortFlag) break;
+  }
+
+  const wasAborted = speakAbortFlag;
+  if (!wasAborted) {
+    await new Promise(r => setTimeout(r, 750));
+  }
+  hideAyahSpotlight();
+  surahProgressLabel = '';
+  qariRecitingNow = false;
+  livePcm.lockedForQari = false;
+  isSpeaking = false;
+
+  return { ok: playedCount > 0, ayatList, surahAr, totalInSurah, aborted: wasAborted };
+}
+
+/* ==================== 36-DOMAIN QURANIC INTELLIGENCE, ANTI-REPETITION STYLE & 102 SLICE-OF-LIFE ENGINE ==================== */
 const LS_USED_VIBES = 'qareen2_used_vibes_v1';
 const LS_USED_CARDS = 'qareen2_used_cards_v1';
-const LS_USED_LIFE = 'qareen2_used_life_v1';
+const LS_USED_LIFE = 'qareen2_used_life_v2';
+
+const LIFE_FIRST_DELAY_MS = 60 * 1000;      // First living-home moment kicks off after 1 minute
+const LIFE_REPEAT_GAP_MS = 4 * 60 * 1000;   // Then once every 4 minutes!
 
 let callTurnCount = 0;
 let lastLifeMomentAt = 0;
-let nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3); // naturally fires once around turn 3-5, then max once per ~9 min!
+let nextLifeMomentTurn = 2;
 
 function loadUsedSet(lsKey) {
   try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch { return new Set(); }
@@ -1876,11 +2137,11 @@ const SULEIMAN_LIFE_MOMENTS = [
   { foley: 'cup_clink', cue: 'استأذن ثانية لارتشاف رشفة شاهي: "ثانية بس أرتشف رشفة من الشاهي قبل ما يبرد... بسم الله... آه الحمد لله! والله الجلسة والسوالف الطيبة معك يا {name} تعدّل المزاج... كمّل الله يسعدك"' },
   { foley: 'none', cue: 'استأذن ثانية كأن الوالد ناداك من الصالة: "دقيقة واحدة يا {name} الوالد يناديني... سمّ يا يبه؟ أبشر إن شاء الله بعد شوي أطلع أجيبها..." ثم ارجع واعتذر: "المعذرة يا الغالي، الوالد كان يوصيني على شغلة للبيت... كنا نقول..."' },
   { foley: 'none', cue: 'نادِ أخوك صالح بخفة لتخفيض الصوت: "لحظة بس يا {name}... يا صالح الله يهديك قصّر صوت التلفزيون شوي، جالس أكلم أخوي {name} في موضوع مهم... أيوه كفو عليك..." ثم ارجع: "آسف يا {name} نكمل!"' },
-  { foley: 'rustle', cue: 'التفت ثانية لدفترك: "ثانية أفتح الدفتر اللي قدامي لأني دايم أكتب فيه الفوائد الحلوة مثل كلامك هذا يا {name}... أيوه تمام، كمّل الله يسعدك"' },
+  { foley: 'page_turn', cue: 'التفت ثانية لدفترك: "ثانية أفتح الدفتر اللي قدامي لأني دايم أكتب فيه الفوائد الحلوة مثل كلامك هذا يا {name}... أيوه تمام، كمّل الله يسعدك"' },
   { foley: 'door_knock', cue: 'سمعت طق باب خفيف — الوالدة أرسلت قهوة وتمر: "لحظة الباب يدق... حيّ الله الوالدة! تسلم يدك يا يمّه..." ثم ارجع: "العذر منك يا {name}، الوالدة الله يحفظها جابت تمر وقهوة عربية، لو إنك قريب كان قلّطتك معنا!"' },
   { foley: 'none', cue: 'نادِ صالح بعفوية عن الشاحن: "ثانية واحدة بس... يا صالح شاحني عندك؟ لا خلاص لقيته جنبي يعطيك العافية..." ثم اضحك بخفة: "ههه العذر منك يا {name}، تعرف إخوانك الصغار! يلا نرجع لموضوعنا"' },
-  { foley: 'cup_clink', cue: 'تصب لنفسك فنجان قهوة: "لحظة أصبّ لي فنجان قهوة بسم الله... والله سوالفك يا {name} تفتح النفس وتذكّر بالخير، خلنا نكمّل"' },
-  { foley: 'none', cue: 'تغلق الشباك لتقليل صوت الشارع: "ثانية أقفل الشباك شوي عشان صوت الشارع ما يشوّش عليك... أيوه الحين أهدأ بكثير! تفضل يا الغالي"' },
+  { foley: 'tea_pour', cue: 'تصب لنفسك فنجان قهوة عربية: "لحظة أصبّ لي فنجان قهوة بسم الله... والله سوالفك يا {name} تفتح النفس وتذكّر بالخير، خلنا نكمّل"' },
+  { foley: 'rustle', cue: 'تغلق الشباك لتقليل صوت الشارع: "ثانية أقفل الشباك شوي عشان صوت الشارع ما يشوّش عليك... أيوه الحين أهدأ بكثير! تفضل يا الغالي"' },
   { foley: 'none', cue: 'توصي أخوك صالح لو سأل الوالد: "معليش ثانية... يا صالح إذا سأل الوالد عني قلّه إني في المجلس أسولف مع أخوي {name} في مواضيع قرآنية حلوة..." ثم ارجع: "المعذرة يا {name} نرجع لك"' },
   { foley: 'door_knock', cue: 'سمعت طق الباب الخارجي: "لحظة أحد يدق الباب... يا صالح شف من عند الباب الله يعافيك... تمام..." ثم ارجع: "العذر منك يا الغالي، كمّل الله يبارك فيك"' },
   { foley: 'cup_clink', cue: 'تضع كوب النعناع على الطاولة: "بسم الله... والله كوب النعناع هذا مع سوالفك الطيبة يا {name} نعمة من رب العالمين، تفضل"' },
@@ -1890,7 +2151,27 @@ const SULEIMAN_LIFE_MOMENTS = [
   { foley: 'door_knock', cue: 'صالح يطل من الباب يسأل عن كتاب: "لحظة... هلا صالح؟ أيوه الكتاب على الرف الثاني فوق... خذه يا بطل..." ثم اضحك بلطف: "ههه معليش يا {name} أخوي الصغير كان يدور كتابه، نكمّل كلامنا"' },
   { foley: 'none', cue: 'الوالدة تنادي تسأل عن العشاء: "ثانية بس... سمّي يا يمّه؟ أيوه إن شاء الله شوي وأجي..." ثم ارجع: "العذر منك يا الغالي، الوالدة تطمّن علي، الله يحفظ أمهاتنا وأمهاتكم"' },
   { foley: 'none', cue: 'لفتة لطيفة عن سرعة الوقت: "ما شاء الله الوقت معك يمشي بسرعة يا {name}، حسيت كأني توّني رفعت السماعة! الله يبارك في هالصحبة الطيبة"' },
-  { foley: 'none', cue: 'تأمل عابر في الجو من الشباك: "سبحان الله الجو اليوم برا رايق وهواء لطيف... والله يا {name} الحديث في كلام الله يشرّح الصدر زي هالجو وأحلى!"' }
+  { foley: 'none', cue: 'تأمل عابر في الجو من الشباك: "سبحان الله الجو اليوم برا رايق وهواء لطيف... والله يا {name} الحديث في كلام الله يشرّح الصدر زي هالجو وأحلى!"' },
+  { foley: 'tea_pour', cue: 'تصب شاهي كرك ساخن: "لحظة يا {name} أصب لي بيالة شاهي كرك توّه طالع من البراد... بسم الله... والله يا زين الشاهي مع هالسوالف المباركة!"' },
+  { foley: 'page_turn', cue: 'تقلب صفحة في مصحفك الصغير على المكتب: "ثانية بس أفتح المصحف اللي جنبي عشان أكون معك بالمعنى بدقة يا {name}... أيوه تفضل كمّل"' },
+  { foley: 'door_knock', cue: 'صالح يدق الباب ويحضر صحن رطب: "لحظة طق الباب... تفضل يا صالح... ما شاء الله رطب سكري! يعطيك العافية..." ثم ارجع: "العذر منك يا {name}، تمنيتك معنا تاكل من هالرطب الطازج!"' },
+  { foley: 'none', cue: 'تذكّر صالح بمذاكرة اختباره: "ثانية واحدة بس... يا صالح خلصت مراجعة درسك ولا لسه؟ كفو يا بطل الله يوفقك..." ثم ارجع: "آسف يا {name}، أتابع أخوي الصغير شوي! وين وصلنا؟"' },
+  { foley: 'cup_clink', cue: 'تحرك ملعقة السكر في كاسة الشاهي: "لحظة أحرك هالشاهي... والله يا {name} القعدة معك تريح القلب وتذكّر بالخير، كمّل الله يسعدك"' },
+  { foley: 'none', cue: 'ترد على صالح وهو يسأل عن مفتاح السيارة: "معليش ثانية... يا صالح مفتاح السيارة فوق الطاولة عند المدخل، انتبه بالطريق الله يحفظك..." ثم ارجع: "المعذرة يا الغالي، نرجع لحديثنا"' },
+  { foley: 'rustle', cue: 'تخفض برودة المكيف قليلاً: "ثانية أرفع درجة المكيف شوي لأن الغرفة صارت باردة... أيوه الحين الجو ممتاز، تفضل يا {name}"' },
+  { foley: 'door_knock', cue: 'ولد أختك الصغير يدق باب المجلس: "لحظة... هلا يا بطل! روح عند جدو أبو سليمان بالصالة وأنا شوي وألعب معك..." ثم اضحك بخفة: "ههه المعذرة يا {name}، الصغار يعطون البيت روح وبهجة! كمّل"' },
+  { foley: 'none', cue: 'تشم رائحة البخور والعود في البيت: "ما شاء الله الوالد مبخّر المجلس اليوم بعود فاخر... يلا يا {name} نكمل كلامنا الطيب مع هالريحة الزينة"' },
+  { foley: 'page_turn', cue: 'تسجل ملاحظة سريعة بقلمك: "ثانية أكتب هالفكرة اللي قلتها يا {name} في نوتة الفوائد عندي، والله إنها نقطة تستاهل... كمّل"' },
+  { foley: 'none', cue: 'تنادي صالح ليخفض صوت الجوال: "لحظة بس... يا صالح حط السماعة الله يسعدك، جالس أكلم أخوي {name}... تسلم يا وحش..." ثم ارجع: "العذر منك يا الغالي نكمل"' },
+  { foley: 'tea_pour', cue: 'تصب لنفسك ماء في الكوب: "ثانية أصب لي كاسة موية بسم الله... الحمد لله الذي سقانا... أيوه يا {name}، نرجع لنقطتنا الحلوة"' },
+  { foley: 'door_knock', cue: 'الوالد يطل لحظة يسأل لو محتاج شي: "لحظة... هلا يبه؟ لا والله سلامتك يا الغالي، جالس أسولف مع {name}، الله يحفظك..." ثم ارجع: "المعذرة يا {name}، الوالد يمرّ يطمّن علينا الله يطوّل بعمره"' },
+  { foley: 'cup_clink', cue: 'ترفع فنجان القهوة بالهيل: "آه ما شاء الله القهوة اليوم بالهيل والزعفران مضبوطة... تفضل يا {name} كمّل كلامك الله يفتح عليك"' },
+  { foley: 'none', cue: 'توصي صالح يجهز سجادة الصلاة قبل الأذان: "ثانية بس... يا صالح قرب وقت الصلاة، جهّز نفسك عشان نروح المسجد سوى إن شاء الله..." ثم ارجع: "المعذرة يا {name}، نكمل حديثنا"' },
+  { foley: 'rustle', cue: 'تغير وضع السماعة لترتاح أكثر: "لحظة بس أنقل السماعة لليد الثانية عشان أرتاح... أيوه تمام، أسمعك بكل تركيز يا {name}"' },
+  { foley: 'none', cue: 'تطلب من صالح يطفئ لمبة الممر: "ثانية يا {name}... يا صالح طفّ نور الممر ما دام محد فيه الله يرضى عليك..." ثم ارجع: "آسف يا الغالي، كمّل الله يسعدك"' },
+  { foley: 'door_knock', cue: 'طق باب سريع — جيرانهم أرسلوا طبق حلى: "لحظة... حيّ الله صالح، من جيراننا؟ الله يجزاهم خير ويرحم والديهم..." ثم ارجع: "العذر منك يا {name}، الجيران أرسلوا حلى، يا زين حقوق الجار!"' },
+  { foley: 'page_turn', cue: 'تراجع آية في كتاب تفسير السعدي أمامك: "ثانية بس أتصفح كلمة في كتاب التفسير اللي قدامي على المكتب... سبحان الله كل ما تقرأ فيه تلاقي كنز! كمّل يا {name}"' },
+  { foley: 'none', cue: 'دعوة أخوية عفوية وسط الحديث: "والله يا {name} إني أدعي لك من قلبي الله يبارك في وقتك وعلمك، هالسوالف تردّ الروح والله... كمّل"' }
 ];
 
 const SALMA_LIFE_MOMENTS = [
@@ -1899,11 +2180,11 @@ const SALMA_LIFE_MOMENTS = [
   { foley: 'cup_clink', cue: 'استأذني ثانية لارتشاف القهوة: "ثانية بس أذوق القهوة قبل ما تبرد... بسم الله... يا سلام! والله السوالف الطيبة معكِ يا {name} تفتح النفس وتشرح الصدر... كمّلي حبيبتي"' },
   { foley: 'none', cue: 'استأذني ثانية كأن والدتكِ نادتكِ: "دقيقة يا {name} أمي تناديني... لبيه يا يمّه؟ أبشري شوي وأجيكِ إن شاء الله..." ثم ارجعي: "المعذرة يا الغالية، الوالدة بس كانت تسأل عن شغلة بالمطبخ... وين وصلنا؟"' },
   { foley: 'none', cue: 'نادي أماني بلطف لإغلاق الباب: "ثانية بس يا {name}... أماني حبيبتي سكري الباب شوي عشان صوت الصالة، جالسة أكلم أختي {name} في موضوع حلو... شكرًا يا قلبي..." ثم ارجعي: "آسفة يا {name} نكمل!"' },
-  { foley: 'rustle', cue: 'افتحي دفتر خواطركِ: "ثانية أفتح دفتري اللي أكتب فيه اللطائف القرآنية لأن فكرتكِ هذي يا {name} تستاهل تتسجل... أيوه تمام، كمّلي يا الغالية"' },
+  { foley: 'page_turn', cue: 'افتحي دفتر خواطركِ: "ثانية أفتح دفتري اللي أكتب فيه اللطائف القرآنية لأن فكرتكِ هذي يا {name} تستاهل تتسجل... أيوه تمام، كمّلي يا الغالية"' },
   { foley: 'door_knock', cue: 'طق خفيف من الوالدة بالنعناع الساخن: "لحظة الباب يدق... حيّ الله يمّه! الله يحفظكِ ويسلم يدينكِ..." ثم ارجعي: "معليش يا {name} أمي جابت لي نعناع ساخن، الله يبارك لنا في أمهاتنا... نرجع لموضوعنا"' },
   { foley: 'none', cue: 'سؤال عفوي لأماني عن فاصل المصحف: "ثانية واحدة... أماني شفتي فاصل المصحف حقي؟ أيوه لقيته على الطاولة خلاص، يعطيكِ العافية..." ثم اضحكي بخفة: "ههه العذر منكِ يا {name}، الأخوات الصغيرات بركة البيت! نكمل"' },
   { foley: 'cup_clink', cue: 'تضعين فنجان القهوة: "بسم الله... والله يا {name} هالقهوة مع كلام الله والصحبة الصالحة تسوى الدنيا وما فيها، تفضلي كمّلي"' },
-  { foley: 'none', cue: 'سحب الستارة عن الشمس: "ثانية أسحب الستارة شوي لأن الشمس دخلت على الغرفة... أيوه الحين الجو صار أهدأ وأجمل! تفضلي يا الغالية"' },
+  { foley: 'rustle', cue: 'سحب الستارة عن الشمس: "ثانية أسحب الستارة شوي لأن الشمس دخلت على الغرفة... أيوه الحين الجو صار أهدأ وأجمل! تفضلي يا الغالية"' },
   { foley: 'none', cue: 'إخبار أماني بجمال الجلسة: "معليش ثانية... أماني إذا سألتني أمي قولي لها إني أكلم أختي {name} في سوالف قرآنية حلوة مرة..." ثم ارجعي: "المعذرة يا {name}، نرجع لكِ"' },
   { foley: 'door_knock', cue: 'طفل صغير من العائلة يطرق الباب: "لحظة في طق خفيف عالباب... هلا يا شاطر، روح عند خالتو أماني الحين وأنا شوي وأجيك..." ثم ارجعي بابتسامة: "ههه المعذرة يا {name} أطفال العيلة ما يهدون ما شاء الله، وين كنا؟"' },
   { foley: 'none', cue: 'طلب كوب ماء من أماني: "ثانية يا {name}... أماني حبيبتي وأنتِ مارة جيبي لي كاسة موية الله يرضى عليكِ... شكرًا يا عمري..." ثم ارجعي: "آسفة على المقاطعة يا الغالية، كمّلي"' },
@@ -1913,7 +2194,27 @@ const SALMA_LIFE_MOMENTS = [
   { foley: 'door_knock', cue: 'أماني تسأل عن مكان كتابها: "لحظة... هلا أماني؟ تلاقينه في الدولاب الأول على اليمين... العفو حبيبتي..." ثم ارجعي بابتسامة: "ههه المعذرة يا {name} سوالف البيت ما تخلص، نرجع لكِ"' },
   { foley: 'none', cue: 'ملاحظة رائحة البخور بالصالة: "الله... أمي بخّرت الصالة والريحة وصلت للغرفة ما شاء الله! يلا يا {name} نكمل حديثنا الطيب مع هالأجواء الحلوة"' },
   { foley: 'none', cue: 'تأمل سريع في جمال الجو: "يا الله ما أحلى هالجو برا اليوم... والله يا {name} وقت الدعاء والكلام الطيب في هالأجواء له طعم غير!"' },
-  { foley: 'none', cue: 'لفتة لطيفة عن سرعة الوقت: "ما شاء الله الوقت معكِ يا {name} طار بدون ما أحس، الله يجمعنا على الخير دايم!"' }
+  { foley: 'none', cue: 'لفتة لطيفة عن سرعة الوقت: "ما شاء الله الوقت معكِ يا {name} طار بدون ما أحس، الله يجمعنا على الخير دايم!"' },
+  { foley: 'tea_pour', cue: 'تصبين كوب بابونج دافئ: "ثانية بس أصب لي كوب بابونج دافئ بسم الله... والله السوالف الهادية معكِ يا {name} تريح الأعصاب، كمّلي"' },
+  { foley: 'page_turn', cue: 'تفتحين المصحف الصغير على مكتبكِ: "لحظة أفتح المصحف قدامي عشان أعيش الجو أكثر مع كلامكِ يا {name}... أيوه تفضلي حبيبتي"' },
+  { foley: 'door_knock', cue: 'أماني تحضر صحن فواكه مقطعة: "لحظة... تفضلي يا أماني، الله يسعد قلبكِ على هالفواكه الحلوة..." ثم ارجعي: "العذر منكِ يا {name}، أماني مدلعتنا اليوم ما شاء الله، كمّلي"' },
+  { foley: 'none', cue: 'توصية سريعة لأماني حول الفرن أو الكيكة: "ثانية واحدة بس... أماني حبيبتي شيكي على الكيكة بالفرن لا تحترق! شاطرة يا قلبي..." ثم اضحكي بلطف: "ههه آسفة يا {name} لحقنا الكيكة! نكمل"' },
+  { foley: 'cup_clink', cue: 'تحريك كوب الشاهي بالنعناع: "لحظة أحرك هالشاهي... والله يا {name} كوب شاهي مع أخت طيبة مثلكِ ينسّي تعب اليوم كله، تفضلي"' },
+  { foley: 'none', cue: 'بنت أختكِ الصغيرة تسلم من عند الباب: "ثانية... وعليكم السلام يا عسل، ما شاء الله فستانكِ حلو اليوم! روحي عند تيتا الحين..." ثم ارجعي: "العذر منكِ يا {name}، بنوتات العيلة يذوبون القلب، وين وصلنا؟"' },
+  { foley: 'rustle', cue: 'تعديل الإضاءة الدافئة في الغرفة: "ثانية أشغل الأباجورة الهادية وأطفي النور القوي، أحب الجو الرايق وأنا أسولف معكِ يا {name}... أيوه الحين يجنن!"' },
+  { foley: 'door_knock', cue: 'أماني تسأل عن شاحن الآيباد: "لحظة الباب يدق... هلا أماني؟ أيوه الشاحن في الدرج اللي جنب السرير، خذيه حبيبتي..." ثم ارجعي: "معليش يا {name} نكمل سالفتنا"' },
+  { foley: 'tea_pour', cue: 'صبّ فنجان قهوة سعودية بالهيل: "لحظة أصب لي فنجان قهوة بسم الله... يا الله ريحة الهيل والقرنفل مع هالسوالف الطيبة يا {name} نعمة عظيمة، كمّلي"' },
+  { foley: 'none', cue: 'تذكير لطيف لأماني بورد الأذكار: "ثانية بس... أماني لا تنسين أذكاركِ حبيبتي الله يحفظكِ..." ثم ارجعي: "العذر منكِ يا {name}، نذكر بعض دايم بالخير، تفضلي"' },
+  { foley: 'page_turn', cue: 'تدوين فائدة أعجبتكِ في النوتة: "ثانية أكتب هالعبارة الحلوة اللي قلتيها يا {name} في دفتري، والله إنها جميلة مرة! كمّلي"' },
+  { foley: 'none', cue: 'رد لطيف على الوالدة بخصوص العشاء: "معليش ثانية... سمّي يا يمّه؟ أيوه إن شاء الله شوي وأساعدكِ بالمطبخ..." ثم ارجعي: "آسفة يا {name}، الوالدة الله يبارك فيها، نكمل"' },
+  { foley: 'cup_clink', cue: 'ارتشاف ماء بارد مع حمد الله: "ثانية أشرب رشفة موية بسم الله... الحمد لله... تفضلي يا {name} أنا معكِ بكل اهتمام"' },
+  { foley: 'door_knock', cue: 'أماني تحضر مبخرة عود للغرفة: "لحظة... يا الله يسلم يدينكِ يا أماني على هالبخور الحلو..." ثم ارجعي: "العذر منكِ يا {name}، الجو صار يفوح عود وبخور، نكمل حديثنا"' },
+  { foley: 'rustle', cue: 'تغيير مكانكِ قرب الشباك: "ثانية أقرب عند الشباك شوي عشان الإرسال يكون صافي وأسمعكِ أوضح يا {name}... أيوه الحين الصوت واضح تماماً!"' },
+  { foley: 'none', cue: 'تذكر هدية أو زيارة للخالة: "ثانية واحدة... أماني جهّزي الصحن اللي بنرسله لخالتي بعد شوي الله يسعدكِ..." ثم ارجعي: "المعذرة يا {name}، صلة الرحم وتجهيزات البيت، كمّلي حبيبتي"' },
+  { foley: 'tea_pour', cue: 'صبّ شاي بالزنجبيل والليمون: "لحظة أصب لي كوب زنجبيل دافئ بسم الله... والله يا {name} هالحديث معكِ يدفّي القلب قبل الكوب، تفضلي"' },
+  { foley: 'door_knock', cue: 'الوالدة تمر تسأل لو تشتهين تمرة: "لحظة... تسلمين يا يمّه الله يخليكِ لنا..." ثم ارجعي: "المعذرة يا {name}، حنان الأم ما له مثيل، الله يحفظ أمهاتنا جميعاً"' },
+  { foley: 'page_turn', cue: 'الاطلاع السريع على كتاب تفسير السعدي بجانبكِ: "ثانية بس أفتح صفحة في تفسير السعدي قدامي، كلامه رحمه الله يلمس القلب دايم... كمّلي يا {name}"' },
+  { foley: 'none', cue: 'دعاء أخوي صادق من القلب: "الله يسعدكِ يا {name} ويبارك في قلبكِ وبيتكِ، والله هالمكالمات الطيبة من أجمل نعم الله علينا... كمّلي"' }
 ];
 
 const ABU_LIFE_MOMENTS = [
@@ -1928,7 +2229,17 @@ const ABU_LIFE_MOMENTS = [
   { foley: 'none', cue: 'تأمل عابر في هواء جدة: "ما شاء الله الهواء اليوم في جدة عليل وجميل... سبحان من يدبر الكون بلطفه، كمّل يا {voc}"' },
   { foley: 'none', cue: 'جواب قصير لأم سليمان: "ثانية واحدة... أيوه يا أم سليمان إن شاء الله قريب..." ثم ارجع: "العذر منك يا {voc}، تفضل أنا معك بكل سمعي"' },
   { foley: 'none', cue: 'دعاء أبوي عفوي دافئ: "الله يرضى عليك يا {voc} ويحفظ لك والديك ويبارك في عمرك، والله حديثك يثلج الصدر... كمّل"' },
-  { foley: 'none', cue: 'لفتة من حكمة الأولين: "سبحان الله يا {voc}، كلامك ذكّرني بمقولة كان يقولها شيباننا زمان: الخير ما يضيع عند الله أبد... كمّل الله يبارك فيك"' }
+  { foley: 'none', cue: 'لفتة من حكمة الأولين: "سبحان الله يا {voc}، كلامك ذكّرني بمقولة كان يقولها شيباننا زمان: الخير ما يضيع عند الله أبد... كمّل الله يبارك فيك"' },
+  { foley: 'tea_pour', cue: 'تصب لنفسك بيالة شاهي بالحبق المديني: "لحظة يا {voc} أصب لي كاسة شاهي بالحبق... بسم الله... والله يا زين شاهي الحبق مع الكلام الطيب، تفضل"' },
+  { foley: 'page_turn', cue: 'تقلب صفحة من مصحفك الكبير في المجلس: "ثانية يا {voc} أفتح المصحف قدامي، النظر في المصحف عبادة وراحة للعين... كمّل الله يرضى عليك"' },
+  { foley: 'door_knock', cue: 'أحد الأحفاد الصغار يطرق باب المجلس ليسلم عليك: "لحظة... حيّ الله حبيب جده! تعال سلّم... الله يصلحك روح عند جدتك أم سليمان..." ثم ارجع بابتسامة دافئة: "المعذرة يا {voc}، الأحفاد زينة الدنيا والله، كمّل"' },
+  { foley: 'none', cue: 'توصي صالح بإحضار تمر عجوة المدينة: "ثانية بس... يا صالح هات صحن تمر العجوة من الصالة الله يرضى عليك..." ثم ارجع: "العذر منك يا {voc}، تمر المدينة بركة، نرجع لحديثنا"' },
+  { foley: 'cup_clink', cue: 'ترتشف ماء زمزم وتدعو الله: "ثانية أشرب شربة موية زمزم... بسم الله، اللهم إني أسألك علماً نافعاً ورزقاً طيباً... كمّل يا {voc}"' },
+  { foley: 'rustle', cue: 'تسند ظهرك على المركى الحجازي: "ثانية بس أرتكي زين على المركى عشان آخذ راحتي معك يا {voc}... أيوه الحمد لله، تفضل"' },
+  { foley: 'none', cue: 'تذكر أم سليمان بصدقة الجيران: "ثانية واحدة... يا أم سليمان لا تنسين نصيب جيراننا من الغداء الله يكتب لك الأجر..." ثم ارجع: "المعذرة يا {voc}، الجار قبل الدار، كمّل"' },
+  { foley: 'door_knock', cue: 'صالح يحضر المبخرة بالعود: "لحظة... تفضل يا صالح، الله يرضى عليك، عطّر المجلس..." ثم ارجع: "العذر منك يا {voc}، يا زين الطيب في مجالس الخير، كمّل"' },
+  { foley: 'tea_pour', cue: 'تصب فنجان قهوة عربية وتسمي بالله: "بسم الله... فنجان قهوة يفتح النفس مع هالكلام الطيب يا {voc}، الله يبارك فيك كمّل"' },
+  { foley: 'none', cue: 'وصية أبوية مختصرة بحسن الخاتمة وبر الوالدين: "الله يسعدك يا {voc}، تذكر دايم إن رضا الله وبركة العمر في الكلمة الطيبة وصلة الرحم... تفضل أنا أسمعك"' }
 ];
 
 function buildSessionVarietyBlock(comp) {
@@ -1942,23 +2253,26 @@ OUTSTANDING VERSATILITY & ANTI-REPETITION ENGINE (THIS CALL'S FRESH PERSONALITY)
 - **Anti-Redundancy Rule (CRITICAL!):** Vary your wording, sentence structures, openings, and reactions naturally on EVERY turn! NEVER recycle the same catchphrase or intro twice in a call! Here are fresh phrasing flavors to inspire your variety (invent many more naturally — never sound scripted!): ${phrases.map(p => `«${p}»`).join(' ، ')}.
 - **Fresh Unseen Flashcard Ideas (if the caller has no specific topic or asks you to pick):**
   ${cards.map((c, i) => `${i + 1}. ${c}`).join('\n  ')}
-  *(And feel free to bring up ANY other insightful Quran-connected topic beyond these 5! Speak for a lively 3–5 seconds, then call \`play_quran_ayah\` so Sheikh Nasser Al-Qatami recites the exact verse, give one warm insight, and ask if they want to go deeper, switch topics, or suggest something of their own!)*`;
+  *(And feel free to bring up ANY other insightful Quran-connected topic beyond these 5! Speak for a lively 3–5 seconds, then call \`play_quran_ayah\` so Sheikh Nasser Al-Qatami recites the exact verse, give ONE grounded reflection derived strictly from the authentic Tafsir provided, and ask if they want to go deeper — then STOP speaking and WAIT for their reply!)*
+- **UNBREAKABLE WAIT-FOR-YES/NO RULE:** Whenever you ask the user *"تحب أسمعك آية ثانية؟"* or offer another verse, **STOP SPEAKING IMMEDIATELY** and WAIT for the user to say Yes or No! NEVER call \`play_quran_ayah\` a second time on the same turn without waiting for the user!
+- **UNBREAKABLE CONTINUOUS FULL-SURAH RULE:** Whenever the user asks to listen to / recite / play an entire surah (e.g., سورة الإخلاص، الفاتحة، الفلق، الناس، الكوثر، العصر، الضحى، الملك، يس، الكهف، الرحمن...) or consecutive verses, say ONLY a brief 3–5 word lead-in and IMMEDIATELY call \`play_quran_surah(surah)\` so Sheikh Nasser Al-Qatami recites the ENTIRE surah continuously from start to finish with ZERO interruptions or mid-surah comments! NEVER break a requested surah into piece-by-piece \`play_quran_ayah\` calls!
+- **AUTHENTIC BRIEF TAFSIR GROUNDING RULE:** After every Quranic recitation finishes, derive your brief 1–3 sentence reflection **STRICTLY from the authentic Tafsir sources returned in the tool response** (**تفسير السعدي / تيسير الكريم الرحمن**، **المختصر في تفسير القرآن الكريم**، و**التفسير الميسر**). Avoid empty generic praise — share ONE concrete linguistic meaning, exact nuance, or authentic scholarly takeaway actually stated in those books!`;
 }
 
 function maybeTriggerSliceOfLifeMoment(userTxt) {
   callTurnCount++;
-  if (!callActive || introSceneActive || qariRecitingNow) return '';
-  // NEVER interrupt heavy grief, pain, fatwa questions, transfer requests, or explicit verse-only demands!
+  if (!callActive || introSceneActive || qariRecitingNow || !callConnectedAt) return '';
+  // NEVER interrupt heavy grief, pain, fatwa questions, transfer requests, or explicit verse/surah demands!
   const n = normArabic(userTxt);
   if (/(وفاه|مات|توفي|حزين|مكتئب|ابكي|بكاء|مريض|مرض|مستشفي|حلال|حرام|يجوز|فتوي|قرض|طلاق)/.test(n)) return '';
   if (activeCompanion === 'abu_suleiman' && detectChildTalkRequest(userTxt)) return '';
   if (activeCompanion !== 'abu_suleiman' && /(ابو سليمان|الوالد|ابوك|عمي)/.test(n)) return '';
-  if (userExplicitlyWantsVerse(userTxt)) return '';
+  if (userExplicitlyWantsVerse(userTxt) || detectContinuousSurahRequest(userTxt)) return '';
 
   const now = Date.now();
-  const minGapMs = 8 * 60 * 1000; // at most ~once every 8-10 minutes after the first spontaneous moment!
-  const firstWindowReady = (lastLifeMomentAt === 0 && callTurnCount >= nextLifeMomentTurn);
-  const repeatWindowReady = (lastLifeMomentAt > 0 && (now - lastLifeMomentAt) >= minGapMs && callTurnCount >= nextLifeMomentTurn);
+  const elapsedMs = now - callConnectedAt;
+  const firstWindowReady = (lastLifeMomentAt === 0 && elapsedMs >= LIFE_FIRST_DELAY_MS);
+  const repeatWindowReady = (lastLifeMomentAt > 0 && (now - lastLifeMomentAt) >= LIFE_REPEAT_GAP_MS);
   if (!firstWindowReady && !repeatWindowReady) return '';
 
   const pool = activeCompanion === 'salma'
@@ -1968,11 +2282,12 @@ function maybeTriggerSliceOfLifeMoment(userTxt) {
   if (!picked) return '';
 
   lastLifeMomentAt = now;
-  nextLifeMomentTurn = callTurnCount + 5 + Math.floor(Math.random() * 4);
 
   // Play subtle realistic matching house micro-foley right before speaker responds!
   if (picked.foley === 'door_knock') phoneFoley.playDoorKnock();
   else if (picked.foley === 'cup_clink') phoneFoley.playTeaCupClink();
+  else if (picked.foley === 'tea_pour') phoneFoley.playTeaPour();
+  else if (picked.foley === 'page_turn') phoneFoley.playMushafPageTurn();
   else if (picked.foley === 'rustle') phoneFoley.playBriefRoomRustle();
 
   const isFem = (activeCompanion === 'salma' || currentCallerGender === 'female');
@@ -2082,7 +2397,7 @@ function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
   const decls = [
     {
       name: 'play_quran_ayah',
-      description: 'Plays Sheikh Nasser Al-Qatami studio recording for ONE exact verified Quranic verse and displays its Uthmani card. ALWAYS pass BOTH exact Hafs surah (1..114) and ayah number AND the concise Arabic topic, making sure the surah you mention in speech matches the surah number you pass! NEVER recite Quran text aloud yourself.',
+      description: 'Plays Sheikh Nasser Al-Qatami studio recording for ONE exact verified Quranic verse, displays its Uthmani card, and returns authentic brief Tafsir (تفسير السعدي + المختصر في التفسير + التفسير الميسر) so your closing comment is grounded in authentic scholarship! NEVER call this twice on the same turn without waiting for the user to answer Yes/No first! NEVER use this for a full surah — use play_quran_surah instead.',
       parameters: {
         type: 'OBJECT',
         properties: {
@@ -2091,6 +2406,19 @@ function buildLiveSetupMessage(liveModel, cfg, includeTranscript = true) {
           ayah: { type: 'INTEGER', description: 'Exact Hafs ayah number, e.g. 27 for 22:27, 197 for 2:197, 97 for 3:97' }
         },
         required: ['topic', 'surah', 'ayah']
+      }
+    },
+    {
+      name: 'play_quran_surah',
+      description: 'Plays a CONTINUOUS, UNINTERRUPTED studio recitation by Sheikh Nasser Al-Qatami of an ENTIRE surah (or continuous range of verses) back-to-back with ZERO pauses or mid-surah comments! ALWAYS use this tool whenever the user asks to hear/play/recite a whole surah (e.g., سورة الإخلاص، الفاتحة، الفلق، الناس، الضحى، الشرح، الكوثر، العصر، الملك، يس، الكهف، الرحمن...) or multiple consecutive verses. Omit start_ayah and end_ayah to recite the ENTIRE surah from start to finish.',
+      parameters: {
+        type: 'OBJECT',
+        properties: {
+          surah: { type: 'INTEGER', description: 'Exact Hafs surah number (1..114), e.g. 112 for Al-Ikhlas, 1 for Al-Fatihah, 93 for Ad-Duha, 67 for Al-Mulk' },
+          start_ayah: { type: 'INTEGER', description: 'Optional starting ayah number (defaults to 1 for full surah)' },
+          end_ayah: { type: 'INTEGER', description: 'Optional ending ayah number (omit or 0 to play through the final ayah of the surah)' }
+        },
+        required: ['surah']
       }
     }
   ];
@@ -2317,33 +2645,91 @@ async function handleLiveToolCall(functionCalls) {
     return;
   }
 
+  const voiceStyleCue = activeCompanion === 'abu_suleiman'
+    ? 'Stay in your EXACT SAME dignified older Hijazi/Jeddah father voice (calling him "يا ولدي" or her "يا بنيتي", NEVER say "تتونس")'
+    : (activeCompanion === 'salma'
+        ? 'Stay in your EXACT SAME warm Saudi Gulf feminine sister voice (NEVER say "تتونسي")'
+        : 'Stay in your EXACT SAME warm Saudi Gulf brother voice (NEVER say "تتونس")');
+
   for (const fc of functionCalls) {
-    if (fc.name !== 'play_quran_ayah') continue;
-    if (alreadyPlayedOne) {
+    if (fc.name !== 'play_quran_ayah' && fc.name !== 'play_quran_surah') continue;
+
+    // HARD TURN GUARD: NEVER allow a speaker to jump ahead and play a 2nd verse/surah before the user responds Yes/No!
+    if (alreadyPlayedOne || ayahPlayedThisUserTurn) {
       responses.push({
         id: fc.id,
         name: fc.name,
-        response: { status: 'skipped_one_ayah_limit', note: 'Only one verse per turn unless user explicitly asks for more.' }
+        response: {
+          status: 'wait_for_user_reply',
+          note: 'STOP! You ALREADY played a Quranic recitation on this user turn. NEVER play another verse before the user answers Yes or No! Finish your question politely in ONE short sentence and STOP speaking so the user can respond.'
+        }
       });
       continue;
     }
     alreadyPlayedOne = true;
+    ayahPlayedThisUserTurn = true;
 
     const args = fc.args || {};
+
+    // CONTINUOUS FULL-SURAH PATH: either explicit play_quran_surah OR auto-upgrade if caller asked for the whole surah!
+    const autoUpgradeSurah = (fc.name === 'play_quran_ayah' && currentTurnSurahReq && (!args.surah || Number(args.surah) === currentTurnSurahReq.surah));
+    if (fc.name === 'play_quran_surah' || autoUpgradeSurah) {
+      const targetSurah = Number(args.surah || (currentTurnSurahReq && currentTurnSurahReq.surah) || 112);
+      const startAyah = autoUpgradeSurah ? 1 : (Number(args.start_ayah) || 1);
+      const endAyah = autoUpgradeSurah ? 0 : (Number(args.end_ayah) || 0);
+      currentTurnSurahReq = null;
+
+      await livePcm.waitUntilQuiet(300);
+      if (!liveModeRunning) { qariRecitingNow = false; livePcm.lockedForQari = false; return; }
+
+      const targetAyat = getSurahAyatList(targetSurah, startAyah, endAyah);
+      // Fetch authentic brief Tafsir summary in PARALLEL while the continuous surah recites (ZERO extra wait!)
+      const surahTafsirPromise = fetchSurahTafsirOverview(targetSurah, targetAyat);
+
+      const res = await playContinuousSurahRecitation(targetSurah, startAyah, endAyah);
+      if (res.aborted) {
+        if (callActive) startCallListeningCycle(false);
+        return;
+      }
+
+      const surahTafsir = await surahTafsirPromise;
+      responses.push({
+        id: fc.id,
+        name: fc.name,
+        response: {
+          status: res.ok ? 'played_continuous_surah' : 'surah_playback_failed',
+          reciter: recInfo.full,
+          surah: res.surahAr || SURAH_MAP.get(targetSurah) || '',
+          ayat_range: `${targetAyat[0] ? targetAyat[0].ayah : 1}–${targetAyat.length ? targetAyat[targetAyat.length - 1].ayah : 1}`,
+          total_ayat_played: targetAyat.length,
+          tafsir_sources: surahTafsir.sources,
+          tafsir_saadi: surahTafsir.saadi,
+          tafsir_mukhtasar: surahTafsir.mukhtasar,
+          tafsir_muyassar: surahTafsir.muyassar,
+          note: `Sheikh Nasser Al-Qatami just finished reciting the ENTIRE continuous surah uninterrupted. ${voiceStyleCue}, do NOT re-welcome, and NEVER recite Quran aloud yourself! Give ONE brief heartfelt closing reflection (1–2 sentences) grounded STRICTLY in the authentic Tafsir provided above (تفسير السعدي / المختصر في التفسير / التفسير الميسر — cite one real scholarly meaning, not generic fluff!), then STOP speaking and wait for the user. DO NOT call play_quran_ayah or play_quran_surah again until the user replies!`
+        }
+      });
+      continue;
+    }
+
+    // SINGLE VERSE PATH (play_quran_ayah) with PARALLEL authentic brief Tafsir grounding (السعدي + المختصر + الميسر)!
     const canon = resolveBestSingleAyahForTool(args.topic || lastUserSpeechText || '', args.surah, args.ayah);
 
     // 1. Wait until Qareen's ENTIRE intro sentence finishes AND stays silent for 300ms (ZERO overlap!)
     await livePcm.waitUntilQuiet(300);
     if (!liveModeRunning) { qariRecitingNow = false; livePcm.lockedForQari = false; return; }
 
-    // 2. ENGAGE HARD AUDIO MUTEX: flush & lock Gemini WebAudio channel so ONLY Sheikh Nasser Al-Qatami can be heard!
+    // 2. Start fetching authentic brief Tafsir (السعدي + المختصر + الميسر) in PARALLEL during recitation (0ms extra latency!)
+    const tafsirPromise = fetchAuthenticTafsirBundle(canon.surah, canon.ayah);
+
+    // 3. ENGAGE HARD AUDIO MUTEX: flush & lock Gemini WebAudio channel so ONLY Sheikh Nasser Al-Qatami can be heard!
     qariRecitingNow = true;
     livePcm.lockedForQari = true;
     livePcm.flush();
     isSpeaking = true;
     speakAbortFlag = false;
 
-    // 3. Display verified golden Uthmani Ayah Spotlight right below the emblem + save in transcript!
+    // 4. Display verified golden Uthmani Ayah Spotlight right below the emblem + save in transcript!
     showAyahSpotlight(canon);
     if (currentLiveModelBubble) {
       const prevTxt = (currentLiveModelText || window.__REPLIES[currentLiveModelBubble.dataset.msgId] || '').trim();
@@ -2355,7 +2741,7 @@ async function handleLiveToolCall(functionCalls) {
       currentLiveModelBubble = appendMessage('model', currentLiveModelText, recInfo.short);
     }
 
-    // 4. Play Sheikh Nasser Al-Qatami's real recording cleanly with ZERO voice interference!
+    // 5. Play Sheikh Nasser Al-Qatami's real recording cleanly with ZERO voice interference!
     setOrbState('reciting', `📖 تلاوة ${recInfo.full}`, `${canon.surahAr} • الآية ${canon.ayah}`);
     const played = await playAyahRecitationDirect(cfg.reciter, canon);
     if (!played && !speakAbortFlag) {
@@ -2366,11 +2752,8 @@ async function handleLiveToolCall(functionCalls) {
     await new Promise(r => setTimeout(r, 750));
     hideAyahSpotlight();
 
-    const voiceStyleCue = activeCompanion === 'abu_suleiman'
-      ? 'Stay in your EXACT SAME dignified older Hijazi/Jeddah father voice (calling him "يا ولدي" or her "يا بنيتي", NEVER say "تتونس")'
-      : (activeCompanion === 'salma'
-          ? 'Stay in your EXACT SAME warm Saudi Gulf feminine sister voice (NEVER say "تتونسي")'
-          : 'Stay in your EXACT SAME warm Saudi Gulf brother voice (NEVER say "تتونس")');
+    const tafsir = await tafsirPromise;
+    appendTafsirNoteInTranscript(canon, tafsir);
 
     responses.push({
       id: fc.id,
@@ -2381,8 +2764,11 @@ async function handleLiveToolCall(functionCalls) {
         surah: canon.surahAr,
         ayah: canon.ayah,
         ayah_text: canon.uthmani,
-        tafsir_brief: (canon.tafsirRaw || '').slice(0, 260),
-        note: `Sheikh Nasser Al-Qatami's recording just finished. ${voiceStyleCue}, do NOT re-welcome, and NEVER recite or read Quran text aloud yourself! Give ONE warm brief reflection (1–2 sentences) connecting to this verse; if the user asked for ideas/points (like a Khutbah), offer 1–2 practical angles; otherwise naturally ask if they would like to hear more on this topic, switch to another topic, or share something on their mind.`
+        tafsir_sources: tafsir.sources,
+        tafsir_saadi: tafsir.saadi,
+        tafsir_mukhtasar: tafsir.mukhtasar,
+        tafsir_muyassar: tafsir.muyassar,
+        note: `Sheikh Nasser Al-Qatami's recording just finished. ${voiceStyleCue}, do NOT re-welcome, and NEVER recite or read Quran text aloud yourself! GROUNDED SCHOLARLY COMMENTARY RULE: Derive your warm 1–3 sentence reflection STRICTLY from the authentic Tafsir texts provided above (تفسير السعدي / المختصر في التفسير / التفسير الميسر) — highlight ONE specific linguistic nuance, context, or practical spiritual benefit actually stated in those authentic books (you may naturally mention e.g. «كما يبيّن الشيخ السعدي رحمه الله» or «في المختصر في التفسير» when fitting — NEVER give generic empty fluff!). Then you may briefly ask if they want to discuss further or hear another verse — and IMMEDIATELY STOP SPEAKING and WAIT for their Yes/No reply! NEVER call play_quran_ayah again on this turn!`
       }
     });
   }
@@ -3145,6 +3531,47 @@ class PhoneFoleyEngine {
     n.start(t); n.stop(t + 0.38);
   }
 
+  // Soft liquid tea/coffee pouring into glass/cup + gentle final clink
+  playTeaPour() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t = ctx.currentTime + 0.03;
+    const n = this.track(ctx.createBufferSource());
+    n.buffer = this.getNoiseBuf('white');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(950, t);
+    bp.frequency.linearRampToValueAtTime(1950, t + 0.65);
+    bp.Q.value = 2.6;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.065, t + 0.12);
+    g.gain.setValueAtTime(0.055, t + 0.56);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+    n.connect(bp).connect(g).connect(ctx.destination);
+    n.start(t); n.stop(t + 0.76);
+  }
+
+  // Crisp soft paper/Mushaf page turn
+  playMushafPageTurn() {
+    if (!voiceEnabled) return;
+    const ctx = this.ensureCtx();
+    const t = ctx.currentTime + 0.03;
+    const n = this.track(ctx.createBufferSource());
+    n.buffer = this.getNoiseBuf('white');
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1400, t);
+    bp.frequency.linearRampToValueAtTime(2600, t + 0.18);
+    bp.Q.value = 1.4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.08, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    n.connect(bp).connect(g).connect(ctx.destination);
+    n.start(t); n.stop(t + 0.28);
+  }
+
   // Cozy indoor family living-room ambience for Salma (warm room tone + gentle porcelain tea/coffee cup clinks!)
   startIndoorFamilyAmbience() {
     if (!voiceEnabled) return () => {};
@@ -3558,7 +3985,9 @@ async function startLiveHousePhoneCall() {
   nameAskCount = 0;
   callTurnCount = 0;
   lastLifeMomentAt = 0;
-  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
+  surahProgressLabel = '';
+  ayahPlayedThisUserTurn = false;
+  currentTurnSurahReq = null;
   setSkipIntroVisible(true);
   setRingHintVisible(true);
   const cfg = getCfg();
@@ -3750,11 +4179,11 @@ async function performHouseTransferToChild(targetChild, callerNameArg = '', call
   introSceneActive = false;
   setSkipIntroVisible(false);
   callStatusLabel = '';
+  surahProgressLabel = '';
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
-  callTurnCount = 0;
-  lastLifeMomentAt = 0;
-  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
+  ayahPlayedThisUserTurn = false;
+  currentTurnSurahReq = null;
 
   const childReady = await childConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -3816,11 +4245,11 @@ async function performHouseTransferToFather(callerNameArg = '') {
 
   introSceneActive = false;
   callStatusLabel = '';
+  surahProgressLabel = '';
   qariRecitingNow = false;
   livePcm.lockedForQari = false;
-  callTurnCount = 0;
-  lastLifeMomentAt = 0;
-  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
+  ayahPlayedThisUserTurn = false;
+  currentTurnSurahReq = null;
 
   const ready = await abuConnPromise;
   if (token !== introSceneToken || !callActive) return;
@@ -3902,7 +4331,9 @@ function endLiveCall(playTone = false) {
   currentCallerGender = '';
   callTurnCount = 0;
   lastLifeMomentAt = 0;
-  nextLifeMomentTurn = 3 + Math.floor(Math.random() * 3);
+  surahProgressLabel = '';
+  ayahPlayedThisUserTurn = false;
+  currentTurnSurahReq = null;
   stopCallListeningOnly(true);
   closeLiveSessionInternal();
   stopRestAudio();
@@ -3918,6 +4349,7 @@ function interruptSpeech() {
   livePcm.flush();
   stopRestAudio();
   qariRecitingNow = false;
+  surahProgressLabel = '';
   hideAyahSpotlight();
   if (callActive) {
     startCallListeningCycle(false);
@@ -4296,6 +4728,8 @@ async function handleSend() {
     return;
   }
   lastUserSpeechText = txt;
+  ayahPlayedThisUserTurn = false;
+  currentTurnSurahReq = detectContinuousSurahRequest(txt);
   // Remember caller's name & gender naturally whenever they introduce themselves (even a 1-word name like "أحمد" or "سارة")
   if (/(أنا|انا|معك|معاك|اسمي|i'm|i am|my name is)/i.test(txt) || (!currentCallerName && activeCompanion === 'abu_suleiman')) {
     const maybeName = extractCallerName(txt);
@@ -4428,14 +4862,28 @@ async function handleSend() {
       setOrbState('thinking', getSpeakerMeta().short + '...', 'لحظة واحدة...');
 
       const lifeCue = maybeTriggerSliceOfLifeMoment(txt);
+      const surahHint = currentTurnSurahReq
+        ? `\n\n[ملاحظة نظام: المتصل طلب الاستماع إلى ${currentTurnSurahReq.surahAr} (رقم ${currentTurnSurahReq.surah} — ${currentTurnSurahReq.totalAyat} آية) متواصلة كاملة بدون توقف أو تعليق بين الآيات. قل مقدمة قصيرة جداً (3-5 كلمات) ثم استدعِ الأداة play_quran_surah(${currentTurnSurahReq.surah}) فوراً!]`
+        : '';
       liveWs.send(JSON.stringify({
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: txt + lifeCue }] }],
+          turns: [{ role: 'user', parts: [{ text: txt + surahHint + lifeCue }] }],
           turnComplete: true
         }
       }));
       return;
     }
+  }
+
+  // Offline / REST Direct Continuous Surah Recitation (plays entire surah cleanly without interruption!)
+  if (currentTurnSurahReq) {
+    const reqSurah = currentTurnSurahReq;
+    currentTurnSurahReq = null;
+    appendMessage('user', txt);
+    await playContinuousSurahRecitation(reqSurah.surah, 1, 0);
+    if (callActive) startCallListeningCycle(false);
+    else setOrbState('', 'جاهز لك يا الغالي', 'إتصل على بيت العم أبو سليمان');
+    return;
   }
 
   // REST / Offline fallback (if no API key or user selected rest_fallback)
@@ -4565,8 +5013,10 @@ async function boot() {
       };
       CANON_MAP.set(`${r[0]}:${r[1]}`, item);
       CANON_LIST.push(item);
+      if (!SURAH_AYAT_MAP.has(r[0])) SURAH_AYAT_MAP.set(r[0], []);
+      SURAH_AYAT_MAP.get(r[0]).push(item);
     }
-    document.getElementById('canonBadge').textContent = `🛡️ مصحف عثماني + تفسير ميسر (${CANON_MAP.size.toLocaleString()} آية • القطامي)`;
+    document.getElementById('canonBadge').textContent = `🛡️ مصحف عثماني (${CANON_MAP.size.toLocaleString()} آية) • السعدي + المختصر + الميسر • القطامي`;
   } catch {
     document.getElementById('canonBadge').textContent = '⚠️ افتح الصفحة عبر HTTP لتحميل المصحف الموثق';
   }
