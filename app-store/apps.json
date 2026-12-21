@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21 03:38 UTC",
+  "updated_at": "2026-12-21 20:43 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 345,
+  "total": 348,
   "apps": [
     {
       "id": "257",
@@ -536,7 +536,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "Highlighting Letter by Letter or even Word by Word",
+      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -569,11 +569,7 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
-      ],
+      "images": [],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
@@ -2114,6 +2110,47 @@
       "created_at": "2026-02-13"
     },
     {
+      "id": "1131",
+      "name": "القرآن الكريم : مصحف المدينة",
+      "full_title": "«القرآن الكريم : مصحف المدينة» — مصحف المدينة بالتلاوة والقبلة والأذان",
+      "tagline": "السلام عليكم ورحمة الله",
+      "description": "السلام عليكم ورحمة الله\n\nأعرض عليكم تطبيقًا أنا مطوّره: «القرآن الكريم : مصحف المدينة».\n\nمصحف المدينة كاملًا، ٦٠٤ صفحات بترتيب المصحف، تقلّب الصفحات كما تقلّب الورق.\n\nالعدسة: ضغط مطوّل على أي موضع في الصفحة يكبّره ويتبع الإصبع.\n\nالقراءة: علامة على الصفحة التي وقفت عندها، وفهرس السور، وانتقال لأي صفحة برقمها.\n\nالقبلة: بوصلة تظهر اتجاه القبلة من مكانك.",
+      "features": [
+        "متاح على: android",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 9 تعليق ومشاركة"
+      ],
+      "author": "أشرف سعد",
+      "author_avatar": "",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-20/1797750627-428980-1000304599.jpg",
+      "category": "recitation",
+      "tags": [
+        "تطبيقات ملهمة",
+        "التسويق للتطبيقات القرآنية"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.as.quran",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": null,
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-20/1797750627-428980-1000304599.jpg"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1131",
+      "replies": 9,
+      "created_at": "2026-12-18"
+    },
+    {
       "id": "841",
       "name": "‫تطبيق آية‬ - App Store",
       "full_title": "تطبيق قرآني شامل أم تجربة مصحف مركّزة؟",
@@ -2565,7 +2602,7 @@
       ],
       "author": "د.​ محمد كعيتي",
       "author_avatar": "https://community.itqan.dev/assets/avatars/IsidT7FqkP8Klxqq.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/aa/d3/b8/aad3b8bc-8d33-a7ca-1ed1-512719845252/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/62/7b/96/627b968d-85d2-12ad-8879-0e5a77101841/Placeholder.mill/1200x630wa.jpg",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -2881,47 +2918,6 @@
       "itqan_url": "https://community.itqan.dev/d/33",
       "replies": 8,
       "created_at": "2025-10-08"
-    },
-    {
-      "id": "1131",
-      "name": "القرآن الكريم : مصحف المدينة",
-      "full_title": "«القرآن الكريم : مصحف المدينة» — مصحف المدينة بالتلاوة والقبلة والأذان",
-      "tagline": "السلام عليكم ورحمة الله",
-      "description": "السلام عليكم ورحمة الله\n\nأعرض عليكم تطبيقًا أنا مطوّره: «القرآن الكريم : مصحف المدينة».\n\nمصحف المدينة كاملًا، ٦٠٤ صفحات بترتيب المصحف، تقلّب الصفحات كما تقلّب الورق.\n\nالعدسة: ضغط مطوّل على أي موضع في الصفحة يكبّره ويتبع الإصبع.\n\nالقراءة: علامة على الصفحة التي وقفت عندها، وفهرس السور، وانتقال لأي صفحة برقمها.\n\nالقبلة: بوصلة تظهر اتجاه القبلة من مكانك.",
-      "features": [
-        "متاح على: android",
-        "الحالة: منشور في Google Play",
-        "تفاعل المجتمع: 7 تعليق ومشاركة"
-      ],
-      "author": "أشرف سعد",
-      "author_avatar": "",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-20/1797750627-428980-1000304599.jpg",
-      "category": "recitation",
-      "tags": [
-        "تطبيقات ملهمة",
-        "التسويق للتطبيقات القرآنية"
-      ],
-      "platforms": [
-        "android"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.as.quran",
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": null,
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-20/1797750627-428980-1000304599.jpg"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1131",
-      "replies": 7,
-      "created_at": "2026-12-18"
     },
     {
       "id": "973",
@@ -3850,7 +3846,7 @@
       ],
       "author": "إبراهيم قريقع",
       "author_avatar": "https://community.itqan.dev/assets/avatars/eHiRArW8plJ1yn6m.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/60/4d/db/604ddb1b-ba48-2dff-2902-7e520642bebe/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/98/28/679828b9-71ac-22ee-311b-dc55488a43ab/Placeholder.mill/1200x630wa.jpg",
       "category": "mushaf",
       "tags": [
         "المشاريع والتعاون",
@@ -6035,6 +6031,49 @@
       "created_at": "2026-12-14"
     },
     {
+      "id": "1093",
+      "name": "راصد",
+      "full_title": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
+      "tagline": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
+      "description": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة\n\nDec 10, 2026 · @أحمد شمس\n\nبسم الله والحمد لله والصلاة والسلام على رسول الله صلى الله عليه وسلم، وبعد:\n\nفانطلاقا من حاجتي أنا وانطلاقا من صنعتي وخبرتي في مجال تزمين التلاوات قمت بتطوير هذه الأداة التي أرجو أن تكون هي الأحسن بين أدوات تزمين التلاوات.\n\nأنا لا أريد أن أعرف زمن الفونيم ولا أريد أن ألون الحرف وهو يقرأ ولا أريد أن أقطع كلمات التلاوة المرتلة بل أرى أن تقطيع التلاوة المرتلة المتتابعة خطأً كبيرا لأنها تقطع أصوات الأحكام المولدة من التقاء الكلمات.\n\nببساطة أنا أريد برنامج يساعدني على تزمين التلاوات فأعرف زمن كل كلمة وكل جملة وكل آية ويتعامل بشكل صحيح مع المواضع المعادة بسبب الوقف والابتداء لغرضين أساسيين:",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 17 تعليق ومشاركة"
+      ],
+      "author": "أحمد شمس",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "بيانات التلاوة الصوتية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/ashamsITQAN/rased",
+        "web": "https://mobin.app/",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png",
+        "https://community.itqan.dev/assets/files/2026-12-14/1797251835-792188-rasd.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1093",
+      "replies": 17,
+      "created_at": "2026-12-10"
+    },
+    {
       "id": "964",
       "name": "مصحف بالقراءات العشر",
       "full_title": "مصحف بالقراءات العشر، بأفكار جديدة، مهتم بالوقف والابتداء",
@@ -6281,49 +6320,6 @@
       "itqan_url": "https://community.itqan.dev/d/112",
       "replies": 17,
       "created_at": "2025-11-26"
-    },
-    {
-      "id": "1093",
-      "name": "راصد",
-      "full_title": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
-      "tagline": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة",
-      "description": "راصد: كيف تُزمَّن التلاوة آيةً وجملةً وكلمة\n\nDec 10, 2026 · @أحمد شمس\n\nبسم الله والحمد لله والصلاة والسلام على رسول الله صلى الله عليه وسلم، وبعد:\n\nفانطلاقا من حاجتي أنا وانطلاقا من صنعتي وخبرتي في مجال تزمين التلاوات قمت بتطوير هذه الأداة التي أرجو أن تكون هي الأحسن بين أدوات تزمين التلاوات.\n\nأنا لا أريد أن أعرف زمن الفونيم ولا أريد أن ألون الحرف وهو يقرأ ولا أريد أن أقطع كلمات التلاوة المرتلة بل أرى أن تقطيع التلاوة المرتلة المتتابعة خطأً كبيرا لأنها تقطع أصوات الأحكام المولدة من التقاء الكلمات.\n\nببساطة أنا أريد برنامج يساعدني على تزمين التلاوات فأعرف زمن كل كلمة وكل جملة وكل آية ويتعامل بشكل صحيح مع المواضع المعادة بسبب الوقف والابتداء لغرضين أساسيين:",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 16 تعليق ومشاركة"
-      ],
-      "author": "أحمد شمس",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "الأدوات والموارد",
-        "بيانات التلاوة الصوتية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/ashamsITQAN/rased",
-        "web": "https://mobin.app/",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-13/1797154731-328842-image.png",
-        "https://community.itqan.dev/assets/files/2026-12-14/1797251835-792188-rasd.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1093",
-      "replies": 16,
-      "created_at": "2026-12-10"
     },
     {
       "id": "1020",
@@ -10046,45 +10042,6 @@
       "created_at": "2026-01-23"
     },
     {
-      "id": "219",
-      "name": "م طارق العمري",
-      "full_title": "م طارق العمري | مطور تطبيق رتل لتعلم القران الكريم ، أسالني ما تشاء ! 😍",
-      "tagline": "كيف بدأت فكرة “رتّل”؟ وما الذي حاولنا حله؟",
-      "description": "كيف بدأت فكرة “رتّل”؟ وما الذي حاولنا حله؟\n\nبدأت فكرة رتّل من ملاحظة بسيطة لكنها متكررة: كثير من طلاب القرآن والمعلمين يستخدمون أدوات متفرقة؛ تطبيق للمصحف، وآخر للأذكار، ووسيلة خارجية للمتابعة، ودفتر ورقي للتسميع، ورسائل متفرقة للتذكير. لكن المشكلة لم تكن في نقص التطبيقات، بل في غياب منظومة واحدة تجمع الطالب والمعلم والحلقة القرآنية في مكان منظم وواضح.\n\nكنت أرى أن حفظ القرآن لا يحتاج تعقيدًا تقنيًا، بل يحتاج: وضوح، واستمرارية، وتحفيز، ومتابعة حقيقية. من هنا بدأت الفكرة: لماذا لا يكون هناك تطبيق يرافق الطالب في رحلته مع القرآن، ويساعد المعلم على المتابعة دون أعباء إضافية، ويحافظ في الوقت نفسه على قدسية النص وبساطة التجربة؟\n\nما المشكلات التي حاول “رتّل” حلّها؟\n\nأهم المشكلات التي واجهناها في الواقع كانت:\n\nالتشتت بين أكثر من أداة",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 10 تعليق ومشاركة"
-      ],
-      "author": "Tareq Al-Omari",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/AcLknYwvxCjaIDjY.png",
-      "icon": "https://community.itqan.dev/assets/avatars/AcLknYwvxCjaIDjY.png",
-      "category": "recitation",
-      "tags": [
-        "اسألني",
-        "منصات الحلقات القرآنية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://qul.tarteel.ai/resources",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/219",
-      "replies": 10,
-      "created_at": "2026-01-20"
-    },
-    {
       "id": "121",
       "name": "Ratq",
       "full_title": "تجربتي في استخدام محرر Antigravity لبناء عارض قرآني بسيط",
@@ -10168,6 +10125,47 @@
       "itqan_url": "https://community.itqan.dev/d/81",
       "replies": 10,
       "created_at": "2025-11-06"
+    },
+    {
+      "id": "1130",
+      "name": "بيت",
+      "full_title": "«بيت»: شاشة رئيسية إسلامية للتلفاز، مجانية وقفًا، ونرجو رأيكم",
+      "tagline": "السلام عليكم ورحمة الله وبركاته",
+      "description": "السلام عليكم ورحمة الله وبركاته\n\nأعرّفكم بـ«بيت»، شاشة رئيسية للتلفاز تجعل القرآن والذكر والعلم أول ما تراه الأسرة كل يوم.\n\nيعمل على Fire TV وAndroid TV وGoogle TV، وهو وقف لله: مجاني، بلا إعلانات، ولا يجمع شيئًا عن أحد.\n\nشاشة من بطاقات تختارها أنت:\n\nالشاشة الرئيسية بطاقات ترتّبهاكما ترتّبهاتفك.\n\nوفي «المكتبة» أكثر من 25 بطاقة، تفعّل منها ما تشاء وتوقف ما تشاء، ولكل بطاقة صفحتها.",
+      "features": [
+        "• آية اليوم، وحديث اليوم، واسم من أسماء الله الحسنى مع شرحه.",
+        "• فوائد ابن القيم، وقواعد قرآنية، و«الداء والدواء».",
+        "• كلمة من غريب القرآن، وقصص من القرآن والسنة.",
+        "• السيرة: هذا اليوم في السيرة، والصحابة، والشهداء، وشجرة النسب النبوي، وشجرة الأنبياء.",
+        "• الأسرة: مسائل الزوجين من فتاوى العلماء."
+      ],
+      "author": "محمد يوسف قطرميز",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/r2FxgNESr9pZxebG.png",
+      "icon": "https://community.itqan.dev/assets/avatars/r2FxgNESr9pZxebG.png",
+      "category": "mushaf",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://bayt.silicortex.de",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1130",
+      "replies": 9,
+      "created_at": "2026-12-17"
     },
     {
       "id": "1123",
@@ -11148,6 +11146,44 @@
       "created_at": "2025-10-13"
     },
     {
+      "id": "1138",
+      "name": "Api",
+      "full_title": "مطلوب API لاستخراج مقاطع التلاوة القرآنية حسب أرقام الكلمات بدون Timestamps",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nبدور على API أو خدمة تتيح الحصول على مقطع صوتي من القرآن الكريم بناءً على البيانات التالية:\n\nرقم الكلمة التي يبدأ منها المقطع.\n\nرقم الكلمة التي ينتهي عندها المقطع.\n\nالقارئ: محمود خليل الحصري.\n\nتحديد بداية ونهاية المقطع لازم يكون على مستوى الكلمات داخل الآية نفسها، باستخدام أرقام الكلمات، وليس باستخدام التوقيتات الزمنية (Timestamps) نهائيًا.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 8 تعليق ومشاركة"
+      ],
+      "author": "RamiSabry",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/HqcOFhpGcAbqcyRH.png",
+      "icon": "https://community.itqan.dev/assets/avatars/HqcOFhpGcAbqcyRH.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://api.mp3quran.net/v4/recitations/mahmoud-husary/r1/surahs/4/clip?ayah=1&amp;word=10-12",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1138",
+      "replies": 8,
+      "created_at": "2026-12-20"
+    },
+    {
       "id": "1048",
       "name": "Salah Launcher",
       "full_title": "Salah Launcher: شاشة رئيسية للصلاة والقرآن لتلفزيونات سامسونج (مجاني ومفتوح)",
@@ -11803,6 +11839,45 @@
       "created_at": "2025-12-18"
     },
     {
+      "id": "124",
+      "name": "وضع القيادة",
+      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 8 تعليق ومشاركة"
+      ],
+      "author": "linaalbaroudi",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
+      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
+      "category": "extensions",
+      "tags": [
+        "نقاشات المطورين",
+        "تجربة المستخدم UX"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/quran",
+        "web": "https://nuqayah.com/blog/hams",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/124",
+      "replies": 8,
+      "created_at": "2025-12-04"
+    },
+    {
       "id": "84",
       "name": "Iqraa-irtaqi",
       "full_title": "ختمة مسجلة برواية قالون عن نافع",
@@ -11842,30 +11917,29 @@
       "created_at": "2025-11-08"
     },
     {
-      "id": "1130",
-      "name": "بيت",
-      "full_title": "«بيت»: شاشة رئيسية إسلامية للتلفاز، مجانية وقفًا، ونرجو رأيكم",
-      "tagline": "السلام عليكم ورحمة الله وبركاته",
-      "description": "السلام عليكم ورحمة الله وبركاته\n\nأعرّفكم بـ«بيت»، شاشة رئيسية للتلفاز تجعل القرآن والذكر والعلم أول ما تراه الأسرة كل يوم.\n\nيعمل على Fire TV وAndroid TV وGoogle TV، وهو وقف لله: مجاني، بلا إعلانات، ولا يجمع شيئًا عن أحد.\n\nشاشة من بطاقات تختارها أنت:\n\nالشاشة الرئيسية بطاقات ترتّبهاكما ترتّبهاتفك.\n\nوفي «المكتبة» أكثر من 25 بطاقة، تفعّل منها ما تشاء وتوقف ما تشاء، ولكل بطاقة صفحتها.",
+      "id": "1144",
+      "name": "تلقين",
+      "full_title": "تلقين: تطبيق مفتوح المصدر لمتابعة التلاوة كلمةً كلمة برواية ورش عن نافع.",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nنضع بين أيديكم «تلقين - Talqin» : تطبيق مجاني ومفتوح المصدر لتلاوة القرآن وحفظه ومراجعته برواية ورش عن نافع . يسمعك وأنت تتلو، ويتابعك كلمةً كلمة، ويعمل بدون إنترنت.\n\nرواية ورش هي الرواية الأكثر انتشارًا في المغرب العربي، لكن يوجد نقص كبير في البيانات الخاصة بهذه الرواية مقارنةً برواية حفص، وأغلب نماذج الذكاء الاصطناعي خاصة بحفص.\n\nبدأت الفكرة قبل نحو عامين، حين بحثنا عن بيانات لرواية ورش لاستخدامها في تطوير التطبيقات، فلم نجد ما نحتاج إليه.\n\nوفي 25 مايو 2026، بدأنا العمل على المشروع بإطلاق موقع لجمع التلاوات. يختار القارئ السورة ويبدأ بالتسجيل. ومن خلال الموقع جمعنا قرابة 20 ساعة تسجيل.\n\nبعد ذلك، أدركنا أن جمع المزيد من التسجيلات يتطلب تطبيق مفيد وسهل الاستخدام، ومتاح على مختلف الأجهزة. فجمعنا التلاوات المنشورة برواية ورش الخاصة بالقراء المتقنين، وقسّمناها إلى مقاطع وفق مواضع الوقف، ثم درّبنا نموذجين: نموذج صغير (Zipformer) لمتابعة التلاوة مباشرةً على الجهاز، ونموذج كبير (W2V-BERT) لكشف الأخطاء. ومن هنا بدأنا بناء تطبيق تلقين ، ليستخدم هذه النماذج ويتي",
       "features": [
-        "• آية اليوم، وحديث اليوم، واسم من أسماء الله الحسنى مع شرحه.",
-        "• فوائد ابن القيم، وقواعد قرآنية، و«الداء والدواء».",
-        "• كلمة من غريب القرآن، وقصص من القرآن والسنة.",
-        "• السيرة: هذا اليوم في السيرة، والصحابة، والشهداء، وشجرة النسب النبوي، وشجرة الأنبياء.",
-        "• الأسرة: مسائل الزوجين من فتاوى العلماء."
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 7 تعليق ومشاركة"
       ],
-      "author": "محمد يوسف قطرميز",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/r2FxgNESr9pZxebG.png",
-      "icon": "https://community.itqan.dev/assets/avatars/r2FxgNESr9pZxebG.png",
-      "category": "mushaf",
+      "author": "سليم",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/dc6XFjJCNDbhrEL1.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-20/1797776313-684485-00-following.gif",
+      "category": "recitation",
       "tags": [
-        "المشاريع والتعاون"
+        "المشاريع والتعاون",
+        "تطبيقات ملهمة",
+        "الذكاء الاصطناعي"
       ],
       "platforms": [
-        "android",
         "web"
       ],
-      "pricing": "مجاني 100%",
+      "pricing": "مفتوح المصدر • مجاني",
       "store_status": "web_pwa",
       "store_label": "تطبيق ويب / PWA",
       "links": {
@@ -11873,14 +11947,19 @@
         "app_store": null,
         "apk": null,
         "desktop": null,
-        "github": null,
-        "web": "https://bayt.silicortex.de",
+        "github": "https://github.com/TalqinApp/talqin-app",
+        "web": "https://talqin.app",
         "extension": null
       },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1130",
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-20/1797776313-684485-00-following.gif",
+        "https://community.itqan.dev/assets/files/2026-12-20/1797776603-607873-09-home.png",
+        "https://community.itqan.dev/assets/files/2026-12-20/1797776598-332528-07-shathili.png",
+        "https://community.itqan.dev/assets/files/2026-12-20/1797776597-389402-01-follow.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1144",
       "replies": 7,
-      "created_at": "2026-12-17"
+      "created_at": "2026-12-20"
     },
     {
       "id": "1117",
@@ -14006,44 +14085,6 @@
       "created_at": "2025-10-13"
     },
     {
-      "id": "1138",
-      "name": "Api",
-      "full_title": "مطلوب API لاستخراج مقاطع التلاوة القرآنية حسب أرقام الكلمات بدون Timestamps",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nبدور على API أو خدمة تتيح الحصول على مقطع صوتي من القرآن الكريم بناءً على البيانات التالية:\n\nرقم الكلمة التي يبدأ منها المقطع.\n\nرقم الكلمة التي ينتهي عندها المقطع.\n\nالقارئ: محمود خليل الحصري.\n\nتحديد بداية ونهاية المقطع لازم يكون على مستوى الكلمات داخل الآية نفسها، باستخدام أرقام الكلمات، وليس باستخدام التوقيتات الزمنية (Timestamps) نهائيًا.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 4 تعليق ومشاركة"
-      ],
-      "author": "RamiSabry",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/HqcOFhpGcAbqcyRH.png",
-      "icon": "https://community.itqan.dev/assets/avatars/HqcOFhpGcAbqcyRH.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://api.mp3quran.net/v4/recitations/mahmoud-husary/r1/surahs/4/clip?ayah=1&amp;word=10-12",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1138",
-      "replies": 4,
-      "created_at": "2026-12-20"
-    },
-    {
       "id": "1074",
       "name": "نور",
       "full_title": "نور – تطبيق قرآن صوتي ومصحف (ويب + أندرويد + شاشات التلفاز) يطلب المراجعة",
@@ -14619,49 +14660,45 @@
       "created_at": "2025-10-16"
     },
     {
-      "id": "1144",
-      "name": "تلقين",
-      "full_title": "تلقين: تطبيق مفتوح المصدر لمتابعة التلاوة كلمةً كلمة برواية ورش عن نافع.",
+      "id": "1147",
+      "name": "نور الحفظ",
+      "full_title": "نور الحفظ | أبحث عن معلّمي قرآن لتجربة الموقع وجهة راعية لتطويره",
       "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nنضع بين أيديكم «تلقين - Talqin» : تطبيق مجاني ومفتوح المصدر لتلاوة القرآن وحفظه ومراجعته برواية ورش عن نافع . يسمعك وأنت تتلو، ويتابعك كلمةً كلمة، ويعمل بدون إنترنت.\n\nرواية ورش هي الرواية الأكثر انتشارًا في المغرب العربي، لكن يوجد نقص كبير في البيانات الخاصة بهذه الرواية مقارنةً برواية حفص، وأغلب نماذج الذكاء الاصطناعي خاصة بحفص.\n\nبدأت الفكرة قبل نحو عامين، حين بحثنا عن بيانات لرواية ورش لاستخدامها في تطوير التطبيقات، فلم نجد ما نحتاج إليه.\n\nوفي 25 مايو 2026، بدأنا العمل على المشروع بإطلاق موقع لجمع التلاوات. يختار القارئ السورة ويبدأ بالتسجيل. ومن خلال الموقع جمعنا قرابة 20 ساعة تسجيل.\n\nبعد ذلك، أدركنا أن جمع المزيد من التسجيلات يتطلب تطبيق مفيد وسهل الاستخدام، ومتاح على مختلف الأجهزة. فجمعنا التلاوات المنشورة برواية ورش الخاصة بالقراء المتقنين، وقسّمناها إلى مقاطع وفق مواضع الوقف، ثم درّبنا نموذجين: نموذج صغير (Zipformer) لمتابعة التلاوة مباشرةً على الجهاز، ونموذج كبير (W2V-BERT) لكشف الأخطاء. ومن هنا بدأنا بناء تطبيق تلقين ، ليستخدم هذه النماذج ويتي",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأنا محمد صوالحة، مطوّر برمجيات من الأردن. طوّرت نور الحفظ ليختار الطالب السورة التي يريد حفظها أو تسميعها من المتصفح، دون تثبيت تطبيق.\n\nأودّ أن أبدأ بسؤال لمعلّمي القرآن وطلّابه. لو جرّبتم تسميع مقطع قصير اليوم، ما الذي تحتاجونه عند العودة غدًا لمراجعته؟ وهل كانت الخطوة الأولى واضحة لكم؟ يهمّني أن أعرف أين توقّفتم أو واجهتم صعوبة، حتى أرتّب أولويات التطوير بناءً على تجربتكم.\n\nأبحث عن جهة ترعى المرحلة المقبلة من نور الحفظ لتغطية الاستضافة وأجر الوقت الذي أخصّصه للتطوير. أقترح أن نبدأ بتجربة مع حلقة تحفيظ، ثم تحسين تجربة المراجعة وفق ملاحظات المعلّمين والطلّاب، تمهيدًا لإصدار تطبيق للهواتف. يسعدني مناقشة نطاق العمل وتكلفته مع الجهة المهتمّة.\n\nوطوّرت أيضًا مشروعين أرحّب بملاحظاتكم عليهما:\n\nموسوعة الاستخلاف الرقمية ، دليل إسلامي يجمع موضوعات منها الأحكام والتزكية.",
       "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
+        "متاح على: android, web",
+        "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
         "تفاعل المجتمع: 2 تعليق ومشاركة"
       ],
-      "author": "سليم",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/dc6XFjJCNDbhrEL1.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-20/1797776313-684485-00-following.gif",
+      "author": "mohammadSawalha",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/3niXA7l7IcX4yTYH.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-21/1797854278-938235-image.png",
       "category": "recitation",
       "tags": [
-        "المشاريع والتعاون",
-        "تطبيقات ملهمة",
-        "الذكاء الاصطناعي"
+        "المشاريع والتعاون"
       ],
       "platforms": [
+        "android",
         "web"
       ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
+      "pricing": "مجاني 100%",
+      "store_status": "apk_only",
+      "store_label": "تحميل مباشر (غير منشور بالمتاجر)",
       "links": {
         "google_play": null,
         "app_store": null,
-        "apk": null,
+        "apk": "https://drive.google.com/file/d/1ZBPPLldiqas9oTEctdE05jIVphQH1i_7/view?usp=drivesdk",
         "desktop": null,
-        "github": "https://github.com/TalqinApp/talqin-app",
-        "web": "https://talqin.app",
+        "github": null,
+        "web": "https://remix-studio-8280.ai.studio/",
         "extension": null
       },
       "images": [
-        "https://community.itqan.dev/assets/files/2026-12-20/1797776313-684485-00-following.gif",
-        "https://community.itqan.dev/assets/files/2026-12-20/1797776603-607873-09-home.png",
-        "https://community.itqan.dev/assets/files/2026-12-20/1797776598-332528-07-shathili.png",
-        "https://community.itqan.dev/assets/files/2026-12-20/1797776597-389402-01-follow.png"
+        "https://community.itqan.dev/assets/files/2026-12-21/1797854278-938235-image.png"
       ],
-      "itqan_url": "https://community.itqan.dev/d/1144",
+      "itqan_url": "https://community.itqan.dev/d/1147",
       "replies": 2,
-      "created_at": "2026-12-20"
+      "created_at": "2026-12-21"
     },
     {
       "id": "188",
@@ -14706,6 +14743,85 @@
       "itqan_url": "https://community.itqan.dev/d/188",
       "replies": 2,
       "created_at": "2026-01-05"
+    },
+    {
+      "id": "1150",
+      "name": "رفيق الفجر",
+      "full_title": "رفيق الفجر | تجربتي في تطوير منبّه يساعد على المحافظة على صلاة الفجر",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nكم مرة ضبطنا المنبّه قبل النوم ونحن عازمون على الاستيقاظ لصلاة الفجر، ثم أغلقناه صباحًا وعدنا إلى النوم؟\n\nمن هنا بدأت فكرة رفيق الفجر . أردت أن أجمع بين التنبيه والتشجيع على المواظبة، وأن أفهم ما يساعد المستخدم في اللحظة التي يرنّ فيها المنبّه.\n\nرفيق الفجر 2.7 للأندرويد على Google Drive متاح بصيغة APK مباشرة، ولم أنشره بعد على Google Play.\n\nلمن يرغب في التجربة، أقترح ضبط تنبيه تجريبي أثناء النهار وقفل الشاشة. هل وصلكم التنبيه في موعده؟ وهل كانت طريقة التعامل معه واضحة عند الاستيقاظ؟ أفضّل أن تحتفظوا بمنبّهكم المعتاد خلال التجربة.\n\nانتقلت في هذا المشروع من تطوير مواقع الويب إلى تجربة تطبيقات أندرويد بمساعدة أدوات الذكاء الاصطناعي. من أبرز التحديات اختلاف إعدادات توفير الطاقة وصلاحيات التشغيل في الخلفية بين الأجهزة. لذلك أرى أن اختبار المنبّه والشاشة مغلقة على هواتف مختلفة أهم من إضافة مزايا جديدة في هذه المرحلة.",
+      "features": [
+        "متاح على: android",
+        "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
+        "تفاعل المجتمع: 1 تعليق ومشاركة"
+      ],
+      "author": "mohammadSawalha",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/3niXA7l7IcX4yTYH.png",
+      "icon": "https://community.itqan.dev/assets/avatars/3niXA7l7IcX4yTYH.png",
+      "category": "mushaf",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "apk_only",
+      "store_label": "تحميل مباشر (غير منشور بالمتاجر)",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": "https://drive.google.com/file/d/1ECIKhsZFrA0bUwDhlsmb-jaRyJbDDt2M/view?usp=sharing",
+        "desktop": null,
+        "github": null,
+        "web": null,
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1150",
+      "replies": 1,
+      "created_at": "2026-12-21"
+    },
+    {
+      "id": "829",
+      "name": "Qabilah",
+      "full_title": "شارك في بناء مشاريع قرآنية مفتوحة المصدر",
+      "tagline": "هل أنت مطور؟ أو مهتم بالمساهمة في مشاريع تقنية تخدم القرآن الكريم؟",
+      "description": "هل أنت مطور؟ أو مهتم بالمساهمة في مشاريع تقنية تخدم القرآن الكريم؟\n\nنريد أن نبني معًا مجتمعًا للمطورين المهتمين بالمشاريع القرآنية مفتوحة المصدر.\n\nمن خلال Open Source Hub نبحث عن أشخاص يريدون أن يساهموا فعليًا، وليس فقط أن يتابعوا المشاريع.\n\n• تطوير وتحسين التطبيقات والمواقع القرآنية.\n\n• إصلاح المشكلات والمساهمة في الكود.\n\n• مراجعة Pull Requests وتحسين جودة المشاريع.",
+      "features": [
+        "تطوير وتحسين التطبيقات والمواقع القرآنية.",
+        "إصلاح المشكلات والمساهمة في الكود.",
+        "مراجعة Pull Requests وتحسين جودة المشاريع.",
+        "اقتراح أفكار ومميزات جديدة.",
+        "تحسين تجربة المستخدم وإمكانية الوصول."
+      ],
+      "author": "MohamedElfeky",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/qSHhBmIzQ88AqjJ2.png",
+      "icon": "https://community.itqan.dev/assets/avatars/qSHhBmIzQ88AqjJ2.png",
+      "category": "hifz",
+      "tags": [
+        "المشاريع والتعاون",
+        "ثقافة المشاريع مفتوحة المصدر"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://qabilah.com/communities/open-source-hub",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/829",
+      "replies": 1,
+      "created_at": "2026-09-30"
     }
   ]
 }
