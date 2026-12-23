@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22 18:40 UTC",
+  "updated_at": "2026-12-23 04:29 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 347,
+  "total": 348,
   "apps": [
     {
       "id": "257",
@@ -1760,8 +1760,8 @@
     },
     {
       "id": "679",
-      "name": "زاد المؤمن",
-      "full_title": "تحديث على تطبيق زاد المؤمن: تشغيل أي اية صوتيًا متاح علي المتجر",
+      "name": "زاد المؤمن | أذان، قبلة وقرآن",
+      "full_title": "اتاحة التمرير الافقي (الصفحات) ل القران الكريم في زاد المؤمن",
       "tagline": "السلام عليكم ورحمة الله وبركاته اليوم تم قبول التحديث الخاص ب زاد المؤمن التحديث",
       "description": "السلام عليكم ورحمة الله وبركاته اليوم تم قبول التحديث الخاص ب زاد المؤمن التحديث\n\nإضافة إمكانية الاستماع إلى آيات القرآن الكريم مباشرة من التطبيق.\n\nإمكانية تحميل تلاوة السورة لأكثر من قارئ والاستماع إليها دون الحاجة إلى اتصال بالإنترنت.\n\nإمكانية التبديل بين القرّاء وتحميل أكثر من رواية/تلاوة للسورة.\n\nإضافة شاشة التنبيهات لإدارة التنبيهات اليومية مثل أذكار الصباح وغيرها.\n\nإمكانية تحديد وقت التنبيه للأذكار والمحتوى اليومي.",
       "features": [
@@ -1771,7 +1771,7 @@
       ],
       "author": "ElsayedMagdy",
       "author_avatar": "https://community.itqan.dev/assets/avatars/zCojOAOVHKnhKkQs.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-08-18/1787047056-200008-img-20260818-124730.jpg",
+      "icon": "https://play-lh.googleusercontent.com/7ju2P9FfLlIKhPnAgaTap3pDrI_JZVXn6APtltTPER9rm6tZMM-1lU9awAraSp7mJU8Zopw22dyQcZ9L8P_e=s0-br30",
       "category": "recitation",
       "tags": [
         "نقاشات عامة",
@@ -3274,7 +3274,7 @@
     },
     {
       "id": "974",
-      "name": "Quran.re",
+      "name": "Join the 13 Line Quran – Quran.re beta",
       "full_title": "Quran.re: مصحف 13 و15 سطرًا مطابق للورقي، 44 قارئًا، ودرس اليوم برابط واحد",
       "tagline": "السلام عليكم ورحمة الله وبركاته،",
       "description": "السلام عليكم ورحمة الله وبركاته،\n\nأقدّم لكم Quran.re ، مصحفًا تفاعليًا مجانيًا للمصاحف ذات 13 سطرًا (الخط الهندي الباكستاني) وبعض مصاحف 15 سطرًا، مطابقًا للنسخة الورقية صفحةً بصفحة وسطرًا بسطر: ما حفظته بالنظر تجده حيث تتوقّعه.\n\nمتوفر على الويب وأندرويد وiOS، والواجهة بالعربية .\n\n7 مصاحف 13 سطرًا برواية حفص: تجويد ملوّن، كلاسيكي، خط عريض، خلفية خضراء، مع ترجمة إنجليزية…\n\n4 مصاحف 13 سطرًا مُعلَّمة بأوجه القراءات العشر.\n\nوبعض مصاحف 15 سطرًا، منها مصحف المدينة.",
@@ -3285,7 +3285,7 @@
       ],
       "author": "Baraw",
       "author_avatar": "https://community.itqan.dev/assets/avatars/eCNdSseXpsujYODH.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-11-11/1794423683-683925-1-banniere.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a8/b9/0b/a8b90b38-5272-f155-2815-6dca3dbe40ea/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/1920x1080ia-80.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون",
@@ -4220,6 +4220,46 @@
       "itqan_url": "https://community.itqan.dev/d/733",
       "replies": 3,
       "created_at": "2026-08-28"
+    },
+    {
+      "id": "1156",
+      "name": "بستان القرآن",
+      "full_title": "بستان القرآن: منصة مجانية لمتابعة حفظ الأطفال وعباداتهم، وأطلب ملاحظاتكم",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأنا براء عبد الهادي، مطور أعمل على «بستان القرآن»، منصة مجانية بالكامل وبدون إعلانات لمتابعة حفظ الأطفال للقرآن الكريم، بنيتها أصلًا لأتابع حفظ أولادي وأنا بعيد عنهم.\n\nمسمّع ذكي يوضح مواضع الخطأ ونسبة الدقة، وتسميع يعمل دون إنترنت. وهو مساعد للمتابعة ولا يغني عن المعلم، والتصحيح التفصيلي للتجويد والمخارج ما زال قيد التطوير.\n\nأسئلة إكمال آيات ومراجعة بمستويات متدرجة، من ورد الطفل نفسه.\n\nحديقة شخصية حية تنمو مع حفظ الطفل، يشتري عناصرها بالجواهر التي يكسبها من التسميع والمراجعة.\n\nنقاط ومنافسة بين الإخوة والأقران، وتحدي أسرة أسبوعي، ومبارزات بموافقة الأسرتين.",
+      "features": [
+        "متاح على: android, apple, web",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 2 تعليق ومشاركة"
+      ],
+      "author": "براء عبد الهادي",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/C4Amygct4kWsEosG.png",
+      "icon": "https://community.itqan.dev/assets/avatars/C4Amygct4kWsEosG.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.bostan.bostan_mobile",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://bostan.alma3had.com",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1156",
+      "replies": 2,
+      "created_at": "2026-12-22"
     },
     {
       "id": "728",
