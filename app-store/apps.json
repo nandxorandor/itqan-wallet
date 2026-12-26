@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26 04:14 UTC",
+  "updated_at": "2026-12-26 17:15 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 355,
+  "total": 354,
   "apps": [
     {
       "id": "257",
@@ -537,7 +537,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "Highlighting Letter by Letter or even Word by Word",
+      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -570,14 +570,52 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
-      ],
+      "images": [],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
+    },
+    {
+      "id": "1101",
+      "name": "Join the تطبيق مبين - القرآن الكريم beta",
+      "full_title": "دعوة لاختبار تطبيقي: مبين",
+      "tagline": "السلام عليكم ورحمة الله وبركاته",
+      "description": "السلام عليكم ورحمة الله وبركاته\n\nأريد 12 مختبرا لاختبار تطبيقي\n\nالمفصل في تجويد كلام الله المنزل\n\nلكي أتمكن من نشره على العام في جوجل بلاي\n\nيمكن الانضمام للمختبرين من هنا\n\nلتجربة تطبيق «المفصل في تجويد كلام الله» قبل نشره على Google Play:",
+      "features": [
+        "متاح على: android, web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 17 تعليق ومشاركة"
+      ],
+      "author": "أحمد شمس",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/24/ab/ea24ab71-1138-8fa1-0a1b-258caca34142/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "web",
+        "apple"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في App Store",
+      "links": {
+        "google_play": null,
+        "app_store": "https://testflight.apple.com/join/j1rY5TZw",
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://groups.google.com/g/almufassal-testers",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-15/1797339918-864268-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1101",
+      "replies": 17,
+      "created_at": "2026-12-14"
     },
     {
       "id": "582",
@@ -2156,6 +2194,54 @@
       "created_at": "2026-02-13"
     },
     {
+      "id": "1166",
+      "name": "آية ومعنى",
+      "full_title": "«آية ومعنى»: من التصفّح إلى التدبّر",
+      "tagline": "«آية ومعنى»: من التصفّح إلى التدبّر",
+      "description": "«آية ومعنى»: من التصفّح إلى التدبّر\n\nآيةٌ في مواضع نظرك، وتفسيرها بين يديها.\n\nالسلام عليكم ورحمة الله وبركاته،\n\nالحمد لله رب العالمين والصلاة والسلام على سيدنا محمد عليه أفضل الصلاة وأتم التسليم. وبعد، منذ بضعة أشهر وأنا أعمل على تطبيق اسمه «آية ومعنى»، على أندرويد وiOS، ومعه موقع و إضافة للمتصفح . وقد نزل التطبيق الآن على متجر Google Play ، وقريبا على متجر App Store بإذن الله. ونزلت الإضافة على متجرَي Chrome و Firefox ، فأحببت أن أعرضه عليكم هنا، وأرجو أن أنتفع بملاحظاتكم وإثراءاتكم.\n\nقام التطبيق على ثلاثة أمور:\n\n١. التركيز على التعمّق في التفاسير للآية الواحدة، لا على كثرة المقروء، وفي كلٍّ خيرٌ إن شاء الله.",
+      "features": [
+        "متاح على: android, apple, extension, web",
+        "الحالة: منشور في Google Play و متجر المتصفح",
+        "تفاعل المجتمع: 9 تعليق ومشاركة"
+      ],
+      "author": "Abdulrahman Salim",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/HeoZfgQeYzw2TYAZ.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-24/1798141069-569607-01-reader.gif",
+      "category": "tafsir",
+      "tags": [
+        "الدعم والمشورة",
+        " فضاء الأفكار",
+        "التسويق للتطبيقات القرآنية"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "extension",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play و متجر المتصفح",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.verseandmeaning.app",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://app.verseandmeaning.com",
+        "extension": "https://chromewebstore.google.com/detail/verse-meaning-an-ayah-on/jalmdfpbabkhafeeldpooacggpmbcdcp"
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-24/1798141069-569607-01-reader.gif",
+        "https://community.itqan.dev/assets/files/2026-12-24/1798141123-212694-02-lock.gif",
+        "https://community.itqan.dev/assets/files/2026-12-24/1798142089-195022-02b-aod.png",
+        "https://community.itqan.dev/assets/files/2026-12-24/1798141158-437352-03-unlock.gif"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1166",
+      "replies": 9,
+      "created_at": "2026-12-24"
+    },
+    {
       "id": "1156",
       "name": "بستان القرآن",
       "full_title": "بستان القرآن: منصة مجانية لمتابعة حفظ الأطفال وعباداتهم، وأطلب ملاحظاتكم",
@@ -2630,6 +2716,51 @@
       "created_at": "2025-12-15"
     },
     {
+      "id": "1163",
+      "name": "AlKetab Kids: Juz Amma Hifz App",
+      "full_title": "«الكتاب للأطفال»: شيخ كرتوني يحفّظ الصغار القرآن بطريقة الكتاتيب",
+      "tagline": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.",
+      "description": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.\n\nيبدأ يوسف. كلما نطق كلمة انكشفت واخضرّت.\n\nثم يتوقف في منتصف الآية الرابعة.\n\nثانية. ثلاث. خمس. ينظر إلى الباب، لا أحد ليساعده، ومرت تسع ثوانٍ.\n\nيتحرك فم الشيخ: «خُذ وقتك» .\n\nلا توبيخ، ولا صوت خطأ. يحاول يوسف، ولا تأتي الكلمة.",
+      "features": [
+        "متاح على: android, apple, web",
+        "الحالة: منشور في Google Play و App Store",
+        "تفاعل المجتمع: 8 تعليق ومشاركة"
+      ],
+      "author": " iPhoneIslam Tarek Mansour",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/tWOSn6BhTmuYa4of.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/41/5b/2b415bb6-2064-fafa-f6ac-15363e9e0be6/Placeholder.mill/1200x630wa.jpg",
+      "category": "hifz",
+      "tags": [
+        "تطبيقات ملهمة"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play و App Store",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=app.alketab.kids",
+        "app_store": "https://apps.apple.com/app/id6846604170",
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://kids.alketab.app",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-23/1798068196-933074-05.png",
+        "https://community.itqan.dev/assets/files/2026-12-23/1798068193-864212-02.png",
+        "https://community.itqan.dev/assets/files/2026-12-23/1798068192-512685-01.png",
+        "https://community.itqan.dev/assets/files/2026-12-23/1798068194-870133-03.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1163",
+      "replies": 8,
+      "created_at": "2026-12-23"
+    },
+    {
       "id": "1134",
       "name": "Microsoftedge",
       "full_title": "اللوحة الذكية لبداية تصفح نافع",
@@ -3050,99 +3181,6 @@
       "itqan_url": "https://community.itqan.dev/d/33",
       "replies": 8,
       "created_at": "2025-10-08"
-    },
-    {
-      "id": "1166",
-      "name": "آية ومعنى",
-      "full_title": "«آية ومعنى»: من التصفّح إلى التدبّر",
-      "tagline": "«آية ومعنى»: من التصفّح إلى التدبّر",
-      "description": "«آية ومعنى»: من التصفّح إلى التدبّر\n\nآيةٌ في مواضع نظرك، وتفسيرها بين يديها.\n\nالسلام عليكم ورحمة الله وبركاته،\n\nالحمد لله رب العالمين والصلاة والسلام على سيدنا محمد عليه أفضل الصلاة وأتم التسليم. وبعد، منذ بضعة أشهر وأنا أعمل على تطبيق اسمه «آية ومعنى»، على أندرويد وiOS، ومعه موقع و إضافة للمتصفح . وقد نزل التطبيق الآن على متجر Google Play ، وقريبا على متجر App Store بإذن الله. ونزلت الإضافة على متجرَي Chrome و Firefox ، فأحببت أن أعرضه عليكم هنا، وأرجو أن أنتفع بملاحظاتكم وإثراءاتكم.\n\nقام التطبيق على ثلاثة أمور:\n\n١. التركيز على التعمّق في التفاسير للآية الواحدة، لا على كثرة المقروء، وفي كلٍّ خيرٌ إن شاء الله.",
-      "features": [
-        "متاح على: android, apple, extension, web",
-        "الحالة: منشور في Google Play و متجر المتصفح",
-        "تفاعل المجتمع: 7 تعليق ومشاركة"
-      ],
-      "author": "Abdulrahman Salim",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/HeoZfgQeYzw2TYAZ.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-24/1798141069-569607-01-reader.gif",
-      "category": "tafsir",
-      "tags": [
-        "الدعم والمشورة",
-        " فضاء الأفكار",
-        "التسويق للتطبيقات القرآنية"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "extension",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play و متجر المتصفح",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.verseandmeaning.app",
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://app.verseandmeaning.com",
-        "extension": "https://chromewebstore.google.com/detail/verse-meaning-an-ayah-on/jalmdfpbabkhafeeldpooacggpmbcdcp"
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-24/1798141069-569607-01-reader.gif",
-        "https://community.itqan.dev/assets/files/2026-12-24/1798141123-212694-02-lock.gif",
-        "https://community.itqan.dev/assets/files/2026-12-24/1798142089-195022-02b-aod.png",
-        "https://community.itqan.dev/assets/files/2026-12-24/1798141158-437352-03-unlock.gif"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1166",
-      "replies": 7,
-      "created_at": "2026-12-24"
-    },
-    {
-      "id": "1163",
-      "name": "AlKetab Kids: Juz Amma Hifz App",
-      "full_title": "«الكتاب للأطفال»: شيخ كرتوني يحفّظ الصغار القرآن بطريقة الكتاتيب",
-      "tagline": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.",
-      "description": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.\n\nيبدأ يوسف. كلما نطق كلمة انكشفت واخضرّت.\n\nثم يتوقف في منتصف الآية الرابعة.\n\nثانية. ثلاث. خمس. ينظر إلى الباب، لا أحد ليساعده، ومرت تسع ثوانٍ.\n\nيتحرك فم الشيخ: «خُذ وقتك» .\n\nلا توبيخ، ولا صوت خطأ. يحاول يوسف، ولا تأتي الكلمة.",
-      "features": [
-        "متاح على: android, apple, web",
-        "الحالة: منشور في Google Play و App Store",
-        "تفاعل المجتمع: 7 تعليق ومشاركة"
-      ],
-      "author": " iPhoneIslam Tarek Mansour",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/tWOSn6BhTmuYa4of.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/41/5b/2b415bb6-2064-fafa-f6ac-15363e9e0be6/Placeholder.mill/1200x630wa.jpg",
-      "category": "hifz",
-      "tags": [
-        "تطبيقات ملهمة"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play و App Store",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=app.alketab.kids",
-        "app_store": "https://apps.apple.com/app/id6846604170",
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://kids.alketab.app",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-23/1798068196-933074-05.png",
-        "https://community.itqan.dev/assets/files/2026-12-23/1798068193-864212-02.png",
-        "https://community.itqan.dev/assets/files/2026-12-23/1798068192-512685-01.png",
-        "https://community.itqan.dev/assets/files/2026-12-23/1798068194-870133-03.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1163",
-      "replies": 7,
-      "created_at": "2026-12-23"
     },
     {
       "id": "973",
@@ -3775,7 +3813,7 @@
       ],
       "author": "Ahmed Ashour",
       "author_avatar": "",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/28/00/54/28005445-d821-4a9c-7cf7-ddf7adc56cee/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/12/82/7e/12827e02-6a8e-30d4-26f8-bd8b89cf2afb/Placeholder.mill/1200x630wa.jpg",
       "category": "hifz",
       "tags": [
         "المشاريع والتعاون",
@@ -6257,48 +6295,6 @@
       "itqan_url": "https://community.itqan.dev/d/297",
       "replies": 18,
       "created_at": "2026-03-03"
-    },
-    {
-      "id": "1101",
-      "name": "دعوة لاختبار تطبيقي",
-      "full_title": "دعوة لاختبار تطبيقي: المفصل في تجويد كلام الله المنزل",
-      "tagline": "السلام عليكم ورحمة الله وبركاته",
-      "description": "السلام عليكم ورحمة الله وبركاته\n\nأريد 12 مختبرا لاختبار تطبيقي\n\nالمفصل في تجويد كلام الله المنزل\n\nلكي أتمكن من نشره على العام في جوجل بلاي\n\nيمكن الانضمام للمختبرين من هنا\n\nلتجربة تطبيق «المفصل في تجويد كلام الله» قبل نشره على Google Play:",
-      "features": [
-        "متاح على: android, web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 17 تعليق ومشاركة"
-      ],
-      "author": "أحمد شمس",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-15/1797339918-864268-image.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android",
-        "web",
-        "apple"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://groups.google.com/g/almufassal-testers",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-15/1797339918-864268-image.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1101",
-      "replies": 17,
-      "created_at": "2026-12-14"
     },
     {
       "id": "964",
@@ -12114,45 +12110,6 @@
       "created_at": "2025-12-18"
     },
     {
-      "id": "124",
-      "name": "وضع القيادة",
-      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 8 تعليق ومشاركة"
-      ],
-      "author": "linaalbaroudi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "category": "extensions",
-      "tags": [
-        "نقاشات المطورين",
-        "تجربة المستخدم UX"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/quran",
-        "web": "https://nuqayah.com/blog/hams",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/124",
-      "replies": 8,
-      "created_at": "2025-12-04"
-    },
-    {
       "id": "84",
       "name": "Iqraa-irtaqi",
       "full_title": "ختمة مسجلة برواية قالون عن نافع",
@@ -15017,6 +14974,45 @@
       "created_at": "2025-10-16"
     },
     {
+      "id": "1175",
+      "name": "هدايات القرآن الكريم",
+      "full_title": "هدايات القرآن الكريم: من اقتراح في المجتمع إلى نحو 12 ألف هداية",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nكتاب «هدايات القرآن الكريم»، صياغة فريق من المتخصصين والباحثين ونشر «معالم التدبر»، يمرّ على المصحف آية آية، فيذكر معاني كلماتها ثم ما فيها من هدايات في جمل قصيرة. وقد تكرر ذكره في هذا المجتمع قبل أن أعمل عليه، فأردتُ أن أبدأ بمن سبقني إليه.\n\nواليوم صار الكتاب كاملاً بيانات مهيكلة بصيغة JSON، وهذا مستودعه:\n\nhttps://github.com/kamalyaser31/hidayat-alquran\n\nوفي هذا المقال خبر التجربة: كيف حُوّل الكتاب، وأين أخطأنا، ولماذا هو من أعقد الكتب التي عملتُ عليها، وما الذي ينتفع به من يعمل على كتاب مثله.\n\nعناء المجتمع مع هذا الكتاب",
+      "features": [
+        "متاح على: windows",
+        "الحالة: مفتوح المصدر (GitHub)",
+        "تفاعل المجتمع: 2 تعليق ومشاركة"
+      ],
+      "author": "كمال ياسر",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/0XyAI4uOHxAsXoxx.png",
+      "icon": "https://community.itqan.dev/assets/avatars/0XyAI4uOHxAsXoxx.png",
+      "category": "tafsir",
+      "tags": [
+        "الأدوات والموارد",
+        "الدعم والمشورة"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/kamalyaser31/hidayat-alquran",
+        "web": null,
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1175",
+      "replies": 2,
+      "created_at": "2026-12-26"
+    },
+    {
       "id": "188",
       "name": "منهاج",
       "full_title": "تطبيق منهاج: منصة إسلامية شاملة من رابطة العالم الإسلامي",
@@ -15059,45 +15055,6 @@
       "itqan_url": "https://community.itqan.dev/d/188",
       "replies": 2,
       "created_at": "2026-01-05"
-    },
-    {
-      "id": "1172",
-      "name": "قامت",
-      "full_title": "«قامت»: كرة أرضية حيّة لأوقات الصلاة",
-      "tagline": "السلام عليكم ورحمة الله،",
-      "description": "السلام عليكم ورحمة الله،\n\nصنعتُ موقعًا مجانيًا اسمه « قامت ». يعرض كرة أرضية تضيئها الشمس في موضعها الحقيقي الآن، وعليها خط لكل وقت صلاة يبدأ في هذه اللحظة. ومن يضغط «أنا أصلّي» يظهر له ضوء مجهول الهوية لمدة 30 دقيقة.\n\nلا حساب ولا إعلانات، ولا يُحفظ الموقع الدقيق. وهو بست لغات منها العربية.\n\nhttps://qamat.app/?ref=itqan",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 1 تعليق ومشاركة"
-      ],
-      "author": "AbderrahmaneLaribi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/OI41SCbCsLb1Yrqz.png",
-      "icon": "https://community.itqan.dev/assets/avatars/OI41SCbCsLb1Yrqz.png",
-      "category": "hifz",
-      "tags": [
-        "المشاريع والتعاون",
-        "تطبيقات الأذكار والعبادات"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://qamat.app/?ref=itqan",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1172",
-      "replies": 1,
-      "created_at": "2026-12-26"
     },
     {
       "id": "829",
