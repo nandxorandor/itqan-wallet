@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27 17:44 UTC",
+  "updated_at": "2026-12-28 04:20 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 358,
+  "total": 357,
   "apps": [
     {
       "id": "257",
@@ -537,7 +537,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "Highlighting Letter by Letter or even Word by Word",
+      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -570,11 +570,7 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
-      ],
+      "images": [],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
@@ -592,7 +588,7 @@
       ],
       "author": "أحمد شمس",
       "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/31/b0/f931b0e5-d754-9c46-fb67-a03fb95662a6/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0d/cf/25/0dcf2532-f9db-d6e1-f3ce-a78f40ec01d8/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -2856,7 +2852,7 @@
     },
     {
       "id": "852",
-      "name": "الختمة التدبرية App",
+      "name": "الختمة التدبرية",
       "full_title": "الختمة التدبرية: من النماذج اليدوية إلى تطبيق متكامل",
       "tagline": "السلام عليكم ورحمة الله وبركاته،",
       "description": "السلام عليكم ورحمة الله وبركاته،\n\nكيف نحافظ على ثمرة الختمة بعد إتمامها؟ وكيف نساعد القارئ على أن يجمع بين المواظبة على التلاوة، وفهم ما يقرأ، وحفظ ما يتدبره، والعودة إليه؟\n\nأشارككم في مجتمع إتقان تجربة مشروع « الختمة التدبرية »، الذي أعمل على الإشراف التقني عليه؛ تجربة بدأت ببرنامج تدبري وإجراءات يدوية، ثم انتقلت إلى تطبيق متاح الآن على أندرويد وآيفون، مع تصور للمرحلة التالية بعنوان « الختمة الذكية ».\n\nالبداية: برنامج قائم يحتاج إلى بيئة تجمع أجزاءه\n\nقبل التطبيق، كانت الختمات تُدار عبر مجموعات التواصل والنماذج اليدوية وجوجل فورمس؛ يقرأ المشارك ورده، ويدوّن وقفته التدبرية، ثم تُجمع المشاركات ويتابعها الفريق المشرف.\n\nأتاحت هذه الأدوات تشغيل البرنامج، لكنها جعلت أجزاء التجربة موزعة: القراءة في مكان، وإرسال التدبر في مكان آخر، والمتابعة والفرز في أدوات منفصلة. وأصبح تنظيم المشاركات ومراجعتها يحتاج إلى جهد متكرر، بينما يحتاج المستفيد إلى أرشيف شخصي يحفظ تدبراته ويربطها بآياتها وييسر الرجوع إليها.",
@@ -2869,7 +2865,7 @@
       ],
       "author": "د.​ محمد كعيتي",
       "author_avatar": "https://community.itqan.dev/assets/avatars/IsidT7FqkP8Klxqq.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f9/2a/6b/f92a6b3b-a3ff-6e96-1281-b9256b1ef46e/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://community.itqan.dev/assets/files/2026-10-07/1791369706-459693-1.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -4366,6 +4362,45 @@
       "created_at": "2026-12-26"
     },
     {
+      "id": "1177",
+      "name": "زكّاها",
+      "full_title": "زكّاها: المصحف والتفسير والتلاوة مع محاسبة يومية للنفس، ويسعدني رأيكم",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأشارككم تطبيق «زكّاها»، وهو مجاني ومتاح الآن على أندرويد. يجمع بين القرآن الكريم ومحاسبة النفس في آخر اليوم.\n\nالقرآن الكريم في التطبيق\n\nقراءة المصحف بصفحاته، أو نصًّا متصلًا بخط تكبّره وتصغّره\n\nضغطة مطوّلة على أي آية تفتح تفسيرها: الميسر، أو ابن كثير، أو السعدي، أو الطبري\n\nالاستماع إلى التلاوة بدءًا من أي آية",
+      "features": [
+        "متاح على: android",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 3 تعليق ومشاركة"
+      ],
+      "author": "Abdelrahman Elsharqawy",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/oy29BzMoaVCuX4FE.png",
+      "icon": "https://community.itqan.dev/assets/avatars/oy29BzMoaVCuX4FE.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "تطبيقات الأذكار والعبادات"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.zakkaha.app",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": null,
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1177",
+      "replies": 3,
+      "created_at": "2026-12-26"
+    },
+    {
       "id": "1116",
       "name": "سباق: لعبة تحدي اسئلة اسلامية App",
       "full_title": "«سباق»: لعبة أسئلة إسلامية أونلاين، وفيها قسم كامل للقرآن الكريم",
@@ -4489,45 +4524,6 @@
       "itqan_url": "https://community.itqan.dev/d/733",
       "replies": 3,
       "created_at": "2026-08-28"
-    },
-    {
-      "id": "1177",
-      "name": "زكّاها",
-      "full_title": "زكّاها: المصحف والتفسير والتلاوة مع محاسبة يومية للنفس، ويسعدني رأيكم",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأشارككم تطبيق «زكّاها»، وهو مجاني ومتاح الآن على أندرويد. يجمع بين القرآن الكريم ومحاسبة النفس في آخر اليوم.\n\nالقرآن الكريم في التطبيق\n\nقراءة المصحف بصفحاته، أو نصًّا متصلًا بخط تكبّره وتصغّره\n\nضغطة مطوّلة على أي آية تفتح تفسيرها: الميسر، أو ابن كثير، أو السعدي، أو الطبري\n\nالاستماع إلى التلاوة بدءًا من أي آية",
-      "features": [
-        "متاح على: android",
-        "الحالة: منشور في Google Play",
-        "تفاعل المجتمع: 2 تعليق ومشاركة"
-      ],
-      "author": "Abdelrahman Elsharqawy",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/oy29BzMoaVCuX4FE.png",
-      "icon": "https://community.itqan.dev/assets/avatars/oy29BzMoaVCuX4FE.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "تطبيقات الأذكار والعبادات"
-      ],
-      "platforms": [
-        "android"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.zakkaha.app",
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": null,
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1177",
-      "replies": 2,
-      "created_at": "2026-12-26"
     },
     {
       "id": "728",
@@ -8466,6 +8462,45 @@
       "created_at": "2026-01-08"
     },
     {
+      "id": "1165",
+      "name": "محلي",
+      "full_title": "تطبيق محلي",
+      "tagline": "معاي تطبيق للتلاوات الصوتيه وخدمات اخرى للقرآن",
+      "description": "معاي تطبيق للتلاوات الصوتيه وخدمات اخرى للقرآن\n\nاريد خدمه مجانيه للتخزين السحابي اريد تخزين التلاوات الصوتيه فيه لكي اخفف حجم التطبيق",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 12 تعليق ومشاركة"
+      ],
+      "author": "Hassan",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/PERtzIuEeDxCcshE.png",
+      "icon": "https://community.itqan.dev/assets/avatars/PERtzIuEeDxCcshE.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "بيانات التلاوة الصوتية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://www.backblaze.com/sign-up/cloud-storage-v2",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1165",
+      "replies": 12,
+      "created_at": "2026-12-24"
+    },
+    {
       "id": "1121",
       "name": "AyahTV",
       "full_title": "AyahTV: موقع لصنع فيديوهات التلاوة من المتصفح",
@@ -12238,45 +12273,6 @@
       "created_at": "2025-12-18"
     },
     {
-      "id": "124",
-      "name": "وضع القيادة",
-      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 8 تعليق ومشاركة"
-      ],
-      "author": "linaalbaroudi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "category": "extensions",
-      "tags": [
-        "نقاشات المطورين",
-        "تجربة المستخدم UX"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/quran",
-        "web": "https://nuqayah.com/blog/hams",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/124",
-      "replies": 8,
-      "created_at": "2025-12-04"
-    },
-    {
       "id": "84",
       "name": "Iqraa-irtaqi",
       "full_title": "ختمة مسجلة برواية قالون عن نافع",
@@ -13219,45 +13215,6 @@
       "itqan_url": "https://community.itqan.dev/d/50",
       "replies": 7,
       "created_at": "2025-10-16"
-    },
-    {
-      "id": "1165",
-      "name": "محلي",
-      "full_title": "تطبيق محلي",
-      "tagline": "معاي تطبيق للتلاوات الصوتيه وخدمات اخرى للقرآن",
-      "description": "معاي تطبيق للتلاوات الصوتيه وخدمات اخرى للقرآن\n\nاريد خدمه مجانيه للتخزين السحابي اريد تخزين التلاوات الصوتيه فيه لكي اخفف حجم التطبيق",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 6 تعليق ومشاركة"
-      ],
-      "author": "Hassan",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/PERtzIuEeDxCcshE.png",
-      "icon": "https://community.itqan.dev/assets/avatars/PERtzIuEeDxCcshE.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "بيانات التلاوة الصوتية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://www.backblaze.com/sign-up/cloud-storage-v2",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1165",
-      "replies": 6,
-      "created_at": "2026-12-24"
     },
     {
       "id": "1147",
