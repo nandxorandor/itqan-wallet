@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29 19:33 UTC",
+  "updated_at": "2026-12-30 04:39 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 362,
+  "total": 361,
   "apps": [
     {
       "id": "257",
@@ -537,7 +537,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
+      "full_title": "Highlighting Letter by Letter or even Word by Word",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -570,7 +570,11 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [],
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
+      ],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
@@ -588,7 +592,7 @@
       ],
       "author": "أحمد شمس",
       "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/03/99/78/039978e6-8461-9031-2675-f57fde13cbfe/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/31/7a/0a/317a0aa3-464f-3605-6c70-3c2988a1b7dd/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -2381,7 +2385,7 @@
       ],
       "author": "مختار  الجندي",
       "author_avatar": "https://community.itqan.dev/assets/avatars/OLGlrZyhwN77kAFk.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c3/22/8b/c3228b1f-5dec-1da8-2da6-7d88ffdcef8c/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/80/50/9f/80509f57-ee2f-36e4-20b5-518d86129e6a/Placeholder.mill/1200x630wa.jpg",
       "category": "tafsir",
       "tags": [
         "نقاشات عامة",
@@ -3076,7 +3080,7 @@
       ],
       "author": "Wael",
       "author_avatar": "https://community.itqan.dev/assets/avatars/njdA5HjqXyd8Heks.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/eb/f7/7f/ebf77f89-5d2f-32f9-b1b5-8caa44c09a16/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e1/3d/d1/e13dd156-7f7d-ffd6-02da-7ac9b8c9cf4b/Placeholder.mill/1200x630wa.jpg",
       "category": "recitation",
       "tags": [
         "تطبيقات ملهمة",
@@ -12359,45 +12363,6 @@
       "itqan_url": "https://community.itqan.dev/d/154",
       "replies": 8,
       "created_at": "2025-12-18"
-    },
-    {
-      "id": "124",
-      "name": "وضع القيادة",
-      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 8 تعليق ومشاركة"
-      ],
-      "author": "linaalbaroudi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "category": "extensions",
-      "tags": [
-        "نقاشات المطورين",
-        "تجربة المستخدم UX"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/quran",
-        "web": "https://nuqayah.com/blog/hams",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/124",
-      "replies": 8,
-      "created_at": "2025-12-04"
     },
     {
       "id": "84",
