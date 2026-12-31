@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 23:45 UTC",
+  "updated_at": "2026-12-31 04:45 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
   "total": 364,
   "apps": [
@@ -50,6 +50,51 @@
       "created_at": "2026-02-17"
     },
     {
+      "id": "686",
+      "name": "QuranLab",
+      "full_title": "QuranLab | نموذج مفتوح للتعرف الصوتي على التلاوة بمستوى الحروف وأحكام التجويد",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nإخوتي في مجتمع إتقان، اليوم نشارككم ثمرة عمل طويل نسأل الله أن يتقبله: إطلاق النموذج المفتوح zipformer_p-arabic-v3 من QuranLab ، نموذج تعرف صوتي متخصص في تلاوة القرآن الكريم برواية حفص عن عاصم.\n\nالنموذج لا يكتب \"حروفا إملائية\" بل يكتب ما نطقه القارئ صوتا صوتا : المد وطوله، والغنة، والقلقلة، والحروف المفخمة. هذا هو الفرق الجوهري بينه وبين أي نموذج تعرف صوتي عام.\n\n✨ لماذا هذا النموذج مختلف؟\n\n١. بلا نموذج لغوي، عن قصد وتصميم\n\nكل نماذج التعرف الصوتي العامة تحتوي مصححا لغويا داخليا \"يجمل\" الناتج. في التسميع هذا عيب قاتل: المصحح يخفي خطأ القارئ ويكتب الصواب مكانه، فلا يصل الخطأ للمعلم أصلا. نموذجنا CTC خالص: الدقة كلها من الصوت، ولا شيء يجمل التلاوة .",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 32 تعليق ومشاركة"
+      ],
+      "author": "Quran Lab",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/MmJiqq6MWIEmVyud.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-08-18/1787083085-311781-banner-zipformer-v3.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "تقنيات التسميع"
+      ],
+      "platforms": [
+        "web",
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.almuqri.app",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/NVIDIA-NeMo/Speech/issues/3795",
+        "web": "https://quran-lab.com/lab",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-311781-banner-zipformer-v3.png",
+        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-996291-chart-benchmark-per.png",
+        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-106757-chart-emphatic-gap.png",
+        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-837689-card-lab.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/686",
+      "replies": 32,
+      "created_at": "2026-08-18"
+    },
+    {
       "id": "1060",
       "name": "الشيخ الافتراضي، والكتاب على",
       "full_title": "الشيخ الافتراضي، والكتاب على أندرويد",
@@ -91,54 +136,6 @@
       "itqan_url": "https://community.itqan.dev/d/1060",
       "replies": 28,
       "created_at": "2026-12-04"
-    },
-    {
-      "id": "930",
-      "name": "Al-Muqri - المقرئ",
-      "full_title": "المُقرئ — تطبيق أندرويد لتصحيح التلاوة كلمةً بكلمة، يعمل بالكامل على الجهاز",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nبسم الله و الحمد لله و الصلاة و السلام على رسول الله ... أما بعد ...\n\nبداية, أحب أن أنوه الى أنني قد نشرت على جوجل بلاي الإصدار الجديد من تطبيقي المقرئ (Al-Muqri) والجديد فيه هو أنه أول إصدار يعمل بالكامل على نموذج بنيته بنفسي .. حتى الأمس كان يعتمد على نموذج معلم (quran-muaalem). ا\n\nلكن الأهم من الإعلان هذا هو ما أود مشاركته في هذا المنشور :\n\nخلاصات قرابة شهرين من التجارب، والإخفاقات، والقياسات على النماذج المتاحة في السوق، وما أعتقد أنه الإجابة على السؤال الذي يطرحه الجميع في هذا المجال: لماذا لم ينجح أحد حتى الآن في بناء نموذج يصحح تلاوة المتعلم بالشكل المطلوب؟\n\nhttps://play.google.com/store/apps/details?id=com.almuqri.app",
-      "features": [
-        "نموذجي الخاص : و التطبيق كالسابق, يعمل على الهاتف بدون إنترنت: لكن بنموذج بحجم 336 ميجابايت على الجهاز",
-        "تحميل أصغر بكثير : حوالي 240 ميجابايت (مضغوط) عند التثبيت بدلاً من حوالي 680 ميجابايت.",
-        "- حتى نطقهم المرجعي خاطئ في أماكن معينة، مثل كلمة \"الله\" بحركة قصيرة.",
-        "- لا موضع للخطأ : يُحدد أي كلمة أو حرف أو صوت هو الخاطئ.",
-        "- لا نوع للخطأ: لا يذكر ما نُطق بدل الصحيح (حرف مُبدَل، حركة ساقطة، مدّ مقصور، غنّة ناقصة)،"
-      ],
-      "author": "Ahmed Al Tamimi",
-      "author_avatar": "",
-      "icon": "https://play-lh.googleusercontent.com/13ng5PaHhY0ddQWLq1yMZfHHcFVg-zH5PTPLC-dfvBMAT7rbxU-VER-0J_w00j-2eH0bmmD9nGlBXEUJ3XyC=s0-br30",
-      "category": "recitation",
-      "tags": [
-        "نقاشات المطورين",
-        "تطبيقات ملهمة",
-        "منصات تعليم القرآن"
-      ],
-      "platforms": [
-        "android",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=com.almuqri.app",
-        "app_store": null,
-        "apk": "https://github.com/nandxorandor/al-muqri/releases/tag/v1.0-windows",
-        "desktop": null,
-        "github": "https://github.com/nandxorandor/al-muqri",
-        "web": "https://quranlab.ai/blog/recflow",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-11-01/1793544488-364835-image.png",
-        "https://community.itqan.dev/assets/files/2026-11-01/1793544559-297554-image.png",
-        "https://community.itqan.dev/assets/files/2026-11-01/1793544625-883755-image.png",
-        "https://community.itqan.dev/assets/files/2026-11-01/1793542757-156167-image.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/930",
-      "replies": 28,
-      "created_at": "2026-11-01"
     },
     {
       "id": "535",
@@ -1229,6 +1226,50 @@
       "created_at": "2026-09-01"
     },
     {
+      "id": "723",
+      "name": "المُقرئ",
+      "full_title": "المُقرئ — تطبيق أندرويد لتصحيح التلاوة كلمةً بكلمة، يعمل بالكامل على الجهاز",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nالحمد لله و الصلاة و السلام على رسول الله ... أما بعد ..\n\nيسعدني أن أشارككم إطلاق تطبيق المُقرئ على متجر غوغل بلاي. التطبيق مجاني ... يعرض المصحف، فتضط على زر إبدأ فتبدأ أنت بالقراءة و تظهر لك نتائج القراءة على الكلمات مباشرة بتظليلها سواء الأخصر عند صحتها أو بالأحمر في حالة خطئها ... أيضا يمكنك إختيار كلمةً أو مقطعًا وتتلوه، فيُلوّن لك كل كلمة بالأخضر إن صحّت أو بالأحمر إن أخطأت، مع بيان موضع الخطأ: حرفٌ في مخرجه، أو حركةٌ في ضبطها، أو مدٌّ في مقداره.\n\nالنقطة الجوهرية : التعرّف على الصوت يجري كاملًا داخل الهاتف. لا خادم، ولا حساب، ولا اتصال بالإنترنت. صوت القارئ لا يغادر جهازه أبدًا.\n\nأقيم حاليًا في الولايات المتحدة، وأكثر المسلمين هنا لا يكادون ينطقون حرفًا بالعربية. ما هو بديهيٌّ لابن العربية من ضبط حركة، أو مخرج حرف يمثّل لغير الناطق بها عقبةً حقيقية، وقد لا يجد من يقوّمه بين درسٍ وآخر. التطبيق موجَّه لهذه الفجوة تحديدًا: مُعينٌ بين يدَي المتعلّم حين لا يكون المعلّم حاضرًا.\n\nوقد وجد التطبيق بفضل الله قبولًا واهتمامًا في مجتمعنا المسلم هنا.",
+      "features": [
+        "متاح على: android",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 14 تعليق ومشاركة"
+      ],
+      "author": "Ahmed Al Tamimi",
+      "author_avatar": "",
+      "icon": "https://community.itqan.dev/assets/files/2026-08-26/1787748391-575382-1.jpg",
+      "category": "recitation",
+      "tags": [
+        "تطبيقات ملهمة",
+        "تقنيات التسميع"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=com.almuqri.app",
+        "app_store": null,
+        "apk": "https://github.com/nandxorandor/al-muqri/releases/tag/v1.0-windows",
+        "desktop": null,
+        "github": "https://github.com/nandxorandor/al-muqri",
+        "web": null,
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-08-26/1787748391-575382-1.jpg",
+        "https://community.itqan.dev/assets/files/2026-08-26/1787748391-629932-2.jpg",
+        "https://community.itqan.dev/assets/files/2026-08-26/1787748391-679912-3.jpg",
+        "https://community.itqan.dev/assets/files/2026-08-26/1787748391-735435-4.jpg"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/723",
+      "replies": 14,
+      "created_at": "2026-08-26"
+    },
+    {
       "id": "544",
       "name": "Quranak | قرآنك App",
       "full_title": "الإعلان عن التطبيق  Quranak | قرآنك",
@@ -2202,7 +2243,7 @@
     },
     {
       "id": "1156",
-      "name": "Bostan Quran: Kids Memorizer",
+      "name": "بستان القرآن",
       "full_title": "بستان القرآن: منصة مجانية لمتابعة حفظ الأطفال وعباداتهم، وأطلب ملاحظاتكم",
       "tagline": "السلام عليكم ورحمة الله وبركاته،",
       "description": "السلام عليكم ورحمة الله وبركاته،\n\nأنا براء عبد الهادي، مطور أعمل على «بستان القرآن»، منصة مجانية بالكامل وبدون إعلانات لمتابعة حفظ الأطفال للقرآن الكريم، بنيتها أصلًا لأتابع حفظ أولادي وأنا بعيد عنهم.\n\nمسمّع ذكي يوضح مواضع الخطأ ونسبة الدقة، وتسميع يعمل دون إنترنت. وهو مساعد للمتابعة ولا يغني عن المعلم، والتصحيح التفصيلي للتجويد والمخارج ما زال قيد التطوير.\n\nأسئلة إكمال آيات ومراجعة بمستويات متدرجة، من ورد الطفل نفسه.\n\nحديقة شخصية حية تنمو مع حفظ الطفل، يشتري عناصرها بالجواهر التي يكسبها من التسميع والمراجعة.\n\nنقاط ومنافسة بين الإخوة والأقران، وتحدي أسرة أسبوعي، ومبارزات بموافقة الأسرتين.",
@@ -2213,7 +2254,7 @@
       ],
       "author": "براء عبد الهادي",
       "author_avatar": "https://community.itqan.dev/assets/avatars/C4Amygct4kWsEosG.png",
-      "icon": "https://play-lh.googleusercontent.com/AF_x7h6XrHOQW4BmFNXu9OFoBMStI3aI3orCGJP2pHcItsdR0lUALovlnTxd9w2lTz4515BkC7mwPEUaqb9C=s0-br30",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-23/1798009129-48228-1000305979.jpg",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -2633,7 +2674,7 @@
     },
     {
       "id": "147",
-      "name": "Retain Quran: Learn & Memorize",
+      "name": "Retain Quran: Learn & Memorize App",
       "full_title": "تطبيق Retain Quran من RQF: تثبيت حفظ القرآن الكريم بالتكرار المتباعد",
       "tagline": "من أكثر التحديات التي تواجه الحفاظ ليست الحفظ نفسه، بل القدرة على الاستمرار وعدم نسيان المحفوظ. وفي ظل غياب المراجعة المنتظمة والتخطيط الواضح للح…",
       "description": "من أكثر التحديات التي تواجه الحفاظ ليست الحفظ نفسه، بل القدرة على الاستمرار وعدم نسيان المحفوظ. وفي ظل غياب المراجعة المنتظمة والتخطيط الواضح للحفظ والورد اليومي والتدبر، يصبح التقدم بطيئًا حتى التوقف والتراجع، فيضعف الورد اليومي ويكثر النسيان.\n\nلحل هذه المشكة جاء تطبيق Retain Quran العالمي التابع لمنصة RQF ليقدّم وسيلةً تساعد على تثبيت الحفظ والاستمرار عليه بهدوء.\n\nيقوم التطبيق على فكرة أساسية مفادها أنّ تمكين المسلم من حفظ القرآن الكريم -من أي مكان في العالم- واستذكاره لا ينبغي أن يتوقف على اللغة، أو القدرة المادية، أو المستوى السابق في الحفظ.\n\nيحوي التطبيق مزايا عديدة تشمل ما يلي:\n\nالتطبيق مشروع صدقة جارية، قائم على التبرعات، ولا يفرض أي رسوم أو اشتراكات على المستخدمين.\n\n2. تجربة خالية من المشتتات",
@@ -2644,7 +2685,7 @@
       ],
       "author": "رقية بورية",
       "author_avatar": "https://community.itqan.dev/assets/avatars/jiZ1DFs5zXb04KDs.png",
-      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb5kMR4lEw0O0pzorNcI_Xzes-gdOJAQ0TgD_8a-6dDMCNXXS_R3UasRxIkzhgFgGQ38Kq93hC-Q1k5Szjzy17EZH1hGP0=s0-br30",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/a3/90/72a390c8-d135-c7bd-b512-9cfba723d380/Placeholder.mill/1200x630wa.jpg",
       "category": "hifz",
       "tags": [
         "تطبيقات ملهمة",
@@ -2676,7 +2717,7 @@
     },
     {
       "id": "1163",
-      "name": "AlKetab Kids: Juz Amma Hifz App",
+      "name": "AlKetab Kids: Juz Amma Hifz",
       "full_title": "«الكتاب للأطفال»: شيخ كرتوني يحفّظ الصغار القرآن بطريقة الكتاتيب",
       "tagline": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.",
       "description": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ.\n\nيبدأ يوسف. كلما نطق كلمة انكشفت واخضرّت.\n\nثم يتوقف في منتصف الآية الرابعة.\n\nثانية. ثلاث. خمس. ينظر إلى الباب، لا أحد ليساعده، ومرت تسع ثوانٍ.\n\nيتحرك فم الشيخ: «خُذ وقتك» .\n\nلا توبيخ، ولا صوت خطأ. يحاول يوسف، ولا تأتي الكلمة.",
@@ -2687,7 +2728,7 @@
       ],
       "author": " iPhoneIslam Tarek Mansour",
       "author_avatar": "https://community.itqan.dev/assets/avatars/tWOSn6BhTmuYa4of.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/41/5b/2b415bb6-2064-fafa-f6ac-15363e9e0be6/Placeholder.mill/1200x630wa.jpg",
+      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZfrZYDltVRAoW0ZHl8F8YLI6Cy2OY1n7TmUjZzDxO9yHZ4kUhJGME5bbdSoXepHeMLb-RDWK4aJXSpIb4UsTk6-PPpvzY=s0-br30",
       "category": "hifz",
       "tags": [
         "تطبيقات ملهمة"
@@ -5019,50 +5060,6 @@
       "itqan_url": "https://community.itqan.dev/d/884",
       "replies": 32,
       "created_at": "2026-10-15"
-    },
-    {
-      "id": "686",
-      "name": "QuranLab",
-      "full_title": "QuranLab | نموذج مفتوح للتعرف الصوتي على التلاوة بمستوى الحروف وأحكام التجويد",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nإخوتي في مجتمع إتقان، اليوم نشارككم ثمرة عمل طويل نسأل الله أن يتقبله: إطلاق النموذج المفتوح zipformer_p-arabic-v3 من QuranLab ، نموذج تعرف صوتي متخصص في تلاوة القرآن الكريم برواية حفص عن عاصم.\n\nالنموذج لا يكتب \"حروفا إملائية\" بل يكتب ما نطقه القارئ صوتا صوتا : المد وطوله، والغنة، والقلقلة، والحروف المفخمة. هذا هو الفرق الجوهري بينه وبين أي نموذج تعرف صوتي عام.\n\n✨ لماذا هذا النموذج مختلف؟\n\n١. بلا نموذج لغوي، عن قصد وتصميم\n\nكل نماذج التعرف الصوتي العامة تحتوي مصححا لغويا داخليا \"يجمل\" الناتج. في التسميع هذا عيب قاتل: المصحح يخفي خطأ القارئ ويكتب الصواب مكانه، فلا يصل الخطأ للمعلم أصلا. نموذجنا CTC خالص: الدقة كلها من الصوت، ولا شيء يجمل التلاوة .",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 32 تعليق ومشاركة"
-      ],
-      "author": "Quran Lab",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/MmJiqq6MWIEmVyud.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-08-18/1787083085-311781-banner-zipformer-v3.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "تقنيات التسميع"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/NVIDIA-NeMo/Speech/issues/3795",
-        "web": "https://quran-lab.com/lab",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-311781-banner-zipformer-v3.png",
-        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-996291-chart-benchmark-per.png",
-        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-106757-chart-emphatic-gap.png",
-        "https://community.itqan.dev/assets/files/2026-08-18/1787083085-837689-card-lab.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/686",
-      "replies": 32,
-      "created_at": "2026-08-18"
     },
     {
       "id": "731",
@@ -14942,6 +14939,51 @@
       "created_at": "2025-11-09"
     },
     {
+      "id": "1195",
+      "name": "مصحفي : قرآن وتسميع",
+      "full_title": "مصحفي : قرآن وتسميع | تجربة فريدة تجمع كل ما يحتاجه المسلم والحافظ في مكان واحد",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nيسعدني أن أشارككم في مجتمع إتقان ثمرة رحلة تطوير مصحفي : قرآن وتسميع (Mushafi: Quran & Recitation) ، مشروع طموح يجمع بين أصالة المصحف الشريف، وثراء المكتبة القرآنية، وتقنيات الذكاء الاصطناعي في تجربة واحدة متكاملة.\n\nتتمثّل رؤيتي في الارتقاء بالمصحف الرقمي ليصبح رفيقًا تفاعليًا للقارئ في رحلته مع القرآن، من القراءة والاستماع إلى الفهم والحفظ والمراجعة.\n\n📖 مصاحف متعددة بأربع روايات، مع خيارات واسعة لتخصيص تجربة القراءة.\n\n🎙️ تسميع ذكي يتابع التلاوة كلمةً بكلمة، ويتعرّف على موضع القارئ وينبّهه إلى الأخطاء المحتملة، مع معالجة محلية على الجهاز وإمكانية العمل دون إنترنت.\n\n🎧 مكتبة تضم ٣٢٣ تلاوة صوتية، منها ٢٤٧ مصحفًا كاملًا.",
+      "features": [
+        "متاح على: android, apple, web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 3 تعليق ومشاركة"
+      ],
+      "author": "Sidi",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/A403Miq6Jm54nTgY.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-29/1798571086-177172-reader-ar.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://mushafiapp.org",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-29/1798571086-177172-reader-ar.png",
+        "https://community.itqan.dev/assets/files/2026-12-29/1798571086-564378-tasmee-3-ar.png",
+        "https://community.itqan.dev/assets/files/2026-12-29/1798571087-60178-audio-library-ar.png",
+        "https://community.itqan.dev/assets/files/2026-12-29/1798571087-591989-tafsir-ar.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1195",
+      "replies": 3,
+      "created_at": "2026-12-29"
+    },
+    {
       "id": "1125",
       "name": "مسلم",
       "full_title": "مسلم — حفظ وتسميع القرآن آية بآية",
@@ -15308,51 +15350,6 @@
       "itqan_url": "https://community.itqan.dev/d/48",
       "replies": 3,
       "created_at": "2025-10-16"
-    },
-    {
-      "id": "1195",
-      "name": "مصحفي : قرآن وتسميع",
-      "full_title": "مصحفي : قرآن وتسميع | تجربة فريدة تجمع كل ما يحتاجه المسلم والحافظ في مكان واحد",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nيسعدني أن أشارككم في مجتمع إتقان ثمرة رحلة تطوير مصحفي : قرآن وتسميع (Mushafi: Quran & Recitation) ، مشروع طموح يجمع بين أصالة المصحف الشريف، وثراء المكتبة القرآنية، وتقنيات الذكاء الاصطناعي في تجربة واحدة متكاملة.\n\nتتمثّل رؤيتي في الارتقاء بالمصحف الرقمي ليصبح رفيقًا تفاعليًا للقارئ في رحلته مع القرآن، من القراءة والاستماع إلى الفهم والحفظ والمراجعة.\n\n📖 مصاحف متعددة بأربع روايات، مع خيارات واسعة لتخصيص تجربة القراءة.\n\n🎙️ تسميع ذكي يتابع التلاوة كلمةً بكلمة، ويتعرّف على موضع القارئ وينبّهه إلى الأخطاء المحتملة، مع معالجة محلية على الجهاز وإمكانية العمل دون إنترنت.\n\n🎧 مكتبة تضم ٣٢٣ تلاوة صوتية، منها ٢٤٧ مصحفًا كاملًا.",
-      "features": [
-        "متاح على: android, apple, web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 2 تعليق ومشاركة"
-      ],
-      "author": "Sidi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/A403Miq6Jm54nTgY.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-29/1798571086-177172-reader-ar.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android",
-        "apple",
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://mushafiapp.org",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-29/1798571086-177172-reader-ar.png",
-        "https://community.itqan.dev/assets/files/2026-12-29/1798571086-564378-tasmee-3-ar.png",
-        "https://community.itqan.dev/assets/files/2026-12-29/1798571087-60178-audio-library-ar.png",
-        "https://community.itqan.dev/assets/files/2026-12-29/1798571087-591989-tafsir-ar.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1195",
-      "replies": 2,
-      "created_at": "2026-12-29"
     },
     {
       "id": "1192",
