@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01 05:00 UTC",
+  "updated_at": "2027-01-01 19:23 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
-  "total": 366,
+  "total": 367,
   "apps": [
     {
       "id": "257",
@@ -537,7 +537,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
+      "full_title": "Highlighting Letter by Letter or even Word by Word",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -570,7 +570,11 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [],
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
+        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
+      ],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
@@ -588,7 +592,7 @@
       ],
       "author": "أحمد شمس",
       "author_avatar": "https://community.itqan.dev/assets/avatars/sM5SsDb1St8Vzyro.png",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/10/41/1310418e-d4ac-b769-f42a-3ac446e07731/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c9/19/fd/c919fdf4-de01-31be-9be9-d3b2c746c2ed/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/1920x1080ia-80.png",
       "category": "recitation",
       "tags": [
         "المشاريع والتعاون"
@@ -2716,6 +2720,46 @@
       "created_at": "2025-12-15"
     },
     {
+      "id": "1203",
+      "name": "اختبار تطبيق الذاكرون",
+      "full_title": "اختبار تطبيق الذاكرون - اذكار ومصحف ومناسك",
+      "tagline": "السلام عليكم ورحمة الله وبركاته",
+      "description": "السلام عليكم ورحمة الله وبركاته\n\nاسئل الله تعالى ان يستعملنا لدينه وأن يكتب اجورنا وان يبعد عنا السمعة والرياء\n\nانا مطور هاوي قمت ببرمجة تطبيق للاذكار ويحتوي مصحف ومناسك الحج والعمرة\n\nقمت بعمل حساب مطور وانهيت برمجة التطبيق (بالذكاء الاصطناعي) والحمد لله تم نشره على المتجر\n\nلو تكرمتم بتنزيله ومراجعته وابداء ارائكم وجزاكم الله خيرا\n\nhttps://play.google.com/store/apps/details?id=dhikr.mohanned.com",
+      "features": [
+        "متاح على: android",
+        "الحالة: منشور في Google Play",
+        "تفاعل المجتمع: 8 تعليق ومشاركة"
+      ],
+      "author": "MohannedSaeed",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/BOH8qgQsWzFh5OXA.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-31/1798699487-463284-1000309565.jpg",
+      "category": "games",
+      "tags": [
+        "المشاريع والتعاون"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "published",
+      "store_label": "منشور في Google Play",
+      "links": {
+        "google_play": "https://play.google.com/store/apps/details?id=dhikr.mohanned.com",
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": null,
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-31/1798699487-463284-1000309565.jpg"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1203",
+      "replies": 8,
+      "created_at": "2026-12-31"
+    },
+    {
       "id": "1182",
       "name": "مُكث",
       "full_title": "مُكث: مصحف مجاني لأندرويد مع تسميع بالصوت داخل الجوال بدون إنترنت، ويسعدني رأيكم",
@@ -3928,46 +3972,6 @@
       "itqan_url": "https://community.itqan.dev/d/159",
       "replies": 6,
       "created_at": "2025-12-21"
-    },
-    {
-      "id": "1203",
-      "name": "اختبار تطبيق الذاكرون",
-      "full_title": "اختبار تطبيق الذاكرون - اذكار ومصحف ومناسك",
-      "tagline": "السلام عليكم ورحمة الله وبركاته",
-      "description": "السلام عليكم ورحمة الله وبركاته\n\nاسئل الله تعالى ان يستعملنا لدينه وأن يكتب اجورنا وان يبعد عنا السمعة والرياء\n\nانا مطور هاوي قمت ببرمجة تطبيق للاذكار ويحتوي مصحف ومناسك الحج والعمرة\n\nقمت بعمل حساب مطور وانهيت برمجة التطبيق (بالذكاء الاصطناعي) والحمد لله تم نشره على المتجر\n\nلو تكرمتم بتنزيله ومراجعته وابداء ارائكم وجزاكم الله خيرا\n\nhttps://play.google.com/store/apps/details?id=dhikr.mohanned.com",
-      "features": [
-        "متاح على: android",
-        "الحالة: منشور في Google Play",
-        "تفاعل المجتمع: 5 تعليق ومشاركة"
-      ],
-      "author": "MohannedSaeed",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/BOH8qgQsWzFh5OXA.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-31/1798699487-463284-1000309565.jpg",
-      "category": "games",
-      "tags": [
-        "المشاريع والتعاون"
-      ],
-      "platforms": [
-        "android"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "published",
-      "store_label": "منشور في Google Play",
-      "links": {
-        "google_play": "https://play.google.com/store/apps/details?id=dhikr.mohanned.com",
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": null,
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-31/1798699487-463284-1000309565.jpg"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1203",
-      "replies": 5,
-      "created_at": "2026-12-31"
     },
     {
       "id": "938",
@@ -9185,6 +9189,47 @@
       "created_at": "2025-10-26"
     },
     {
+      "id": "1202",
+      "name": "Harakaplay",
+      "full_title": "أربع ألعاب قرآنية يلعبها الأطفال والعائلة بحركة الهاتف، ويسعدني رأيكم",
+      "tagline": "السلام عليكم ورحمة الله وبركاته،",
+      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأشارككم أربع ألعاب قرآنية جديدة أضفتها إلى ألعاب حركة : تفتح الموقع على الحاسوب أو التلفاز، وتمسح الرمز، فيصير هاتفك يد التحكم. مجانية، في المتصفح، دون تطبيق ولا حساب.\n\n🌳 حديقة السور: كل سورة شجرة. يستمع الطفل إلى الآية ويرددها، ثم يضيء فانوس الآية التالية فتنمو شجرته.\n\n🚂 قطار السورة: الآيات عربات يصلها الطفل بالترتيب، ثم يسير القطار مع تلاوة السورة كاملة.\n\n🌙 ليلة القرآن: عشرة أسئلة للعائلة: من أي سورة هذه الآية؟ ما الآية التالية؟ من القارئ؟ ويجيب كل واحد من هاتفه.\n\n🏮 فوانيس رمضان: فانوس لكل يوم من رمضان، تضيئه ثلاثة أسئلة قصيرة.",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 11 تعليق ومشاركة"
+      ],
+      "author": "محمد شهبون",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/DJipoFDR59Nsfa5C.png",
+      "icon": "https://community.itqan.dev/assets/files/2026-12-30/1798670766-704591-quran-games.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "الألعاب القرآنية التعليمية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": null,
+        "web": "https://harakaplay.com/games/quran-garden/",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2026-12-30/1798670766-704591-quran-games.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1202",
+      "replies": 11,
+      "created_at": "2026-12-30"
+    },
+    {
       "id": "1144",
       "name": "تلقين",
       "full_title": "تلقين: تطبيق مفتوح المصدر لمتابعة التلاوة كلمةً كلمة برواية ورش عن نافع.",
@@ -9985,47 +10030,6 @@
       "itqan_url": "https://community.itqan.dev/d/57",
       "replies": 11,
       "created_at": "2025-10-22"
-    },
-    {
-      "id": "1202",
-      "name": "Harakaplay",
-      "full_title": "أربع ألعاب قرآنية يلعبها الأطفال والعائلة بحركة الهاتف، ويسعدني رأيكم",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأشارككم أربع ألعاب قرآنية جديدة أضفتها إلى ألعاب حركة : تفتح الموقع على الحاسوب أو التلفاز، وتمسح الرمز، فيصير هاتفك يد التحكم. مجانية، في المتصفح، دون تطبيق ولا حساب.\n\n🌳 حديقة السور: كل سورة شجرة. يستمع الطفل إلى الآية ويرددها، ثم يضيء فانوس الآية التالية فتنمو شجرته.\n\n🚂 قطار السورة: الآيات عربات يصلها الطفل بالترتيب، ثم يسير القطار مع تلاوة السورة كاملة.\n\n🌙 ليلة القرآن: عشرة أسئلة للعائلة: من أي سورة هذه الآية؟ ما الآية التالية؟ من القارئ؟ ويجيب كل واحد من هاتفه.\n\n🏮 فوانيس رمضان: فانوس لكل يوم من رمضان، تضيئه ثلاثة أسئلة قصيرة.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 10 تعليق ومشاركة"
-      ],
-      "author": "محمد شهبون",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/DJipoFDR59Nsfa5C.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-12-30/1798670766-704591-quran-games.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "الألعاب القرآنية التعليمية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مجاني 100%",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": null,
-        "web": "https://harakaplay.com/games/quran-garden/",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-12-30/1798670766-704591-quran-games.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1202",
-      "replies": 10,
-      "created_at": "2026-12-30"
     },
     {
       "id": "1138",
@@ -11836,6 +11840,48 @@
       "created_at": "2026-12-29"
     },
     {
+      "id": "1186",
+      "name": "Warsh Quran Ayahs",
+      "full_title": "آيات القرآن الكريم برواية ورش",
+      "tagline": "الحمد لله الذي بنعمته تتم الصالحات.",
+      "description": "الحمد لله الذي بنعمته تتم الصالحات.\n\nبفضل الله، ننشر اليوم «آيات القرآن الكريم برواية ورش»، وهي مجموعة بيانات صوتية مفتوحة لتلاوة القرآن الكريم برواية ورش عن نافع.\n\nأغلب بيانات التلاوة المفتوحة برواية حفص، ونصيب رواية ورش منها قليل، مع أنها منتشرة في الجزائر والمغرب وكثير من غرب إفريقيا. أردنا أن يجد الباحثون والمطوّرون ما يبنون عليه لخدمة هذه الرواية.\n\n• 164,819 مقطعًا صوتيًا، في 549 ساعة\n\n• 68 قارئًا، واسم القارئ مذكور مع كل مقطع\n\n• تلاوات مقطّعة آيةً آية، والآيات التي وصلها القارئ باقية موصولة",
+      "features": [
+        "164,819 مقطعًا صوتيًا، في 549 ساعة",
+        "68 قارئًا، واسم القارئ مذكور مع كل مقطع",
+        "تلاوات مقطّعة آيةً آية، والآيات التي وصلها القارئ باقية موصولة",
+        "3,972,959 موضعًا لأحكام التجويد، في 45 صنفًا",
+        "الصوت: FLAC دون فقد، 16 كيلوهرتز، قناة واحدة"
+      ],
+      "author": "mohamed2394",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/uGe82zEN1Hk0bbQt.png",
+      "icon": "https://community.itqan.dev/assets/avatars/uGe82zEN1Hk0bbQt.png",
+      "category": "recitation",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "بيانات التلاوة الصوتية"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "open_source",
+      "store_label": "مفتوح المصدر (GitHub)",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/holool/warsh-quran-ayahs",
+        "web": null,
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1186",
+      "replies": 8,
+      "created_at": "2026-12-28"
+    },
+    {
       "id": "1048",
       "name": "Salah Launcher",
       "full_title": "Salah Launcher: شاشة رئيسية للصلاة والقرآن لتلفزيونات سامسونج (مجاني ومفتوح)",
@@ -12448,45 +12494,6 @@
       "created_at": "2025-12-18"
     },
     {
-      "id": "124",
-      "name": "وضع القيادة",
-      "full_title": "اقتراح إضافة وضع القيادة (Drive Mode) في تطبيق Quran.com",
-      "tagline": "السلام عليكم ورحمة الله وبركاته،",
-      "description": "السلام عليكم ورحمة الله وبركاته،\n\nأود مشاركة ملاحظة مهمة بصفتي مستخدماً لتطبيق Quran.com منذ عدة سنوات. أثناء القيادة، أتمنى لو يتم تحسين التطبيق بحيث يستطيع عرض الآيات بشكل واضح ومناسب على شاشة السيارة. ففي الوضع الحالي، يظهر التطبيق كشاشة سوداء، ولا يمكن التفاعل معه إلا من خلال التحكم بالصوت فقط. لكن في حالتي الشخصية، أرغب بأن أكون القارئ لا مجرد مستمع، ولذلك أحتاج إلى طريقة مريحة وآمنة لعرض الآيات دون التسبب في أي تشتيت أثناء القيادة.\n\nحاولت الاعتماد على الهاتف مباشرة بدلاً من شاشة السيارة، إلا أن حجم الخط وأزرار التحكم صغيرة ويصعب الوصول إليها أثناء القيادة، مما يقلل من إمكانية الاستخدام الآمن.\n\nلذا، أود اقتراح إضافة وضع القيادة (Drive Mode) داخل التطبيق، بحيث يُفعّل تلقائياً عند استشعار الهاتف لحالة القيادة، ويقدّم واجهة مبسطة وواضحة تتناسب مع بيئة القيادة، وتتيح قراءة الآيات بسهولة مع المحافظة على أعلى مستويات السلامة.",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 8 تعليق ومشاركة"
-      ],
-      "author": "linaalbaroudi",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "icon": "https://community.itqan.dev/assets/avatars/H4CwkaFB2w1IQCoY.png",
-      "category": "extensions",
-      "tags": [
-        "نقاشات المطورين",
-        "تجربة المستخدم UX"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/quran",
-        "web": "https://nuqayah.com/blog/hams",
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/124",
-      "replies": 8,
-      "created_at": "2025-12-04"
-    },
-    {
       "id": "84",
       "name": "Iqraa-irtaqi",
       "full_title": "ختمة مسجلة برواية قالون عن نافع",
@@ -12524,48 +12531,6 @@
       "itqan_url": "https://community.itqan.dev/d/84",
       "replies": 8,
       "created_at": "2025-11-08"
-    },
-    {
-      "id": "1186",
-      "name": "Warsh Quran Ayahs",
-      "full_title": "آيات القرآن الكريم برواية ورش",
-      "tagline": "الحمد لله الذي بنعمته تتم الصالحات.",
-      "description": "الحمد لله الذي بنعمته تتم الصالحات.\n\nبفضل الله، ننشر اليوم «آيات القرآن الكريم برواية ورش»، وهي مجموعة بيانات صوتية مفتوحة لتلاوة القرآن الكريم برواية ورش عن نافع.\n\nأغلب بيانات التلاوة المفتوحة برواية حفص، ونصيب رواية ورش منها قليل، مع أنها منتشرة في الجزائر والمغرب وكثير من غرب إفريقيا. أردنا أن يجد الباحثون والمطوّرون ما يبنون عليه لخدمة هذه الرواية.\n\n• 164,819 مقطعًا صوتيًا، في 549 ساعة\n\n• 68 قارئًا، واسم القارئ مذكور مع كل مقطع\n\n• تلاوات مقطّعة آيةً آية، والآيات التي وصلها القارئ باقية موصولة",
-      "features": [
-        "164,819 مقطعًا صوتيًا، في 549 ساعة",
-        "68 قارئًا، واسم القارئ مذكور مع كل مقطع",
-        "تلاوات مقطّعة آيةً آية، والآيات التي وصلها القارئ باقية موصولة",
-        "3,972,959 موضعًا لأحكام التجويد، في 45 صنفًا",
-        "الصوت: FLAC دون فقد، 16 كيلوهرتز، قناة واحدة"
-      ],
-      "author": "mohamed2394",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/uGe82zEN1Hk0bbQt.png",
-      "icon": "https://community.itqan.dev/assets/avatars/uGe82zEN1Hk0bbQt.png",
-      "category": "recitation",
-      "tags": [
-        "المشاريع والتعاون",
-        "الأدوات والموارد",
-        "بيانات التلاوة الصوتية"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "open_source",
-      "store_label": "مفتوح المصدر (GitHub)",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/holool/warsh-quran-ayahs",
-        "web": null,
-        "extension": null
-      },
-      "images": [],
-      "itqan_url": "https://community.itqan.dev/d/1186",
-      "replies": 7,
-      "created_at": "2026-12-28"
     },
     {
       "id": "1117",
@@ -14318,6 +14283,51 @@
       "created_at": "2025-09-10"
     },
     {
+      "id": "1208",
+      "name": "١٤٠٥",
+      "full_title": "بفضل الله .. نقدم لكم نسخة رقمية جديدة من مصحف ١٤٠٥ ه",
+      "tagline": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطه…",
+      "description": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطها بالوضوح وسهولة القراءة، وما زال كثير من الناس يبحثون عنها.\n\nبالرغم من انتشار هذه الطبعة، إلا أنها للأسف لم تُخدم تقنيًا كما ينبغي. فمن يريد عرضها في تطبيق أو موقع يجد غالبًا صورًا ممسوحة وخطوطًا قديمة تختلف مواضع بعض كلماتها عن المطبوع.\n\nبفضل الله وحده، وبعد عدد كبير من المحاولات، ننشر اليوم في Quran.ws نسخة رقمية جديدة منها. رسمنا صفحاتها الـ604 من نسخة ورقية ممسوحة بدقة عالية، تم تصويرها خصيصاً لهذا المشروع، ثم عالجناها لتصبح على شكل متجه vector، يمكن تكبيرها إلى أي حجم مع بقاء حوافها حادّة. ومنها أخرجنا صفحات وكلمات وحروفًا وخطوطًا يستخدمها المطوّر في موقعه أو تطبيقه.\n\nبحثنا عن نسخة مصورة جيدة لهذه الكتابة، وفحصنا عيّنات من 182 ملف PDF في Internet Archive، وبحثنا في مواقع أخرى. كل النسخ التي وجدناها فيها مشكلات، ولم نجد بينها نسخة دقيقة تصلح أساسًا للعمل:\n\nدقة الصور منخفضة. في إحدى النسخ المنشورة، مثلًا، أبعاد صورة الصفحة 931 × 1398 بكسل ",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 5 تعليق ومشاركة"
+      ],
+      "author": "Quran.​ws",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/rhRBNBBNibxDdj7f.png",
+      "icon": "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
+      "category": "tafsir",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "أدوات عرض المصحف"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/DigitalKhatt/medinamushafanalyzer",
+        "web": "https://quran-ws.github.io/quran-fonts/example/compare.html#lang=ar",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807516-969265-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807547-441441-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807721-814552-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1208",
+      "replies": 5,
+      "created_at": "2027-01-01"
+    },
+    {
       "id": "1099",
       "name": "قطوف للمصاحف الرقمية",
       "full_title": "منصة قطوف للمصاحف الرقمية — المصحف المفهرس ومصحف تكامل المعاني برسم مصحف المدينة",
@@ -15553,6 +15563,46 @@
       "itqan_url": "https://community.itqan.dev/d/188",
       "replies": 2,
       "created_at": "2026-01-05"
+    },
+    {
+      "id": "1209",
+      "name": "أقم الصلاة",
+      "full_title": "أقم الصلاة — تطبيق مجاني للمواقيت والأذان والمصحف يعمل بدون إنترنت (أندرويد)",
+      "tagline": "أنا عملت التطبيق ده لنفسي في الاستخدام اليومي، ومخليه مجاني صدقة جارية.",
+      "description": "أنا عملت التطبيق ده لنفسي في الاستخدام اليومي، ومخليه مجاني صدقة جارية.\n\nإيه اللي بيعمله التطبيق:\n\nمواقيت الصلاة لمدينتك، أذان تلقائي واختيار من أكتر من صوت مؤذن\n\nالمصحف كامل بالتفاسير والتلاوة بصوت 18 قارئ\n\nأذكار الصباح والمساء وسبحة إلكترونية\n\nتحفيظ جزء عم للأطفال، وشروحات الوضوء والصلاة",
+      "features": [
+        "متاح على: android, apple, web",
+        "الحالة: تحميل مباشر (غير منشور بالمتاجر)",
+        "تفاعل المجتمع: 1 تعليق ومشاركة"
+      ],
+      "author": "أحمد أبو مالك",
+      "author_avatar": "",
+      "icon": "",
+      "category": "recitation",
+      "tags": [
+        "تطبيقات ملهمة"
+      ],
+      "platforms": [
+        "android",
+        "apple",
+        "web"
+      ],
+      "pricing": "مجاني 100%",
+      "store_status": "apk_only",
+      "store_label": "تحميل مباشر (غير منشور بالمتاجر)",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": "https://apkpure.com/p/com.aqimassalah.app",
+        "desktop": null,
+        "github": null,
+        "web": "https://aqim-salat-download.pages.dev",
+        "extension": null
+      },
+      "images": [],
+      "itqan_url": "https://community.itqan.dev/d/1209",
+      "replies": 1,
+      "created_at": "2027-01-01"
     },
     {
       "id": "829",
