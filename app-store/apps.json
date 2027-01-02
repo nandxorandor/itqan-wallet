@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 19:23 UTC",
+  "updated_at": "2027-01-02 04:33 UTC",
   "engine": "Itqan Deep Scanner v3 (Official Store Icons + Zero-Cap + Gemini-Ready)",
   "total": 367,
   "apps": [
@@ -317,8 +317,8 @@
     },
     {
       "id": "601",
-      "name": "متاهة نور",
-      "full_title": "متاهة نور - لعبة تحديات وأسئلة إسلامية",
+      "name": "متاهة نور : أسئلة إسلامية",
+      "full_title": "متاهة نور - لعبة تحديات وأسئلة إسلامية (تحديث)",
       "tagline": "أعود بتطبيق جديد مخصص أكثر للأطفال وهو تطبيق \"متاهة نور\"",
       "description": "أعود بتطبيق جديد مخصص أكثر للأطفال وهو تطبيق \"متاهة نور\"\n\nفكرة التطبيق تقوم على لعبة المتاهة، وحتى تصل للنهاية على اللاعب الإجابة على الأسئلة التي تعترض طريقه\n\nمع دمج التحديات بين الأصدقاء في اللعبة وتفعيل real-time play\n\nالتطبيق لا يزال في مرحلة الاختبار المغلق على جوجل\n\n١. ننضم لمجموعة مختبري التطبيق على جوجل (بنفس البريد الإلكتروني الموجود على متجر جوجل)\n\nhttps://groups.google.com/u/1/g/appsal/",
       "features": [
@@ -328,7 +328,7 @@
       ],
       "author": "سلوان",
       "author_avatar": "https://community.itqan.dev/assets/avatars/IqpWMEtnPVG3kzOc.png",
-      "icon": "https://community.itqan.dev/assets/files/2026-07-26/1785091909-646557-screenshot-2026-07-26-18-34-49-092-comappsalnourmaze.png",
+      "icon": "https://play-lh.googleusercontent.com/1TFekYR82x_8gOERjDLByp21fNIUM789MNs-2Ifue54xRnwYczQxiBR6i4ZnbyAxOJu4iWJ_KvwZw9kR0Yx9JQ=s0-br30",
       "category": "games",
       "tags": [
         "تطبيقات ملهمة",
@@ -537,7 +537,7 @@
     {
       "id": "792",
       "name": "Ayah Player App",
-      "full_title": "Highlighting Letter by Letter or even Word by Word",
+      "full_title": "QUA: تلاوات متعددة الروايات على مستوى الكلمة والحرف",
       "tagline": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء و…",
       "description": "Qur'anic Universal Audio (QUA) أو \"قُوى\" مشروع مفتوح ينتج توقيتات مُراجَعة على مستوى الكلمة والحرف لتلاوات القرآن الكريم، إلى جانب فهرس للقرّاء ومصادر الصوت. كل ما ينتجه المشروع منشور برخصة CC BY 4.0 لكل من يبني تطبيقًا قرآنيًا أو أداة تعليمية أو مجموعة بيانات بحثية. ويتوجه لأن يكون المعيار الأساسي في توحيد بيانات التلاوات والمزامنة للتطبيقات القرآنية المستقبلية.\n\nالموقع (العرض والمراجعة والطلبات): https://audio.qud.dev\n\nالمستودع والإصدارات: https://github.com/QUD-Technologies/quranic-universal-audio\n\nمجموعة البيانات: https://huggingface.co/datasets/QUD-Technologies/quranic-universal-ayahs\n\nديسكورد: https://discord.gg/cZ3V2FynXz\n\nالتلاوات المُوقَّتة والمُراجَعة 55",
       "features": [
@@ -570,11 +570,7 @@
         "web": "https://audio.qud.dev",
         "extension": null
       },
-      "images": [
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309000-603646-628305427-e0f7e245-56e4-48ed-815b-3858ea4492a8.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309003-285689-628305845-9a9d739f-ccd5-4b4e-9c4e-eddffe13fcdb.png",
-        "https://community.itqan.dev/assets/files/2026-07-29/1785309006-3940-628305618-fc026811-15d4-4ca8-adf7-eb7e7466bd0e.png"
-      ],
+      "images": [],
       "itqan_url": "https://community.itqan.dev/d/792",
       "replies": 18,
       "created_at": "2026-09-15"
@@ -13438,6 +13434,51 @@
       "created_at": "2025-10-16"
     },
     {
+      "id": "1208",
+      "name": "١٤٠٥",
+      "full_title": "بفضل الله .. نقدم لكم نسخة رقمية جديدة من مصحف ١٤٠٥ ه",
+      "tagline": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطه…",
+      "description": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطها بالوضوح وسهولة القراءة، وما زال كثير من الناس يبحثون عنها.\n\nبالرغم من انتشار هذه الطبعة، إلا أنها للأسف لم تُخدم تقنيًا كما ينبغي. فمن يريد عرضها في تطبيق أو موقع يجد غالبًا صورًا ممسوحة وخطوطًا قديمة تختلف مواضع بعض كلماتها عن المطبوع.\n\nبفضل الله وحده، وبعد عدد كبير من المحاولات، ننشر اليوم في Quran.ws نسخة رقمية جديدة منها. رسمنا صفحاتها الـ604 من نسخة ورقية ممسوحة بدقة عالية، تم تصويرها خصيصاً لهذا المشروع، ثم عالجناها لتصبح على شكل متجه vector، يمكن تكبيرها إلى أي حجم مع بقاء حوافها حادّة. ومنها أخرجنا صفحات وكلمات وحروفًا وخطوطًا يستخدمها المطوّر في موقعه أو تطبيقه.\n\nبحثنا عن نسخة مصورة جيدة لهذه الكتابة، وفحصنا عيّنات من 182 ملف PDF في Internet Archive، وبحثنا في مواقع أخرى. كل النسخ التي وجدناها فيها مشكلات، ولم نجد بينها نسخة دقيقة تصلح أساسًا للعمل:\n\nدقة الصور منخفضة. في إحدى النسخ المنشورة، مثلًا، أبعاد صورة الصفحة 931 × 1398 بكسل ",
+      "features": [
+        "متاح على: web",
+        "الحالة: تطبيق ويب / PWA",
+        "تفاعل المجتمع: 6 تعليق ومشاركة"
+      ],
+      "author": "Quran.​ws",
+      "author_avatar": "https://community.itqan.dev/assets/avatars/rhRBNBBNibxDdj7f.png",
+      "icon": "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
+      "category": "tafsir",
+      "tags": [
+        "المشاريع والتعاون",
+        "الأدوات والموارد",
+        "أدوات عرض المصحف"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "pricing": "مفتوح المصدر • مجاني",
+      "store_status": "web_pwa",
+      "store_label": "تطبيق ويب / PWA",
+      "links": {
+        "google_play": null,
+        "app_store": null,
+        "apk": null,
+        "desktop": null,
+        "github": "https://github.com/DigitalKhatt/medinamushafanalyzer",
+        "web": "https://quran-ws.github.io/quran-fonts/example/compare.html#lang=ar",
+        "extension": null
+      },
+      "images": [
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807516-969265-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807547-441441-image.png",
+        "https://community.itqan.dev/assets/files/2027-01-01/1798807721-814552-image.png"
+      ],
+      "itqan_url": "https://community.itqan.dev/d/1208",
+      "replies": 6,
+      "created_at": "2027-01-01"
+    },
+    {
       "id": "1185",
       "name": "Blog",
       "full_title": "تطبيقات نجحت في التلعيب خارج التعليم القرآني: ماذا يمكن أن نستفيد منها؟",
@@ -14281,51 +14322,6 @@
       "itqan_url": "https://community.itqan.dev/d/12",
       "replies": 6,
       "created_at": "2025-09-10"
-    },
-    {
-      "id": "1208",
-      "name": "١٤٠٥",
-      "full_title": "بفضل الله .. نقدم لكم نسخة رقمية جديدة من مصحف ١٤٠٥ ه",
-      "tagline": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطه…",
-      "description": "كتابة 1405هـ لمصحف المدينة، بخط عثمان طه، من أكثر كتابات المصحف انتشارًا، وبها طُبع عدد كبير من طبعات المصحف المتداولة في مختلف الدول. يتميّز خطها بالوضوح وسهولة القراءة، وما زال كثير من الناس يبحثون عنها.\n\nبالرغم من انتشار هذه الطبعة، إلا أنها للأسف لم تُخدم تقنيًا كما ينبغي. فمن يريد عرضها في تطبيق أو موقع يجد غالبًا صورًا ممسوحة وخطوطًا قديمة تختلف مواضع بعض كلماتها عن المطبوع.\n\nبفضل الله وحده، وبعد عدد كبير من المحاولات، ننشر اليوم في Quran.ws نسخة رقمية جديدة منها. رسمنا صفحاتها الـ604 من نسخة ورقية ممسوحة بدقة عالية، تم تصويرها خصيصاً لهذا المشروع، ثم عالجناها لتصبح على شكل متجه vector، يمكن تكبيرها إلى أي حجم مع بقاء حوافها حادّة. ومنها أخرجنا صفحات وكلمات وحروفًا وخطوطًا يستخدمها المطوّر في موقعه أو تطبيقه.\n\nبحثنا عن نسخة مصورة جيدة لهذه الكتابة، وفحصنا عيّنات من 182 ملف PDF في Internet Archive، وبحثنا في مواقع أخرى. كل النسخ التي وجدناها فيها مشكلات، ولم نجد بينها نسخة دقيقة تصلح أساسًا للعمل:\n\nدقة الصور منخفضة. في إحدى النسخ المنشورة، مثلًا، أبعاد صورة الصفحة 931 × 1398 بكسل ",
-      "features": [
-        "متاح على: web",
-        "الحالة: تطبيق ويب / PWA",
-        "تفاعل المجتمع: 5 تعليق ومشاركة"
-      ],
-      "author": "Quran.​ws",
-      "author_avatar": "https://community.itqan.dev/assets/avatars/rhRBNBBNibxDdj7f.png",
-      "icon": "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
-      "category": "tafsir",
-      "tags": [
-        "المشاريع والتعاون",
-        "الأدوات والموارد",
-        "أدوات عرض المصحف"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "pricing": "مفتوح المصدر • مجاني",
-      "store_status": "web_pwa",
-      "store_label": "تطبيق ويب / PWA",
-      "links": {
-        "google_play": null,
-        "app_store": null,
-        "apk": null,
-        "desktop": null,
-        "github": "https://github.com/DigitalKhatt/medinamushafanalyzer",
-        "web": "https://quran-ws.github.io/quran-fonts/example/compare.html#lang=ar",
-        "extension": null
-      },
-      "images": [
-        "https://community.itqan.dev/assets/files/2027-01-01/1798807423-240182-image.png",
-        "https://community.itqan.dev/assets/files/2027-01-01/1798807516-969265-image.png",
-        "https://community.itqan.dev/assets/files/2027-01-01/1798807547-441441-image.png",
-        "https://community.itqan.dev/assets/files/2027-01-01/1798807721-814552-image.png"
-      ],
-      "itqan_url": "https://community.itqan.dev/d/1208",
-      "replies": 5,
-      "created_at": "2027-01-01"
     },
     {
       "id": "1099",
